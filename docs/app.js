@@ -3,6 +3,7 @@ import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
 import { TODO, SAME, WARM } from './todo.js';
 import { idOf, tidy, pack, unpack, merge } from './favs.js';
+import { sosHtml } from './sos.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -406,6 +407,32 @@ for (const k of ['touchend', 'touchcancel']) map.on(k, () => { clearTimeout(hold
 document.addEventListener('click', e => { if (held) { e.stopPropagation(); e.preventDefault(); } }, true);
 map.on('contextmenu', e => { e.preventDefault(); if (e.originalEvent.pointerType !== 'touch') pin(e.lngLat); });
 
+/* ---------- 緊急頁 ---------- */
+const sos = $('#sos');
+function openSos() {
+  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="0">救命</button><button type="button" data-to="1">護照、卡片</button><button type="button" data-to="2">看病</button></nav><div class="in">${sosHtml(byName)}</div>`;
+  sos.hidden = false; if (me) here(me, null);
+}
+// 報位置用：最近的卡片地點加座標，沒有網路也算得出來
+function here([x, y], acc) {
+  const near = places.filter(p => p.addr).map(p => [Math.hypot((p.lon - x) * .67, p.lat - y) * 111.2, p]).sort((a, b) => a[0] - b[0])[0], far = near[0] > 1;
+  $('#here').innerHTML = `<b>你在這裡</b><p class="pos">${y.toFixed(5)}, ${x.toFixed(5)}</p>${far ? '' : `<p>離「${esc(near[1].zh)}」約 ${km(near[0])}</p><p lang="de">${esc(near[1].addr)}</p>`}<p class="src">${acc ? `誤差約 ${Math.round(acc)} m。` : ''}先看路牌和門牌，找不到再唸座標。</p><button class="btn" type="button" data-here>重新找</button>`;
+}
+$('#sosBtn').onclick = openSos;
+sos.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('x' in b.dataset) sos.hidden = true;
+  else if (b.dataset.to) $(`#sos${b.dataset.to}`).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  else if (b.dataset.place) { sos.hidden = true; const p = places[b.dataset.place]; show(p); fly(p); openSheet(true); }
+  else if ('here' in b.dataset) {
+    b.textContent = '找位置中'; b.disabled = true;
+    const bad = s => { if ($('#here')) $('#here').innerHTML = `<p>${s}</p><button class="btn" type="button" data-here>再試一次</button>`; };
+    navigator.geolocation.getCurrentPosition(p => { if ($('#here')) here([p.coords.longitude, p.coords.latitude], p.coords.accuracy); },
+      e => bad(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置。先看路牌和門牌。' : '暫時收不到 GPS。先看路牌和門牌，或到窗邊、戶外再試。'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+  }
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') sos.hidden = true; });
+
 /* ---------- 離線下載 ---------- */
 const dlg = $('#dlg'), mb = b => Math.round(b / 1048576);
 let ctl = null;
@@ -471,7 +498,7 @@ $('#help').onclick = () => {
     <dt>不是綠燈</dt><dd>連 Wi-Fi，按左上角繼續下載，已經存好的不會重抓。</dd>
     <dt>畫面卡住</dt><dd>整個關掉重開；或按「3D」切成平面，會順很多。</dd>
     <dt>找不到我</dt><dd>到手機設定允許定位，走到戶外再試。</dd></dl>
-    <p class="src">緊急電話：救護和消防 112，報警 110。</p>
+    <p class="src">緊急電話：救護和消防 112，報警 110。其他號碼按上面紅色的「緊急」。</p>
     <div class="acts"><button class="btn main" type="button" data-close>知道了</button></div>`;
   dlg.showModal(); dlg.scrollTop = 0;
 };

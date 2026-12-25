@@ -1,11 +1,11 @@
 // 用真正的 Chrome 跑：下載 → 關掉伺服器 → 重開 → 檢查地圖、卡片與 GPS。用法: node tools/test.mjs <截圖資料夾> [線上網址，只測載入與下載]
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
-const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, DBG = process.argv[3] ? 9338 : 9337, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
+const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], SLOT = +process.env.SLOT || 0, PORT = 8797 + SLOT * 10, DBG = (process.argv[3] ? 9338 : 9337) + SLOT * 10, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bodensee-test-')), wait = ms => new Promise(r => setTimeout(r, ms));
 let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
 const br = spawn(exe, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
-let fails = 0; const check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', n, x); if (!ok) fails++; };
+let fails = 0; const t0 = Date.now(), check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', `${Math.round((Date.now() - t0) / 1000)}s`, n, x); if (!ok) fails++; };
 try {
   let tab; for (let i = 0; i < 80 && !tab; i++) { await wait(300); try { tab = (await (await fetch(`http://127.0.0.1:${DBG}/json`)).json()).find(t => t.type === 'page'); } catch {} }
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
@@ -23,7 +23,7 @@ try {
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
   check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
-  if (!process.env.ONLY) {
+  if (!process.env.ONLY || process.env.ONLY === 'ctl') {
     const st = () => js(`return {z:__map.getZoom(),b:__map.getBearing(),p:__map.getPitch()}`), touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     const tap = async q => { const r = await js(`const r=document.querySelector('${q}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('${q}')!=null}`); await touch('touchStart', r.x, r.y); await touch('touchEnd'); return r; };
     const s0 = await st(); check('開場斜 40 度', Math.abs(s0.p - 40) < 1, s0.p);
@@ -53,7 +53,11 @@ try {
   }
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
-  check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
+  const up = await until('window.__map?.loaded()', 30); check('斷網重開', up);
+  if (!up) console.log('診斷', await js(`const ks=await caches.keys(),o={ctl:!!navigator.serviceWorker.controller,ks};for(const k of ks){const c=await caches.open(k);o[k]=(await c.keys()).length;for(const u of ['./','style.css','app.js','sos.js']){const r=await c.match(u);o[k+u]=r&&[r.status,(await r.blob().catch(e=>({size:String(e)}))).size]}}const g=await navigator.serviceWorker.getRegistration();o.st=[g?.active?.state,g?.waiting?.state,g?.installing?.state];o.res=performance.getEntriesByType('resource').map(r=>[r.name.split('/').pop(),r.responseStatus,r.transferSize]);return JSON.stringify(o)`), bad.slice(0, 5));
+   check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
+  if (process.env.ONLY === 'ctl') { check('操作沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
+  if (process.env.ONLY === 'sos') { await (await import('./test-sos.mjs')).default({ js, check, cdp, wait, until, shot }); check('緊急頁沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
   if (!process.env.ONLY || process.env.ONLY === 'find') {
     const type = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await wait(350); return js(`return [...document.querySelectorAll('#hits .row')].map(r=>r.innerText.replace(/\\n+/g,'｜'))`); };
     check('放大鏡會打開並可直接打字', await js(`document.querySelector('#find').click();return document.activeElement.id==='q'&&!document.querySelector('#search').hidden`)); await wait(300); await shot('f1_empty');
@@ -92,7 +96,7 @@ try {
     await js(`localStorage.removeItem('fav')`); if (process.env.ONLY) { check('收藏沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }
-  {
+  if (process.env.ONLY !== 'rest') {
     const box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`), press = k => js(`document.querySelector('#route [data-r=${k}]').click()`), gps = (lat, lon) => cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 10 });
     const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     const openCard = (c, t) => js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('${t}')).click()`);
@@ -120,7 +124,7 @@ try {
     // 後面的測試要乾淨的狀態
     await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] }); await gps(47.6546, 9.4731); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }
-  if (!process.env.ONLY) for (const [n, c] of [['巴特瓦爾德塞', [9.7520, 47.9210]], ['比伯拉赫', [9.7880, 48.0980]], ['旺根', [9.8340, 47.6890]], ['康士坦茲', [9.1760, 47.6630]], ['梅爾斯堡', [9.2712, 47.6945]]]) {
+  if (!process.env.ONLY || process.env.ONLY === 'rest') for (const [n, c] of [['巴特瓦爾德塞', [9.7520, 47.9210]], ['比伯拉赫', [9.7880, 48.0980]], ['旺根', [9.8340, 47.6890]], ['康士坦茲', [9.1760, 47.6630]], ['梅爾斯堡', [9.2712, 47.6945]]]) {
     await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:16,pitch:40,bearing:0})`); await wait(700); await until('__map.areTilesLoaded()', 15); const n3 = await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`); check('斷網看得到街道建築 ' + n, n3 > 50, n3); if (n === '比伯拉赫') await shot('x_biberach');
   }
   const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
@@ -138,6 +142,7 @@ try {
   check('清單拉芬斯堡在前', await js(`document.querySelector('.back').click();return ['school','move','shop','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('.row')].map(r=>r.innerText),f=t.findIndex(x=>x.includes('腓特烈港'));return f>3&&!t.slice(f).some(x=>x.includes('拉芬斯堡')&&!x.includes('腓特烈港')&&!x.includes('以外'))})`));
   await js(`const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')==='true')b.click()`);
   await js(`document.querySelector('#help').click()`); check('斷網看得到說明', await js(`return document.querySelector('#dlg').open&&document.querySelector('#dlgBody').innerText.includes('壞了怎麼辦')`)); await js(`document.querySelector('#dlg').close()`);
+  await (await import('./test-sos.mjs')).default({ js, check, cdp, wait, until, shot });
   await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 60, bearing: 165 });
   const el = await js(`return __map.queryTerrainElevation([9.7802,47.5074])`); check('普芬德山有高度', el !== null && Math.abs(el) > 100, el);
   await at('4_lindau', { center: [9.6835, 47.5455], zoom: 15.3, pitch: 60, bearing: 200 });
