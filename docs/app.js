@@ -261,7 +261,7 @@ function render() {
   const list = kind ? here.filter(p => p.s === kind) : here, chip = (k, n, c) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${n} ${c}</button>`;
   list.sort(me ? (a, b) => dist(a) - dist(b) : (a, b) => b.key - a.key || far(a) - far(b));
   const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(brief(p))}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="end"><span class="d">${km(dist(p))}</span>${open(p)}</span></button>`).join('');
-  $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}"${num(k) ? '' : ' disabled'}>${n} ${num(k)}</button>`).join('')}</div>${subs.length > 1 ? `<div class="kinds" role="group" aria-label="小分類">${chip('', '全部', here.length)}${subs.map(k => chip(k, k, here.filter(p => p.s === k).length)).join('')}</div>` : ''}` + rows(list);
+  $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).filter(([k]) => num(k)).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}">${n} ${num(k)}</button>`).join('')}</div>${subs.length > 1 ? `<div class="kinds" role="group" aria-label="小分類">${chip('', '全部', here.length)}${subs.map(k => chip(k, k, here.filter(p => p.s === k).length)).join('')}</div>` : ''}` + rows(list);
   if (kind) $('.kinds [aria-pressed=true]').scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#body').scrollTop = 0;
 }
