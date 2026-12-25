@@ -3,7 +3,8 @@
 import sys, json, hashlib, pathlib, re, datetime
 web = pathlib.Path(__file__).resolve().parent.parent / 'docs'; data = web / 'data'; PART = 4 << 20
 if len(sys.argv) > 1:
-    raw = pathlib.Path(sys.argv[1]); files = {}; keep = set()
+    raw = pathlib.Path(sys.argv[1]); old = json.loads((data / 'manifest.json').read_text(encoding='utf-8'))['files']; files = {'graph': old['graph']} if 'graph' in old else {}
+    keep = {f"{p['sha']}.bin" for f in files.values() for p in f['parts']} # 路網由 graph.py 產生，這裡保留
     for n in ('map', 'terrain'):
         b = (raw / f'{n}.pmtiles').read_bytes(); parts = []
         for i in range(0, len(b), PART):

@@ -1,5 +1,6 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
+import { Router, inArea, offLine } from './route.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -53,7 +54,8 @@ const style = {
     wide: { type: 'vector', tiles: ['bodensee://map/{z}/{x}/{y}'], maxzoom: 9, bounds: WIDE },
     dem, shade: { ...dem },
     places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
-    landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 }
+    landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 },
+    route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
   },
   light: { anchor: 'map', position: [1.4, 215, 38], color: '#fffaf0', intensity: 0.22 },
   layers: [
@@ -65,6 +67,10 @@ const style = {
     { id: 'hills', type: 'hillshade', source: 'shade', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#46565f', 'hillshade-highlight-color': '#fffdf2' } },
     { id: 'wide-water', type: 'fill', source: 'wide', 'source-layer': 'water', minzoom: 10, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': F.water } },
     ...lines,
+    { id: 'route-case', type: 'line', source: 'route', filter: ['==', ['get', 'k'], 'go'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 6, 17, 13] } },
+    { id: 'route-line', type: 'line', source: 'route', filter: ['==', ['get', 'k'], 'go'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1a56d6', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 17, 8] } },
+    { id: 'route-push', type: 'line', source: 'route', filter: ['==', ['get', 'k'], 'push'], paint: { 'line-color': '#1a56d6', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 17, 8], 'line-dasharray': [1.2, 0.9] } },
+    { id: 'route-gap', type: 'line', source: 'route', filter: ['==', ['get', 'k'], 'gap'], paint: { 'line-color': '#4a5a63', 'line-width': 3, 'line-dasharray': [0.6, 1.2] } },
     { id: 'buildings2d', type: 'fill', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'], layout: { visibility: 'none' }, paint: { 'fill-color': '#e0c4b0', 'fill-outline-color': '#b08d78' } },
     { id: 'buildings3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: solid,
       paint: { 'fill-extrusion-color': ['interpolate', ['linear'], H, 3, '#f1eadd', 15, '#ebe2d3', 40, '#dcd1c1'], 'fill-extrusion-height': H, 'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0] } },
@@ -73,6 +79,7 @@ const style = {
       paint: { 'fill-extrusion-color': ['interpolate', ['linear'], H, 5, '#c69a84', 14, '#bd8d78', 22, '#c2ae9d', 40, '#cbbfb0'], 'fill-extrusion-height': ['+', H, 0.7], 'fill-extrusion-base': H } },
     { id: 'landmarks', type: 'fill-extrusion', source: 'landmarks', minzoom: 13, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-vertical-gradient': false } },
     ...labels,
+    { id: 'route-end', type: 'circle', source: 'route', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 10, 'circle-color': ['match', ['get', 'k'], 'from', '#ffffff', '#1a56d6'], 'circle-stroke-width': 4, 'circle-stroke-color': ['match', ['get', 'k'], 'from', '#1a56d6', '#ffffff'], 'circle-pitch-alignment': 'viewport' } },
     dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8]),
     names('name-more', 16.6, 12.5), names('place-name', 12.5, 14)
   ],
@@ -136,9 +143,10 @@ bar.onpointermove = e => { if (bar.hasPointerCapture(e.pointerId)) drag(e); };
 bar.onkeydown = e => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); setTilt(map.getPitch() + d); } };
 
 /* ---------- 定位 ---------- */
-let me = null;
-geo.on('geolocate', e => { me = [e.coords.longitude, e.coords.latitude]; if (sheet.classList.contains('open') && !current) render(); });
-geo.on('outofmaxbounds', () => toast('你現在不在地圖範圍內，到了波登湖附近再按'));
+let me = null, away = false; // away：人在地圖範圍外（例如還在台灣），舊位置不能再用
+function setMe(c) { const [w, s, e, n] = map.getMaxBounds().toArray().flat(); away = c.longitude < w || c.longitude > e || c.latitude < s || c.latitude > n; me = away ? null : [c.longitude, c.latitude]; }
+geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current) render(); onMove(e.coords.accuracy); });
+geo.on('outofmaxbounds', e => { setMe(e.coords); toast('你現在不在地圖範圍內，到了波登湖附近再按'); });
 geo.on('error', e => toast(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置' : '暫時收不到 GPS，到戶外再試一次'));
 const dist = p => {
   if (!me) return null;
@@ -177,12 +185,17 @@ function render() {
 }
 function show(p) {
   current = p;
+  if (p.pin) {
+    const d = km(dist(p));
+    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>地圖上的點</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
+    $('#body').scrollTop = 0; return;
+  }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
   $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
-    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">導航（要網路）</a></div>
+    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
@@ -195,12 +208,81 @@ $('#body').onclick = async e => {
   if (row) show(places[row.dataset.id]);
   else if (e.target.closest('.back')) { current = null; render(); }
   else if (e.target.closest('[data-fly]')) fly(current);
+  else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: '地圖上的點' } : { p: [current.lon, current.lat], name: current.zh });
+  else if (e.target.closest('[data-from]')) { from = [current.lon, current.lat]; openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }
 };
 map.on('click', e => {
+  if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
   const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['place-dot', 'place-name', 'dot-more', 'name-more'] })[0];
   if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
 });
+
+/* ---------- 離線算路 ---------- */
+const VERB = { walk: '走到', bike: '騎到' }, box = $('#route');
+let router = null, trip = null, from = null, picking = null, held = false, path = null; // from：手動指定的出發點；沒有就用定位
+const loadRouter = () => router ??= new ChunkSource('graph', manifest).getBytes(0, manifest.files.graph.size).then(r => new Router(r.data)).catch(e => { router = null; throw e; });
+const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', features: !r ? [] : [
+  ...r.parts.map(p => ({ type: 'Feature', properties: { k: p.push ? 'push' : 'go' }, geometry: { type: 'LineString', coordinates: p.line } })),
+  ...[[r.a, r.from, r.gap[0]], [r.to, r.b, r.gap[1]]].filter(g => g[2] > 8).map(g => ({ type: 'Feature', properties: { k: 'gap' }, geometry: { type: 'LineString', coordinates: g.slice(0, 2) } })),
+  ...[['from', r.a], ['to', r.b]].map(([k, c]) => ({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: c } }))] });
+const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
+const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
+function endTrip() { trip = path = null; picking = null; draw(null); panel(''); }
+function ask(why) { // 沒有可用的出發點
+  path = null; draw(null);
+  panel(`${X}<b>${VERB[trip.mode]}${esc(trip.name)}</b><p>${why}</p><div class="acts"><button class="btn main" type="button" data-r="pick">在地圖上點出發點</button><button class="btn" type="button" data-r="gps">用我的位置</button></div>`);
+}
+function go(mode, to) { trip = { mode, ...to }; openSheet(false); compute(); }
+function pick() {
+  panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p>`);
+  picking = p => { from = p; compute(); };
+}
+const OUT = '你現在的位置不在可以算路線的範圍，先在地圖上選一個出發點。';
+const hm = t => t < 60 ? `${t} 分鐘` : `${Math.floor(t / 60)} 小時${t % 60 ? ` ${t % 60} 分` : ''}`;
+async function compute(keep) {
+  const t = trip, a = from || me; picking = null;
+  if (!inArea(t.p)) { endTrip(); return toast('那裡不在離線算路的範圍。能算的是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段，其他地方請用卡片上的地圖導航', null, 8000); }
+  if (!a) return ask(away ? OUT : '還不知道你從哪裡出發。');
+  if (!inArea(a)) return ask(from ? '那個出發點不在可以算路線的範圍。' : OUT);
+  panel(`${X}<b>計算中</b>`);
+  try {
+    const R = await loadRouter(); await new Promise(r => setTimeout(r, 30)); if (trip !== t) return;
+    const r = R.find(a, t.p, t.mode);
+    if (r.error === 'from') return ask('出發點附近沒有可以走的路。'); if (r.error) { endTrip(); return toast('那個地方附近沒有可以走的路，請用卡片上的地圖導航'); }
+    Object.assign(r, { a, b: t.p, own: !from }); path = r; draw(r);
+    const tip = t.mode === 'walk' && r.m > 5000 ? '<p class="tip">這段路很長，建議搭火車或公車。</p>' : '';
+    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button><button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
+    if (!keep) overview();
+  } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
+}
+function overview() {
+  const b = new maplibregl.LngLatBounds(path.a, path.a); for (const c of [...path.line, path.b]) b.extend(c);
+  map.fitBounds(b, { padding: { top: box.offsetHeight + 90, bottom: 150, left: 40, right: 100 }, maxZoom: 17, bearing: map.getBearing(), pitch: Math.min(map.getPitch(), 40), duration: calm ? 0 : 900 });
+}
+// 走偏約 40 公尺才提醒；GPS 不準時放寬，免得站著不動也跳
+function onMove(acc = 0) { if (me && path?.own) box.classList.toggle('lost', offLine(me, [path.a, ...path.line, path.b]) > Math.max(40, Math.min(acc, 150))); }
+function locate() {
+  from = null; panel(`${X}<b>正在找你的位置</b>`); const t = trip;
+  navigator.geolocation.getCurrentPosition(p => { setMe(p.coords); if (trip === t) compute(); if (me && inArea(me) && !document.querySelector('.maplibregl-user-location-dot')) geo.trigger(); },
+    e => { if (trip === t) ask(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置，或直接在地圖上選。' : '暫時收不到 GPS，可以到戶外再試，或直接在地圖上選。'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+}
+box.onclick = e => {
+  const k = e.target.closest('[data-r]')?.dataset.r;
+  if (k === 'end') endTrip(); else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
+};
+// 長按地圖選一個點
+function pin(ll) {
+  if (picking) return;
+  show({ pin: 1, zh: '地圖上的點', de: `${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`, lat: ll.lat, lon: ll.lng }); openSheet(true);
+}
+let hold = null, h0 = null;
+map.on('touchstart', e => { clearTimeout(hold); held = false; if (e.points.length !== 1) return; h0 = e.point; const ll = e.lngLat; hold = setTimeout(() => { held = true; pin(ll); }, 600); });
+map.on('touchmove', e => { if (h0 && (e.points.length > 1 || h0.dist(e.point) > 8)) clearTimeout(hold); });
+for (const k of ['touchend', 'touchcancel']) map.on(k, () => { clearTimeout(hold); if (held) setTimeout(() => held = false, 400); });
+// 長按放開的那一下，不能順便按到剛滑上來的面板
+document.addEventListener('click', e => { if (held) { e.stopPropagation(); e.preventDefault(); } }, true);
+map.on('contextmenu', e => { e.preventDefault(); if (e.originalEvent.pointerType !== 'touch') pin(e.lngLat); });
 
 /* ---------- 離線下載 ---------- */
 const dlg = $('#dlg'), mb = b => Math.round(b / 1048576);
@@ -224,7 +306,7 @@ async function offlineDialog() {
   if (inApp) h = `<h2>先用瀏覽器打開</h2><p>現在是在聊天軟體裡面看，資料存不住。${isLine ? '按下面的按鈕換過去；如果沒反應，' : ''}從選單選「用${isIOS ? ' Safari' : '預設瀏覽器'}開啟」。</p><div class="acts">${isLine ? '<a class="btn main" href="./?openExternalBrowser=1">用瀏覽器打開</a>' : ''}${close}</div>`;
   else if (isIOS && !installed) h = `<h2>先加到主畫面，再下載</h2><p>iPhone 的 Safari 和主畫面圖示各存各的，所以順序不能反。</p><ol><li>用 Safari 打開這一頁，點「分享」</li><li>選「加入主畫面」</li><li>從主畫面的「波登湖地圖」打開</li><li>再按一次左上角的下載</li></ol><div class="acts">${close}</div>`;
   else if (!s) h = `<h2>這個瀏覽器不能存離線資料</h2><p>關掉無痕模式，或改用 ${isIOS ? 'Safari' : 'Chrome'} 打開。</p><div class="acts">${close}</div>`;
-  else if (s.ready) h = `<h2>可以離線使用</h2><p>地圖、地形和地點都存在這支手機裡，開飛航模式也能看。</p><p>${isIOS ? 'iPhone 可能會清掉太久沒打開的資料，' : ''}出發前一天再打開一次，確認這裡還是綠燈。</p><p class="src">圖資日期 ${manifest.built}，共 ${mb(s.total)} MB。導航和轉乘查詢仍然需要網路。</p><div class="acts"><button class="btn main" type="button" data-close>好</button></div>`;
+  else if (s.ready) h = `<h2>可以離線使用</h2><p>地圖、地形和地點都存在這支手機裡，開飛航模式也能看。</p><p>${isIOS ? 'iPhone 可能會清掉太久沒打開的資料，' : ''}出發前一天再打開一次，確認這裡還是綠燈。</p><p class="src">圖資日期 ${manifest.built}，共 ${mb(s.total)} MB。查班次仍然需要網路。</p><div class="acts"><button class="btn main" type="button" data-close>好</button></div>`;
   else if (s.data) h = `<h2>還差一步</h2><p>圖資已經存好，但網頁程式還沒存進手機，現在斷網會打不開。連著網路按下面的按鈕重新載入。</p><div class="acts"><button class="btn main" type="button" data-reload>重新載入</button>${close}</div>`;
   else h = `<h2>下載離線地圖</h2><p>共 ${mb(s.total)} MB${s.done ? `，已經存了 ${mb(s.done)} MB，會接著下載` : ''}。用 Wi-Fi 下載，過程中不要關掉畫面。</p><progress max="${s.total}" value="${s.done}"></progress><p id="dlText" role="status"></p><div class="acts"><button class="btn main" type="button" data-dl>${s.done ? '繼續下載' : '開始下載'}</button>${close}</div>`;
   $('#dlgBody').innerHTML = h; if (!dlg.open) dlg.showModal();
@@ -255,7 +337,8 @@ $('#help').onclick = () => {
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
-    <dt>沒網路</dt><dd>左上角是綠燈就能離線用。導航和查班次還是要網路。</dd>
+    <dt>走路路線</dt><dd>打開地點卡片按「走過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段；螢幕關掉時定位會停，打開就會繼續。</dd>
+    <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
     <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>
     <h2>壞了怎麼辦</h2>
     <dl class="how"><dt>打不開</dt><dd>連上網路，從主畫面圖示再開一次。</dd>
@@ -270,7 +353,7 @@ dlg.onclick = e => { if (e.target === dlg || e.target.closest('[data-close]')) d
 
 /* ---------- 其他 ---------- */
 let tt;
-function toast(s, fn) { const t = $('#toast'); t.textContent = s; t.onclick = fn || null; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), fn ? 15000 : 4000); }
+function toast(s, fn, ms = 4000) { const t = $('#toast'); t.textContent = s; t.onclick = fn || null; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), fn ? 15000 : ms); }
 if ('serviceWorker' in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(r => {

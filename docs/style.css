@@ -67,3 +67,16 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 @media(max-width:799px){.sheet-open #ctl{opacity:0;visibility:hidden}}
 @media(min-width:800px){#ctl{bottom:16px}}
 @media(max-height:620px){#ctl{gap:3px}#ctl button{width:44px;height:44px}}
+
+#route{position:fixed;z-index:3;top:calc(64px + var(--st));left:12px;right:12px;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 2px 12px rgba(22,48,59,.2)}
+#route b{display:block;padding-right:40px}
+#route p{margin:2px 0;color:var(--mute);font-size:15px}
+#route .sum strong{color:var(--ink);font-size:20px}
+#route .acts{margin:8px 0 0;gap:6px}
+#route .btn{min-height:44px;padding:0 13px;font-size:15px}
+#route .src{font-size:13px;margin-top:6px}
+#route .tip,#route .off{color:var(--warn);font-weight:600}
+#route .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}
+#route:not(.lost) .off,#route:not(.lost) [data-r=again]{display:none}
+.routing #toast{top:calc(260px + var(--st))}
+@media(max-width:799px){.sheet-open #route{visibility:hidden}}

@@ -1,0 +1,19 @@
+// 算路檢查，不開瀏覽器。用法: node tools/test-route.mjs
+// ref 是 2026-12-25 用 routing.openstreetmap.de（OSRM）查的距離（公尺），差超過 15% 就要查原因
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const docs = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs'), { Router, metres } = await import(pathToFileURL(path.join(docs, 'route.js')));
+const g = JSON.parse(fs.readFileSync(path.join(docs, 'data/manifest.json'))).files.graph, buf = Buffer.concat(g.parts.map(p => fs.readFileSync(path.join(docs, 'data', p.sha + '.bin'))));
+const R = new Router(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length)); let fails = 0; const check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', n, x); if (!ok) fails++; };
+const P = { 校區: [9.6137, 47.7796], 車站: [9.6066, 47.7834], 亞洲超市: [9.6158, 47.7823], 魏恩加滕: [9.6440, 47.8094], 腓特烈港車站: [9.4731, 47.6536], 腓特烈港校區: [9.4478, 47.6655], 南區: [9.6136, 47.7756], 梅肯博伊倫: [9.5614, 47.6997], 港口: [9.4822, 47.6495], 麵粉袋塔: [9.61555, 47.7795] };
+const sane = (n, r) => { // 每一段都真的能走，線接得起來
+  const legal = r.edges.every(([e, f]) => R.cost(e, f, r.mode) > 0), jump = Math.max(...r.line.slice(1).map((c, i) => metres(r.line[i], c))), geo = r.line.slice(1).reduce((s, c, i) => s + metres(r.line[i], c), 0);
+  if (!legal || Math.abs(geo / r.m - 1) > .02) check(n + ' 路線完整', false, `合法 ${legal} 線長 ${geo.toFixed(0)} 最長一段 ${jump.toFixed(0)}`);
+};
+for (const [a, b, ref] of [['車站', '校區', 1006], ['校區', '亞洲超市', 514], ['校區', '魏恩加滕', 4577], ['校區', '南區', 522], ['車站', '麵粉袋塔', 1141], ['腓特烈港車站', '腓特烈港校區', 2834], ['腓特烈港車站', '港口', 995], ['校區', '腓特烈港車站', 20774], ['魏恩加滕', '車站', 4729], ['梅肯博伊倫', '腓特烈港校區', 12429], ['梅肯博伊倫', '校區', 11267]]) {
+  const r = R.find(P[a], P[b], 'walk'); sane(a + b, r); check(`步行 ${a}→${b}`, Math.abs(r.m / ref - 1) <= .15, `${r.m.toFixed(0)} m，參考 ${ref}，差 ${((r.m / ref - 1) * 100).toFixed(0)}%，上坡 ${r.up.toFixed(0)}，${r.min} 分`);
+}
+check('範圍外的終點', R.find(P.校區, [9.6836, 47.5430], 'walk').error === 'to'); check('範圍外的起點', R.find([120.2, 22.9], P.校區, 'walk').error === 'from'); check('湖中央', R.find(P.校區, [9.45, 47.625], 'walk').error === 'to');
+let bad = 0, slow = 0; const rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7); // 隨機起終點，找孤島與斷線
+for (let i = 0; i < 60; i++) { const n = () => R.node(Math.floor(rnd() * R.N)), a = n(), b = n(), t = performance.now(), r = R.find(a, b, 'walk'); slow = Math.max(slow, performance.now() - t); if (r.error || r.m < metres(r.from, r.to) * .99) { bad++; console.log(a, b, r.error); } else sane('隨機' + i, r); }
+check('60 組隨機步行都算得出來', !bad, `最慢 ${slow.toFixed(0)} ms`);
+console.log(fails ? `${fails} 項失敗` : '全部通過'); process.exit(fails ? 1 : 0);

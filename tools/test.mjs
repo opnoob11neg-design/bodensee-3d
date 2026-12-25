@@ -23,7 +23,7 @@ try {
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
   check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
-  {
+  if (process.env.ONLY !== 'route') {
     const st = () => js(`return {z:__map.getZoom(),b:__map.getBearing(),p:__map.getPitch()}`), touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     const tap = async q => { const r = await js(`const r=document.querySelector('${q}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('${q}')!=null}`); await touch('touchStart', r.x, r.y); await touch('touchEnd'); return r; };
     const s0 = await st(); check('開場斜 40 度', Math.abs(s0.p - 40) < 1, s0.p);
@@ -47,6 +47,28 @@ try {
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
   check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
+  {
+    const box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`), press = k => js(`document.querySelector('#route [data-r=${k}]').click()`), gps = (lat, lon) => cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 10 });
+    const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const openCard = (c, t) => js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('${t}')).click()`);
+    const goto = async (c, t, m = 'walk') => { await openCard(c, t); await js(`document.querySelector('[data-go=${m}]').click()`); await wait(200); await until(`!document.querySelector('#route').innerText.includes('計算中')`, 15); };
+    const lost = () => js(`return document.querySelector('#route').classList.contains('lost')`), dist = s => { const m = s.match(/([\d.]+) (km|m)・約/); return m ? m[1] * (m[2] === 'km' ? 1000 : 1) : 0; };
+    await goto('see', '麵粉袋塔'); check('沒定位會問出發點', (await box()).includes('還不知道你從哪裡出發'), await box()); await shot('r1_ask');
+    await press('pick'); await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16,pitch:0,bearing:0,padding:{top:0,bottom:0,left:0,right:0}})`); await wait(800); await touch('touchStart', 206, 457); await wait(40); await touch('touchEnd');
+    check('斷網能算步行路線', await until(`document.querySelector('#route').innerText.includes('約')`, 15), await box()); const m1 = dist(await box()); check('校區到麵粉袋塔距離合理', m1 > 150 && m1 < 700, m1); await wait(1500); await until('__map.areTilesLoaded()', 15); await shot('r2_walk');
+    check('畫面上有路線', await js(`return __map.queryRenderedFeatures({layers:['route-line']}).length`) > 0);
+    await goto('see', '林道港口'); check('範圍外會說明', !(await box()) && await js(`return document.querySelector('#toast').innerText.includes('不在離線算路的範圍')`)); await shot('r3_out');
+    await gps(47.7796, 9.6137); await goto('move', '拉芬斯堡車站'); await press('gps'); await until(`document.querySelector('#route .sum')`, 15); await until(`document.querySelector('.maplibregl-user-location-dot')`, 10); await wait(1500); const m2 = dist(await box()); check('從我的位置到車站', m2 > 900 && m2 < 1350, await box()); check('路線上不提醒走偏', !(await lost())); await shot('r4_me');
+    await gps(47.7790, 9.6190); check('走偏會提醒', await until(`document.querySelector('#route.lost')`, 10)); await shot('r5_lost'); await press('again'); await wait(1500); check('按了才重新算', !(await lost()) && dist(await box()) > m2, await box());
+    await goto('move', '腓特烈港市區車站'); check('太遠會建議搭火車', (await box()).includes('建議搭火車'), await box());
+    await gps(22.99, 120.22); await press('all'); await wait(2500); await goto('see', '麵粉袋塔'); check('人在台灣會請你選出發點', (await box()).includes('你現在的位置不在'), await box()); await press('end'); check('結束路線', !(await box()) && await js(`return !__map.querySourceFeatures('route').length`));
+    await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16})`); await wait(500); await touch('touchStart', 200, 420); await wait(800); const held = await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText`); await touch('touchEnd'); await wait(500);
+    check('長按地圖能選點', String(held).includes('地圖上的點') && await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText.includes('地圖上的點')`)); await shot('r6_pin');
+    await cdp('Browser.setPermission', { origin: new URL(URL_).origin, permission: { name: 'geolocation' }, setting: 'denied' }); await js(`document.querySelector('[data-go=walk]').click()`); await wait(300); await press('gps'); check('沒開定位權限會說明', await until(`document.querySelector('#route').innerText.includes('沒有定位權限')`, 10), await box()); await press('end');
+    if (process.env.ONLY === 'route') { check('路線測試沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
+    // 後面的測試要乾淨的狀態
+    await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] }); await gps(47.6546, 9.4731); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
+  }
   const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
   await at('2_campus', { center: [9.4478, 47.6655], zoom: 15.9, pitch: 60, bearing: 160 });
   check('校區有 3D 建築', await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`) > 20);

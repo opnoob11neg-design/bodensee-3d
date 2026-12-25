@@ -28,8 +28,10 @@ try {
   if (!only) {
     await js(`__map.jumpTo(${JSON.stringify(V.town)})`); await until('__map.areTilesLoaded()', 15);
     const fr = await js(`const t=[];let b=0;await new Promise(r=>{let p=performance.now(),n=0;const f=()=>{__map.setBearing(b+=2);const q=performance.now();t.push(q-p);p=q;++n<80?requestAnimationFrame(f):r()};requestAnimationFrame(f)});t.sort((a,b)=>a-b);return [t[40],t[76]].map(x=>+x.toFixed(1))`);
-    const q = `(Get-CimInstance Win32_Process -Filter "Name='${path.basename(exe)}'" | Where-Object { $_.CommandLine -like '*${path.basename(prof)}*' -and $_.CommandLine -match 'type=(renderer|gpu)' } | ForEach-Object { (Get-Process -Id $_.ProcessId).PrivateMemorySize64 } | Measure-Object -Sum).Sum`;
-    console.log('網頁＋繪圖記憶體 MB', Math.round(+execFileSync('powershell', ['-NoProfile', '-Command', q]).toString() / 1048576), '｜每格毫秒（中位數、95%）', fr);
+    const mem = (n, fr) => { const q = `(Get-CimInstance Win32_Process -Filter "Name='${path.basename(exe)}'" | Where-Object { $_.CommandLine -like '*${path.basename(prof)}*' -and $_.CommandLine -match 'type=(renderer|gpu)' } | ForEach-Object { (Get-Process -Id $_.ProcessId).PrivateMemorySize64 } | Measure-Object -Sum).Sum`;
+    console.log(n, '網頁＋繪圖記憶體 MB', Math.round(+execFileSync('powershell', ['-NoProfile', '-Command', q]).toString() / 1048576), '｜每格毫秒（中位數、95%）', fr); };
+    mem('地圖', fr);
+    await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16,pitch:40});document.querySelector('[data-cat=see]').click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('麵粉袋塔')).click();document.querySelector('[data-go]').click()`); await until(`document.querySelector('[data-r=pick]')`, 5); await js(`document.querySelector('[data-r=pick]').click();__map.fire('click',{lngLat:{lng:9.6066,lat:47.7834},point:{x:9,y:9}})`); await until(`document.querySelector('#route .sum')`, 10); await wait(1500); mem('算過路線後', '');
   }
   await cdp('Browser.close');
 } catch (e) { console.log('失敗', e.stack); }
