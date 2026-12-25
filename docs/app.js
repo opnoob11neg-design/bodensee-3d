@@ -274,7 +274,7 @@ function show(p) {
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
+    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
@@ -282,16 +282,18 @@ function fly(p) {
   openSheet(false);
   map.flyTo({ center: [p.lon, p.lat], zoom: p.cat === 'see' ? 15 : 16, padding: { bottom: 170, top: 60, left: 0, right: 0 }, duration: calm ? 0 : 2200 });
 }
+// 看卡片時地圖停在面板上方看得到的那一塊
+function peek(p) { if (!p.off) map.jumpTo({ center: [p.lon, p.lat], zoom: p.cat === 'see' ? 15 : 16, padding: { bottom: Math.min(innerHeight * .66, 600), top: 60, left: 0, right: 0 } }); }
 let listY = 0, back = null; // 從待辦點進卡片，回來時還原展開和捲動位置
 $('#body').onclick = async e => {
   const row = e.target.closest('[data-id]');
   const seg = e.target.closest('[data-reg]'); if (seg) { setReg(seg.dataset.reg); render(); return; }
-  if (row) { listY = $('#body').scrollTop; const open = [...document.querySelectorAll('.todo[open]')].map(d => d.dataset.todo), y = $('#body').scrollTop; show(places[row.dataset.id]); if (open.length) back = { open, y }; }
+  if (row) { listY = $('#body').scrollTop; const open = [...document.querySelectorAll('.todo[open]')].map(d => d.dataset.todo), y = $('#body').scrollTop; show(places[row.dataset.id]); peek(current); if (open.length) back = { open, y }; }
   else if (e.target.closest('.back')) {
     current = null; render(); $('#body').scrollTop = listY; listY = 0;
     if (back && cat === 'todo') { for (const id of back.open) $(`[data-todo=${id}]`).open = true; $('#body').scrollTop = back.y; } back = null;
   }
-  else if (e.target.closest('[data-fav]')) show(asPlace(favs[e.target.closest('[data-fav]').dataset.fav]));
+  else if (e.target.closest('[data-fav]')) { show(asPlace(favs[e.target.closest('[data-fav]').dataset.fav])); peek(current); }
   else if (e.target.closest('[data-edit]')) editFav(current);
   else if (e.target.closest('[data-bak]')) backup();
   else if (e.target.closest('[data-res]')) restore();
@@ -338,7 +340,7 @@ $('#hits').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.w) { $('#q').value = b.dataset.w; drawHits(); return; }
   const s = hits.S[b.dataset.s], p = b.dataset.f ? asPlace(hits.F[b.dataset.f]) : b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, street: s.n, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
-  closeFind(); show(p); map.jumpTo({ center: [p.lon, p.lat], zoom: 16, padding: { bottom: Math.min(innerHeight * .66, 600), top: 60, left: 0, right: 0 } }); openSheet(true);
+  closeFind(); show(p); peek(p); openSheet(true);
 };
 
 /* ---------- 離線算路 ---------- */
@@ -352,13 +354,19 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
 function endTrip() { trip = path = null; picking = null; draw(null); panel(''); }
+// 常用出發點：收藏裡的宿舍（名字或原地點有「宿舍」）和校區；目的地就是那裡時不列
+function starts() {
+  const f = favs.find(f => /宿舍/.test(f.n) || /學生宿舍/.test(f.z || '')), c = byName['DHBW 拉芬斯堡校區（商學）'];
+  return [f && ['宿舍', [f.x, f.y]], ['校區', [c.lon, c.lat]]].filter(s => s && inArea(s[1]) && Math.hypot((s[1][0] - trip.p[0]) * .67, s[1][1] - trip.p[1]) * 111200 > 60);
+}
+const quick = () => starts().map(([n], i) => `<button class="btn" type="button" data-start="${i}">從${n}出發</button>`).join('');
 function ask(why) { // 沒有可用的出發點
   path = null; draw(null);
-  panel(`${X}<b>${VERB[trip.mode]}${esc(trip.name)}</b><p>${why}</p><div class="acts"><button class="btn main" type="button" data-r="pick">在地圖上點出發點</button><button class="btn" type="button" data-r="gps">用我的位置</button></div>`);
+  panel(`${X}<b>${VERB[trip.mode]}${esc(trip.name)}</b><p>${why}</p><div class="acts">${quick()}<button class="btn" type="button" data-r="gps">用我的位置</button><button class="btn" type="button" data-r="pick">在地圖上點出發點</button></div>`);
 }
 function go(mode, to) { trip = { mode, ...to }; openSheet(false); compute(); }
 function pick() {
-  panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p>`);
+  panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p><div class="acts">${quick()}</div>`);
   picking = p => { from = p; compute(); };
 }
 const OUT = '你現在的位置不在可以算路線的範圍，先在地圖上選一個出發點。';
@@ -392,6 +400,7 @@ async function compute(keep) {
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
 function overview() {
+  map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // 看卡片時留的空白會累加，先清掉
   const b = new maplibregl.LngLatBounds(path.a, path.a); for (const c of [...path.line, path.b]) b.extend(c);
   map.fitBounds(b, { padding: { top: box.offsetHeight + 90, bottom: 190, left: 40, right: 100 }, maxZoom: 17, bearing: map.getBearing(), pitch: Math.min(map.getPitch(), 40), duration: calm ? 0 : 900 });
 }
@@ -404,6 +413,7 @@ function locate() {
 }
 box.onclick = e => {
   const w = e.target.closest('[data-warm]'); if (w) { show(places[w.dataset.warm]); openSheet(true); return; }
+  const s = e.target.closest('[data-start]'); if (s) { from = starts()[s.dataset.start][1]; compute(); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
   if (k === 'end') endTrip(); else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
   else if (k === 'winter') { winter = !winter; try { localStorage.setItem('winter', winter ? '1' : '0'); } catch {} compute(); }
