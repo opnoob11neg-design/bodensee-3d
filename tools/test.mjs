@@ -1,0 +1,48 @@
+// 用真正的 Chrome 跑：下載 → 關掉伺服器 → 重開 → 檢查地圖、卡片與 GPS。用法: node tools/test.mjs <截圖資料夾>
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, URL_ = `http://localhost:${PORT}/`;
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
+const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bodensee-test-')), wait = ms => new Promise(r => setTimeout(r, ms));
+let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
+const br = spawn(exe, ['--headless=new', '--remote-debugging-port=9337', `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
+let fails = 0; const check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', n, x); if (!ok) fails++; };
+try {
+  let tab; for (let i = 0; i < 40 && !tab; i++) { await wait(300); try { tab = (await (await fetch('http://127.0.0.1:9337/json')).json()).find(t => t.type === 'page'); } catch {} }
+  const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
+  let id = 0; const wait4 = {}, bad = [];
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) wait4[m.id]?.(m); else if (m.method === 'Runtime.exceptionThrown') bad.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); else if (m.method === 'Runtime.consoleAPICalled' && /warning|error/.test(m.params.type)) bad.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
+  const cdp = (method, params = {}) => new Promise(r => { wait4[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
+  const js = async x => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${x}})()`, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception.description); return r.result.result.value; };
+  const until = async (x, s = 20) => { for (let i = 0; i < s * 4; i++) { if (await js(`return !!(${x})`).catch(() => false)) return true; await wait(250); } return false; };
+  const shot = async n => fs.writeFileSync(path.join(shots, n + '.png'), Buffer.from((await cdp('Page.captureScreenshot')).result.data, 'base64'));
+  await cdp('Page.enable'); await cdp('Runtime.enable');
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 412, height: 915, deviceScaleFactor: 1.5, mobile: true }); await cdp('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await cdp('Browser.grantPermissions', { origin: `http://localhost:${PORT}`, permissions: ['geolocation'] });
+  await cdp('Emulation.setGeolocationOverride', { latitude: 47.6546, longitude: 9.4731, accuracy: 20 });
+  await cdp('Page.navigate', { url: URL_ });
+  check('地圖載入', await until('window.__map?.loaded()', 30)); await shot('1_home');
+  await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
+  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, 40), await js(`return document.querySelector('#offlineText').textContent`));
+  srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
+  bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
+  check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
+  const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
+  await at('2_campus', { center: [9.4478, 47.6655], zoom: 15.9, pitch: 60, bearing: 160 });
+  check('校區有 3D 建築', await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`) > 20);
+  await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 72, bearing: 165 });
+  const el = await js(`return __map.queryTerrainElevation([9.7802,47.5074])`); check('普芬德山有高度', el !== null && Math.abs(el) > 100, el);
+  await at('4_lindau', { center: [9.6835, 47.5455], zoom: 15.3, pitch: 60, bearing: 200 });
+  await at('5_ravensburg', { center: [9.6140, 47.7815], zoom: 15.8, pitch: 60, bearing: 20 });
+  await js(`document.querySelector('.maplibregl-ctrl-geolocate').click()`); check('GPS 藍點', await until(`document.querySelector('.maplibregl-user-location-dot')`)); await wait(3500); await until('__map.areTilesLoaded()'); await shot('6_gps');
+  await js(`document.querySelector('[data-cat=shop]').click()`); await wait(500); await shot('7_list');
+  check('清單依距離排序', (await js(`return document.querySelector('.row b').textContent`)).startsWith('REWE City'), await js(`return document.querySelector('.row').innerText.replace(/\\n/g,' ')`));
+  await js(`document.querySelector('[data-cat=office]').click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('Rathaus\\n')||r.innerText.includes('腓特烈港市政廳')).click()`); await wait(400); await shot('8_card');
+  const over = await js(`return document.documentElement.scrollWidth-innerWidth`); check('沒有橫向溢出', over <= 0, over);
+  await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
+  await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
+  await cdp('Emulation.setGeolocationOverride', { latitude: 22.99, longitude: 120.22, accuracy: 20 }); await wait(1500);
+  check('斷網後沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || '));
+  await cdp('Browser.close');
+} catch (e) { check('測試程式', false, e.stack); }
+srv.kill(); await wait(2500); br.kill(); try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { console.log('暫存設定檔未刪', prof); }
+console.log(fails ? `${fails} 項失敗` : '全部通過'); process.exit(fails ? 1 : 0);

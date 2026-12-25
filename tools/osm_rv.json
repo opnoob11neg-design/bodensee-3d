@@ -1,0 +1,2005 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T05:06:54Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 91611113,
+  "lat": 47.6526679,
+  "lon": 9.4735106,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "check_date": "2026-05-25",
+    "check_date:wheelchair": "2024-11-21",
+    "name": "Friedrichshafen Stadtbahnhof",
+    "public_transport": "station",
+    "uic_ref": "493511",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 177717858,
+  "lat": 47.5970672,
+  "lon": 9.5363128,
+  "tags": {
+    "addr:city": "Langenargen",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88085",
+    "addr:street": "Untere Seestraße",
+    "amenity": "cafe",
+    "contact:email": "kontakt@schloss-montfort.de",
+    "contact:phone": "+49 7543 3029272",
+    "contact:website": "https://www.schloss-montfort.de/cafe",
+    "cuisine": "coffee;cake;ice_cream",
+    "description": "Café im Schloss Montfort mit Kuchen, Eis und Seeblick auf den Bodensee",
+    "indoor_seating": "yes",
+    "name": "Schloss Montfort Café",
+    "opening_hours": "Mo-Th 09:30-21:00; Fr-Su,PH 09:30-22:00",
+    "outdoor_seating": "terrace",
+    "reservation": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 246997721,
+  "lat": 47.7782126,
+  "lon": 9.6122992,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "88214",
+    "addr:street": "Seestraße",
+    "amenity": "police",
+    "contact:phone": "+49 751 803-3333",
+    "name": "Polizeirevier Ravensburg",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes",
+    "wheelchair:description": "Mittlerweile gibt es eine Rampe am Eingang."
+  }
+},
+{
+  "type": "node",
+  "id": 262949019,
+  "lat": 47.6607499,
+  "lon": 9.1811092,
+  "tags": {
+    "artist_name": "Peter Lenk",
+    "artwork_type": "statue",
+    "fee": "no",
+    "height": "9",
+    "heritage": "4",
+    "heritage:operator": "lda",
+    "level": "1",
+    "material": "stone",
+    "min_level": "2",
+    "name": "Imperia",
+    "opening_hours": "24/7",
+    "ref:lda": "N",
+    "toilets:wheelchair": "no",
+    "tourism": "artwork",
+    "wheelchair": "limited",
+    "wikidata": "Q449017",
+    "wikimedia_commons": "Category:Imperia, Konstanz",
+    "wikipedia": "de:Imperia (Statue)"
+  }
+},
+{
+  "type": "node",
+  "id": 301620963,
+  "lat": 47.7227050,
+  "lon": 9.2306628,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Uhldingen-Mühlhofen, Unteruhldingen Hafen/Pfahlbauten",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4529:1:1",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 303587196,
+  "lat": 47.7852881,
+  "lon": 9.6168342,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "22-24",
+    "addr:postcode": "88212",
+    "addr:street": "Gartenstraße",
+    "amenity": "pharmacy",
+    "contact:email": "info@zeppelinapotheke.de",
+    "contact:fax": "+49 751 3524107",
+    "contact:phone": "+49 751 22588",
+    "contact:website": "http://www.zeppelinapotheke.de/apotheke/willkommen.htm",
+    "healthcare": "pharmacy",
+    "name": "Zeppelinapotheke",
+    "operator": "Michael Heid"
+  }
+},
+{
+  "type": "node",
+  "id": 429173864,
+  "lat": 47.5970811,
+  "lon": 9.5360804,
+  "tags": {
+    "amenity": "bar",
+    "contact:phone": "+49 7543 3029272",
+    "contact:website": "https://www.schloss-montfort.de/bar",
+    "name": "Weinbar Schloss Montfort",
+    "opening_hours": "Mo-Th 09:30-21:00; Fr-Su 09:30-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 568473795,
+  "lat": 47.7839721,
+  "lon": 9.6141374,
+  "tags": {
+    "brand": "Penny",
+    "brand:wikidata": "Q284688",
+    "brand:wikipedia": "en:Penny (supermarket)",
+    "check_date:opening_hours": "2026-08-02",
+    "diet:halal": "no",
+    "diet:kosher": "no",
+    "name": "Penny",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su,PH off",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 673554359,
+  "lat": 47.7836504,
+  "lon": 9.6142397,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "81",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "pharmacy",
+    "check_date": "2026-08-18",
+    "check_date:opening_hours": "2026-08-18",
+    "contact:fax": "+49 751 26425",
+    "contact:phone": "+49 751 3524405",
+    "contact:website": "https://www.vetter-apo.de/",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotheke Vetter",
+    "opening_hours": "Mo-We 08:00-18:30; Th 08:00-19:00; Sa 08:00-15:00",
+    "operator": "Matthias Basler",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:notes": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 692851266,
+  "lat": 47.7810559,
+  "lon": 9.6099968,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "51",
+    "addr:postcode": "88214",
+    "addr:street": "Bachstraße",
+    "amenity": "pharmacy",
+    "check_date": "2026-06-01",
+    "contact:email": "info@apotheke-im-spital.de",
+    "contact:fax": "+49 751 36215-85",
+    "contact:phone": "+49 751 36215-84",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotheke im Spital",
+    "opening_hours": "Mo-Th 08:00-19:00; We,Fr 08:00-18:30; Sa 09:30-13:30",
+    "operator": "Apotheker Alexander Franze e.K.",
+    "website": "https://www.apotheke-im-spital-ravensburg.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 728285034,
+  "lat": 47.6939187,
+  "lon": 9.2716020,
+  "tags": {
+    "check_date": "2025-12-13",
+    "contact:facebook": "burg.meersburg",
+    "contact:instagram": "burg_meersburg",
+    "information": "office",
+    "name": "Information Burg Meersburg",
+    "shop": "ticket",
+    "tourism": "information",
+    "website": "https://www.burg-meersburg.de/burg-entdecken/#shop"
+  }
+},
+{
+  "type": "node",
+  "id": 846326843,
+  "lat": 47.7253104,
+  "lon": 9.2286248,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Pfahlbauten",
+    "toilets:wheelchair": "yes",
+    "tourism": "information",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1449644158,
+  "lat": 47.7817275,
+  "lon": 9.6133442,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "31",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "pharmacy",
+    "check_date:opening_hours": "2025-07-11",
+    "contact:fax": "+49 751 3633615",
+    "contact:phone": "+49 751 363360",
+    "contact:website": "http://central-apotheke-ravensburg-app.de/",
+    "dispensing": "yes",
+    "entrance": "yes",
+    "name": "Central-Apotheke",
+    "opening_hours": "Mo-Fr 08:30-18:00; Sa 08:30-16:00",
+    "operator": "Andrea Biedermann",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1490809178,
+  "lat": 47.6903684,
+  "lon": 9.1894221,
+  "tags": {
+    "direction": "70",
+    "name": "Sicht auf den Überlinger See und die Insel Mainau",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1600830758,
+  "lat": 47.7812262,
+  "lon": 9.6094198,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "57",
+    "addr:street": "Bachstraße",
+    "amenity": "library",
+    "check_date": "2026-06-01",
+    "description": "Stadtbücherei",
+    "email": "stadtbuecherei@ravensburg.de",
+    "fax": "+49 751 82 356",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "Stadtbücherei",
+    "old_name": "Stadtbücherei im Kornhaus",
+    "opening_hours": "Mo,Su off; Tu-Fr 10:00-18:00; Sa 10:00-14:00",
+    "operator": "Stadt Ravensburg",
+    "phone": "+49 751 82 340",
+    "toilets:wheelchair": "yes",
+    "website": "http://www.opac.ravensburg.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1714854036,
+  "lat": 47.7366326,
+  "lon": 9.2491464,
+  "tags": {
+    "amenity": "bus_station",
+    "check_date": "2025-09-27",
+    "name": "Uhldingen-Mühlhofen Bahnhof",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1726785022,
+  "lat": 47.6750670,
+  "lon": 9.1205007,
+  "tags": {
+    "historic": "archaeological_site",
+    "name": "Pfahlbaureste",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2161638669,
+  "lat": 47.7722005,
+  "lon": 9.5993058,
+  "tags": {
+    "name": "NAR-Supermarkt",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2392787809,
+  "lat": 47.7226334,
+  "lon": 9.2306758,
+  "tags": {
+    "bus": "yes",
+    "name": "Uhldingen-Mühlhofen, Unteruhldingen Hafen/Pfahlbauten",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 2695641499,
+  "lat": 47.7842075,
+  "lon": 9.6072332,
+  "tags": {
+    "addr:housenumber": "42",
+    "addr:postcode": "88212",
+    "addr:street": "Eisenbahnstraße",
+    "branch": "Supermarkt",
+    "brand": "Alnatura",
+    "brand:wikidata": "Q876811",
+    "check_date": "2026-08-25",
+    "check_date:opening_hours": "2026-07-27",
+    "name": "Alnatura Super Natur Markt",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "organic": "only",
+    "phone": "+49 751 36298840",
+    "shop": "supermarket",
+    "short_name": "Alnatura",
+    "website": "https://www.alnatura.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2725471119,
+  "lat": 47.7795972,
+  "lon": 9.6143819,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "5",
+    "addr:postcode": "88214",
+    "addr:street": "Federburgstraße",
+    "amenity": "doctors",
+    "email": "info@zahnaerzte-am-mehlsack.de",
+    "fax": "+49 751 13494",
+    "healthcare": "doctor",
+    "healthcare:speciality": "dentist",
+    "name": "Zahnärzte am Mehlsack",
+    "old_name": "Zahnarztpraxis Dres. Vogel",
+    "opening_hours": "Mo 07:30-12:00,14:00-18:00; Tu 07:30-11:00,12:00-16:00; We 07:30-13:00,14:00-18:00; Th 07:30-12:00,13:00-20:00; Fr 07:30-13:00",
+    "phone": "+49 751 25784",
+    "website": "https://zahnaerzte-am-mehlsack.de"
+  }
+},
+{
+  "type": "node",
+  "id": 2728483251,
+  "lat": 47.7813773,
+  "lon": 9.6146257,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "alt_name": "Bauernmarkt",
+    "check_date:opening_hours": "2026-05-07",
+    "name": "Markthalle",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 07:30-13:00",
+    "shop": "supermarket",
+    "website": "https://www.bauernmarkt-ravensburg.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2728483252,
+  "lat": 47.7812559,
+  "lon": 9.6147885,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "8",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "amenity": "pharmacy",
+    "email": "info@marien-apotheke-ravensburg.de",
+    "fax": "+49 751 3625014",
+    "healthcare": "pharmacy",
+    "name": "Marien-Apotheke",
+    "opening_hours": "Mo-Fr 08:30-18:30; Sa 08:00-13:00",
+    "phone": "+49 751 362500",
+    "website": "https://www.marien-apotheke-ravensburg.de",
+    "wheelchair": "yes",
+    "wikidata": "Q34360113"
+  }
+},
+{
+  "type": "node",
+  "id": 3481482129,
+  "lat": 47.7016082,
+  "lon": 9.1840737,
+  "tags": {
+    "ele": "397",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Insel Mainau",
+    "operator": "Schwarzwaldverein",
+    "tourism": "information",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3707199351,
+  "lat": 47.7807191,
+  "lon": 9.6063768,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "5",
+    "addr:postcode": "88214",
+    "addr:street": "Jahnstraße",
+    "alt_name": "denn's Biomarkt",
+    "brand": "Denns BioMarkt",
+    "brand:wikidata": "Q48883773",
+    "check_date": "2026-07-17",
+    "contact:facebook": "https://www.facebook.com/BioMarktVerbund",
+    "name": "Denns BioMarkt",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "operator": "Dennree GmbH",
+    "operator:wikidata": "Q1189641",
+    "organic": "only",
+    "phone": "+49 751 35505985",
+    "shop": "supermarket",
+    "website": "https://www.biomarkt.de/ravensburg-jahnstr-5/marktseite",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3901038916,
+  "lat": 47.7803246,
+  "lon": 9.6171051,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "2",
+    "addr:postcode": "88212",
+    "addr:street": "Gänsbühl",
+    "brand": "Feneberg",
+    "brand:wikidata": "Q5345378",
+    "brand:wikipedia": "de:Feneberg Lebensmittel",
+    "check_date:opening_hours": "2023-11-28",
+    "contact:phone": "+49 7731 86800",
+    "level": "0",
+    "name": "Feneberg",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "operator": "Feneberg Lebensmittel GmbH",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket",
+    "website": "https://www.feneberg.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4493315136,
+  "lat": 47.7793088,
+  "lon": 9.6052614,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "11",
+    "addr:postcode": "88214",
+    "addr:street": "Jahnstraße",
+    "brand": "Netto Marken-Discount",
+    "brand:wikidata": "Q879858",
+    "brand:wikipedia": "de:Netto Marken-Discount",
+    "name": "Netto Marken-Discount",
+    "note": "2021-07-06 Wiedereröffnung nach Umbau",
+    "opening_date": "2021-07-06",
+    "opening_hours": "Mo-Sa 07:00-21:00",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket",
+    "website": "https://www.netto-online.de/filialen/Ravensburg/Jahnstr-11/3219/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4620650157,
+  "lat": 47.5110990,
+  "lon": 9.4320126,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Arbon, Bahnhof",
+    "network": "Ostwind",
+    "operator": "PAG",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4925293144,
+  "lat": 47.7770376,
+  "lon": 9.6040688,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "26",
+    "addr:postcode": "88214",
+    "addr:street": "Jahnstraße",
+    "brand": "Norma",
+    "brand:wikidata": "Q450180",
+    "brand:wikipedia": "de:Norma (Handelskette)",
+    "check_date": "2026-05-25",
+    "name": "Norma",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5157879714,
+  "lat": 47.7823514,
+  "lon": 9.6104277,
+  "tags": {
+    "amenity": "pub",
+    "name": "Mehlsack",
+    "opening_hours": "Tu-Th 16:00+; Fr 14:00+; Sa 11:00+",
+    "phone": "+49 751 15827"
+  }
+},
+{
+  "type": "node",
+  "id": 5157958993,
+  "lat": 47.7813556,
+  "lon": 9.6158548,
+  "tags": {
+    "brand": "Edeka",
+    "brand:wikidata": "Q701755",
+    "brand:wikipedia": "de:Edeka",
+    "building": "retail",
+    "name": "nah & gut Arslan",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5227842706,
+  "lat": 47.7845078,
+  "lon": 9.6144962,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88212",
+    "addr:street": "Schussenstraße",
+    "amenity": "pharmacy",
+    "check_date:opening_hours": "2026-05-07",
+    "healthcare": "pharmacy",
+    "name": "Apotheke am Frauentor",
+    "opening_hours": "Mo-Fr 08:00-13:00,14:30-18:30; Sa 08:30-13:00; Su off",
+    "phone": "+49 751 22121",
+    "website": "https://www.apotheke-am-frauentor.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5599304283,
+  "lat": 47.7818693,
+  "lon": 9.6160036,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "30",
+    "addr:postcode": "88212",
+    "addr:street": "Herrenstraße",
+    "internet_access": "no",
+    "name": "Colombo Market",
+    "nobrand": "yes",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-19:00",
+    "organic": "yes",
+    "origin": "indian;sri_lankan",
+    "panoramax": "5f237423-2048-4b3e-a7c5-aec926462974",
+    "post_office": "post_partner",
+    "post_office:service_provider": "GLS;UPS;DPD",
+    "self_checkout": "no",
+    "shop": "supermarket",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5931728339,
+  "lat": 47.7387623,
+  "lon": 9.1568748,
+  "tags": {
+    "direction": "SSE",
+    "information": "office",
+    "name": "Pfahlbauausstellung in Dingelsdorf",
+    "opening_hours": "Mo-Fr 08:00-12:00, We 14:00-16:30",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 5931728346,
+  "lat": 47.7387675,
+  "lon": 9.1568922,
+  "tags": {
+    "entrance": "yes",
+    "name": "Ortsverwaltung / Pfahlbauausstellung"
+  }
+},
+{
+  "type": "node",
+  "id": 6528641291,
+  "lat": 47.7259849,
+  "lon": 9.2292019,
+  "tags": {
+    "access": "customers",
+    "amenity": "cinema",
+    "name": "Pfahlbaukino",
+    "website": "https://www.pfahlbauten.de/veranstaltungen/Pfahlbaukino.html",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7896849524,
+  "lat": 47.7440401,
+  "lon": 9.2316592,
+  "tags": {
+    "direction": "309",
+    "name": "Pfahlbauten",
+    "traffic_sign": "DE:386.3"
+  }
+},
+{
+  "type": "node",
+  "id": 8136251617,
+  "lat": 47.7869023,
+  "lon": 9.6096175,
+  "tags": {
+    "brand": "Lidl",
+    "brand:wikidata": "Q151954",
+    "brand:wikipedia": "en:Lidl",
+    "check_date": "2026-08-25",
+    "check_date:opening_hours": "2023-11-24",
+    "name": "Lidl",
+    "opening_hours": "Mo-Sa 07:00-21:00",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8618186508,
+  "lat": 47.7822227,
+  "lon": 9.6154481,
+  "tags": {
+    "check_date": "2026-07-21",
+    "check_date:opening_hours": "2026-07-11",
+    "name": "Hua Ling Asia Supermarkt",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:30-17:30",
+    "phone": "+49 751 35910466",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9562383463,
+  "lat": 47.7942002,
+  "lon": 9.6238491,
+  "tags": {
+    "check_date": "2026-06-01",
+    "contact:email": "ge@rv.de",
+    "contact:fax": "+49 751 85 5306",
+    "contact:phone": "+49 751 85 5310",
+    "contact:website": "https://www.rv.de/landkreis/verwaltung/aemter/gesundheitsamt",
+    "government": "healthcare",
+    "name": "Gesundheitsamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo-We 08:00-12:00,13:30-15:30; Th 08:00-12:00,13:30-17:30; Fr 08:00-12:00; PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 10811003823,
+  "lat": 47.7765369,
+  "lon": 9.6028777,
+  "tags": {
+    "addr:housenumber": "41",
+    "addr:street": "Wilhelm-Hauff-Straße",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Dreiländerapotheke",
+    "opening_hours": "Mo-Fr 08:30-18:30",
+    "phone": "+49 751 36650-75",
+    "website": "https://dreilaender-apotheke.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11763814657,
+  "lat": 47.7037702,
+  "lon": 9.2017289,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Nobelpreisträger auf der Insel Mainau",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11867407123,
+  "lat": 47.7254553,
+  "lon": 9.2288405,
+  "tags": {
+    "name": "Pfahlbauten",
+    "shop": "ticket",
+    "website": "https://www.pfahlbauten.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 12547073701,
+  "lat": 47.7779683,
+  "lon": 9.6129916,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88214",
+    "addr:street": "Rudolfstraße",
+    "amenity": "police",
+    "name": "Kriminalkommissariat Ravensburg"
+  }
+},
+{
+  "type": "node",
+  "id": 13189203212,
+  "lat": 47.6750536,
+  "lon": 9.5077073,
+  "tags": {
+    "aeroway": "terminal",
+    "name": "Zeppelin NT",
+    "website": "https://zeppelinflug.de"
+  }
+},
+{
+  "type": "node",
+  "id": 13479308631,
+  "lat": 47.8093927,
+  "lon": 9.6439602,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Basilika St. Martin und Oswald",
+    "tourism": "information"
+  }
+},
+{
+  "type": "way",
+  "id": 24504064,
+  "center": {
+    "lat": 47.8091958,
+    "lon": 9.6446136
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "alt_name": "Saint Martin's Abbey",
+    "amenity": "place_of_worship",
+    "architect": "Donato Giuseppe Frisoni, Giacomo Antonio Corbellini",
+    "architect:wikidata": "Q1240708;Q1442061",
+    "basilica": "minor",
+    "building": "church",
+    "building:architecture": "baroque",
+    "by:religious_title": "Pius XII.",
+    "date:religious_title": "1956",
+    "denomination": "roman_catholic",
+    "description": "This site houses the relic of the Most Precious Blood of Christ.",
+    "diocese": "Bistum Rottenburg-Stuttgart",
+    "heritage": "yes",
+    "heritage:operator": "lda",
+    "historic": "church",
+    "name": "Basilika St. Martin",
+    "name:en": "Saint Martin Basilica",
+    "note": "Benediktinerabtei Sankt Martinus",
+    "religion": "christian",
+    "religious_title": "Basilica minor",
+    "start_date": "1724-09-10",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q810116",
+    "wikimedia_commons": "Category:Basilika St. Martin (Weingarten)",
+    "wikipedia": "de:Basilika St. Martin (Weingarten)",
+    "year_of_construction": "1715-1724"
+  }
+},
+{
+  "type": "way",
+  "id": 26696537,
+  "center": {
+    "lat": 47.7055505,
+    "lon": 9.1916311
+  },
+  "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "service",
+    "lit": "yes",
+    "maxspeed": "30",
+    "motor_vehicle": "private",
+    "name": "Insel Mainau",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 29107605,
+  "center": {
+    "lat": 47.5983715,
+    "lon": 9.5379706
+  },
+  "tags": {
+    "access": "yes",
+    "addr:city": "Langenargen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88085",
+    "addr:street": "Untere Seestraße",
+    "alt_name": "Schlossgarage",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Tiefgarage Schloss Montfort",
+    "opening_hours": "24/7",
+    "parking": "multi-storey",
+    "website": "https://www.tourismus-langenargen.de/attraktionen/tiefgarage-schloss-montfort-5833e828f8",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 42801764,
+  "center": {
+    "lat": 47.6594315,
+    "lon": 9.1780632
+  },
+  "tags": {
+    "addr:city": "Konstanz",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "78462",
+    "addr:street": "Hafenstraße",
+    "amenity": "ice_cream",
+    "building": "commercial",
+    "building:levels": "1",
+    "check_date": "2026-09-02",
+    "check_date:diet:vegan": "2026-09-02",
+    "check_date:smoking": "2026-09-02",
+    "diet:vegan": "no",
+    "indoor_seating": "yes",
+    "name": "Eiscafé Imperia",
+    "outdoor_seating": "yes",
+    "roof:levels": "1",
+    "roof:shape": "gabled",
+    "smoking": "outside",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 57772368,
+  "center": {
+    "lat": 47.6998652,
+    "lon": 9.2350674
+  },
+  "tags": {
+    "bicycle": "yes",
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Meersburg - Insel Mainau",
+    "operator": "Bodensee-Schiffsbetriebe GmbH - BSB",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 91616703,
+  "center": {
+    "lat": 47.5451319,
+    "lon": 9.6810572
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "check_date:wheelchair": "2025-10-13",
+    "name": "Lindau, Hauptbahnhof",
+    "operator": "RBA Regionalbus Augsburg GmbH",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 98437633,
+  "center": {
+    "lat": 47.5971034,
+    "lon": 9.5362310
+  },
+  "tags": {
+    "addr:city": "Langenargen",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88085",
+    "addr:street": "Untere Seestraße",
+    "building": "castle",
+    "castle_type": "stately",
+    "contact:phone": "+49 7543 3029272",
+    "contact:website": "https://www.schloss-montfort.de/",
+    "historic": "castle",
+    "historic:civilization": "medieval",
+    "name": "Schloss Montfort",
+    "opening_hours": "Mo-Th 09:30-21:00; Fr-Su 09:30-22:00",
+    "source": "Maps4BW ( LGL, www.lgl-bw.de) + Esri World Luftbilder + Maxar Premium-Luftbilder (Beta)",
+    "tourism": "viewpoint",
+    "wheelchair": "no",
+    "wikidata": "Q2242463",
+    "wikipedia": "de:Schloss Montfort"
+  }
+},
+{
+  "type": "way",
+  "id": 105257117,
+  "center": {
+    "lat": 47.7785510,
+    "lon": 9.6062920
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "20",
+    "addr:street": "Ziegelstraße",
+    "brand": "Aldi Süd",
+    "brand:wikidata": "Q41171672",
+    "brand:wikipedia": "en:Aldi",
+    "building": "retail",
+    "building:levels": "1",
+    "currency:EUR": "yes",
+    "name": "Aldi Süd",
+    "opening_hours": "Mo-Sa 07:00-21:00; PH off",
+    "organic": "yes",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "roof:levels": "1",
+    "roof:shape": "gabled",
+    "second_hand": "no",
+    "shop": "supermarket",
+    "stroller": "yes",
+    "website": "https://filialen.aldi-sued.de/baden-wuerttemberg/ravensburg/ziegelstrasse-20",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 105514687,
+  "center": {
+    "lat": 47.6825853,
+    "lon": 9.1417890
+  },
+  "tags": {
+    "addr:city": "Konstanz",
+    "addr:country": "DE",
+    "addr:housenumber": "10a",
+    "addr:postcode": "78467",
+    "addr:street": "Byk-Gulden-Straße",
+    "amenity": "brothel",
+    "brothel:club": "yes",
+    "building": "commercial",
+    "building:levels": "1",
+    "check_date": "2026-04-17",
+    "name": "Club Imperia",
+    "old_name": "Club Relax Center",
+    "opening_hours": "Mo-Su 18:00-05:00",
+    "phone": "+49 7531 67092",
+    "roof:levels": "1",
+    "website": "https://clubimperia.info/"
+  }
+},
+{
+  "type": "way",
+  "id": 143068303,
+  "center": {
+    "lat": 47.7865819,
+    "lon": 9.6086605
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "8",
+    "addr:postcode": "88212",
+    "addr:street": "Am Alten Gaswerk",
+    "building": "public",
+    "name": "Zollamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo 07:30-16:00; Tu-Th 07:30-17:00; Fr 07:30-16:00",
+    "website": "https://www.zolltarifnummern.de/zollamt/DE009404"
+  }
+},
+{
+  "type": "way",
+  "id": 176805783,
+  "center": {
+    "lat": 47.7793528,
+    "lon": 9.6155534
+  },
+  "tags": {
+    "access": "yes",
+    "addr:housenumber": "10",
+    "addr:street": "Mehlsackweg",
+    "building": "yes",
+    "building:colour": "white",
+    "fee": "yes",
+    "height": "51",
+    "historic": "yes",
+    "image": "https://360.in-rv.de/F1YYNiXv1b/34145857p&162.87h&71.81t",
+    "man_made": "tower",
+    "name": "Mehlsack",
+    "opening_hours": "Su 11:00-16:00",
+    "start_date": "~1425",
+    "step_count": "10",
+    "tower:type": "observation",
+    "wheelchair": "no",
+    "wikidata": "Q1917278",
+    "wikimedia_commons": "File:Mehlsack Ravensburg.jpg",
+    "wikipedia": "de:Mehlsack (Ravensburg)"
+  }
+},
+{
+  "type": "way",
+  "id": 176815910,
+  "center": {
+    "lat": 47.7779675,
+    "lon": 9.6115890
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:postcode": "88214",
+    "addr:street": "Seestraße",
+    "amenity": "social_facility",
+    "building": "yes",
+    "name": "Haus der Betreuung und Pflege Am Mehlsack",
+    "old_name": "Pinselfabrik Sterkel",
+    "phone": "+49 751 8807 0",
+    "social_facility": "nursing_home",
+    "website": "https://www.betreuung-und-pflege.de/einrichtungen/ravensburg-mehlsack/"
+  }
+},
+{
+  "type": "way",
+  "id": 190180752,
+  "center": {
+    "lat": 47.7815621,
+    "lon": 9.6140744
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:street": "Marienplatz",
+    "amenity": "townhall",
+    "building": "civic",
+    "building:colour": "orange",
+    "building:levels": "3",
+    "check_date": "2026-03-22",
+    "int_name": "Ravensburg town hall",
+    "name": "Rathaus Ravensburg",
+    "opening_hours": "Mo-We 08:00-16:00; Th 08:00-17:30; Fr 08:00-12:00; Sa 10:00-13:00",
+    "roof:levels": "2",
+    "roof:shape": "many",
+    "wheelchair": "yes",
+    "wikidata": "Q34368513",
+    "wikimedia_commons": "File:Ravensburg_Rathaus.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 193316151,
+  "center": {
+    "lat": 47.7934388,
+    "lon": 9.6221251
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "82",
+    "addr:postcode": "88212",
+    "addr:street": "Schützenstraße",
+    "brand": "Lidl",
+    "brand:wikidata": "Q151954",
+    "brand:wikipedia": "en:Lidl",
+    "building": "commercial",
+    "name": "Lidl",
+    "opening_hours": "Mo-Sa 08:00-21:00",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket",
+    "source": "Bing, 2012-11",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 193316227,
+  "center": {
+    "lat": 47.7928462,
+    "lon": 9.6229146
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "97",
+    "addr:postcode": "88212",
+    "addr:street": "Gartenstraße",
+    "amenity": "police",
+    "building": "civic",
+    "building:levels": "3",
+    "building:material": "plaster",
+    "contact:twitter": "PolizeiRV",
+    "email": "ravensburg.pp@polizei.bwl.de",
+    "name": "Polizeipräsidium Ravensburg",
+    "phone": "+49 751 803-0",
+    "roof:shape": "hipped",
+    "source": "Bing, 2012-11",
+    "website": "https://ppravensburg.polizei-bw.de"
+  }
+},
+{
+  "type": "way",
+  "id": 193316310,
+  "center": {
+    "lat": 47.7929607,
+    "lon": 9.6209537
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "80",
+    "addr:postcode": "88212",
+    "addr:street": "Schützenstraße",
+    "brand": "Netto Marken-Discount",
+    "brand:wikidata": "Q879858",
+    "brand:wikipedia": "en:Netto Marken-Discount",
+    "building": "yes",
+    "name": "Netto Marken-Discount",
+    "opening_hours": "Mo-Sa 07:00-21:00; Su,PH off",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:girocard": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket",
+    "source": "Bing, 2012-11",
+    "website": "https://www.netto-online.de/filialen/Ravensburg/Schuetzenstr-78/7969/"
+  }
+},
+{
+  "type": "way",
+  "id": 193475236,
+  "center": {
+    "lat": 47.7946740,
+    "lon": 9.6082987
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "22",
+    "addr:street": "Salamanderweg",
+    "amenity": "townhall",
+    "building": "civic",
+    "name": "Technisches Rathaus Ravensburg"
+  }
+},
+{
+  "type": "way",
+  "id": 194242974,
+  "center": {
+    "lat": 47.7930926,
+    "lon": 9.6243773
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "100",
+    "addr:postcode": "88212",
+    "addr:street": "Gartenstraße",
+    "building": "office",
+    "building:levels": "4",
+    "check_date": "2026-07-16",
+    "check_date:opening_hours": "2026-07-16",
+    "government": "administrative",
+    "name": "Grundbuchamt",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:30-11:30, Th 13:30-15:00",
+    "roof:levels": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 219242372,
+  "center": {
+    "lat": 47.7264608,
+    "lon": 9.2299069
+  },
+  "tags": {
+    "addr:city": "Uhldingen-Mühlhofen",
+    "addr:country": "DE",
+    "addr:housenumber": "42",
+    "addr:postcode": "88690",
+    "addr:street": "Seefelder Straße",
+    "addr:suburb": "Unteruhldingen",
+    "building": "yes",
+    "check_date": "2026-09-05",
+    "email": "fewo@pfahlbaublick.de",
+    "name": "Haus Pfahlbaublick",
+    "tourism": "guest_house",
+    "website": "https://www.pfahlbaublick.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 239630392,
+  "center": {
+    "lat": 47.7663175,
+    "lon": 9.1594759
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "area": "yes",
+    "bus": "yes",
+    "highway": "platform",
+    "name": "Landungsplatz",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 257485582,
+  "center": {
+    "lat": 47.7794540,
+    "lon": 9.6132184
+  },
+  "tags": {
+    "addr:housename": "Staatsanwaltschaft Ravensburg",
+    "addr:housenumber": "1",
+    "addr:postcode": "88214",
+    "addr:street": "Seestraße",
+    "building": "civic",
+    "government": "prosecutor",
+    "name": "Staatsanwaltschaft Ravensburg",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 268634814,
+  "center": {
+    "lat": 47.7836373,
+    "lon": 9.6162333
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "3",
+    "addr:postcode": "88212",
+    "addr:street": "Friedhofstraße",
+    "building": "public",
+    "building:colour": "white",
+    "government": "cadaster",
+    "name": "Vermessungs- und Flurbereinigungsamt",
+    "office": "government",
+    "roof:material": "tar_paper",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 374736261,
+  "center": {
+    "lat": 47.7679959,
+    "lon": 9.1521424
+  },
+  "tags": {
+    "access": "yes",
+    "building": "hut",
+    "material": "wood",
+    "name": "Werbehäuschen Pfahlbauten",
+    "playground": "playhouse",
+    "playground:theme": "playground"
+  }
+},
+{
+  "type": "way",
+  "id": 394223456,
+  "center": {
+    "lat": 47.5449392,
+    "lon": 9.6811028
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Hauptbahnhof/Insel",
+    "network": "Stadtbus Lindau",
+    "operator": "Stadtwerke Lindau",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 446134141,
+  "center": {
+    "lat": 47.7068396,
+    "lon": 9.1967752
+  },
+  "tags": {
+    "foot": "no",
+    "highway": "service",
+    "maxspeed": "30",
+    "motor_vehicle": "private",
+    "name": "Insel Mainau",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 446134142,
+  "center": {
+    "lat": 47.7062437,
+    "lon": 9.1992525
+  },
+  "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "service",
+    "maxspeed": "30",
+    "motor_vehicle": "private",
+    "name": "Insel Mainau",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 456992401,
+  "center": {
+    "lat": 47.8172429,
+    "lon": 9.5996187
+  },
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Mehlsackblick",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 553743046,
+  "center": {
+    "lat": 47.7796364,
+    "lon": 9.6150071
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Park am Mehlsack",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 695032530,
+  "center": {
+    "lat": 47.7261139,
+    "lon": 9.2282523
+  },
+  "tags": {
+    "addr:city": "Uhldingen-Mühlhofen",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88690",
+    "addr:street": "Strandpromenade",
+    "addr:suburb": "Unteruhldingen",
+    "charge": "12 EUR",
+    "email": "mail@pfahlbauten.de",
+    "fax": "+49 7556 9289010",
+    "fee": "yes",
+    "museum": "archaeological",
+    "museum:type": "open_air",
+    "name": "Pfahlbaumuseum Unteruhldingen",
+    "opening_hours": "Dec-Feb: Mo-Fr 08:00-17:00 \"Für Gruppen (ab 15 Personen) nach Voranmeldung\"; Mar 01-Mar 22: Sa,Su 10:00-17:30; Mar 23-May 17: 10:00-17:30; May 18-Sep 30: 09:30-18:00; Oct 01-Nov 03: 10:00-17:30; Nov 04-Nov 30: Sa,Su 10:00-16:30",
+    "phone": "+49 7556 928900",
+    "seamark:restricted_area:category": "safety",
+    "seamark:restricted_area:restriction": "no_entry",
+    "seamark:type": "restricted_area",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.pfahlbauten.de/",
+    "wheelchair": "limited",
+    "wheelchair:description": "Eingangsbereich komplett rollstuhlgerecht, Behindertentoilette vorhanden. Die Wege zischen den Pfahlbauten sind mit dem Rollstuhl befahrbar. Die Eingänge in die Pfahlbauten sind recht schmal (ca. 65 cm) und teilw. steil, hier wird etwas Hilfe benötigt.",
+    "wikidata": "Q321923",
+    "wikimedia_commons": "Category:Pfahlbaumuseum Unteruhldingen",
+    "wikipedia": "de:Pfahlbaumuseum Unteruhldingen"
+  }
+},
+{
+  "type": "way",
+  "id": 696326051,
+  "center": {
+    "lat": 47.6938606,
+    "lon": 9.2706658
+  },
+  "tags": {
+    "addr:city": "Meersburg",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "88709",
+    "addr:street": "Schloßplatz",
+    "castle_type": "defensive",
+    "castle_type:de": "burg",
+    "contact:facebook": "burg.meersburg",
+    "contact:instagram": "burg_meersburg",
+    "description": "Schloßmuseum",
+    "email": "burg.meersburg@t-online.de",
+    "fee": "yes",
+    "heritage": "4",
+    "heritage:operator": "lda",
+    "historic": "castle",
+    "name": "Burg Meersburg",
+    "opening_hours": "Nov-Feb: 10:00-18:00; Mar-Oct: 09:00-18:30; \"Geführte Turmbesteigungen: regelmäßig ab Mitte März bis Anfang Nov. und in den Weihnachtsferien\"",
+    "tourism": "attraction",
+    "website": "https://www.burg-meersburg.de/",
+    "wheelchair": "no",
+    "wikidata": "Q552305",
+    "wikimedia_commons": "Category:Burg Meersburg",
+    "wikipedia": "de:Burg Meersburg"
+  }
+},
+{
+  "type": "way",
+  "id": 741676819,
+  "center": {
+    "lat": 47.8164347,
+    "lon": 9.5997567
+  },
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Mehlsackblick",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 790293885,
+  "center": {
+    "lat": 47.7683635,
+    "lon": 9.2972788
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "highway": "platform",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 813850080,
+  "center": {
+    "lat": 47.5021474,
+    "lon": 9.7394339
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Bregenz Bahnhof",
+    "network": "Verkehrsverbund Vorarlberg",
+    "operator": "Verkehrsverbund Vorarlberg GmbH",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1041157597,
+  "center": {
+    "lat": 47.5560943,
+    "lon": 9.6920586
+  },
+  "tags": {
+    "alt_name": "Lindau, ZUP-Anheggerstr.",
+    "amenity": "bus_station",
+    "bus": "yes",
+    "description": "Zentraler Umsteigeplatz (ZUP), Stadtbus Lindau",
+    "name": "Anheggerstraße (ZUP)",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1060831556,
+  "center": {
+    "lat": 47.6837978,
+    "lon": 9.2023040
+  },
+  "tags": {
+    "bicycle": "yes",
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Insel Mainau - Konstanz",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 1060836365,
+  "center": {
+    "lat": 47.7150233,
+    "lon": 9.2134112
+  },
+  "tags": {
+    "bicycle": "yes",
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Unteruhldingen - Insel Mainau",
+    "operator": "SBS Schifffahrt AG",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 1134952972,
+  "center": {
+    "lat": 47.6916775,
+    "lon": 9.2709685
+  },
+  "tags": {
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Meersburg - Insel Mainau",
+    "operator": "Bodensee-Schiffsbetriebe GmbH - BSB",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 1134952973,
+  "center": {
+    "lat": 47.6919076,
+    "lon": 9.2702655
+  },
+  "tags": {
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Meersburg - Insel Mainau",
+    "operator": "Bodensee-Schiffsbetriebe GmbH - BSB",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 1332833698,
+  "center": {
+    "lat": 47.7292265,
+    "lon": 9.1958744
+  },
+  "tags": {
+    "bicycle": "yes",
+    "fee": "yes",
+    "ferry": "footway",
+    "foot": "yes",
+    "motor_vehicle": "no",
+    "name": "Nußdorf - Insel Mainau",
+    "operator": "CMS Schifffahrt",
+    "route": "ferry"
+  }
+},
+{
+  "type": "way",
+  "id": 1349572455,
+  "center": {
+    "lat": 47.7690482,
+    "lon": 9.1632187
+  },
+  "tags": {
+    "alt_name": "Überlingen Busbahnhof",
+    "alt_name:de": "Überlingen ZOB",
+    "amenity": "bus_station",
+    "bus": "yes",
+    "check_date": "2025-01-24",
+    "internet_access": "no",
+    "layer": "2",
+    "loc_name": "Busbahnhof",
+    "name": "Überlingen, Busbahnhof",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "official_name": "Überl. Busbahnhof",
+    "operator": "Große Kreisstadt Überlingen",
+    "public_transport": "station",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1350449263,
+  "center": {
+    "lat": 47.6515888,
+    "lon": 9.4829619
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "level": "0",
+    "name": "ZOB Hafenbahnhof",
+    "public_transport": "station",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1364116776,
+  "center": {
+    "lat": 47.8188481,
+    "lon": 9.3131578
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "check_date": "2025-03-26",
+    "check_date:wheelchair": "2024-11-21",
+    "internet_access": "no",
+    "name": "Heiligenberg, Sennhof am Schloss",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "public_transport": "station",
+    "start_date": "2025-04-01",
+    "uic_ref": "493511",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 3600225,
+  "center": {
+    "lat": 47.7875813,
+    "lon": 9.6173557
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88212",
+    "addr:street": "Friedenstraße",
+    "building": "public",
+    "building:levels": "6",
+    "fax": "+49 751 851905",
+    "name": "Landratsamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo-We 08:00-12:00,13:30-15:30; Th 08:00-12:00,13:30-17:30; Fr 08:00-12:00",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 751 850",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "type": "multipolygon",
+    "website": "https://www.landkreis-ravensburg.de"
+  }
+},
+{
+  "type": "relation",
+  "id": 3729153,
+  "center": {
+    "lat": 47.7143078,
+    "lon": 9.2576426
+  },
+  "tags": {
+    "alt_name": "ErlebnisBus 2",
+    "colour": "#859220",
+    "fee": "yes",
+    "from": "UM Unteruhl. Hafen/Pfahlbauten",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-383-1",
+    "gtfs:shape_id": "rab-14-383-1-9-5-H-0",
+    "gtfs:trip_id:sample": "rab-14-383-1-9-5-H-0-Special#12-17-15",
+    "name": "Bus 7383: UM Unteruhl. Hafen/Pfahlbauten => Meersburg Hafen",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7383",
+    "ref_trips": "rab-14-383-1-1-5-H-0-Special#26-17-29",
+    "route": "bus",
+    "to": "Meersburg Hafen",
+    "type": "route",
+    "via": "Daisendorf"
+  }
+},
+{
+  "type": "relation",
+  "id": 10968107,
+  "center": {
+    "lat": 47.7143662,
+    "lon": 9.2576670
+  },
+  "tags": {
+    "alt_name": "ErlebnisBus 2",
+    "colour": "#859220",
+    "fee": "yes",
+    "from": "Meersburg Hafen",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-383-1",
+    "gtfs:shape_id": "rab-14-383-1-9-2-R-0",
+    "gtfs:trip_id:sample": "rab-14-383-1-9-2-R-0-Special#12-4-1",
+    "name": "Bus 7383: Meersburg Hafen => UM Unteruhl. Hafen/Pfahlbauten",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7383",
+    "ref_trips": "rab-14-383-1-1-2-R-0-Special#26-4-1",
+    "route": "bus",
+    "to": "UM Unteruhl. Hafen/Pfahlbauten",
+    "type": "route",
+    "via": "Daisendorf"
+  }
+},
+{
+  "type": "relation",
+  "id": 18235370,
+  "center": {
+    "lat": 47.6972078,
+    "lon": 9.1887683
+  },
+  "tags": {
+    "name": "Insel Mainau - Konstanz Egg",
+    "network": "lwn",
+    "network:type": "node_network",
+    "operator": "Schwarzwaldverein",
+    "osmc:status": "complete",
+    "osmc:symbol": "blue:white:blue_dot",
+    "route": "hiking",
+    "type": "route",
+    "wiki:symbol": "Symbol_Bodensee-Rundweg.svg"
+  }
+},
+{
+  "type": "relation",
+  "id": 18235379,
+  "center": {
+    "lat": 47.6997735,
+    "lon": 9.1809481
+  },
+  "tags": {
+    "name": "Insel Mainau - Mainauwald",
+    "network": "lwn",
+    "network:type": "node_network",
+    "operator": "Schwarzwaldverein",
+    "osmc:status": "complete",
+    "osmc:symbol": "orange:orange:red_right:white_backslash",
+    "route": "hiking",
+    "symbol": "Stilisierter Umriss des Bodensees auf orange-rot-lilanem Hintergrund (Logo der Vierländerregion Bodensee)",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 18235380,
+  "center": {
+    "lat": 47.7041704,
+    "lon": 9.1803511
+  },
+  "tags": {
+    "name": "Mainaublick - Insel Mainau",
+    "network": "lwn",
+    "network:type": "node_network",
+    "note": "mehrere Symbole",
+    "operator": "Schwarzwaldverein",
+    "osmc:status": "complete",
+    "osmc:symbol": "blue:white:blue_dot",
+    "route": "hiking",
+    "type": "route",
+    "wiki:symbol": "Symbol_Bodensee-Rundweg.svg"
+  }
+},
+{
+  "type": "relation",
+  "id": 18274582,
+  "center": {
+    "lat": 47.7365803,
+    "lon": 9.1795666
+  },
+  "tags": {
+    "bicycle": "yes",
+    "duration": "00:30",
+    "fee": "yes",
+    "foot": "yes",
+    "from": "Überlingen",
+    "hgv": "no",
+    "motor_vehicle": "no",
+    "name": "Überlingen - Insel Mainau",
+    "operator": "Schifffahrtsbetrieb Held",
+    "public_transport:version": "2",
+    "ref": "ÜM",
+    "route": "ferry",
+    "to": "Insel Mainau",
+    "type": "route",
+    "via": "Nußdorf",
+    "website": "https://www.gunzo.de/fahrplan/"
+  }
+},
+{
+  "type": "relation",
+  "id": 18274583,
+  "center": {
+    "lat": 47.7365846,
+    "lon": 9.1921293
+  },
+  "tags": {
+    "bicycle": "yes",
+    "duration": "00:40",
+    "fee": "yes",
+    "foot": "yes",
+    "from": "Überlingen",
+    "hgv": "no",
+    "motor_vehicle": "no",
+    "name": "Überlingen - Uhldingen - Insel Mainau",
+    "operator": "CMS Schifffahrt",
+    "public_transport:version": "2",
+    "ref": "ÜM",
+    "route": "ferry",
+    "to": "Insel Mainau",
+    "type": "route",
+    "via": "Uhldingen",
+    "website": "https://www.cms-schifffahrt.de/content/kurs.html"
+  }
+},
+{
+  "type": "relation",
+  "id": 18274584,
+  "center": {
+    "lat": 47.7365846,
+    "lon": 9.1795666
+  },
+  "tags": {
+    "bicycle": "yes",
+    "duration": "00:30",
+    "fee": "yes",
+    "foot": "yes",
+    "from": "Überlingen",
+    "hgv": "no",
+    "motor_vehicle": "no",
+    "name": "Überlingen - Insel Mainau",
+    "operator": "CMS Schifffahrt",
+    "public_transport:version": "2",
+    "ref": "ÜM",
+    "route": "ferry",
+    "to": "Insel Mainau",
+    "type": "route",
+    "via": "Nußdorf",
+    "website": "https://www.cms-schifffahrt.de/content/kurs.html"
+  }
+}
+
+  ]
+}

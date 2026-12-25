@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>波登湖 3D 離線地圖</title>
+<meta name="description" content="腓特烈港、拉芬斯堡與波登湖的離線 3D 地圖">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17465c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="波登湖地圖">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="波登湖 3D 地圖"></div>
+<header id="top">
+  <button id="offline" class="pill" type="button"><span class="dot"></span><span id="offlineText">檢查中</span></button>
+  <button id="view3d" class="pill" type="button" aria-pressed="true">3D</button>
+</header>
+<section id="sheet" aria-live="polite">
+  <button id="grip" type="button" aria-label="展開或收合清單" aria-expanded="false"><i></i></button>
+  <nav id="cats" aria-label="地點分類"></nav>
+  <div id="body"></div>
+</section>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="vendor/pmtiles.js"></script>
+<script src="vendor/basemaps.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

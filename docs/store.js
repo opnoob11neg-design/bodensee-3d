@@ -1,0 +1,106 @@
+// 離線圖資：檔案切成 4MB 的分段下載，驗證後以 1MB 一塊存進 IndexedDB。
+// 沒下載過的區塊會改從網路讀，所以第一次打開就能先看地圖。
+const CHUNK = 1 << 20;
+let dbp;
+const db = () => dbp ??= new Promise((ok, no) => {
+  const r = indexedDB.open('bodensee3d', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('chunks');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => { dbp = null; no(r.error); };
+});
+async function tx(mode, fn) {
+  const d = await db();
+  return new Promise((ok, no) => {
+    const t = d.transaction('chunks', mode), req = fn(t.objectStore('chunks'));
+    t.oncomplete = () => ok(req?.result);
+    t.onabort = t.onerror = () => no(t.error || new Error('儲存失敗'));
+  });
+}
+const key = (sha, i) => `${sha}/${i}`;
+const count = size => Math.ceil(size / CHUNK);
+const partsOf = m => Object.values(m.files).flatMap(f => f.parts);
+
+export async function savedBytes(m) {
+  const keys = new Set(await tx('readonly', s => s.getAllKeys()));
+  let done = 0; const missing = [];
+  for (const p of partsOf(m)) {
+    let ok = true;
+    for (let i = 0; i < count(p.size); i++) if (!keys.has(key(p.sha, i))) ok = false;
+    if (ok) done += p.size; else missing.push(p);
+  }
+  return { done, missing, total: partsOf(m).reduce((a, p) => a + p.size, 0) };
+}
+
+async function fetchPart(p, signal) {
+  let err;
+  for (let t = 0; t < 4; t++) {
+    try {
+      const r = await fetch(`data/${p.sha}.bin`, { signal, cache: 'no-store' });
+      if (!r.ok) throw new Error(`伺服器回應 ${r.status}`);
+      const buf = await r.arrayBuffer();
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+      if (!h.startsWith(p.sha)) throw new Error('下載內容不完整');
+      return buf;
+    } catch (e) {
+      if (signal.aborted) throw e;
+      err = e; await new Promise(r => setTimeout(r, 800 * 2 ** t));
+    }
+  }
+  throw err;
+}
+
+export async function download(m, onProgress, signal) {
+  const st = await savedBytes(m); let done = st.done; const queue = [...st.missing];
+  onProgress(done, st.total);
+  const worker = async () => {
+    for (let p; (p = queue.shift());) {
+      const buf = await fetchPart(p, signal);
+      await tx('readwrite', s => { for (let i = 0; i < count(p.size); i++) s.put(buf.slice(i * CHUNK, (i + 1) * CHUNK), key(p.sha, i)); });
+      onProgress(done += p.size, st.total);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  // 清掉舊版圖資
+  const live = new Set(partsOf(m).map(p => p.sha));
+  const keys = await tx('readonly', s => s.getAllKeys());
+  await tx('readwrite', s => { for (const k of keys) if (!live.has(k.split('/')[0])) s.delete(k); });
+}
+export const clearAll = () => tx('readwrite', s => s.clear());
+
+const lru = new Map();
+function chunk(sha, i, size) {
+  const k = key(sha, i);
+  let p = lru.get(k);
+  if (p) { lru.delete(k); lru.set(k, p); return p; }
+  p = (async () => {
+    const saved = await tx('readonly', s => s.get(k)).catch(() => null);
+    if (saved) return saved;
+    const a = i * CHUNK, b = Math.min(size, a + CHUNK);
+    const r = await fetch(`data/${sha}.bin`, { headers: { Range: `bytes=${a}-${b - 1}` } });
+    if (!r.ok) throw new Error(`圖資讀取失敗 ${r.status}`);
+    const buf = await r.arrayBuffer();
+    return r.status === 206 ? buf : buf.slice(a, b);
+  })();
+  p.catch(() => lru.delete(k));
+  lru.set(k, p);
+  if (lru.size > 24) lru.delete(lru.keys().next().value);
+  return p;
+}
+
+// 給 pmtiles 用的資料來源
+export class ChunkSource {
+  constructor(name, m) { this.name = name; this.f = m.files[name]; this.part = m.partSize; }
+  getKey() { return this.name; }
+  async getBytes(offset, length) {
+    const end = Math.min(offset + length, this.f.size), out = new Uint8Array(Math.max(0, end - offset));
+    const jobs = [];
+    for (let pos = offset; pos < end;) {
+      const pi = Math.floor(pos / this.part), inPart = pos - pi * this.part, ci = Math.floor(inPart / CHUNK), inChunk = inPart - ci * CHUNK;
+      const p = this.f.parts[pi], n = Math.min(end - pos, CHUNK - inChunk, p.size - inPart), at = pos - offset;
+      jobs.push(chunk(p.sha, ci, p.size).then(b => out.set(new Uint8Array(b, inChunk, n), at)));
+      pos += n;
+    }
+    await Promise.all(jobs);
+    return { data: out.buffer };
+  }
+}
