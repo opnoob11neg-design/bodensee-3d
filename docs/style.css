@@ -110,3 +110,5 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 .warm summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--lake)}
 .warm[open]{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}
 #route .warm .btn{display:block;width:100%;margin:0 0 6px;padding:8px 13px;text-align:left}.warm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.go,.cold ul{margin:6px 0 10px;padding-left:20px}.go li,.cold li{margin:0 0 8px}
+.cold{margin:0 0 10px;padding:4px 14px;border-radius:12px;background:#eef0f8}.cold summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}

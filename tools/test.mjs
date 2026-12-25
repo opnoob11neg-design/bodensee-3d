@@ -67,6 +67,15 @@ try {
     check('待辦不會把地圖標記藏掉', await js(`return __map.getLayoutProperty('dot-more','visibility')!=='none'`));
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); await js(`document.querySelector('[data-cat=todo]').click()`); check('重開後勾選還在', await js(`return document.querySelector('[data-todo=anmeld] input').checked`)); await js(`localStorage.removeItem('todo')`);
     const w = await js(`return document.querySelector('#top').getBoundingClientRect().right`); check('上方按鈕沒有超出畫面', w <= 412, w);
+    {
+      const open = c => js(`document.querySelector('#qx').click();if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click()`), tx = () => js(`return document.querySelector('#body').innerText`), row = t => js(`[...document.querySelectorAll('#body .row')].find(r=>r.innerText.includes('${t}')).click()`);
+      await open('winter'); await wait(300); check('冬天分類有外出準備和店家', (await tx()).includes('冬天出門前看一下') && await js(`return document.querySelectorAll('#body .row').length`) >= 20); await shot('n1_winter');
+      check('冬天分類有咖啡和甜點', (await tx()).includes('咖啡和甜點') && (await tx()).includes('Pano')); await js(`document.querySelectorAll('#body h3')[1].scrollIntoView()`); await wait(200); await shot('n2_cafe');
+      await open('move'); await row('拉芬斯堡車站公車站'); await wait(300); const bus = await tx(); check('公車站寫往哪裡和班距', bus.includes('往哪裡、多久一班') && bus.includes('宿舍 Weingartshof 站') && bus.includes('6 號站牌') && bus.includes('bodo 官網')); await shot('n3_bus');
+      await open('see'); await row('烏爾姆大教堂'); await wait(300); check('範圍外的景點不給離線導航', (await tx()).includes('離線地圖的範圍外') && !await js(`return !!document.querySelector('#body [data-go],#body [data-fly]')`)); await shot('n4_ulm'); await js(`document.querySelector('.back').click()`);
+      for (const [w, t] of [['外套', 'C&A'], ['咖啡', 'Pano'], ['商場', 'Gänsbühl'], ['溫泉', '瓦爾德塞溫泉']]) { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value='${w}';i.dispatchEvent(new Event('input'))`); check('搜尋「' + w + '」', await until(`document.querySelector('#hits').innerText.includes('${t}')`, 5)); }
+      await js(`document.querySelector('#qx').click()`);
+    }
     if (process.env.ONLY) { check('搜尋和待辦沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }

@@ -1,12 +1,12 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
-import { TODO, SAME, WARM } from './todo.js';
+import { TODO, SAME, WARM, COLD } from './todo.js';
 import { idOf, tidy, pack, unpack, merge } from './favs.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const CATS = { school: ['學校', '#7a3e9d'], move: ['交通', '#17639b'], shop: ['採買', '#a65a00'], health: ['就醫報警', '#c0302b'], office: ['辦事', '#4a5a63'], see: ['景點', '#2c7a51'] };
+const CATS = { school: ['學校', '#7a3e9d'], move: ['交通', '#17639b'], shop: ['採買', '#a65a00'], winter: ['冬天', '#3d4f9e'], health: ['就醫報警', '#c0302b'], office: ['辦事', '#4a5a63'], see: ['景點', '#2c7a51'] };
 const ua = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -55,7 +55,7 @@ const style = {
     // 湖區以外只有 z9 的資料，放大時拿來墊底，遠方的山才不會是空的
     wide: { type: 'vector', tiles: ['bodensee://map/{z}/{x}/{y}'], maxzoom: 9, bounds: WIDE },
     dem, shade: { ...dem },
-    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
+    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.filter(p => !p.off).map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
     landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 },
     route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     favs: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
@@ -246,7 +246,8 @@ function render() {
   if (cat === 'todo' || cat === 'fav') { cat === 'todo' ? renderTodo() : renderFav(); $('#body').scrollTop = 0; return; }
   const list = places.filter(p => !cat || p.cat === cat);
   if (me) list.sort((a, b) => dist(a) - dist(b));
-  $('#body').innerHTML = list.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
+  const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
+  $('#body').innerHTML = cat === 'winter' ? `${COLD}<h3>冬衣和鞋</h3>${rows(list.filter(p => !p.sweet))}<h3>咖啡和甜點</h3>${rows(list.filter(p => p.sweet))}` : rows(list);
   $('#body').scrollTop = 0;
 }
 function show(p) {
@@ -261,7 +262,8 @@ function show(p) {
   $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
-    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
+    ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
+    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
