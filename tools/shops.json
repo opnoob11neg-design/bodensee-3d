@@ -366,7 +366,7 @@
 {
 "cat": "health",
 "s": "診所",
-"zh": "ÄrzteTeam im Spital 家醫科（拉芬斯堡）",
+"zh": "Heilig-Geist-Spital 專科診所（拉芬斯堡）",
 "de": "ÄrzteTeam im Spital",
 "lat": 47.78111,
 "lon": 9.60941,
@@ -2186,7 +2186,7 @@
 {
 "cat": "health",
 "s": "診所",
-"zh": "Praxis Dr. med. Preisshofen 診所（拉芬斯堡）",
+"zh": "Praxis Preißhofen 家醫科（拉芬斯堡）",
 "de": "Praxis Dr. med. Preisshofen",
 "lat": 47.77851,
 "lon": 9.6121,
@@ -2942,7 +2942,7 @@
 {
 "cat": "health",
 "s": "診所",
-"zh": "Praxis Schmidt und von Hänisch 家醫和內科（拉芬斯堡）",
+"zh": "Praxis Schmid und von Hänisch 家醫和內科（拉芬斯堡）",
 "de": "Hausärztlich Internistische Gemeinschaftspraxis Schmidt & von Hänisch",
 "lat": 47.78367,
 "lon": 9.60693,
@@ -3124,7 +3124,7 @@
 {
 "cat": "health",
 "s": "牙醫",
-"zh": "Praxis Dr Dürr 牙醫（拉芬斯堡）",
+"zh": "Dr. Dürr 齒列矯正（拉芬斯堡）",
 "de": "Praxis Dr Dürr",
 "lat": 47.78115,
 "lon": 9.61416,

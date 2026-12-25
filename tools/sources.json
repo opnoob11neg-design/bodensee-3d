@@ -12,7 +12,9 @@
   "傾聽專線": "https://www.telefonseelsorge.de/telefon/",
   "Deutschlandticket 價格": "https://www.bahn.de/angebot/regio/deutschland-ticket",
   "宿舍入住退租（Seezeit）": "https://seezeit.com/en/accommodation/accommodation-at-seezeit/faq/",
-  "法蘭克福機場到火車站": "https://www.frankfurt-airport.com/de/anreise-parken/an-und-abreise/mit-der-bahn.html"
+  "法蘭克福機場到火車站": "https://www.frankfurt-airport.com/de/anreise-parken/an-und-abreise/mit-der-bahn.html",
+  "拉芬斯堡市公車公告": "https://www.stadtbus-rv-wgt.de/",
+  "拉芬斯堡施工清單": "https://www.ravensburg.de/rv/wirtschaft-planen-bauen/aktuelle-baustellen.php"
  },
  "卡片": {
   "DHBW 拉芬斯堡校區（商學）": [
@@ -84,10 +86,10 @@
    "https://www.oberschwabenklinik.de/ihr-aufenthalt-bei-uns/st-elisabethen-klinikum-in-ravensburg/allgemein.html"
   ],
   "拉芬斯堡 Vetter 藥局": [
-   "https://www.vetter-apo.de/"
+   "https://vetter-apo.de/kontakt.php"
   ],
   "拉芬斯堡 Central 藥局": [
-   "http://central-apotheke-ravensburg-app.de/"
+   "https://www.centralapo.com/apotheke/lageplan.htm"
   ],
   "拉芬斯堡 Marien 藥局": [
    "https://www.marien-apotheke-ravensburg.de"
@@ -102,7 +104,7 @@
    "http://www.zeppelinapotheke.de/apotheke/willkommen.htm"
   ],
   "聖伊莉莎白醫院旁藥局": [
-   "https://www.oberschwabenklinik.de/ihr-aufenthalt-bei-uns/st-elisabethen-klinikum-in-ravensburg/allgemein.html"
+   "https://www.apotheke-am-ek.de/"
   ],
   "拉芬斯堡市政廳：登記地址": [
    "https://www.ravensburg.de/rv/buergerservice-verwaltung/stadtverwaltung/aemter/sachgebiete/ha-buergeramt.php"
@@ -308,23 +310,22 @@
    "https://www.waldhornapotheke.de/"
   ],
   "湖邊 Nestle 藥局（腓特烈港車站旁）": [
-   "https://www.nestle-apotheke.de/",
-   "https://www.nestle-apotheke.de/see"
+   "https://www.nestle-apotheke.de/"
   ],
   "Nestle 藥局（腓特烈港市區西邊）": [
-   "https://www.hofener-apotheke.de/"
+   "https://www.meineapotheke.de/apotheken/nestle-apotheke-hofen-friedrichshafen-88045/"
   ],
   "Seehas 藥局（腓特烈港市區）": [
    "https://www.engelhardt-apotheken.de/seehas-apotheke"
   ],
   "Bodensee 藥局（腓特烈港）": [
-   "https://www.bodensee-apotheke.de/"
+   "https://www.meineapotheke.de/apotheken/nestle-apotheke-bodensee-friedrichshafen-88046/"
   ],
   "Marktkauf 藥局（腓特烈港）": [
    "https://www.apotheke-marktkauf-fn-app.de/"
   ],
   "Nestle 藥局 Linden 店（腓特烈港東邊）": [
-   "https://www.nestle-apotheke.de/"
+   "https://www.meineapotheke.de/apotheken/nestle-apotheke-linden-friedrichshafen-88046/"
   ],
   "菲施巴赫藥局": [
    "https://www.apotheke-in-fischbach.de/"
@@ -661,6 +662,45 @@
   ],
   "公廁（主廣場地下停車場）": [
    "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/einkaufen/toiletten.php"
+  ],
+  "拉芬斯堡 Goetheplatz 藥局": [
+   "https://www.apotheke-am-goetheplatz.de/kontakt"
+  ],
+  "拉芬斯堡 Kaufland 藥局": [
+   "https://www.kauflandapotheke-rv.de/Kontakt"
+  ],
+  "Heilig-Geist-Spital 專科診所（拉芬斯堡）": [
+   "https://www.spital-ravensburg.de/index.php/praxen.html"
+  ],
+  "Zahnarztpraxis Dr. Serry 牙醫（拉芬斯堡）": [
+   "https://www.dr-serry.de/kontakt/"
+  ],
+  "Sportklinik Ravensburg 骨科和運動傷害（拉芬斯堡）": [
+   "https://www.sportklinik-ravensburg.de/kontakt/oeffnungszeiten/"
+  ],
+  "Zahnärzte im Zentrum 牙醫（拉芬斯堡）": [
+   "https://www.zahnaerzte-hausner.de/"
+  ],
+  "Praxis Preißhofen 家醫科（拉芬斯堡）": [
+   "https://praxis.preisshofen.de/"
+  ],
+  "Zahnarztpraxis Dr. Stella Brückner 牙醫（拉芬斯堡）": [
+   "https://zahnarzt-ravensburg.com/"
+  ],
+  "Praxis Mahdi und Schäfer 診所（拉芬斯堡）": [
+   "https://mahdi-schaefer.de/"
+  ],
+  "Praxis Koffner und Lang 皮膚科（拉芬斯堡）": [
+   "https://www.haut-und-laser-ravensburg.de/"
+  ],
+  "Frauenarztpraxis Struben & Stauber 婦產科（拉芬斯堡）": [
+   "https://praxis-struben-stauber.de/"
+  ],
+  "Mundwohl 牙醫（拉芬斯堡）": [
+   "https://mundwohl.de/kontakt/"
+  ],
+  "Dr. Dürr 齒列矯正（拉芬斯堡）": [
+   "https://www.dr-duerr-kfo.de/"
   ]
  }
 }
