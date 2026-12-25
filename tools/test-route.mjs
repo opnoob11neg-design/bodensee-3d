@@ -12,8 +12,20 @@ const sane = (n, r) => { // 每一段都真的能走，線接得起來
 for (const [a, b, ref] of [['車站', '校區', 1006], ['校區', '亞洲超市', 514], ['校區', '魏恩加滕', 4577], ['校區', '南區', 522], ['車站', '麵粉袋塔', 1141], ['腓特烈港車站', '腓特烈港校區', 2834], ['腓特烈港車站', '港口', 995], ['校區', '腓特烈港車站', 20774], ['魏恩加滕', '車站', 4729], ['梅肯博伊倫', '腓特烈港校區', 12429], ['梅肯博伊倫', '校區', 11267]]) {
   const r = R.find(P[a], P[b], 'walk'); sane(a + b, r); check(`步行 ${a}→${b}`, Math.abs(r.m / ref - 1) <= .15, `${r.m.toFixed(0)} m，參考 ${ref}，差 ${((r.m / ref - 1) * 100).toFixed(0)}%，上坡 ${r.up.toFixed(0)}，${r.min} 分`);
 }
+// 騎車比兩家：OSRM 與 BRouter（trekking）。麵粉袋塔另計：BRouter 1508 m 的路要扛車走階梯，我們不走階梯
+for (const [a, b, osrm, br] of [['車站', '校區', 1029, 1110], ['校區', '亞洲超市', 529, 532], ['校區', '魏恩加滕', 4501, 5125], ['校區', '南區', 1019, 1064], ['腓特烈港車站', '腓特烈港校區', 3186, 2841], ['腓特烈港車站', '港口', 1322, 1231], ['校區', '腓特烈港車站', 25357, 20355], ['魏恩加滕', '車站', 4809, 4563], ['梅肯博伊倫', '腓特烈港校區', 13311, 12853], ['梅肯博伊倫', '校區', 14632, 10744]]) {
+  const r = R.find(P[a], P[b], 'bike'), d = Math.min(...[osrm, br].map(x => Math.abs(r.m / x - 1))); sane(a + b, r); check(`騎車 ${a}→${b}`, d <= .15, `${r.m.toFixed(0)} m（牽車 ${r.pushM.toFixed(0)}），參考 ${osrm}／${br}，${r.min} 分`);
+}
+const one = (a, b) => R.find(a, b, 'bike').m, E2 = [[9.6100, 47.78330], [9.6113, 47.78304]]; // Eisenbahnstraße 東段：單行但腳踏車可逆向
+let tried = 0, wrong = 0; for (let e = 0; e < R.E && tried < 80; e += 7) if (R.bf[e] && !R.bb[e] && R.len[e] > 600) { // 抽單行道，從尾端騎回頭端
+  const g = R.shape(e), r = R.find(g.at(-1), g[0], 'bike'); tried++; if (r.error || r.edges.some(([k, f]) => k === e && !f && R.len[e] > 0 && r.m < R.len[e] / 10 * 1.001)) wrong++; else sane('單行' + e, r);
+}
+check('單行道不會逆向騎', tried >= 5 && !wrong, `抽 ${tried} 條`);
+check('oneway:bicycle=no 可以逆向', Math.abs(one(...E2) - one(E2[1], E2[0])) < 5, `${one(...E2).toFixed(0)} / ${one(E2[1], E2[0]).toFixed(0)} m`);
 check('範圍外的終點', R.find(P.校區, [9.6836, 47.5430], 'walk').error === 'to'); check('範圍外的起點', R.find([120.2, 22.9], P.校區, 'walk').error === 'from'); check('湖中央', R.find(P.校區, [9.45, 47.625], 'walk').error === 'to');
+for (const [mode, zh] of [['walk', '步行'], ['bike', '騎車']]) {
 let bad = 0, slow = 0; const rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7); // 隨機起終點，找孤島與斷線
-for (let i = 0; i < 60; i++) { const n = () => R.node(Math.floor(rnd() * R.N)), a = n(), b = n(), t = performance.now(), r = R.find(a, b, 'walk'); slow = Math.max(slow, performance.now() - t); if (r.error || r.m < metres(r.from, r.to) * .99) { bad++; console.log(a, b, r.error); } else sane('隨機' + i, r); }
-check('60 組隨機步行都算得出來', !bad, `最慢 ${slow.toFixed(0)} ms`);
+for (let i = 0; i < 60; i++) { const n = () => R.node(Math.floor(rnd() * R.N)), a = n(), b = n(), t = performance.now(), r = R.find(a, b, mode); slow = Math.max(slow, performance.now() - t); if (r.error || r.m < metres(r.from, r.to) * .99) { bad++; console.log(a, b, r.error); } else sane('隨機' + i, r); }
+check(`60 組隨機${zh}都算得出來`, !bad, `最慢 ${slow.toFixed(0)} ms`);
+}
 console.log(fails ? `${fails} 項失敗` : '全部通過'); process.exit(fails ? 1 : 0);

@@ -187,7 +187,7 @@ function show(p) {
   current = p;
   if (p.pin) {
     const d = km(dist(p));
-    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>地圖上的點</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
+    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>地圖上的點</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
     $('#body').scrollTop = 0; return;
   }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
@@ -195,7 +195,7 @@ function show(p) {
   $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
-    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
+    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
@@ -252,7 +252,8 @@ async function compute(keep) {
     if (r.error === 'from') return ask('出發點附近沒有可以走的路。'); if (r.error) { endTrip(); return toast('那個地方附近沒有可以走的路，請用卡片上的地圖導航'); }
     Object.assign(r, { a, b: t.p, own: !from }); path = r; draw(r);
     const tip = t.mode === 'walk' && r.m > 5000 ? '<p class="tip">這段路很長，建議搭火車或公車。</p>' : '';
-    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button><button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
+    const walk = r.pushM >= 20 ? `<p><i class="dash"></i>虛線要下來牽車，共 ${km(r.pushM / 1000)}</p>` : '';
+    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button><button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
     if (!keep) overview();
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
@@ -337,7 +338,8 @@ $('#help').onclick = () => {
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
-    <dt>走路路線</dt><dd>打開地點卡片按「走過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段；螢幕關掉時定位會停，打開就會繼續。</dd>
+    <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段；螢幕關掉時定位會停，打開就會繼續。</dd>
+    <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
     <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>
     <h2>壞了怎麼辦</h2>

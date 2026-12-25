@@ -43,7 +43,14 @@ try {
   }
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
   check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 200 : 40), await js(`return document.querySelector('#offlineText').textContent`));
-  if (LIVE) { await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
+  if (LIVE) {
+    for (const m of ['walk', 'bike']) {
+      await js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('麵粉袋塔')).click();document.querySelector('[data-go=${m}]').click()`);
+      if (m === 'walk') { await until(`document.querySelector('[data-r=pick]')`, 10); await js(`document.querySelector('[data-r=pick]').click();__map.fire('click',{lngLat:{lng:9.6066,lat:47.7834},point:{x:9,y:9}})`); }
+      check('線上版能算路線 ' + m, await until(`document.querySelector('#route .sum')&&document.querySelector('#route b').innerText.startsWith('${m === 'walk' ? '走' : '騎'}')`, 30), await js(`return document.querySelector('#route').innerText.replace(/\\n+/g,' ')`));
+    }
+    await wait(1500); await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done';
+  }
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
   check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
@@ -61,6 +68,8 @@ try {
     await gps(47.7796, 9.6137); await goto('move', '拉芬斯堡車站'); await press('gps'); await until(`document.querySelector('#route .sum')`, 15); await until(`document.querySelector('.maplibregl-user-location-dot')`, 10); await wait(1500); const m2 = dist(await box()); check('從我的位置到車站', m2 > 900 && m2 < 1350, await box()); check('路線上不提醒走偏', !(await lost())); await shot('r4_me');
     await gps(47.7790, 9.6190); check('走偏會提醒', await until(`document.querySelector('#route.lost')`, 10)); await shot('r5_lost'); await press('again'); await wait(1500); check('按了才重新算', !(await lost()) && dist(await box()) > m2, await box());
     await goto('move', '腓特烈港市區車站'); check('太遠會建議搭火車', (await box()).includes('建議搭火車'), await box());
+    await gps(47.7796, 9.6137); await wait(1500); await goto('see', '主廣場', 'bike'); check('斷網能算騎車路線', (await box()).includes('騎到') && dist(await box()) > 100, await box());
+    await goto('school', '商學院教學樓', 'bike'); await wait(2000); await until('__map.areTilesLoaded()', 15); check('牽車段畫虛線並說明', (await box()).includes('下來牽車') && await js(`return __map.queryRenderedFeatures({layers:['route-push']}).length`) > 0, await box()); await shot('r7_bike');
     await gps(22.99, 120.22); await press('all'); await wait(2500); await goto('see', '麵粉袋塔'); check('人在台灣會請你選出發點', (await box()).includes('你現在的位置不在'), await box()); await press('end'); check('結束路線', !(await box()) && await js(`return !__map.querySourceFeatures('route').length`));
     await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16})`); await wait(500); await touch('touchStart', 200, 420); await wait(800); const held = await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText`); await touch('touchEnd'); await wait(500);
     check('長按地圖能選點', String(held).includes('地圖上的點') && await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText.includes('地圖上的點')`)); await shot('r6_pin');
