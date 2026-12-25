@@ -106,3 +106,7 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 #form input,#form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--lake);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:400;resize:none}
 #form .src{margin:0 0 16px}.tip{color:var(--warn);font-weight:600}
 .fav b{color:#7a4f00}.fav p{margin:4px 0 0}.fav .btn{margin-top:10px;min-height:44px}
+#route .btn[aria-pressed=true]{background:var(--lake);color:#fff}
+.warm summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--lake)}
+.warm[open]{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}
+#route .warm .btn{display:block;width:100%;margin:0 0 6px;padding:8px 13px;text-align:left}.warm small{display:block;font-weight:400;color:var(--mute);font-size:13px}

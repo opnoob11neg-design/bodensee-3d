@@ -1,7 +1,7 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
-import { TODO, SAME } from './todo.js';
+import { TODO, SAME, WARM } from './todo.js';
 import { idOf, tidy, pack, unpack, merge } from './favs.js';
 
 const $ = s => document.querySelector(s);
@@ -347,7 +347,18 @@ function pick() {
   picking = p => { from = p; compute(); };
 }
 const OUT = '你現在的位置不在可以算路線的範圍，先在地圖上選一個出發點。';
+let winter = false; try { winter = localStorage.getItem('winter') === '1'; } catch {}
+// 路線 50 公尺內能進去取暖的地點，照走到的先後排；太多就平均挑五個
+function warmOn(line) {
+  const L = places.filter(WARM).map(p => { let best = 51, at = 0; for (let i = 1; i < line.length; i++) { const d = offLine([p.lon, p.lat], [line[i - 1], line[i]]); if (d < best) { best = d; at = i; } } return { p, best, at }; }).filter(x => x.best <= 50).sort((a, b) => a.at - b.at);
+  return (L.length > 5 ? [0, 1, 2, 3, 4].map(i => L[Math.round(i * (L.length - 1) / 4)]) : L).map(x => x.p);
+}
 const hm = t => t < 60 ? `${t} 分鐘` : `${Math.floor(t / 60)} 小時${t % 60 ? ` ${t % 60} 分` : ''}`;
+function coldBox(r, base, all) {
+  const more = Math.round((r.m - base.m) / 10) * 10, mins = r.min - base.min, s0 = Math.round(base.steps / 5) * 5, s1 = Math.round(r.steps / 5) * 5, W = warmOn(r.line);
+  const diff = more < 10 && s0 <= s1 ? '跟最短路一樣，沒有更好走的路。' : `比最短路多 ${km(Math.max(0, more) / 1000)}${mins > 0 ? `、約 ${hm(mins)}` : ''}${s0 > s1 ? `，階梯從 ${s0} m 減到 ${s1} m` : ''}。`;
+  return `<p>${diff}${s1 && s0 <= s1 ? `有 ${s1} m 階梯避不開。` : ''}${all !== r ? `要避開全部難走的路得多走 ${km((all.m - base.m) / 1000)}，雪大時建議改搭公車。` : ''}地面仍可能結冰。</p>${W.length ? `<details class="warm"><summary>沿路可以進去取暖：${W.length} 處</summary>${W.map(p => `<button class="btn" type="button" data-warm="${p.id}"><span>${esc(p.zh)}</span><small>${esc((p.hours || '沒有營業時間資料').split('\n').join('、'))}</small></button>`).join('')}<p>週日和國定假日商店大多不開。</p></details>` : '<p>沿路沒有查到可以取暖的地方。</p>'}`;
+}
 async function compute(keep) {
   const t = trip, a = from || me; picking = null;
   if (!inArea(t.p)) { endTrip(); return toast('那裡不在離線算路的範圍。能算的是拉芬斯堡騎車一小時左右的範圍，還有腓特烈港、林道、梅爾斯堡和旺根，其他地方請用卡片上的地圖導航', null, 8000); }
@@ -356,12 +367,12 @@ async function compute(keep) {
   panel(`${X}<b>計算中</b>`);
   try {
     const R = await loadRouter(); await new Promise(r => setTimeout(r, 30)); if (trip !== t) return;
-    const r = R.find(a, t.p, t.mode);
+    const cold = t.mode === 'walk' && winter, { r, base, all } = cold ? R.cold(a, t.p) : { r: R.find(a, t.p, t.mode) };
     if (r.error === 'from') return ask('出發點附近沒有可以走的路。'); if (r.error) { endTrip(); return toast('那個地方附近沒有可以走的路，請用卡片上的地圖導航'); }
     Object.assign(r, { a, b: t.p, own: !from }); path = r; draw(r);
     const tip = t.mode === 'walk' && r.m > 5000 ? '<p class="tip">這段路很長，建議搭火車或公車。</p>' : '';
     const walk = r.pushM >= 20 ? `<p><i class="dash"></i>虛線要下來牽車，共 ${km(r.pushM / 1000)}</p>` : '';
-    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button><button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
+    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}${cold ? coldBox(r, base, all) : ''}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button>${t.mode === 'walk' ? `<button class="btn" type="button" data-r="winter" aria-pressed="${winter}">❄ 冬天走法</button>` : ''}<button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
     if (!keep) overview();
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
@@ -377,8 +388,10 @@ function locate() {
     e => { if (trip === t) ask(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置，或直接在地圖上選。' : '暫時收不到 GPS，可以到戶外再試，或直接在地圖上選。'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
 }
 box.onclick = e => {
+  const w = e.target.closest('[data-warm]'); if (w) { show(places[w.dataset.warm]); openSheet(true); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
   if (k === 'end') endTrip(); else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
+  else if (k === 'winter') { winter = !winter; try { localStorage.setItem('winter', winter ? '1' : '0'); } catch {} compute(); }
 };
 // 長按地圖選一個點
 function pin(ll) {
@@ -449,6 +462,7 @@ $('#help').onclick = () => {
     <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖加自己的點，可以取名和寫筆記，地圖上會出現星星。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來。</dd>
     <dt>待辦</dt><dd>剛到時要辦的事，做完可以打勾。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>
+    <dt>冬天走法</dt><dd>走路路線可以按「❄ 冬天走法」，會盡量避開階梯、陡坡和沒鋪面的小路，並列出沿路能進去取暖的地方。地圖沒有鏟雪資料，這只代表比較不容易滑，不代表路面沒有冰。</dd>
     <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
     <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>

@@ -28,4 +28,13 @@ let bad = 0, slow = 0; const rnd = (s => () => (s = s * 16807 % 2147483647) / 21
 for (let i = 0; i < 60; i++) { const n = () => R.node(Math.floor(rnd() * R.N)), a = n(), b = n(), t = performance.now(), r = R.find(a, b, mode); slow = Math.max(slow, performance.now() - t); if (r.error || r.m < metres(r.from, r.to) * .99) { bad++; console.log(a, b, r.error); } else sane('隨機' + i, r); }
 check(`60 組隨機${zh}都算得出來`, !bad, `最慢 ${slow.toFixed(0)} ms`);
 }
+{ // 冬天走法：路要合法、不繞太遠、階梯只減不增
+let bad = 0, slow = 0, w0 = 0, w1 = 0, m0 = 0, m1 = 0; const rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(11);
+for (let i = 0; i < 60; i++) { // 校區周圍約 2 公里內
+  const n = () => [9.6137 + (rnd() - .5) * .045, 47.7796 + (rnd() - .5) * .03], a = n(), b = n(), t = performance.now(), { r, base } = R.cold(a, b); slow = Math.max(slow, performance.now() - t);
+  if (base.error) continue; if (r.error || r.m > Math.max(base.m * 1.5, base.m + 400) + 1 || r.m < base.m * .97) { bad++; console.log(a, b, r.error, r.m, base.m); continue; } sane('冬天' + i, r); w0 += base.steps; w1 += r.steps; m0 += base.m; m1 += r.m;
+}
+check('冬天走法 60 組都合理', !bad, `最慢 ${slow.toFixed(0)} ms`); check('冬天走法階梯明顯變少', w1 < w0 * .5, `${w0.toFixed(0)} → ${w1.toFixed(0)} m，路程多 ${((m1 / m0 - 1) * 100).toFixed(0)}%`);
+const c = R.cold(P.校區, [9.6165, 47.7768]); check('校區到法伊茨堡避開階梯', c.base.steps > 100 && c.r.steps < 5, `${c.base.steps.toFixed(0)} → ${c.r.steps.toFixed(0)} m`); check('冬天算完不影響一般步行', Math.abs(R.find(P.校區, [9.6165, 47.7768], 'walk').m - c.base.m) < .01);
+}
 console.log(fails ? `${fails} 項失敗` : '全部通過'); process.exit(fails ? 1 : 0);

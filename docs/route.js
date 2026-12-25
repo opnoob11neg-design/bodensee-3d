@@ -14,12 +14,12 @@ export const offLine = (p, line) => { let m = Infinity; for (let i = 1; i < line
 
 export class Router {
   constructor(buf) {
-    const v = new DataView(buf); if (v.getUint32(0, true) !== 0x31475342) throw new Error('路網格式不符');
+    const v = new DataView(buf); if (v.getUint32(0, true) !== 0x32475342) throw new Error('路網格式不符');
     const N = this.N = v.getUint32(4, true), E = this.E = v.getUint32(8, true), S = v.getUint32(12, true); let o = 16;
     const rd = (T, n) => { const a = new T(buf, o, n); o += a.byteLength; return a; };
     this.x = rd(Int32Array, N); this.y = rd(Int32Array, N); this.a = rd(Uint32Array, E); this.b = rd(Uint32Array, E); this.geo = rd(Uint32Array, E + 1);
     this.sx = rd(Int32Array, S); this.sy = rd(Int32Array, S); this.ele = rd(Uint16Array, N); this.len = rd(Uint16Array, E);
-    this.walk = rd(Uint8Array, E); this.bf = rd(Uint8Array, E); this.bb = rd(Uint8Array, E);
+    this.walk = rd(Uint8Array, E); this.bf = rd(Uint8Array, E); this.bb = rd(Uint8Array, E); this.snow = rd(Uint8Array, E); this.care = 1;
     // 每個節點接到哪些路段
     const at = this.at = new Uint32Array(N + 1), adj = this.adj = new Uint32Array(2 * E);
     for (let e = 0; e < E; e++) { at[this.a[e] + 1]++; at[this.b[e] + 1]++; }
@@ -32,15 +32,27 @@ export class Router {
   cost(e, fwd, mode) {
     const L = this.len[e] / 10;
     if (mode === 'walk') return L * this.walk[e] / 10;
+    if (mode === 'winter') { // 超過 6% 的坡，上下都容易滑
+      const g = Math.abs(this.ele[this.b[e]] - this.ele[this.a[e]]) / 10 / Math.max(L, 40);
+      const s = this.snow[e] / 10 + Math.min(3, Math.max(0, g - .06) * 25);
+      return L * this.walk[e] / 10 * (s > 1 ? 1 + (s - 1) * this.care : s);
+    }
     const k = fwd ? this.bf[e] : this.bb[e]; if (!k) return 0;
     const up = (this.ele[this.b[e]] - this.ele[this.a[e]]) / 10 * (fwd ? 1 : -1);
     return L * (k === PUSH ? 3.5 : k / 10) + Math.max(0, up) * 6;
   }
+  // 冬天走法：繞太遠（多一半又多 400 公尺以上）就放寬，在冷天多走半小時不划算
+  cold(from, to) {
+    const base = this.find(from, to, 'walk'); if (base.error) return { r: base, base };
+    let r, all; for (this.care of [1, .5, .25, .1]) { r = this.find(from, to, 'winter'); all ??= r; if (r.error || r.m <= Math.max(base.m * 1.5, base.m + 400)) break; }
+    this.care = 1; return { r, base, all };
+  }
+  step(e) { return this.snow[e] === 41 || this.snow[e] === 31; }
   // 找最近的可走路段；mode 決定哪些路可用
   snap(p, mode) {
     const { x, y, a, b, geo, sx, sy } = this, px = p[0] * 1e6, py = p[1] * 1e6, kx = KX / 1e6, ky = KY / 1e6; let best = Infinity, be = -1, bi = 0;
     for (let e = 0; e < this.E; e++) {
-      if (mode === 'walk' ? !this.walk[e] : !(this.bf[e] || this.bb[e])) continue;
+      if (mode !== 'bike' ? !this.walk[e] : !(this.bf[e] || this.bb[e])) continue;
       let x0 = (x[a[e]] - px) * kx, y0 = (y[a[e]] - py) * ky;
       for (let i = geo[e], n = geo[e + 1], k = 0; i <= n; i++, k++) {
         const x1 = ((i < n ? sx[i] : x[b[e]]) - px) * kx, y1 = ((i < n ? sy[i] : y[b[e]]) - py) * ky, dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy;
@@ -56,7 +68,7 @@ export class Router {
   find(from, to, mode) {
     if (!inArea(from)) return { error: 'from' }; if (!inArea(to)) return { error: 'to' };
     const s = this.snap(from, mode), t = this.snap(to, mode); if (s.d > 400) return { error: 'from' }; if (t.d > 400) return { error: 'to' };
-    const { a, b, at, adj, N } = this, g = new Float64Array(N).fill(Infinity), via = new Int32Array(N).fill(-1), done = new Uint8Array(N), low = mode === 'walk' ? .999 : .899;
+    const { a, b, at, adj, N } = this, g = new Float64Array(N).fill(Infinity), via = new Int32Array(N).fill(-1), done = new Uint8Array(N), low = { walk: .999, winter: .699, bike: .899 }[mode];
     const h = i => Math.hypot((this.x[i] / 1e6 - t.p[0]) * KX, (this.y[i] / 1e6 - t.p[1]) * KY) * low;
     const hk = [], hv = []; // 二元堆積
     const push = (k, v) => { let i = hk.length; hk.push(k); hv.push(v); while (i) { const p = (i - 1) >> 1; if (hk[p] <= k) break; hk[i] = hk[p]; hv[i] = hv[p]; i = p; } hk[i] = k; hv[i] = v; };
@@ -93,7 +105,7 @@ export class Router {
       const p = mode === 'bike' && (q.fwd ? this.bf[q.e] : this.bb[q.e]) === PUSH, z = parts.at(-1); m += q.m; if (p) pushM += q.m;
       if (z && z.push === p) z.line.push(...q.line.slice(1)); else parts.push({ push: p, line: [...q.line] });
     }
-    const min = mode === 'walk' ? m / 80 + up / 10 : (m - pushM) / 250 + pushM / 75 + up / 12;
-    return { mode, parts, line: parts.flatMap(p => p.line), m, pushM, up, min: Math.max(1, Math.round(min)), gap: [s.d, t.d], from: s.p, to: t.p, edges: segs.map(q => [q.e, q.fwd]) };
+    const min = mode !== 'bike' ? m / 80 + up / 10 : (m - pushM) / 250 + pushM / 75 + up / 12;
+    return { mode, parts, line: parts.flatMap(p => p.line), m, pushM, up, min: Math.max(1, Math.round(min)), gap: [s.d, t.d], from: s.p, to: t.p, edges: segs.map(q => [q.e, q.fwd]), ...(mode === 'bike' ? {} : { steps: segs.reduce((a, q) => a + (this.step(q.e) ? q.m : 0), 0) }) };
   }
 }

@@ -1,10 +1,11 @@
 """把 OSM 道路做成離線路網。用法: python graph.py <ways.json> <barriers.json> [--write]
 沒有 --write 只輸出到 <ways.json 同資料夾>/graph.bin；有的話切成分段放進 docs/data 並更新 manifest。
 ways.json：Overpass 抓 47.53,9.24,47.95,9.87（分六塊抓再合併） 的 highway（不含高速公路）；barriers.json：同範圍 access=no|private 的 barrier 節點。
-格式（小端序）：'BSG1'、節點數 N、路段數 E、形狀點數 S（uint32），接著
+格式（小端序）：'BSG2'、節點數 N、路段數 E、形狀點數 S（uint32），接著
   節點 lon[N] lat[N] int32（1e-6 度）；路段 a[E] b[E] geo[E+1] uint32（geo 是形狀點起點，不含兩端）
   形狀點 lon[S] lat[S] int32；ele[N] len[E] uint16（0.1 公尺）
-  walk[E] bikeF[E] bikeB[E] uint8（成本倍率×10，0=不能走，255=牽車）"""
+  walk[E] bikeF[E] bikeB[E] uint8（成本倍率×10，0=不能走，255=牽車）
+  winter[E] uint8（冬天步行再乘的倍率×10；41=階梯、31=有扶手的階梯）"""
 import sys, json, math, struct, io, pathlib, hashlib, collections
 import numpy as np
 from PIL import Image
@@ -31,6 +32,17 @@ def walk(t):
     if h.startswith(('primary', 'secondary', 'tertiary')) and not side and f not in YES and speed(t) >= 70: return 4 # 車快又沒人行道，幾乎不走
     if h == 'cycleway' and f not in YES: return 1.3
     if t.get('sac_scale') in ('mountain_hiking', 'demanding_mountain_hiking'): return 2
+    return 1
+def winter(t):
+    """雪或結冰時走起來的麻煩程度。坡度在算路時另外加"""
+    h, s, k = t['highway'], t.get('surface'), t.get('tracktype')
+    if h == 'steps': return 3.1 if t.get('handrail') in ('yes', 'both', 'left', 'right') else 4.1
+    if t.get('winter_service') == 'no' or t.get('winter_road') == 'no': return 4
+    if t.get('covered') in ('yes', 'colonnade', 'arcade') or t.get('indoor') == 'yes' or t.get('tunnel') in ('yes', 'building_passage', 'covered', 'passage'): return .7
+    if k in ('grade3', 'grade4', 'grade5') or s in ('grass', 'ground', 'dirt', 'earth', 'mud', 'sand', 'unpaved'): return 3
+    if s in ('gravel', 'fine_gravel', 'compacted', 'pebblestone', 'wood') or k == 'grade2' or (h in ('path', 'track', 'bridleway') and not s): return 2
+    if s in ('sett', 'cobblestone', 'unhewn_cobblestone', 'metal'): return 1.2
+    if h in ('footway', 'path', 'cycleway') and t.get('lit') == 'no': return 1.3
     return 1
 PUSH = 25.5
 def bike(t):
@@ -86,8 +98,8 @@ raw = []; use = collections.Counter()
 for w in ways:
     t = w['tags']
     if t.get('area') == 'yes' and t['highway'] != 'pedestrian': continue
-    c = walk(t), *way1(t, bike(t))
-    if not any(c): continue
+    c = walk(t), *way1(t, bike(t)), winter(t)
+    if not any(c[:3]): continue
     run = []  # 只留範圍內的部分，伸出去的切掉
     for n in w['nodes'] + [None]:
         if n is not None and 9.235 <= XY[n][0] <= 9.875 and 47.525 <= XY[n][1] <= 47.955: run.append(n); continue
@@ -99,8 +111,8 @@ for ns, c in raw:
     for i in range(1, len(ns)):
         if use[ns[i]] > 1 or i == len(ns)-1 or ns[i] in bar or sum(d(XY[ns[k-1]], XY[ns[k]]) for k in range(s+1, i+1)) > 3000:
             seg = ns[s:i+1]; s = i
-            wk = 0 if stop_w & {seg[0], seg[-1]} else c[0]; bk = (0, 0) if stop_b & {seg[0], seg[-1]} else c[1:]
-            if seg[0] != seg[-1] or len(seg) > 2: edges.append([seg, wk, *bk])
+            wk = 0 if stop_w & {seg[0], seg[-1]} else c[0]; bk = (0, 0) if stop_b & {seg[0], seg[-1]} else c[1:3]
+            if seg[0] != seg[-1] or len(seg) > 2: edges.append([seg, wk, *bk, c[3]])
 # --- 只留互相走得到的最大一塊，附近點才不會落在孤島上 ---
 def scc(arcs):
     G, R = collections.defaultdict(list), collections.defaultdict(list)
@@ -123,7 +135,7 @@ B = scc([p for e in edges for p in ([(e[0][0], e[0][-1])] if e[2] else []) + ([(
 for e in edges:
     if e[0][0] not in W or e[0][-1] not in W: e[1] = 0
     if e[0][0] not in B or e[0][-1] not in B: e[2] = e[3] = 0
-n0 = len(edges); edges = [e for e in edges if any(e[1:])]
+n0 = len(edges); edges = [e for e in edges if any(e[1:4])]
 ids = {}; [ids.setdefault(n, len(ids)) for e in edges for n in (e[0][0], e[0][-1])]
 q = lambda v: round(v * 1e6); nodes = [XY[n] for n in ids]; geo = [0]; shp = []; ln = []
 for e in edges:
@@ -131,8 +143,8 @@ for e in edges:
     shp += simp(P)[1:-1]; geo.append(len(shp))
 u8 = lambda k: np.array([0 if not e[k] else max(1, round(e[k] * 10)) for e in edges], 'u1')
 A = lambda x, t: np.array(x, t).tobytes()
-out = b'BSG1' + struct.pack('<III', len(nodes), len(edges), len(shp)) + A([q(p[0]) for p in nodes], '<i4') + A([q(p[1]) for p in nodes], '<i4') + A([ids[e[0][0]] for e in edges], '<u4') + A([ids[e[0][-1]] for e in edges], '<u4') + A(geo, '<u4') \
-    + A([q(p[0]) for p in shp], '<i4') + A([q(p[1]) for p in shp], '<i4') + A([round(ele(*p) * 10) for p in nodes], '<u2') + A(ln, '<u2') + u8(1).tobytes() + u8(2).tobytes() + u8(3).tobytes()
+out = b'BSG2' + struct.pack('<III', len(nodes), len(edges), len(shp)) + A([q(p[0]) for p in nodes], '<i4') + A([q(p[1]) for p in nodes], '<i4') + A([ids[e[0][0]] for e in edges], '<u4') + A([ids[e[0][-1]] for e in edges], '<u4') + A(geo, '<u4') \
+    + A([q(p[0]) for p in shp], '<i4') + A([q(p[1]) for p in shp], '<i4') + A([round(ele(*p) * 10) for p in nodes], '<u2') + A(ln, '<u2') + u8(1).tobytes() + u8(2).tobytes() + u8(3).tobytes() + u8(4).tobytes()
 (src.parent / 'graph.bin').write_bytes(out)
 print('節點', len(nodes), '路段', len(edges), '/', n0, '形狀點', len(shp), f'{len(out)/1048576:.1f} MB', '步行', sum(e[1] > 0 for e in edges), '騎車', sum(e[2] > 0 for e in edges), '牽車', sum(e[2] == PUSH for e in edges))
 if '--write' in sys.argv:
