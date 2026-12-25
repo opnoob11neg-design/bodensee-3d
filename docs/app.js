@@ -364,7 +364,8 @@ function ask(why) { // 沒有可用的出發點
   path = null; draw(null);
   panel(`${X}<b>${VERB[trip.mode]}${esc(trip.name)}</b><p>${why}</p><div class="acts">${quick()}<button class="btn" type="button" data-r="gps">用我的位置</button><button class="btn" type="button" data-r="pick">在地圖上點出發點</button></div>`);
 }
-function go(mode, to) { trip = { mode, ...to }; openSheet(false); compute(); }
+const level = () => map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // 清掉看卡片時留的空白，不然目的地會被路線框蓋住、看全程時也會多算
+function go(mode, to) { trip = { mode, ...to }; openSheet(false); level(); compute(); }
 function pick() {
   panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p><div class="acts">${quick()}</div>`);
   picking = p => { from = p; compute(); };
@@ -400,7 +401,7 @@ async function compute(keep) {
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
 function overview() {
-  map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // 看卡片時留的空白會累加，先清掉
+  level();
   const b = new maplibregl.LngLatBounds(path.a, path.a); for (const c of [...path.line, path.b]) b.extend(c);
   map.fitBounds(b, { padding: { top: box.offsetHeight + 90, bottom: 190, left: 40, right: 100 }, maxZoom: 17, bearing: map.getBearing(), pitch: Math.min(map.getPitch(), 40), duration: calm ? 0 : 900 });
 }
