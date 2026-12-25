@@ -44,7 +44,7 @@ const CAT_COLOR = ['match', ['get', 'cat'], ...Object.entries(CATS).flatMap(([k,
 const H = ['coalesce', ['get', 'height'], 6];
 // 地標自己有模型，原本的方塊拿掉；先比高度再算距離，才不會每棟都算
 const ownModel = ['all', ['in', H, ['literal', [22, 36, 40, 51, 55]]], ['<', ['distance', { type: 'MultiPoint', coordinates: [[9.615553, 47.779353], [9.6137005, 47.782105], [9.464655, 47.650082], [9.464706, 47.649917], [9.482092, 47.648624], [9.683591, 47.542921]] }], 2]];
-const solid = ['all', ['!=', ['get', 'kind'], 'address'], ['!', ownModel]];
+const solid = ['all', ['!=', ['get', 'kind'], 'address'], ['!', ownModel], ...(landmarks.hide.length ? [['!', ['in', ['id'], ['literal', landmarks.hide]]]] : [])];
 const dots = (id, minzoom, r) => ({ id, type: 'circle', source: 'places', minzoom, paint: { 'circle-color': CAT_COLOR, 'circle-radius': r, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'viewport' } });
 const names = (id, minzoom, size) => ({ id, type: 'symbol', source: 'places', minzoom, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': size, 'text-anchor': 'top', 'text-offset': [0, 0.8], 'text-max-width': 9, 'text-padding': 5, 'symbol-sort-key': ['match', ['get', 'cat'], 'school', 0, 'office', 1, 'move', 2, 'see', 3, 4] }, paint: { 'text-color': CAT_COLOR, 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } });
 

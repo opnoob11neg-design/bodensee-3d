@@ -170,6 +170,11 @@ try {
     const k = await until(`__map.queryRenderedFeatures({layers:['landmarks']}).length>=5`, 10), old = await js(`const d=(a,b)=>Math.hypot((a[0]-b[0])*74900,(a[1]-b[1])*111200);return __map.queryRenderedFeatures({layers:['buildings3d']}).filter(f=>[22,36,40,51,55].includes(f.properties.height)&&d([].concat(...[].concat(...f.geometry.coordinates)).slice(0,2),${JSON.stringify(c)})<25).length`);
     check('地標 ' + n, k && old === 0, `原方塊剩 ${old}`);
   }
+  for (const [n, c, w] of [['DHBW 主樓', [9.61374, 47.77976], 618588800], ['老劇院', [9.61494, 47.78164], 267216125], ['圖書館', [9.60954, 47.77852], 131996325], ['車站', [9.60647, 47.78438], 105342554], ['市政廳', [9.61405, 47.78156], 190180752], ['福音市教堂', [9.6131, 47.7804], 143090560], ['Kornhaus', [9.61392, 47.78079], 143090569], ['聖馬丁大教堂', [9.64463, 47.80921], 24504064]]) {
+    await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:17,pitch:50})`); await wait(400); await until('__map.areTilesLoaded()', 15);
+    const k = await until(`__map.queryRenderedFeatures(__map.project(${JSON.stringify(c)}),{layers:['landmarks']}).length`, 10), old = await js(`return __map.queryRenderedFeatures({layers:['buildings3d','roofs3d']}).filter(f=>f.id===${2 ** 45 + w}).length`), src = await js(`return __map.querySourceFeatures('core',{sourceLayer:'buildings'}).some(f=>f.id===${2 ** 45 + w})`);
+    check('立體模型 ' + n, k && src && old === 0, `圖磚裡有 ${src}，原方塊剩 ${old}`);
+  }
   const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();__row('${t}').click();return document.querySelector('#body').innerText`);
   const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), c3 = await card('health', 'Goetheplatz');
   check('已查證標示', c1.includes('已查證') && c1.includes('09:00–14:00') && c2.includes('整修中'), c2.slice(-60).replace(/\n+/g, ' '));
