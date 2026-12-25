@@ -14,7 +14,7 @@ export const SOS = [
   ['護照或卡片不見', '', [
     { h: '護照不見' },
     { p: '先確定真的找不到。護照一報遺失就會註銷，之後找到也不能用。' },
-    { ol: ['到警察局報案，拿報案證明。警察不受理或不給，就自己寫一份「遺失護照說明書」。', '上班時間打給慕尼黑辦事處領務組，問清楚要帶什麼。一般是報案證明、護照申請書、照片兩張、身分證件和規費。', '急著回台灣、等不到新護照，就問怎麼申請「入國證明書」，回台灣再補辦護照。'] },
+    { ol: ['到警察局報遺失（Verlustanzeige），拿紙本報案證明。警察不受理或不給，就自己寫一份「遺失護照說明書」。', '上班時間打給慕尼黑辦事處領務組，問清楚要帶什麼。一般是報案證明、護照申請書、照片兩張、身分證件和規費。', '急著回台灣、等不到新護照，就問怎麼申請「入國證明書」，回台灣再補辦護照。'] },
     { at: '拉芬斯堡警察局' }, { at: '腓特烈港警察局' },
     T('089 5126790', '+49895126790', '慕尼黑辦事處領務組', '補護照打這支。週一到週五 09:00–12:30。地址 Leopoldstraße 28a/V, 80802 München。', '外交部領事事務局'),
     { h: '在德國出大事，需要台灣的人幫忙' },
@@ -42,7 +42,7 @@ export const sosHtml = byName => SOS.map(([t, sub, items], i) => `<section id="s
     : x.at ? `<button class="btn at" type="button" data-place="${byName[x.at].id}">在地圖上看${x.at}</button>`
     : '<div class="note" id="here"><button class="btn" type="button" data-here>找出我在哪裡</button></div>').join('')}</section>`).join('');
 export const cardHtml = share => `<section id="sosCard"><h3>紙卡</h3><p>手機沒電或不見時用。A4 一張，可以折進皮夾，宿舍地址、聯絡人、過敏和保險自己用筆寫。</p><p><b>在台灣就先印好。</b>用 A4、原尺寸、單面印。</p><div class="acts">${share ? '<button class="btn main" type="button" data-card="share">列印或傳送</button>' : ''}<a class="btn" href="card.pdf" download="緊急紙卡.pdf">下載 PDF</a></div><p class="src">不要在上面寫護照號碼，皮夾掉了會一起外流。</p></section>`;
-// [德文, 唸法, 中文]
+// [德文, 唸法, 中文, 備註（只在清單顯示，放大時不出現）]
 export const SAY = [
   ['Ich brauche einen Krankenwagen. Ich bin hier:', 'ih BRAU-he AI-nen KRANG-ken-va-gen. ih bin HIR', '我需要救護車，我在這裡：（唸路牌和門牌）'],
   ['Bitte rufen Sie einen Krankenwagen.', 'BI-te RU-fen zi AI-nen KRANG-ken-va-gen', '請幫我叫救護車。'],
@@ -52,7 +52,7 @@ export const SAY = [
   ['Ich bin allergisch gegen:', 'ih bin a-LER-gish GE-gen', '我對這個過敏：（給對方看藥名或食物）'],
   ['Welche Apotheke hat heute Nacht geöffnet?', 'VEL-he a-po-TE-ke hat HOY-te NAHT ge-ÖF-net', '今天晚上哪家藥局有開？'],
   ['Mein Reisepass wurde gestohlen.', 'main RAI-ze-pas VUR-de ge-SHTO-len', '我的護照被偷了。'],
-  ['Ich habe meinen Reisepass verloren. Ich brauche eine Bescheinigung.', 'ih HA-be MAI-nen RAI-ze-pas fer-LO-ren. ih BRAU-he AI-ne be-SHAI-ni-gung', '我的護照不見了，我需要報案證明。'],
+  ['Ich habe meinen Reisepass verloren. Ich möchte eine Verlustanzeige aufgeben.', 'ih HA-be MAI-nen RAI-ze-pas fer-LO-ren. ih MÖH-te AI-ne fer-LUST-an-tsai-ge AUF-ge-ben', '我的護照不見了，我要報遺失。', 'Verlustanzeige 是遺失報案。辦完要拿一份紙本證明（Bescheinigung）帶走，補護照要用。'],
   ['Sprechen Sie Englisch? Ich spreche kaum Deutsch.', 'SHPRE-hen zi ENG-lish? ih SHPRE-he KAUM DOYTSH', '你會說英文嗎？我幾乎不會德文。']
 ];
-export const sayHtml = () => `<section id="sosSay"><h3>德文句子</h3><p class="sub">點一句會放大，直接拿給對方看。唸法是大概的音，大寫的地方唸重一點。</p>${SAY.map(([de, how, zh], i) => `<button class="say" type="button" data-say="${i}"><span>${zh}</span><b lang="de">${de}</b><small>${how}</small></button>`).join('')}</section>`;
+export const sayHtml = () => `<section id="sosSay"><h3>德文句子</h3><p class="sub">點一句會放大，直接拿給對方看。唸法是大概的音，大寫的地方唸重一點。</p>${SAY.map(([de, how, zh, tip], i) => `<button class="say" type="button" data-say="${i}"><span>${zh}</span><b lang="de">${de}</b><small>${how}</small>${tip ? `<em>備註：${tip}</em>` : ''}</button>`).join('')}</section>`;
