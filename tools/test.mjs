@@ -1,13 +1,13 @@
 // 用真正的 Chrome 跑：下載 → 關掉伺服器 → 重開 → 檢查地圖、卡片與 GPS。用法: node tools/test.mjs <截圖資料夾> [線上網址，只測載入與下載]
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
-const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
+const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, DBG = process.argv[3] ? 9338 : 9337, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bodensee-test-')), wait = ms => new Promise(r => setTimeout(r, ms));
 let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
-const br = spawn(exe, ['--headless=new', '--remote-debugging-port=9337', `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
+const br = spawn(exe, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
 let fails = 0; const check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', n, x); if (!ok) fails++; };
 try {
-  let tab; for (let i = 0; i < 40 && !tab; i++) { await wait(300); try { tab = (await (await fetch('http://127.0.0.1:9337/json')).json()).find(t => t.type === 'page'); } catch {} }
+  let tab; for (let i = 0; i < 80 && !tab; i++) { await wait(300); try { tab = (await (await fetch(`http://127.0.0.1:${DBG}/json`)).json()).find(t => t.type === 'page'); } catch {} }
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const wait4 = {}, bad = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) wait4[m.id]?.(m); else if (m.method === 'Runtime.exceptionThrown') bad.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); else if (m.method === 'Runtime.consoleAPICalled' && /warning|error/.test(m.params.type)) bad.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
@@ -20,7 +20,9 @@ try {
   await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] });
   await cdp('Emulation.setGeolocationOverride', { latitude: 47.6546, longitude: 9.4731, accuracy: 20 });
   await cdp('Page.navigate', { url: URL_ });
-  check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await shot('1_home');
+  check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
+  const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
+  check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
   check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 200 : 40), await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) { await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
@@ -43,7 +45,7 @@ try {
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
   for (const [city, tag, lat, lon, km, cats] of [
     ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 10], ['office', 12]]],
-    ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 11], ['office', 14], ['move', 13], ['see', 15]]]]) {
+    ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 11], ['office', 14], ['move', 13], ['see', 15], ['shop', 17], ['health', 10]]]]) {
     await cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 20 });
     for (const [c, n] of cats) {
       await js(`document.querySelector('[data-cat=${c}]').click()`);

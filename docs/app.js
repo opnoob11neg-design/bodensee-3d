@@ -62,7 +62,7 @@ const style = {
   sky: { 'sky-color': '#86b6cf', 'horizon-color': '#e6eef0', 'fog-color': '#dfe9ea', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
 };
 
-const HOME = { center: [9.47, 47.615], zoom: 10.2, pitch: 70, bearing: 155 };
+const HOME = { center: [9.6137, 47.7796], zoom: 16, pitch: 58, bearing: 20 };
 const map = new maplibregl.Map({
   container: 'map', style, ...HOME, minZoom: 8, maxZoom: 18, maxPitch: 75, maxBounds: [[8.3, 46.85], [10.7, 48.35]],
   pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: { compact: true }, localIdeographFontFamily: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
