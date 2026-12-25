@@ -1,0 +1,21 @@
+# 更新卡片資料的步驟
+
+只改卡片文字：時間、電話、班次、停業、停駛公告。街道、路線、3D 和程式不改。
+
+## 檢查（不改任何卡片）
+1. `git pull --ff-only`。有沒提交的修改就停下來回報，不要覆蓋。
+2. `python -X utf8 tools/check_sources.py week`（公告和緊急電話）或 `month`（全部店家）。報告在 `tools/check/report_week.md`、`report_month.md`。
+3. 「有變」的逐項打開網頁確認，再跟 `docs/places.json`（緊急電話看 `docs/sos.js`）的內容比。網站改版、活動新聞、換行不同，都不算卡片要改。
+4. 讀不到的網站不要繞過機器人檢查。卡片會保留舊日期，超過 92 天自動顯示「太久沒確認」。
+5. 列出新舊對照表，等使用者回「可以」。
+
+## 使用者同意後
+1. 改 `tools/verified.json`（以卡片中文名為 key，可放 hours、tel、note、ok）；沒有的欄位在 `tools/places.py` 裡改。`docs/places.json` 是產生的，不直接改。緊急電話改 `docs/sos.js`。
+2. 卡片的中文名稱（zh）不改，收藏、待辦和緊急頁都靠它對應。
+3. 時間寫法照現有卡片，例如「週一到週五 09:00–18:00、週六 09:00–14:00」；寫法不同，清單就認不出今天的時間。
+4. 每月檢查：把 `tools/check/confirmed.json` 裡的卡片名稱，加上這次人工確認過的，連同日期（YYYY-MM-DD）寫進 `tools/dates.json`。
+5. `python -X utf8 tools/places.py`，再 `python -X utf8 tools/pack.py`，提交。
+6. `bash tools/ship.sh`，最後一行要是 `SHIPPED`。測試沒過就不上線；只有測試裡寫死的舊時間跟這次改的卡片有關時，才改測試。
+7. 上線後 `python -X utf8 tools/check_sources.py week --accept`（或 `month`），把這次的網頁存成新基準。
+
+全部沒變，或變動都跟卡片無關時，直接做第 7 步就好。每月檢查即使沒變，也要問使用者要不要更新查證日期。
