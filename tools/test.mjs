@@ -42,7 +42,7 @@ try {
     await js(`document.querySelector('#grip').click()`); await wait(500); check('面板拉開時收起按鈕', await js(`return getComputedStyle(document.querySelector('#ctl')).visibility==='hidden'`)); await js(`document.querySelector('#grip').click()`);
   }
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
-  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 200 : 40), await js(`return document.querySelector('#offlineText').textContent`));
+  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 330 : 60), await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) {
     for (const m of ['walk', 'bike']) {
       await js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('麵粉袋塔')).click();document.querySelector('[data-go=${m}]').click()`);
@@ -80,7 +80,7 @@ try {
     await press('pick'); await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16,pitch:0,bearing:0,padding:{top:0,bottom:0,left:0,right:0}})`); await wait(800); await touch('touchStart', 206, 457); await wait(40); await touch('touchEnd');
     check('斷網能算步行路線', await until(`document.querySelector('#route').innerText.includes('約')`, 15), await box()); const m1 = dist(await box()); check('校區到麵粉袋塔距離合理', m1 > 150 && m1 < 700, m1); await wait(1500); await until('__map.areTilesLoaded()', 15); await shot('r2_walk');
     check('畫面上有路線', await js(`return __map.queryRenderedFeatures({layers:['route-line']}).length`) > 0);
-    await goto('see', '林道港口'); check('範圍外會說明', !(await box()) && await js(`return document.querySelector('#toast').innerText.includes('不在離線算路的範圍')`)); await shot('r3_out');
+    await goto('see', '康士坦茲港口'); check('範圍外會說明', !(await box()) && await js(`return document.querySelector('#toast').innerText.includes('不在離線算路的範圍')`)); await shot('r3_out');
     await gps(47.7796, 9.6137); await goto('move', '拉芬斯堡車站'); await press('gps'); await until(`document.querySelector('#route .sum')`, 15); await until(`document.querySelector('.maplibregl-user-location-dot')`, 10); await wait(1500); const m2 = dist(await box()); check('從我的位置到車站', m2 > 900 && m2 < 1350, await box()); check('路線上不提醒走偏', !(await lost())); await shot('r4_me');
     await gps(47.7790, 9.6190); check('走偏會提醒', await until(`document.querySelector('#route.lost')`, 10)); await shot('r5_lost'); await press('again'); await wait(1500); check('按了才重新算', !(await lost()) && dist(await box()) > m2, await box());
     await goto('move', '腓特烈港市區車站'); check('太遠會建議搭火車', (await box()).includes('建議搭火車'), await box());
@@ -93,6 +93,9 @@ try {
     if (process.env.ONLY === 'route') { check('路線測試沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
     // 後面的測試要乾淨的狀態
     await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] }); await gps(47.6546, 9.4731); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
+  }
+  if (!process.env.ONLY) for (const [n, c] of [['巴特瓦爾德塞', [9.7520, 47.9210]], ['比伯拉赫', [9.7880, 48.0980]], ['旺根', [9.8340, 47.6890]], ['康士坦茲', [9.1760, 47.6630]], ['梅爾斯堡', [9.2712, 47.6945]]]) {
+    await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:16,pitch:40,bearing:0})`); await wait(700); await until('__map.areTilesLoaded()', 15); const n3 = await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`); check('斷網看得到街道建築 ' + n, n3 > 50, n3); if (n === '比伯拉赫') await shot('x_biberach');
   }
   const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
   await at('2_campus', { center: [9.4478, 47.6655], zoom: 15.9, pitch: 60, bearing: 160 });

@@ -16,10 +16,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const [manifest, { places, checked }, landmarks] = await Promise.all(['data/manifest.json', 'places.json', 'landmarks.json'].map(u => fetch(u).then(r => r.json())));
 
 /* ---------- 地圖 ---------- */
-const archives = Object.fromEntries(['map', 'terrain'].map(n => [n, new pmtiles.PMTiles(new ChunkSource(n, manifest))]));
+const archives = Object.fromEntries(['map', 'terrain'].map(n => [n, [n, n + '2'].filter(k => manifest.files[k]).map(k => new pmtiles.PMTiles(new ChunkSource(k, manifest)))])); // 名稱加 2 的是後來擴大的範圍
 maplibregl.addProtocol('bodensee', async ({ url }) => {
   const [, name, z, x, y] = url.match(/^bodensee:\/\/(\w+)\/(\d+)\/(\d+)\/(\d+)/);
-  const t = await archives[name].getZxy(+z, +x, +y);
+  let t; for (const a of archives[name]) if (t = await a.getZxy(+z, +x, +y)) break;
   if (!t && name === 'terrain') throw new Error('no tile');
   return { data: t ? t.data : new ArrayBuffer(0) };
 });
@@ -243,19 +243,19 @@ map.on('click', e => {
 const norm = s => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/str(a|as|ass|asse)?(?![a-z])/g, 'str').replace(/[^\p{L}\p{N}]+/gu, '');
 const same = SAME.map(([w, r]) => [w.split(' ').map(norm), r]);
 const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || r.test?.(p.zh)).flatMap(s => s[0]) }));
-let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
+let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, far: Math.hypot((x - HOME.center[0]) * .67, y - HOME.center[1]), k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
 const score = (h, t) => h.zh.startsWith(t) || h.de.startsWith(t) || h.words.some(w => w === t) ? 0 : h.zh.includes(t) || h.de.includes(t) ? 2 : h.words.some(w => w.startsWith(t) || (t.length > 1 && t.includes(w) && w.length > 1)) ? 3 : h.all.includes(t) ? 4 : 99;
 async function search(q) {
   const T = q.trim().split(/\s+/).map(norm).filter(Boolean); if (!T.length) return null;
   const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 40).map(r => r[2]);
-  const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || a[1].k.length - b[1].k.length || (a[1].t === '拉芬斯堡' ? -1 : b[1].t === '拉芬斯堡' ? 1 : 0)).slice(0, 25).map(r => r[1]);
+  const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].k === one) - (a[1].k === one) || a[1].far - b[1].far).slice(0, 25).map(r => r[1]);
   return { P, S };
 }
 let hits = { P: [], S: [] }, turn = 0;
 async function drawHits() {
   const q = $('#q').value, n = ++turn, r = await search(q); if (n !== turn) return; hits = r || { P: [], S: [] };
   $('#hits').innerHTML = !r ? `<p class="sub">可以打中文、德文，或直接說要做什麼。</p><div class="acts">${['看醫生', '提款', '超市', '宿舍', '火車', '買藥'].map(w => `<button class="btn" type="button" data-w="${w}">${w}</button>`).join('')}</div>`
-    : !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只有拉芬斯堡、魏恩加滕、腓特烈港和中間這一段。</p>'
+    : !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只收可以離線算路的範圍。</p>'
     : r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('');
   $('#hits').scrollTop = 0;
 }
@@ -294,7 +294,7 @@ const OUT = '你現在的位置不在可以算路線的範圍，先在地圖上�
 const hm = t => t < 60 ? `${t} 分鐘` : `${Math.floor(t / 60)} 小時${t % 60 ? ` ${t % 60} 分` : ''}`;
 async function compute(keep) {
   const t = trip, a = from || me; picking = null;
-  if (!inArea(t.p)) { endTrip(); return toast('那裡不在離線算路的範圍。能算的是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段，其他地方請用卡片上的地圖導航', null, 8000); }
+  if (!inArea(t.p)) { endTrip(); return toast('那裡不在離線算路的範圍。能算的是拉芬斯堡騎車一小時左右的範圍，還有腓特烈港、林道、梅爾斯堡和旺根，其他地方請用卡片上的地圖導航', null, 8000); }
   if (!a) return ask(away ? OUT : '還不知道你從哪裡出發。');
   if (!inArea(a)) return ask(from ? '那個出發點不在可以算路線的範圍。' : OUT);
   panel(`${X}<b>計算中</b>`);
@@ -391,7 +391,7 @@ $('#help').onclick = () => {
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能找街道，但找不到門牌。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
     <dt>待辦</dt><dd>剛到時要辦的事，做完可以打勾。勾選只存在這支手機。</dd>
-    <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段；螢幕關掉時定位會停，打開就會繼續。</dd>
+    <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>
     <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
     <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>

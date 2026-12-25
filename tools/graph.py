@@ -1,6 +1,6 @@
 """把 OSM 道路做成離線路網。用法: python graph.py <ways.json> <barriers.json> [--write]
 沒有 --write 只輸出到 <ways.json 同資料夾>/graph.bin；有的話切成分段放進 docs/data 並更新 manifest。
-ways.json：Overpass 抓 47.62,9.38,47.83,9.70 的 highway（不含高速公路）；barriers.json：同範圍 access=no|private 的 barrier 節點。
+ways.json：Overpass 抓 47.53,9.24,47.95,9.87（分六塊抓再合併） 的 highway（不含高速公路）；barriers.json：同範圍 access=no|private 的 barrier 節點。
 格式（小端序）：'BSG1'、節點數 N、路段數 E、形狀點數 S（uint32），接著
   節點 lon[N] lat[N] int32（1e-6 度）；路段 a[E] b[E] geo[E+1] uint32（geo 是形狀點起點，不含兩端）
   形狀點 lon[S] lat[S] int32；ele[N] len[E] uint16（0.1 公尺）
@@ -61,11 +61,12 @@ def way1(t, c):
     return (0, c) if one == '-1' else (c, 0) if one == 'yes' else (c, c)
 
 # --- 高度 ---
-tb = b''.join((data / f"{p['sha']}.bin").read_bytes() for p in man['files']['terrain']['parts']); rd = Reader(lambda o, n: tb[o:o+n]); tiles = {}
+def archive(n): b = b''.join((data / f"{p['sha']}.bin").read_bytes() for p in man['files'][n]['parts']); return Reader(lambda o, m: b[o:o+m])
+rds = [archive(n) for n in ('terrain', 'terrain2') if n in man['files']]; tiles = {}
 def pix(X, Y):
     k = (X // 512, Y // 512)
     if k not in tiles:
-        im = np.asarray(Image.open(io.BytesIO(rd.get(12, *k))).convert('RGB')).astype(float); tiles[k] = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
+        im = np.asarray(Image.open(io.BytesIO(next(t for r in rds if (t := r.get(12, *k))))).convert('RGB')).astype(float); tiles[k] = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
     return tiles[k][Y % 512, X % 512]
 def ele(lon, lat):
     n = 4096 * 512; x = (lon + 180) / 360 * n - .5; y = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - .5
@@ -86,7 +87,12 @@ for w in ways:
     t = w['tags']
     if t.get('area') == 'yes' and t['highway'] != 'pedestrian': continue
     c = walk(t), *way1(t, bike(t))
-    if any(c): raw.append((w['nodes'], c)); use.update(w['nodes']); use.update((w['nodes'][0], w['nodes'][-1]))
+    if not any(c): continue
+    run = []  # 只留範圍內的部分，伸出去的切掉
+    for n in w['nodes'] + [None]:
+        if n is not None and 9.235 <= XY[n][0] <= 9.875 and 47.525 <= XY[n][1] <= 47.955: run.append(n); continue
+        if len(run) > 1: raw.append((run, c)); use.update(run); use.update((run[0], run[-1]))
+        run = []
 edges = []
 for ns, c in raw:
     s = 0

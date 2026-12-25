@@ -5,7 +5,7 @@ web = pathlib.Path(__file__).resolve().parent.parent / 'docs'; data = web / 'dat
 if len(sys.argv) > 1:
     raw = pathlib.Path(sys.argv[1]); old = json.loads((data / 'manifest.json').read_text(encoding='utf-8'))['files']; files = {'graph': old['graph']} if 'graph' in old else {}
     keep = {f"{p['sha']}.bin" for f in files.values() for p in f['parts']} # 路網由 graph.py 產生，這裡保留
-    for n in ('map', 'terrain'):
+    for n in [n for n in ('map', 'terrain', 'map2', 'terrain2') if (raw / f'{n}.pmtiles').exists()]:
         b = (raw / f'{n}.pmtiles').read_bytes(); parts = []
         for i in range(0, len(b), PART):
             c = b[i:i+PART]; sha = hashlib.sha256(c).hexdigest()[:16]; keep.add(f'{sha}.bin')

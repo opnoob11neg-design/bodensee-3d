@@ -1,6 +1,6 @@
 // 離線算路。路網格式見 tools/graph.py
 const KX = 111320 * Math.cos(47.72 * Math.PI / 180), KY = 111195, PUSH = 255;
-export const AREA = [9.38, 47.62, 9.70, 47.83];
+export const AREA = [9.24, 47.53, 9.87, 47.95];
 export const inArea = ([x, y]) => x >= AREA[0] && x <= AREA[2] && y >= AREA[1] && y <= AREA[3];
 export const metres = (p, q) => Math.hypot((p[0] - q[0]) * KX, (p[1] - q[1]) * KY);
 
