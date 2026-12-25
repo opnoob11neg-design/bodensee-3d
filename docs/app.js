@@ -261,6 +261,8 @@ function render() {
   $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}"${num(k) ? '' : ' disabled'}>${n} ${num(k)}</button>`).join('')}</div>` + rows(list);
   $('#body').scrollTop = 0;
 }
+// 超過三個月沒重新確認的資料要講明
+const stale = p => p.ok && Date.now() - new Date(p.d || checked) > 92 * 864e5;
 function show(p) {
   current = p;
   if (p.pin) {
@@ -275,7 +277,7 @@ function show(p) {
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
     <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
-    <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
+    ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
 function fly(p) {

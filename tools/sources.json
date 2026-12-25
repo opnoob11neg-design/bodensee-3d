@@ -1,0 +1,480 @@
+{
+ "每週": {
+  "公車火車停駛公告（bodo）": "https://bodo.de/fahren/stoerungen-meldungen/",
+  "腓特烈港市公車公告": "https://www.stadtverkehr-fn.de/neuigkeiten.html",
+  "邦鐵路施工（bwegt）": "https://www.bwegt.de/schiene/baustellen",
+  "德鐵 2027 年施工": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/Bauprojekte-/Bauen-2027-in-Baden-Wuerttemberg-13690456",
+  "康士坦茲快船": "https://www.der-katamaran.de/",
+  "外交部急難救助專線": "https://www.boca.gov.tw/cp-87-2121-7a5da-1.html",
+  "慕尼黑辦事處緊急電話": "https://www.roc-taiwan.org/demuc/post/4374.html"
+ },
+ "卡片": {
+  "DHBW 拉芬斯堡校區（商學）": [
+   "https://www.ravensburg.dhbw.de/"
+  ],
+  "DHBW 國際處": [
+   "https://www.ravensburg.dhbw.de/studienangebot/auslandssemester-internationales"
+  ],
+  "拉芬斯堡校區學生餐廳": [
+   "https://seezeit.com/essen/mensa-cafeteria-co/mensa-ravensburg/"
+  ],
+  "拉芬斯堡校區圖書館": [
+   "https://www.ravensburg.dhbw.de/studium-lehre/bibliothek"
+  ],
+  "拉芬斯堡影印店": [
+   "http://copyshop-rv.de"
+  ],
+  "拉芬斯堡文具店": [
+   "https://www.bueroschaal.de/",
+   "https://www.bueroschaal.de/kontakt"
+  ],
+  "拉芬斯堡社區大學": [
+   "https://vhs-rv.de/Homepage"
+  ],
+  "拉芬斯堡青年諮詢站": [
+   "https://www.aha-ravensburg.de/"
+  ],
+  "魏恩加滕學生餐廳": [
+   "https://seezeit.com/essen/mensa-cafeteria-co/mensa-weingarten/"
+  ],
+  "拉芬斯堡市立圖書館": [
+   "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/stadtbuecherei/aktuelles.php"
+  ],
+  "拉芬斯堡車站": [
+   "https://www.bahnhof.de/ravensburg"
+  ],
+  "電動腳踏車租借（拉芬斯堡車站西側）": [
+   "https://mobil.tws.de"
+  ],
+  "白瑟瑙車站（拉芬斯堡南邊）": [
+   "https://www.bob-fn.de/de/fahrplan/fahrstrecke/fahrstrecke.php?city=weissenau"
+  ],
+  "Aldi Süd（拉芬斯堡）": [
+   "https://filialen.aldi-sued.de/baden-wuerttemberg/ravensburg/ziegelstrasse-20"
+  ],
+  "Feneberg（拉芬斯堡老城）": [
+   "https://www.feneberg.de",
+   "https://www.feneberg.de/maerkte-service/markt/feneberg-ravensburg/"
+  ],
+  "Markthalle（拉芬斯堡老城）": [
+   "https://www.bauernmarkt-ravensburg.de/"
+  ],
+  "Netto（拉芬斯堡市區）": [
+   "https://www.netto-online.de/filialen/Ravensburg/Jahnstr-11/3219/"
+  ],
+  "Denns 有機超市（拉芬斯堡）": [
+   "https://www.biomarkt.de/ravensburg-jahnstr-5/marktseite"
+  ],
+  "Alnatura 有機超市（拉芬斯堡車站旁）": [
+   "https://www.alnatura.de/"
+  ],
+  "Kaufland（拉芬斯堡南邊）": [
+   "https://filiale.kaufland.de/service/filiale/ravensburg-7870.html"
+  ],
+  "Kaufland（魏恩加滕）": [
+   "https://filiale.kaufland.de/service/filiale/weingarten-franz-beer-str-5473.html"
+  ],
+  "拉芬斯堡聖伊莉莎白醫院": [
+   "https://www.oberschwabenklinik.de/ihr-aufenthalt-bei-uns/st-elisabethen-klinikum-in-ravensburg/allgemein.html"
+  ],
+  "拉芬斯堡 Vetter 藥局": [
+   "https://www.vetter-apo.de/"
+  ],
+  "拉芬斯堡 Central 藥局": [
+   "http://central-apotheke-ravensburg-app.de/"
+  ],
+  "拉芬斯堡 Marien 藥局": [
+   "https://www.marien-apotheke-ravensburg.de"
+  ],
+  "拉芬斯堡 Spital 藥局": [
+   "https://www.apotheke-im-spital-ravensburg.de/"
+  ],
+  "拉芬斯堡 Frauentor 藥局": [
+   "https://www.apotheke-am-frauentor.de"
+  ],
+  "拉芬斯堡 Zeppelin 藥局": [
+   "http://www.zeppelinapotheke.de/apotheke/willkommen.htm"
+  ],
+  "聖伊莉莎白醫院旁藥局": [
+   "https://www.oberschwabenklinik.de/ihr-aufenthalt-bei-uns/st-elisabethen-klinikum-in-ravensburg/allgemein.html"
+  ],
+  "拉芬斯堡市政廳：登記地址": [
+   "https://www.ravensburg.de/rv/buergerservice-verwaltung/stadtverwaltung/aemter/sachgebiete/ha-buergeramt.php"
+  ],
+  "郡政府移民處：住在拉芬斯堡市區以外的人": [
+   "https://www.rv.de/ihr+anliegen/migration+und+integration/auslaenderbehoerde"
+  ],
+  "魏恩加滕市府辦公樓：登記地址": [
+   "https://www.weingarten-online.de/buerger-stadt/rathaus/oeffnungszeiten"
+  ],
+  "拉芬斯堡海關": [
+   "https://www.zolltarifnummern.de/zollamt/DE009404"
+  ],
+  "健保 AOK 服務處（拉芬斯堡）": [
+   "https://www.aok.de/bw/termin"
+  ],
+  "麵粉袋塔": [
+   "https://www.ravensburg.de/rv/tourismus/fuehrungen/tuerme-ravensburg.php"
+  ],
+  "胡姆皮斯老宅博物館": [
+   "https://www.museum-humpis-quartier.de"
+  ],
+  "拉芬斯堡美術館": [
+   "https://www.kunstmuseum-ravensburg.de/"
+  ],
+  "Ravensburger 桌遊拼圖博物館": [
+   "https://www.museum-ravensburger.de"
+  ],
+  "拉芬斯堡經濟博物館": [
+   "https://www.wirtschaftsmuseum-ravensburg.de/"
+  ],
+  "Flappach 湖邊浴場": [
+   "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/flappachbad/oeffnungszeiten-preise-flappachbad.php"
+  ],
+  "聖馬丁大教堂": [
+   "https://www.st-martin-weingarten.de/"
+  ],
+  "Gänsbühl 購物中心（拉芬斯堡）": [
+   "https://www.gaensbuehl.de/service/oeffnungszeiten"
+  ],
+  "H&M（拉芬斯堡 Gänsbühl 商場內）": [
+   "https://www.gaensbuehl.de/service/oeffnungszeiten"
+  ],
+  "Schmid 鞋子和運動用品（拉芬斯堡 Gänsbühl 商場內）": [
+   "https://www.gaensbuehl.de/service/oeffnungszeiten"
+  ],
+  "Reischmann 運動用品（拉芬斯堡）": [
+   "https://unternehmen.reischmann.biz/haeuser/ravensburg/reischmann-sport-ravensburg/"
+  ],
+  "Pano 咖啡麵包店（拉芬斯堡）": [
+   "https://www.pano.coop/"
+  ],
+  "Café Reck 咖啡館（拉芬斯堡）": [
+   "https://cafe-reck.jimdosite.com/"
+  ],
+  "Fiete & Frieda 蛋糕店（拉芬斯堡）": [
+   "https://fieteundfrieda.de/"
+  ],
+  "Cafésito 咖啡烘焙（拉芬斯堡）": [
+   "https://cafesito.de/ueber-uns/cafe-in-ravensburg/"
+  ],
+  "Charlie’s 咖啡館（拉芬斯堡）": [
+   "https://www.cafecharlies.de"
+  ],
+  "Clamore 冰淇淋咖啡館（拉芬斯堡主廣場）": [
+   "https://clamore.de/"
+  ],
+  "Cafe Firenze（拉芬斯堡主廣場）": [
+   "https://cafefirenze.de/"
+  ],
+  "Ayọ 咖啡館（拉芬斯堡）": [
+   "https://cafe-ayo.de/kontakt"
+  ],
+  "Weber & Weiss 巧克力和蛋糕（拉芬斯堡）": [
+   "https://weber-weiss.de/"
+  ],
+  "巧克力工坊（拉芬斯堡車站附近）": [
+   "https://schokoladenmanufaktur-ravensburg.de/kontakt/"
+  ],
+  "Kambly 餅乾直營店（拉芬斯堡老城）": [
+   "https://kambly.de/de/fabrkverkaeufe/fabrikverkauf-stadt/"
+  ],
+  "沃爾夫埃格汽車博物館": [
+   "https://automuseum-wolfegg.de/oeffnungszeiten-preise/"
+  ],
+  "瓦爾德堡城堡": [
+   "https://www.schlosswaldburg.de"
+  ],
+  "DHBW 腓特烈港校區（工程）": [
+   "https://www.ravensburg.dhbw.de/"
+  ],
+  "腓特烈港校區學生餐廳": [
+   "https://seezeit.com/essen/speiseplaene/mensa-friedrichshafen/"
+  ],
+  "腓特烈港校區圖書館": [
+   "https://www.ravensburg.dhbw.de/service-einrichtungen/bibliothek"
+  ],
+  "腓特烈港工程學院 13 號樓": [
+   "https://www.ravensburg.dhbw.de/"
+  ],
+  "齊柏林大學（隔壁學校）": [
+   "https://www.zu.de/universitaet/standorte/zf-campus.php"
+  ],
+  "齊柏林大學圖書館": [
+   "https://www.zu.de/studium-weiterbildung/das-studium/bibliothek/"
+  ],
+  "腓特烈港影印文具店": [
+   "http://papierwelt.gpz-fn.de/"
+  ],
+  "腓特烈港文具店": [
+   "http://www.strohmedia.de/"
+  ],
+  "inlingua 語言學校（腓特烈港車站旁）": [
+   "https://www.inlingua-friedrichshafen.de"
+  ],
+  "KERN 語言學校（腓特烈港）": [
+   "https://www.kerntraining.com/de/sprachentraining/sprachschulen/sprachschule-friedrichshafen/"
+  ],
+  "腓特烈港市立圖書館": [
+   "https://www.medienhaus-am-see.de/",
+   "https://www.medienhaus-am-see.de/oeffnungszeiten/"
+  ],
+  "腓特烈港市區車站": [
+   "https://www.bahnhof.de/friedrichshafen-stadt"
+  ],
+  "腳踏車出租（腓特烈港）": [
+   "https://fahrradverleih-friedrichshafen.com/"
+  ],
+  "腓特烈港港口車站": [
+   "https://www.bahnhof.de/friedrichshafen-hafen"
+  ],
+  "腓特烈港機場車站": [
+   "https://www.bahnhof.de/friedrichshafen-flughafen"
+  ],
+  "腓特烈港機場": [
+   "https://www.bodensee-airport.eu/"
+  ],
+  "林道羅伊廷車站": [
+   "http://bauprojekte.deutschebahn.com/p/bahnhof-lindau"
+  ],
+  "往瑞士的汽車渡輪": [
+   "https://www.bsb.de/de/bodensee-faehre"
+  ],
+  "往康士坦茲的雙體快船": [
+   "https://www.der-katamaran.de/fahrplan"
+  ],
+  "梅爾斯堡汽車渡輪": [
+   "https://www.stadtwerke-konstanz.de/schifffahrt/faehre-konstanz-meersburg/",
+   "https://www.stadtwerke-konstanz.de/faehre/fahrplan/"
+  ],
+  "Kaufland（腓特烈港校區附近）": [
+   "https://filiale.kaufland.de/service/filiale/friedrichshafen-stockerh--7420.html"
+  ],
+  "REWE City（車站旁）": [
+   "https://www.rewe.de/marktseite/friedrichshafen/830842/rewe-city-bahnhofplatz-3/"
+  ],
+  "Aldi Süd（腓特烈港東北邊）": [
+   "https://www.aldi-sued.de/filialen/l/friedrichshafen/gutenbergstrasse-4/bl54"
+  ],
+  "Lidl（腓特烈港東邊）": [
+   "https://www.lidl.de/s/de-DE/filialen/friedrichshafen/ravensburger-str-3/"
+  ],
+  "EDEKA（腓特烈港港口旁）": [
+   "https://www.edeka-baur.de/maerkte/friedrichshafen"
+  ],
+  "Feneberg（腓特烈港市區）": [
+   "https://www.feneberg.de/maerkte-service/markt/feneberg-friedrichshafen/"
+  ],
+  "Kaufland（腓特烈港湖濱購物中心）": [
+   "https://filiale.kaufland.de/service/filiale/friedrichshafen-6650.html"
+  ],
+  "Marktkauf（腓特烈港東北邊）": [
+   "https://www.marktkauf-suedwest.de/maerkte/marktkauf-friedrichshafen/"
+  ],
+  "Lidl（腓特烈港北邊）": [
+   "https://www.lidl.de/s/de-DE/filialen/friedrichshafen/albert-maier-str-2/"
+  ],
+  "Aldi Süd（腓特烈港北邊）": [
+   "https://filialen.aldi-sued.de/baden-wuerttemberg/friedrichshafen/siemensstrasse-6-2"
+  ],
+  "Edeka（菲施巴赫）": [
+   "https://www.edeka-sulger.de/maerkte/edeka-markt-in-fischbach"
+  ],
+  "Denns 有機超市（腓特烈港）": [
+   "https://www.biomarkt.de/friedrichshafen-rheinstr-3/marktseite/"
+  ],
+  "Mix Markt 東歐超市（腓特烈港）": [
+   "https://www.mixmarkt.eu/de/germany/maerkte/167/"
+  ],
+  "Nar 超市（腓特烈港）": [
+   "https://www.narsupermarkt.de/"
+  ],
+  "腓特烈港醫院": [
+   "https://www.medizin-campus-bodensee.de/"
+  ],
+  "港口藥局": [
+   "http://www.apotheke-am-hafen.de/"
+  ],
+  "湖濱購物中心藥局": [
+   "https://apobaer.de/herz-apotheke-friedrichshafen/"
+  ],
+  "Waldhorn 藥局（腓特烈港校區附近）": [
+   "https://www.waldhornapotheke.de/"
+  ],
+  "湖邊 Nestle 藥局（腓特烈港車站旁）": [
+   "https://www.nestle-apotheke.de/",
+   "https://www.nestle-apotheke.de/see"
+  ],
+  "Nestle 藥局（腓特烈港市區西邊）": [
+   "https://www.hofener-apotheke.de/"
+  ],
+  "Seehas 藥局（腓特烈港市區）": [
+   "https://www.engelhardt-apotheken.de/seehas-apotheke"
+  ],
+  "Bodensee 藥局（腓特烈港）": [
+   "https://www.bodensee-apotheke.de/"
+  ],
+  "Marktkauf 藥局（腓特烈港）": [
+   "https://www.apotheke-marktkauf-fn-app.de/"
+  ],
+  "Nestle 藥局 Linden 店（腓特烈港東邊）": [
+   "https://www.nestle-apotheke.de/"
+  ],
+  "菲施巴赫藥局": [
+   "https://www.apotheke-in-fischbach.de/"
+  ],
+  "腓特烈港市政廳：登記地址、辦居留": [
+   "https://www.friedrichshafen.de/buerger-stadt/rathaus-buergerservice/",
+   "https://www.friedrichshafen.de/buerger-stadt/rathaus-buergerservice/rathaeuser-ortsverwaltungen/oeffnungszeiten/"
+  ],
+  "郡政府外國人事務處：住在腓特烈港以外的人": [
+   "https://www.bodenseekreis.de/ordnung-sicherheit/auslaenderwesen/"
+  ],
+  "腓特烈港遊客中心（車站旁）": [
+   "https://www.friedrichshafen.de/tourismus/",
+   "https://www.friedrichshafen.de/tourismus/service/tourist-information/"
+  ],
+  "儲蓄銀行 Sparkasse（腓特烈港總行）": [
+   "https://www.sparkasse-bodensee.de/de/home/toolbar/filialen/sparkasse-bodensee-hauptstelle-friedrichshafen-112697.html"
+  ],
+  "儲蓄銀行 Sparkasse（腓特烈港校區附近）": [
+   "https://www.sparkasse.de/standorte/filialen/sparkasse-bodensee-beratungscenter-stockerholz-112714"
+  ],
+  "人民銀行 Volksbank（腓特烈港）": [
+   "https://www.vb-bo.de"
+  ],
+  "健保 TK 服務處（腓特烈港）": [
+   "https://www.tk.de/service/app/2025060/filiale/detail.app"
+  ],
+  "健保 AOK 服務處（腓特烈港）": [
+   "https://www.aok.de"
+  ],
+  "電信 O2 門市（腓特烈港）": [
+   "http://www.o2online.de/"
+  ],
+  "齊柏林博物館": [
+   "https://www.zeppelin-museum.de/",
+   "https://www.zeppelin-museum.de/besuch"
+  ],
+  "多尼爾航空博物館": [
+   "https://www.dorniermuseum.de/"
+  ],
+  "宮殿教堂": [
+   "https://www.schlosskirche-fn.de/",
+   "https://www.schlosskirche-fn.de/oeffnungszeiten"
+  ],
+  "每週市集（腓特烈港市政廳前）": [
+   "https://www.friedrichshafen.de/kultur-freizeit-einkaufen/einkaufen-gastronomie/maerkte/wochenmaerkte/",
+   "https://www.friedrichshafen.de/kultur-freizeit-einkaufen/einkaufen-gastronomie/maerkte/"
+  ],
+  "邁巴赫展示館": [
+   "https://maybach.org/schaudepot/"
+  ],
+  "學校博物館": [
+   "https://www.schulmuseum-fn.de/"
+  ],
+  "齊柏林村展示屋": [
+   "https://www.zeppelin-museum.de/besuch/faq"
+  ],
+  "齊柏林飛船機庫": [
+   "https://zeppelinflug.de"
+  ],
+  "機場觀景露台": [
+   "https://www.bodensee-airport.eu/passagiere-besucher/airlebnis-flughafen/besucherterrasse/"
+  ],
+  "腓特烈港藝術協會": [
+   "http://www.kunstverein-friedrichshafen.de/"
+  ],
+  "齊柏林伯爵會館": [
+   "https://gzh.de/",
+   "https://gzh.de/kontakt/"
+  ],
+  "室內游泳池 Sportbad": [
+   "https://xn--bder-loa.friedrichshafen.de/sportbad/",
+   "https://xn--bder-loa.friedrichshafen.de/sportbad/oeffnungszeiten/"
+  ],
+  "腓特烈港湖邊浴場": [
+   "https://www.friedrichshafen.de/tourismus-freizeit/baeder/strandbad-friedrichshafen/"
+  ],
+  "電影院 Cineplex": [
+   "https://www.cineplex.de/friedrichshafen/"
+  ],
+  "蒙福特城堡": [
+   "https://www.schloss-montfort.de/"
+  ],
+  "梅爾斯堡古堡": [
+   "https://www.burg-meersburg.de/"
+  ],
+  "史前湖上木屋博物館": [
+   "https://www.pfahlbauten.de/"
+  ],
+  "邁瑙島": [
+   "https://www.mainau.de/de/oeffnungszeiten"
+  ],
+  "Ravensburger 遊樂園": [
+   "https://www.spieleland.de/",
+   "https://spieleland.de/oeffnungszeiten"
+  ],
+  "普芬德山（奧地利）": [
+   "https://www.pfaenderbahn.at/"
+  ],
+  "Bodensee Center 購物中心（腓特烈港）": [
+   "https://www.bodensee-center.de/"
+  ],
+  "LAGO 購物中心（康士坦茲）": [
+   "https://www.lago-konstanz.de/oeffnungszeiten/"
+  ],
+  "Lindaupark 購物中心（林道）": [
+   "https://www.lindaupark.de/"
+  ],
+  "Intersport Locher（腓特烈港 Bodensee Center 內）": [
+   "https://www.intersport-locher.de/"
+  ],
+  "C&A（腓特烈港市區）": [
+   "https://www.c-and-a.com/stores/de-de/baden-wuerttemberg/friedrichshafen/buchhornplatz-10.html"
+  ],
+  "LOFT 早午餐（腓特烈港車站附近）": [
+   "https://www.loft-fn.de/"
+  ],
+  "Gessler 1862 書店咖啡（腓特烈港車站旁）": [
+   "https://www.gessler1862.de/"
+  ],
+  "Weber & Weiss 甜點店（腓特烈港車站旁）": [
+   "https://weber-weiss.de/"
+  ],
+  "Italia 冰淇淋咖啡館（腓特烈港湖邊）": [
+   "https://www.eiscafe-italia.info/"
+  ],
+  "巴特瓦爾德塞溫泉": [
+   "https://www.waldsee-therme.de/info/oeffnungszeiten/"
+  ],
+  "施瓦本溫泉（奧倫多夫）": [
+   "https://schwaben-therme.de/info-service/oeffnungszeiten/"
+  ],
+  "康士坦茲湖邊溫泉": [
+   "https://www.therme-konstanz.de/sauna/preise-zeiten"
+  ],
+  "卡瓦岑博物館（林道）": [
+   "https://kultur.lindau.de/cavazzen-museum/besuch-planen/"
+  ],
+  "百水藝術館（林道）": [
+   "https://kultur.lindau.de/kunstforum-hundertwasser/besuch-planen/"
+  ],
+  "泰特南新城堡": [
+   "https://www.schloss-tettnang.de/besuchsinformation/oeffnungszeiten"
+  ],
+  "啤酒花博物館（泰特南）": [
+   "https://www.hopfengut.de/oeffnungszeiten"
+  ],
+  "屈恩巴赫農村博物館": [
+   "https://www.museumsdorf-kuernbach.de/oeffnungszeiten"
+  ],
+  "比伯拉赫博物館": [
+   "https://www.museum-biberach.de/"
+  ],
+  "烏爾姆大教堂": [
+   "https://www.ulmer-muenster.de/besuchen/oeffnungszeiten",
+   "https://www.ulmer-muenster.de/besuchen/turmaufstieg"
+  ]
+ }
+}

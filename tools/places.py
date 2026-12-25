@@ -286,6 +286,7 @@ KEY = '''DHBW 拉芬斯堡校區（商學）|DHBW 國際處|拉芬斯堡校區�
 assert not (bad := set(KEY) - {p['zh'] for p in P}), bad
 # 官網查證結果：有 ok 的才算已查證，其他欄位覆蓋上面的內容
 V = json.loads((here / 'verified.json').read_text(encoding='utf-8'))
+D = json.loads((here / 'dates.json').read_text(encoding='utf-8'))  # 重新確認過的卡片：名稱→日期；沒列的用 CHECKED
 assert not (bad := set(V) - {p['zh'] for p in P}), bad
 for p in P:
     v = dict(V.get(p['zh'], {})); p['ok'] = v.pop('ok', p.get('ok', '')); p.update(v)
@@ -297,5 +298,9 @@ P.sort(key=lambda p: p['lat'] < 47.74 or p['lat'] > 47.85)  # 朋友在拉芬斯
 # 城市切換用：rv 拉芬斯堡和魏恩加滕、fn 腓特烈港、x 其他
 for p in P: p['r'] = 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
 for i, p in enumerate(P): p['id'] = i; p['key'] = int(p['zh'] in KEY)
-(here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': '2026-12-25', 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+CHECKED = '2026-12-25'
+assert not set(D) - {p['zh'] for p in P}, '日期對不到卡片'
+for p in P:
+    if p['zh'] in D: p['d'] = D[p['zh']]
+(here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': CHECKED, 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(len(P)); [print(p['zh'], '|', p['hours'].replace('\n', ' / '), '|', p['tel']) for p in P if p['hours']]

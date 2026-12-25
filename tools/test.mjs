@@ -161,6 +161,7 @@ try {
   const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();__row('${t}').click();return document.querySelector('#body').innerText`);
   const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), c3 = await card('health', 'Goetheplatz');
   check('已查證標示', c1.includes('已查證') && c1.includes('09:00–14:00') && c2.includes('整修中'), c2.slice(-60).replace(/\n+/g, ' '));
+  const od = await js(`const n=Date.now;Date.now=()=>Date.UTC(2027,3,15);document.querySelector('.back')?.click();__row('Seehas').click();const a=document.querySelector('#body').innerText;Date.now=()=>Date.UTC(2027,0,15);document.querySelector('.back').click();__row('Seehas').click();const b=document.querySelector('#body').innerText;Date.now=n;return [a.includes('太久沒確認'),b.includes('太久沒確認')]`); check('超過三個月會提醒太久沒確認', od[0] && !od[1], od);
   check('未能查證標示', c3.includes('未能查證') && !c3.includes('已查證'));
   check('清單預設拉芬斯堡、重點在前', await js(`document.querySelector('.back').click();document.querySelector('[data-reg=rv]').click();return ['school','eat','shop','move','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('#body .row')].map(r=>r.innerText);return t.length>4&&!t.some(x=>x.includes('腓特烈港'))})`));
   await js(`const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')==='true')b.click()`);
