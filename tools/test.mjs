@@ -23,6 +23,24 @@ try {
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
   check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
+  {
+    const st = () => js(`return {z:__map.getZoom(),b:__map.getBearing(),p:__map.getPitch()}`), touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const tap = async q => { const r = await js(`const r=document.querySelector('${q}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('${q}')!=null}`); await touch('touchStart', r.x, r.y); await touch('touchEnd'); return r; };
+    const s0 = await st(); check('開場斜 40 度', Math.abs(s0.p - 40) < 1, s0.p);
+    let r = await tap('[data-zoom="1"]'); await wait(900); const s1 = await st(); check('放大按鈕', r.hit && r.w >= 44 && Math.abs(s1.z - s0.z - 1) < .05, s1.z);
+    await tap('[data-zoom="-1"]'); await wait(900); check('縮小按鈕', Math.abs((await st()).z - s0.z) < .05);
+    await tap('[data-turn="45"]'); await wait(80); await tap('[data-turn="45"]'); await wait(900); check('連按左轉兩下轉 90 度', Math.abs((await st()).b - s0.b - 90) < 1, (await st()).b);
+    await tap('[data-turn="-45"]'); await wait(900); check('右轉按鈕', Math.abs((await st()).b - s0.b - 45) < 1);
+    await tap('#north'); await wait(900); check('指北針回正後消失', Math.abs((await st()).b) < 1 && await js(`return document.querySelector('#north').hidden`));
+    await tap('#tiltBtn'); await wait(200); const t = await js(`const r=document.querySelector('#tilt').getBoundingClientRect();return {x:r.x+r.width/2,t:r.top,b:r.bottom}`);
+    await touch('touchStart', t.x, t.b - 40); for (let i = 1; i <= 6; i++) { await touch('touchMove', t.x, t.b - 40 - (t.b - t.t - 40) * i / 6); await wait(40); } await touch('touchEnd'); await wait(300);
+    check('滑桿拉到最斜 60 度', Math.abs((await st()).p - 60) < 1.5, (await st()).p); await shot('1_tilt');
+    await touch('touchStart', t.x, (t.t + t.b) / 2); await touch('touchEnd'); await wait(300); check('滑桿調到 30 度', Math.abs((await st()).p - 30) < 1.5, (await st()).p); await tap('#tiltBtn');
+    const z0 = (await st()).z; await touch('touchStart', 180, 400); await wait(30); await touch('touchEnd'); await wait(80); await touch('touchStart', 180, 400); for (let i = 1; i <= 8; i++) { await touch('touchMove', 180, 400 + i * 14); await wait(30); } await touch('touchEnd'); await wait(700);
+    check('單指點兩下不放、下滑會放大', (await st()).z > z0 + .4, `${z0.toFixed(2)} → ${(await st()).z.toFixed(2)}`);
+    await cdp('Page.reload'); await wait(500); await until('window.__map?.loaded()', 40); check('重開記得角度', Math.abs((await st()).p - 30) < 1.5, (await st()).p); await js(`localStorage.removeItem('tilt')`);
+    await js(`document.querySelector('#grip').click()`); await wait(500); check('面板拉開時收起按鈕', await js(`return getComputedStyle(document.querySelector('#ctl')).visibility==='hidden'`)); await js(`document.querySelector('#grip').click()`);
+  }
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
   check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 200 : 40), await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) { await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
@@ -44,7 +62,7 @@ try {
   check('清單拉芬斯堡在前', await js(`document.querySelector('.back').click();return ['school','move','shop','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('.row')].map(r=>r.innerText),f=t.findIndex(x=>x.includes('腓特烈港'));return f>3&&!t.slice(f).some(x=>x.includes('拉芬斯堡')&&!x.includes('腓特烈港')&&!x.includes('以外'))})`));
   await js(`const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')==='true')b.click()`);
   await js(`document.querySelector('#help').click()`); check('斷網看得到說明', await js(`return document.querySelector('#dlg').open&&document.querySelector('#dlgBody').innerText.includes('壞了怎麼辦')`)); await js(`document.querySelector('#dlg').close()`);
-  await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 72, bearing: 165 });
+  await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 60, bearing: 165 });
   const el = await js(`return __map.queryTerrainElevation([9.7802,47.5074])`); check('普芬德山有高度', el !== null && Math.abs(el) > 100, el);
   await at('4_lindau', { center: [9.6835, 47.5455], zoom: 15.3, pitch: 60, bearing: 200 });
   await at('5_ravensburg', { center: [9.6140, 47.7815], zoom: 15.8, pitch: 60, bearing: 20 });

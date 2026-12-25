@@ -31,6 +31,15 @@
   <button id="view3d" class="pill" type="button" aria-pressed="true">3D</button>
   <button id="help" class="pill" type="button" aria-label="使用說明">?</button>
 </header>
+<div id="ctl" role="group" aria-label="地圖操作">
+  <div id="tiltBox" hidden><div id="tilt" role="slider" tabindex="0" aria-label="傾斜角度" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="60"><i></i></div><output id="tiltVal"></output></div>
+  <button id="north" type="button" aria-label="轉回北方" hidden><svg viewBox="0 0 24 24"><path d="M12 2l5 10H7z" fill="#c0302b"/><path d="M12 22l5-10H7z" fill="#9fb0b5"/></svg></button>
+  <button id="tiltBtn" type="button" aria-expanded="false" aria-controls="tiltBox">傾斜</button>
+  <button data-zoom="1" type="button" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-zoom="-1" type="button" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button data-turn="45" type="button" aria-label="向左轉"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1 1-1 5"/></svg></button>
+  <button data-turn="-45" type="button" aria-label="向右轉"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.4 10a7.5 7.5 0 1 0 1 5"/></svg></button>
+</div>
 <section id="sheet" aria-live="polite">
   <button id="grip" type="button" aria-label="展開或收合清單" aria-expanded="false"><i></i></button>
   <nav id="cats" aria-label="地點分類"></nav>

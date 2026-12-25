@@ -79,32 +79,61 @@ const style = {
   sky: { 'sky-color': '#7fb3d0', 'horizon-color': '#f3efe2', 'fog-color': '#e6ebe4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
 };
 
-const HOME = { center: [9.6137, 47.7796], zoom: 16, pitch: 58, bearing: 20 };
+const MAXTILT = 60, TILT = 40;
+const saved = () => { try { return localStorage.getItem('tilt'); } catch { return null; } };
+let tilt = saved() === null ? TILT : Math.min(MAXTILT, Math.max(0, +saved() || 0)); // 上次調的角度
+const HOME = { center: [9.6137, 47.7796], zoom: 16, pitch: tilt, bearing: 20 };
 const map = new maplibregl.Map({
-  container: 'map', style, ...HOME, minZoom: 8, maxZoom: 18, maxPitch: 75, maxBounds: [[8.3, 46.85], [10.7, 48.35]],
-  pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: { compact: true }, localIdeographFontFamily: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
-  locale: { 'NavigationControl.ZoomIn': '放大', 'NavigationControl.ZoomOut': '縮小', 'NavigationControl.ResetBearing': '轉回北方', 'GeolocateControl.FindMyLocation': '我的位置', 'GeolocateControl.LocationNotAvailable': '無法取得位置' }
+  container: 'map', style, ...HOME, minZoom: 8, maxZoom: 18, maxPitch: MAXTILT, maxBounds: [[8.3, 46.85], [10.7, 48.35]],
+  pixelRatio: Math.min(devicePixelRatio, 2), attributionControl: false, localIdeographFontFamily: '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
+  locale: { 'GeolocateControl.FindMyLocation': '我的位置', 'GeolocateControl.LocationNotAvailable': '無法取得位置' }
 });
 window.__map = map;
 map.touchZoomRotate.enableRotation();
-map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 const geo = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true, timeout: 20000 }, trackUserLocation: true, showAccuracyCircle: true, fitBoundsOptions: { maxZoom: 16 } });
-map.addControl(geo, 'top-right');
+map.addControl(geo, 'top-right'); $('#ctl').append(geo._container);
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
+map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
 const EXAG = 1.3;
 map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); });
 map.on('error', e => { if (!/no tile/.test(e.error?.message)) console.warn('map', e.error?.message); });
 
 let is3d = true;
-$('#view3d').onclick = () => {
-  is3d = !is3d;
+function set3d(on, pitch) {
+  is3d = on;
   $('#view3d').setAttribute('aria-pressed', is3d); $('#view3d').textContent = is3d ? '3D' : '平面';
   map.setTerrain(is3d ? { source: 'dem', exaggeration: EXAG } : null);
   for (const l of ['buildings3d', 'roofs3d', 'landmarks']) map.setLayoutProperty(l, 'visibility', is3d ? 'visible' : 'none');
   map.setLayoutProperty('buildings2d', 'visibility', is3d ? 'none' : 'visible');
-  map.easeTo({ pitch: is3d ? 60 : 0, bearing: is3d ? map.getBearing() : 0, duration: calm ? 0 : 600 });
+  if (pitch != null) map.easeTo({ pitch, bearing: is3d ? map.getBearing() : 0, duration: calm ? 0 : 600 });
+}
+$('#view3d').onclick = () => set3d(!is3d, is3d ? 0 : tilt < 10 ? TILT : tilt);
+
+/* ---------- 右下按鈕 ---------- */
+const ease = o => map.easeTo({ duration: calm ? 0 : 300, ...o });
+let aim = null; // 連按時從目標值往下加，不會被動畫吃掉
+map.on('moveend', () => aim = null);
+$('#ctl').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.zoom) { aim = { zoom: Math.min(18, Math.max(8, (aim?.zoom ?? map.getZoom()) + +b.dataset.zoom)) }; const a = aim; ease(a); aim = a; }
+  else if (b.dataset.turn) { aim = { bearing: (aim?.bearing ?? map.getBearing()) + +b.dataset.turn }; const a = aim; ease(a); aim = a; }
+  else if (b.id === 'north') ease({ bearing: 0 });
+  else if (b.id === 'tiltBtn') { const on = $('#tiltBox').hidden; $('#tiltBox').hidden = !on; b.setAttribute('aria-expanded', on); }
 };
+const bar = $('#tilt');
+function drawCtl() {
+  const p = Math.round(map.getPitch()), a = map.getBearing();
+  bar.firstChild.style.bottom = `${p / MAXTILT * 100}%`; bar.setAttribute('aria-valuenow', p); bar.setAttribute('aria-valuetext', `${p} 度`); $('#tiltVal').textContent = `${p}°`;
+  $('#north').hidden = Math.abs(a) < 1; $('#north svg').style.transform = `rotate(${-a}deg)`;
+}
+map.on('move', drawCtl); drawCtl();
+map.on('pitchend', () => { if (is3d) { tilt = Math.round(map.getPitch()); try { localStorage.setItem('tilt', tilt); } catch {} } });
+function setTilt(v) { v = Math.min(MAXTILT, Math.max(0, v)); if (!is3d && v > 0) set3d(true); map.jumpTo({ pitch: v }); }
+const drag = e => { const r = bar.getBoundingClientRect(); setTilt((r.bottom - e.clientY) / r.height * MAXTILT); };
+bar.onpointerdown = e => { bar.setPointerCapture(e.pointerId); drag(e); };
+bar.onpointermove = e => { if (bar.hasPointerCapture(e.pointerId)) drag(e); };
+bar.onkeydown = e => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); setTilt(map.getPitch() + d); } };
 
 /* ---------- 定位 ---------- */
 let me = null;
@@ -120,7 +149,7 @@ const km = d => d == null ? '' : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.
 
 /* ---------- 地點面板 ---------- */
 const sheet = $('#sheet'); let cat = null, current = null;
-function openSheet(on) { sheet.classList.toggle('open', on); $('#grip').setAttribute('aria-expanded', on); }
+function openSheet(on) { sheet.classList.toggle('open', on); document.body.classList.toggle('sheet-open', on); $('#grip').setAttribute('aria-expanded', on); }
 $('#grip').onclick = () => { const on = !sheet.classList.contains('open'); if (on && !current) render(); openSheet(on); };
 let y0 = null;
 $('#grip').addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true });
@@ -159,7 +188,7 @@ function show(p) {
 }
 function fly(p) {
   openSheet(false);
-  map.flyTo({ center: [p.lon, p.lat], zoom: p.cat === 'see' ? 15 : 16, pitch: is3d ? 58 : 0, padding: { bottom: 130, top: 60, left: 0, right: 0 }, duration: calm ? 0 : 2200 });
+  map.flyTo({ center: [p.lon, p.lat], zoom: p.cat === 'see' ? 15 : 16, padding: { bottom: 130, top: 60, left: 0, right: 0 }, duration: calm ? 0 : 2200 });
 }
 $('#body').onclick = async e => {
   const row = e.target.closest('.row');
@@ -222,9 +251,10 @@ async function start() {
 $('#offline').onclick = offlineDialog;
 $('#help').onclick = () => {
   $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
-    <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉，兩指一起往上推會變斜。</dd>
+    <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
+    <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
-    <dt>找自己</dt><dd>按右邊的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
+    <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。導航和查班次還是要網路。</dd>
     <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>
     <h2>壞了怎麼辦</h2>
