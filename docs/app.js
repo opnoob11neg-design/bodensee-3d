@@ -57,7 +57,7 @@ const style = {
     // 湖區以外只有 z9 的資料，放大時拿來墊底，遠方的山才不會是空的
     wide: { type: 'vector', tiles: ['bodensee://map/{z}/{x}/{y}'], maxzoom: 9, bounds: WIDE },
     dem, shade: { ...dem },
-    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.filter(p => !p.off).map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
+    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.filter(p => !p.off).map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key, near: p.near || 0, s: p.s || '' } })) } },
     landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 },
     route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     favs: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
@@ -85,8 +85,8 @@ const style = {
     { id: 'landmarks', type: 'fill-extrusion', source: 'landmarks', minzoom: 13, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-vertical-gradient': false } },
     ...labels,
     { id: 'route-end', type: 'circle', source: 'route', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 10, 'circle-color': ['match', ['get', 'k'], 'from', '#ffffff', '#1a56d6'], 'circle-stroke-width': 4, 'circle-stroke-color': ['match', ['get', 'k'], 'from', '#1a56d6', '#ffffff'], 'circle-pitch-alignment': 'viewport' } },
-    dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8]),
-    names('name-more', 16.6, 12.5), names('place-name', 12.5, 14),
+    dots('dot-near', 15.7, 4.5), dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, ['case', ['==', ['get', 'near'], 1], 6, 8]]),
+    names('name-near', 17.2, 12), names('name-more', 16.6, 12.5), names('place-name', 12.5, 14),
     { id: 'fav', type: 'symbol', source: 'favs', layout: { 'icon-image': 'star', 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 11, ['get', 'name']], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-max-width': 9, 'text-optional': true }, paint: { 'text-color': '#7a4f00', 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } }
   ],
   sky: { 'sky-color': '#7fb3d0', 'horizon-color': '#f3efe2', 'fog-color': '#e6ebe4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
@@ -162,7 +162,7 @@ const dist = p => {
 const km = d => d == null ? '' : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.toFixed(d < 10 ? 1 : 0)} km`;
 
 /* ---------- 地點面板 ---------- */
-const sheet = $('#sheet'); let cat = null, current = null;
+const sheet = $('#sheet'); let cat = null, kind = '', current = null; // kind 是清單裡的小分類，空的就是全部
 function openSheet(on) { sheet.classList.toggle('open', on); document.body.classList.toggle('sheet-open', on); $('#grip').setAttribute('aria-expanded', on); }
 $('#grip').onclick = () => { const on = !sheet.classList.contains('open'); if (on && !current) render(); openSheet(on); };
 let y0 = null;
@@ -173,16 +173,16 @@ const TABS = { todo: ['待辦', '#8a4b08'], ...Object.fromEntries(['school', 'ea
 $('#cats').innerHTML = Object.entries(TABS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
 $('#cats').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  cat = cat === b.dataset.cat && !current ? null : b.dataset.cat; current = null; listY = 0;
+  const was = cat; cat = cat === b.dataset.cat && !current ? null : b.dataset.cat; if (cat !== was) kind = ''; current = null; listY = 0;
   for (const x of $('#cats').children) x.setAttribute('aria-pressed', x.dataset.cat === cat);
   applyFilter(); render(); openSheet(!!cat);
 };
 // 沒選分類時只突出重點地點；選了分類就全部列出
 function applyFilter() {
   if (!map.getLayer('place-dot')) return;
-  const key = ['==', ['get', 'key'], 1], one = ['==', ['get', 'cat'], cat], on = cat in CATS;
+  const key = ['==', ['get', 'key'], 1], one = ['all', ['==', ['get', 'cat'], cat], kind ? ['==', ['get', 's'], kind] : true], near = ['==', ['get', 'near'], 1], on = cat in CATS;
   for (const l of ['place-dot', 'place-name']) map.setFilter(l, on ? one : key);
-  for (const l of ['dot-more', 'name-more']) { map.setFilter(l, ['!', key]); map.setLayoutProperty(l, 'visibility', on ? 'none' : 'visible'); }
+  for (const l of ['dot-more', 'name-more', 'dot-near', 'name-near']) { map.setFilter(l, l.endsWith('near') ? near : ['all', ['!', key], ['!', near]]); map.setLayoutProperty(l, 'visibility', on ? 'none' : 'visible'); }
 }
 // 城市切換：記住上次選的；定位到另一個城市時跟著換
 const REG = { rv: '拉芬斯堡', fn: '腓特烈港', x: '其他地方' };
@@ -251,14 +251,18 @@ $('#body').addEventListener('change', e => {
   try { localStorage.setItem('todo', JSON.stringify([...ticks])); } catch { toast('這個瀏覽器不能存勾選，關掉就會不見'); }
   const n = document.querySelectorAll('.todo.done').length; $('.prog span').textContent = `做完 ${n} / ${document.querySelectorAll('.todo').length}`; $('.prog progress').value = n;
 });
+const KINDS = ['餐廳', '快餐', '咖啡甜點', '麵包', '酒吧', '超市食品', '商場', '藥妝', '衣鞋', '書和生活用品', '手機電器', '理髮', '修理和服務', '醫院和報警', '藥局', '診所', '牙醫', '市府和居留', '銀行', '郵局', '電信', '健保', '其他', '景點', '博物館', '電影和表演', '運動', '溫泉'];
 // 清單右邊的今天時間；店家、餐飲、醫療、辦事沒有資料才註明
 function open(p) { const t = today(p.hours) || (['shop', 'eat', 'health', 'office'].includes(p.cat) ? '時間未查到' : ''); return t ? `<small>${t.split('、').join('<br>')}</small>` : ''; }
 function render() {
   if (cat === 'todo' || cat === 'fav') { cat === 'todo' ? renderTodo() : renderFav(); $('#body').scrollTop = 0; return; }
-  const all = places.filter(p => !cat || p.cat === cat), num = k => all.filter(p => p.r === k).length, r = num(reg) ? reg : 'rv', list = all.filter(p => p.r === r);
+  const all = places.filter(p => !cat || p.cat === cat), num = k => all.filter(p => p.r === k).length, r = num(reg) ? reg : 'rv', here = all.filter(p => p.r === r), subs = cat ? [...new Set(here.map(p => p.s).filter(Boolean))].sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b)) : [];
+  if (kind && !subs.includes(kind)) { kind = ''; applyFilter(); }
+  const list = kind ? here.filter(p => p.s === kind) : here, chip = (k, n, c) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${n} ${c}</button>`;
   list.sort(me ? (a, b) => dist(a) - dist(b) : (a, b) => b.key - a.key || far(a) - far(b));
   const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(brief(p))}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="end"><span class="d">${km(dist(p))}</span>${open(p)}</span></button>`).join('');
-  $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}"${num(k) ? '' : ' disabled'}>${n} ${num(k)}</button>`).join('')}</div>` + rows(list);
+  $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}"${num(k) ? '' : ' disabled'}>${n} ${num(k)}</button>`).join('')}</div>${subs.length > 1 ? `<div class="kinds" role="group" aria-label="小分類">${chip('', '全部', here.length)}${subs.map(k => chip(k, k, here.filter(p => p.s === k).length)).join('')}</div>` : ''}` + rows(list);
+  if (kind) $('.kinds [aria-pressed=true]').scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#body').scrollTop = 0;
 }
 // 超過三個月沒重新確認的資料要講明
@@ -277,7 +281,7 @@ function show(p) {
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
     <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
-    ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
+    ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
 function fly(p) {
@@ -290,6 +294,7 @@ let listY = 0, back = null; // 從待辦點進卡片，回來時還原展開和�
 $('#body').onclick = async e => {
   const row = e.target.closest('[data-id]');
   const seg = e.target.closest('[data-reg]'); if (seg) { setReg(seg.dataset.reg); render(); return; }
+  const kd = e.target.closest('[data-kind]'); if (kd) { kind = kd.dataset.kind; applyFilter(); render(); return; }
   if (row) { listY = $('#body').scrollTop; const open = [...document.querySelectorAll('.todo[open]')].map(d => d.dataset.todo), y = $('#body').scrollTop; show(places[row.dataset.id]); peek(current); if (open.length) back = { open, y }; }
   else if (e.target.closest('.back')) {
     current = null; render(); $('#body').scrollTop = listY; listY = 0;
@@ -308,7 +313,7 @@ $('#body').onclick = async e => {
 };
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
-  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more'] }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
+  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near'].filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
   if (hit?.layer.id === 'fav') { show(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
 });
 
@@ -316,12 +321,12 @@ map.on('click', e => {
 // 德文不用打對：ä=a=ae、ß=ss、Straße=Str.=strasse
 const norm = s => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/str(a|as|ass|asse)?(?![a-z])/g, 'str').replace(/[^\p{L}\p{N}]+/gu, '');
 const same = SAME.map(([w, r]) => [w.split(' ').map(norm), r]);
-const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || (typeof r === 'function' ? r(p) : r.test?.(p.zh))).flatMap(s => s[0]) }));
+const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, p.s, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || (typeof r === 'function' ? r(p) : r.test?.(p.zh))).flatMap(s => s[0]) }));
 let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, far: Math.hypot((x - HOME.center[0]) * .67, y - HOME.center[1]), k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
 const score = (h, t) => h.zh.startsWith(t) || h.de.startsWith(t) || h.words.some(w => w === t) ? 0 : h.zh.includes(t) || h.de.includes(t) ? 2 : h.words.some(w => w.startsWith(t) || (t.length > 1 && t.includes(w) && w.length > 1)) ? 3 : h.all.includes(t) ? 4 : 99;
 async function search(q) {
   const T = q.trim().split(/\s+/).map(norm).filter(Boolean); if (!T.length) return null;
-  const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 40).map(r => r[2]);
+  const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 60).map(r => r[2]);
   const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].k === one) - (a[1].k === one) || a[1].far - b[1].far).slice(0, 25).map(r => r[1]);
   const F = favs.filter(f => T.every(t => norm([f.n, f.z || '', f.m].join('|')).includes(t)));
   return { F, P: P.filter(p => !F.some(f => f.z === p.zh)), S };

@@ -20,7 +20,7 @@ def osmp(cat, zh, name, lat, lon, note='', **kw):
     ad = ' '.join(filter(None, [t.get('addr:street'), t.get('addr:housenumber')])); ct = ' '.join(filter(None, [t.get('addr:postcode'), t.get('addr:city')]))
     p = dict(cat=cat, zh=zh, de=name, lat=round(c['lat'], 5), lon=round(c['lon'], 5), addr=', '.join(filter(None, [ad, ct])) if ad else '', hours=hours(t.get('opening_hours')), tel=(t.get('phone') or t.get('contact:phone') or '').replace(' ', ''), note=note, src='OpenStreetMap')
     P.append({**p, **kw})
-def own(cat, zh, de, lat, lon, note='', addr='', hours='', tel='', src='OpenStreetMap'):
+def own(cat, zh, de, lat, lon, note='', addr='', hours='', tel='', src='OpenStreetMap', ok=''):
     P.append(dict(cat=cat, zh=zh, de=de, lat=lat, lon=lon, addr=addr, hours=hours, tel=tel, note=note, src=src))
 
 DH = 'DHBW Ravensburg 官網'
@@ -259,6 +259,9 @@ add('see', '啤酒花博物館（泰特南）', 'Hopfengut No20', 47.69001, 9.61
 add('see', '屈恩巴赫農村博物館', 'Museumsdorf Kürnbach', 47.9922, 9.6765, '保存老農舍的戶外博物館，冬天不開。', 'Am Museumsdorf 1, 88427 Bad Schussenried', '2027 年 3 月 21 日到 11 月 7 日 每天 10:00–18:00', '+497351526790')
 add('see', '比伯拉赫博物館', 'Museum Biberach', 48.09805, 9.79025, '比伯拉赫老城的博物館，有藝術、歷史和自然展區。拉芬斯堡搭火車約 30 分鐘。', 'Museumstraße 6, 88400 Biberach', '週二、週三、週五到週日 11:00–18:00\n週四 11:00–20:00', '+49735151331')
 add('see', '烏爾姆大教堂', 'Ulmer Münster', 48.39850, 9.99250, '有世界數一數二高的教堂尖塔。目前可以爬 560 階到 102 公尺高的平台，結冰時關閉。學生可以問優惠票。拉芬斯堡搭火車約 55 分鐘。', 'Münsterplatz, 89073 Ulm', '教堂 10 月中到 3 月 10:00–17:00\n登塔 10 月中到 3 月 10:00–16:00', off=1)
+# 校區 800 公尺內學生用得到的店（2026-12-26 從 OpenStreetMap 挑，官網對過的有 ok 和 url）；要改就改 shops.json
+for q in json.loads((here / 'shops.json').read_text(encoding='utf-8')):
+    q = dict(q); s, _ = q.pop('s'), q.pop('url'); own(**q); P[-1].update(ok=q['ok'], s=s, near=1, d='2026-12-26')
 DBT = '德鐵官方車站時刻表'
 add('move', '奧倫多夫車站', 'Aulendorf', 47.95288, 9.6439, '拉芬斯堡往北的轉車站。往基斯勒格的鐵路停駛到 2027 年 3 月 30 日，要改搭公車。', ok=DBT + '、bodo 官網', go=['往拉芬斯堡：每小時約 3 班，約 12 分鐘'])
 add('move', '比伯拉赫車站', 'Biberach (Riß)', 48.10193, 9.79311, '', ok=DBT, go=['往拉芬斯堡：RE 3、RE 5 每小時約 2 班，約 30 分鐘'])
@@ -297,6 +300,13 @@ assert len({p['zh'] for p in P}) == len(P)
 P.sort(key=lambda p: p['lat'] < 47.74 or p['lat'] > 47.85)  # 朋友在拉芬斯堡上課，拉芬斯堡和魏恩加滕排前面
 # 城市切換用：rv 拉芬斯堡和魏恩加滕、fn 腓特烈港、x 其他
 for p in P: p['r'] = 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
+# 清單裡的小分類，照名稱分；新店家在 shops.json 已經分好
+KINDS = {'eat': [('餐廳', '學生餐廳|Bistro'), ('麵包', '麵包店$'), ('咖啡甜點', '')], 'health': [('藥局', '藥局'), ('牙醫', '牙醫'), ('醫院和報警', '醫院|警察'), ('診所', '')],
+  'shop': [('商場', '購物中心|Gänsbühl 商場$'), ('藥妝', '藥妝|dm'), ('衣鞋', 'H&M|C&A|鞋|運動用品|Intersport'), ('超市食品', '')],
+  'see': [('電影和表演', '電影|齊柏林伯爵會館'), ('運動', '游泳|浴場'), ('溫泉', '溫泉'), ('博物館', '博物館|美術館|藝術|展示|機庫'), ('景點', '')],
+  'office': [('市府和居留', '市政廳|辦居留|市府|移民|外國人|海關'), ('銀行', '銀行'), ('健保', '健保'), ('郵局', '郵局|包裹|DHL|Post'), ('電信', '電信'), ('其他', '')]}
+for p in P:
+    if 's' not in p and p['cat'] in KINDS: p['s'] = next(k for k, r in KINDS[p['cat']] if re.search(r, p['zh']))
 for i, p in enumerate(P): p['id'] = i; p['key'] = int(p['zh'] in KEY)
 CHECKED = '2026-12-25'
 assert not set(D) - {p['zh'] for p in P}, '日期對不到卡片'
