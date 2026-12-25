@@ -78,8 +78,12 @@ function chunk(sha, i, size) {
     const a = i * CHUNK, b = Math.min(size, a + CHUNK);
     const r = await fetch(`data/${sha}.bin`, { headers: { Range: `bytes=${a}-${b - 1}` } });
     if (!r.ok) throw new Error(`圖資讀取失敗 ${r.status}`);
-    const buf = await r.arrayBuffer();
-    return r.status === 206 ? buf : buf.slice(a, b);
+    const buf = await r.arrayBuffer().catch(() => new ArrayBuffer(0));
+    if (r.status === 206 && buf.byteLength === b - a) return buf;
+    // 有些伺服器會壓縮片段，長度對不上就改抓整段再切
+    const full = r.status === 200 ? buf : await (await fetch(`data/${sha}.bin`)).arrayBuffer();
+    if (full.byteLength !== size) throw new Error('圖資長度不符');
+    return full.slice(a, b);
   })();
   p.catch(() => lru.delete(k));
   lru.set(k, p);

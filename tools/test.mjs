@@ -1,6 +1,6 @@
-// 用真正的 Chrome 跑：下載 → 關掉伺服器 → 重開 → 檢查地圖、卡片與 GPS。用法: node tools/test.mjs <截圖資料夾>
+// 用真正的 Chrome 跑：下載 → 關掉伺服器 → 重開 → 檢查地圖、卡片與 GPS。用法: node tools/test.mjs <截圖資料夾> [線上網址，只測載入與下載]
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
-const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, URL_ = `http://localhost:${PORT}/`;
+const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], PORT = 8797, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bodensee-test-')), wait = ms => new Promise(r => setTimeout(r, ms));
 let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
@@ -17,12 +17,13 @@ try {
   const shot = async n => fs.writeFileSync(path.join(shots, n + '.png'), Buffer.from((await cdp('Page.captureScreenshot')).result.data, 'base64'));
   await cdp('Page.enable'); await cdp('Runtime.enable');
   await cdp('Emulation.setDeviceMetricsOverride', { width: 412, height: 915, deviceScaleFactor: 1.5, mobile: true }); await cdp('Emulation.setTouchEmulationEnabled', { enabled: true });
-  await cdp('Browser.grantPermissions', { origin: `http://localhost:${PORT}`, permissions: ['geolocation'] });
+  await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] });
   await cdp('Emulation.setGeolocationOverride', { latitude: 47.6546, longitude: 9.4731, accuracy: 20 });
   await cdp('Page.navigate', { url: URL_ });
   check('地圖載入', await until('window.__map?.loaded()', 30)); await shot('1_home');
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
   check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, 40), await js(`return document.querySelector('#offlineText').textContent`));
+  if (LIVE) { await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
   check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
@@ -43,6 +44,6 @@ try {
   await cdp('Emulation.setGeolocationOverride', { latitude: 22.99, longitude: 120.22, accuracy: 20 }); await wait(1500);
   check('斷網後沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || '));
   await cdp('Browser.close');
-} catch (e) { check('測試程式', false, e.stack); }
+} catch (e) { if (e !== 'done') check('測試程式', false, e.stack); }
 srv.kill(); await wait(2500); br.kill(); try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { console.log('暫存設定檔未刪', prof); }
 console.log(fails ? `${fails} 項失敗` : '全部通過'); process.exit(fails ? 1 : 0);
