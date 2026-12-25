@@ -176,7 +176,7 @@ try {
     check('立體模型 ' + n, k && src && old === 0, `圖磚裡有 ${src}，原方塊剩 ${old}`);
   }
   const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();__row('${t}').click();return document.querySelector('#body').innerText`);
-  const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), nov = await js(`return (await (await fetch('places.json')).json()).places.find(p=>p.cat==='health'&&p.r==='rv'&&!p.ok)?.zh`), c3 = nov ? await card('health', nov) : '未能查證';
+  const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), nov = await js(`return (await (await fetch('places.json')).json()).places.find(p=>p.cat==='health'&&p.r==='rv'&&!p.ok)?.zh.split('（')[0]`), c3 = nov ? await card('health', nov) : '未能查證';
   check('已查證標示', c1.includes('已查證') && c1.includes('09:00–14:00') && c2.includes('整修中'), c2.slice(-60).replace(/\n+/g, ' '));
   const od = await js(`const n=Date.now;Date.now=()=>Date.UTC(2027,3,15);document.querySelector('.back')?.click();__row('Seehas').click();const a=document.querySelector('#body').innerText;Date.now=()=>Date.UTC(2027,0,15);document.querySelector('.back').click();__row('Seehas').click();const b=document.querySelector('#body').innerText;Date.now=n;return [a.includes('太久沒確認'),b.includes('太久沒確認')]`); check('超過三個月會提醒太久沒確認', od[0] && !od[1], od);
   check('未能查證標示', c3.includes('未能查證') && !c3.includes('已查證'));
