@@ -359,9 +359,13 @@
   "hours": "週一到週六 07:00–21:00"
  },
  "學生宿舍 Tettnanger Straße（拉芬斯堡）": {
-  "ok": " DAAD 和 Seezeit 的宿舍資料"
+  "ok": "Seezeit 官網"
  },
  "學生宿舍 Weingartshof（拉芬斯堡）": {
   "ok": " DAAD 和 Seezeit 的宿舍資料"
+ },
+ "拉芬斯堡警察局": {
+  "ok": "巴登-符騰堡邦服務網",
+  "tel": "+497518033333"
  }
 }

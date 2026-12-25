@@ -6,7 +6,13 @@
   "德鐵 2027 年施工": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/Bauprojekte-/Bauen-2027-in-Baden-Wuerttemberg-13690456",
   "康士坦茲快船": "https://www.der-katamaran.de/",
   "外交部急難救助專線": "https://www.boca.gov.tw/cp-87-2121-7a5da-1.html",
-  "慕尼黑辦事處緊急電話": "https://www.roc-taiwan.org/demuc/post/4374.html"
+  "慕尼黑辦事處緊急電話": "https://www.roc-taiwan.org/demuc/post/4374.html",
+  "警察局電話（邦服務網）": "https://www.service-bw.de/zufi/organisationseinheiten/6005986",
+  "學生心理諮商（Seezeit）": "https://seezeit.com/pbs",
+  "傾聽專線": "https://www.telefonseelsorge.de/telefon/",
+  "Deutschlandticket 價格": "https://www.bahn.de/angebot/regio/deutschland-ticket",
+  "宿舍入住退租（Seezeit）": "https://seezeit.com/en/accommodation/accommodation-at-seezeit/faq/",
+  "法蘭克福機場到火車站": "https://www.frankfurt-airport.com/de/anreise-parken/an-und-abreise/mit-der-bahn.html"
  },
  "卡片": {
   "DHBW 拉芬斯堡校區（商學）": [
@@ -646,6 +652,15 @@
   ],
   "Zehntscheuer 劇場（拉芬斯堡）": [
    "https://www.zehntscheuer-ravensburg.de/"
+  ],
+  "GINN 旅館（拉芬斯堡車站旁）": [
+   "https://ginn-hotels.com/impressum"
+  ],
+  "公廁（拉芬斯堡車站第 1 月台）": [
+   "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/einkaufen/toiletten.php"
+  ],
+  "公廁（主廣場地下停車場）": [
+   "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/einkaufen/toiletten.php"
   ]
  }
 }
