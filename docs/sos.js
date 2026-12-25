@@ -41,3 +41,18 @@ export const sosHtml = byName => SOS.map(([t, sub, items], i) => `<section id="s
   x.dial ? row(x) : x.h ? `<h4>${x.h}</h4>` : x.p ? `<p>${x.p}</p>` : x.ol ? `<ol>${x.ol.map(s => `<li>${s}</li>`).join('')}</ol>`
     : x.at ? `<button class="btn at" type="button" data-place="${byName[x.at].id}">在地圖上看${x.at}</button>`
     : '<div class="note" id="here"><button class="btn" type="button" data-here>找出我在哪裡</button></div>').join('')}</section>`).join('');
+export const cardHtml = share => `<section id="sosCard"><h3>紙卡</h3><p>手機沒電或不見時用。A4 一張，可以折進皮夾，宿舍地址、聯絡人、過敏和保險自己用筆寫。</p><p><b>在台灣就先印好。</b>用 A4、原尺寸、單面印。</p><div class="acts">${share ? '<button class="btn main" type="button" data-card="share">列印或傳送</button>' : ''}<a class="btn" href="card.pdf" download="緊急紙卡.pdf">下載 PDF</a></div><p class="src">不要在上面寫護照號碼，皮夾掉了會一起外流。</p></section>`;
+// [德文, 唸法, 中文]
+export const SAY = [
+  ['Ich brauche einen Krankenwagen. Ich bin hier:', 'ih BRAU-he AI-nen KRANG-ken-va-gen. ih bin HIR', '我需要救護車，我在這裡：（唸路牌和門牌）'],
+  ['Bitte rufen Sie einen Krankenwagen.', 'BI-te RU-fen zi AI-nen KRANG-ken-va-gen', '請幫我叫救護車。'],
+  ['Bitte rufen Sie die Polizei.', 'BI-te RU-fen zi di po-li-TSAI', '請幫我報警。'],
+  ['Ich brauche einen Arzt. Es ist dringend.', 'ih BRAU-he AI-nen ARTST. es ist DRING-ent', '我要看醫生，很急。'],
+  ['Ich habe hier starke Schmerzen.', 'ih HA-be hir SHTAR-ke SHMER-tsen', '我這裡很痛。（用手指給對方看）'],
+  ['Ich bin allergisch gegen:', 'ih bin a-LER-gish GE-gen', '我對這個過敏：（給對方看藥名或食物）'],
+  ['Welche Apotheke hat heute Nacht geöffnet?', 'VEL-he a-po-TE-ke hat HOY-te NAHT ge-ÖF-net', '今天晚上哪家藥局有開？'],
+  ['Mein Reisepass wurde gestohlen.', 'main RAI-ze-pas VUR-de ge-SHTO-len', '我的護照被偷了。'],
+  ['Ich habe meinen Reisepass verloren. Ich brauche eine Bescheinigung.', 'ih HA-be MAI-nen RAI-ze-pas fer-LO-ren. ih BRAU-he AI-ne be-SHAI-ni-gung', '我的護照不見了，我需要報案證明。'],
+  ['Sprechen Sie Englisch? Ich spreche kaum Deutsch.', 'SHPRE-hen zi ENG-lish? ih SHPRE-he KAUM DOYTSH', '你會說英文嗎？我幾乎不會德文。']
+];
+export const sayHtml = () => `<section id="sosSay"><h3>德文句子</h3><p class="sub">點一句會放大，直接拿給對方看。唸法是大概的音，大寫的地方唸重一點。</p>${SAY.map(([de, how, zh], i) => `<button class="say" type="button" data-say="${i}"><span>${zh}</span><b lang="de">${de}</b><small>${how}</small></button>`).join('')}</section>`;

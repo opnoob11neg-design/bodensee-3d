@@ -116,8 +116,8 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 @media(max-width:420px){#top{gap:6px;left:10px;right:10px}#top .pill{padding:0 11px}#top #help,#top #find{padding:0}}
 @media(min-width:800px){#top{right:auto}#sosBtn{margin-left:0}}
 #sos .bar{border:0}#sos h2{color:#b3261e}
-#sos nav{display:flex;gap:8px;padding:0 16px 10px;border-bottom:1px solid var(--line)}
-#sos nav button{flex:1;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px}
+#sos nav{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+#sos nav button{flex:1 0 auto;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px}
 #sos .in{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(32px + var(--sb))}
 #sos .in>section{max-width:560px;margin:0 auto;padding-bottom:12px}
 #sos h3{font-size:22px;margin:18px 0 6px}#sos h4{font-size:17px;margin:22px 0 4px}#sos p{margin:6px 0}#sos ol{padding-left:1.4em;margin:8px 0}#sos li{margin:6px 0}
@@ -125,3 +125,8 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 #sos0 .tel:nth-of-type(-n+2) a{background:#b3261e;min-height:72px}#sos0 .tel:nth-of-type(-n+2) b{font-size:32px}
 .tel b{font-size:20px;white-space:nowrap}.tel span{flex:1;text-align:right;font-weight:600;line-height:1.35}.tel small{color:var(--mute);font-size:13px}
 .at{margin:0 0 8px;text-align:left}.pos{font-size:20px;font-weight:600}
+.say{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.say span,.say b,.say small{display:block}.say b{font-size:18px;line-height:1.35;margin:2px 0}.say small{color:var(--mute);font-size:14px}
+#big{position:absolute;inset:0;z-index:1;background:#fff;color:#000;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:calc(28px + var(--st)) 22px calc(24px + var(--sb))}
+#sos #big p{font-size:clamp(32px,10.5vw,54px);font-weight:700;line-height:1.25;margin:auto 0 0;hyphens:auto;overflow-wrap:break-word}
+#big small{font-size:17px;color:#444}#big span{font-size:20px;margin-bottom:auto}#big .btn{min-height:54px;flex:none}

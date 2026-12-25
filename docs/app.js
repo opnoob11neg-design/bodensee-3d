@@ -3,7 +3,7 @@ import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
 import { TODO, SAME, WARM } from './todo.js';
 import { idOf, tidy, pack, unpack, merge } from './favs.js';
-import { sosHtml } from './sos.js';
+import { sosHtml, cardHtml, sayHtml, SAY } from './sos.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -235,7 +235,7 @@ let ticks = new Set(); try { ticks = new Set(JSON.parse(localStorage.getItem('to
 const byName = Object.fromEntries(places.map(p => [p.zh, p]));
 function renderTodo() {
   const all = TODO.flatMap(s => s[2]), n = all.filter(i => ticks.has(i[0])).length;
-  $('#body').innerHTML = `<p class="prog"><span>做完 ${n} / ${all.length}</span><progress max="${all.length}" value="${n}"></progress></p>` + TODO.map(([t, sub, items]) => `<h3>${t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + items.map(([id, what, why, bring, ok, at]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'offline' || id === 'home' ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}</details>`).join('')).join('') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
+  $('#body').innerHTML = `<p class="prog"><span>做完 ${n} / ${all.length}</span><progress max="${all.length}" value="${n}"></progress></p>` + TODO.map(([t, sub, items]) => `<h3>${t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + items.map(([id, what, why, bring, ok, at]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'card' ? '<button class="btn" type="button" data-opencard>打開紙卡</button>' : ''}${['offline', 'home', 'card'].includes(id) ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}</details>`).join('')).join('') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
 }
 $('#body').addEventListener('change', e => {
   const d = e.target.closest('[data-todo]'); if (!d) return;
@@ -282,6 +282,7 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-edit]')) editFav(current);
   else if (e.target.closest('[data-bak]')) backup();
   else if (e.target.closest('[data-res]')) restore();
+  else if (e.target.closest('[data-opencard]')) openSos('sosCard');
   else if (e.target.closest('[data-home]')) { $('#q').value = '宿舍'; $('#find').onclick(); }
   else if (e.target.closest('[data-fly]')) fly(current);
   else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh });
@@ -409,20 +410,26 @@ map.on('contextmenu', e => { e.preventDefault(); if (e.originalEvent.pointerType
 
 /* ---------- 緊急頁 ---------- */
 const sos = $('#sos');
-function openSos() {
-  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="0">救命</button><button type="button" data-to="1">護照、卡片</button><button type="button" data-to="2">看病</button></nav><div class="in">${sosHtml(byName)}</div>`;
-  sos.hidden = false; if (me) here(me, null);
+// 從主畫面打開時，直接點 PDF 連結會回不來，所以走系統的分享選單，裡面就有列印
+let cardFile = null;
+fetch('card.pdf').then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
+function openSos(to) {
+  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">護照卡片</button><button type="button" data-to="sos2">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
+  sos.hidden = false; if (me) here(me, null); if (to) $('#' + to).scrollIntoView();
 }
 // 報位置用：最近的卡片地點加座標，沒有網路也算得出來
 function here([x, y], acc) {
   const near = places.filter(p => p.addr).map(p => [Math.hypot((p.lon - x) * .67, p.lat - y) * 111.2, p]).sort((a, b) => a[0] - b[0])[0], far = near[0] > 1;
   $('#here').innerHTML = `<b>你在這裡</b><p class="pos">${y.toFixed(5)}, ${x.toFixed(5)}</p>${far ? '' : `<p>離「${esc(near[1].zh)}」約 ${km(near[0])}</p><p lang="de">${esc(near[1].addr)}</p>`}<p class="src">${acc ? `誤差約 ${Math.round(acc)} m。` : ''}先看路牌和門牌，找不到再唸座標。</p><button class="btn" type="button" data-here>重新找</button>`;
 }
-$('#sosBtn').onclick = openSos;
+$('#sosBtn').onclick = () => openSos();
 sos.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if ('x' in b.dataset) sos.hidden = true;
-  else if (b.dataset.to) $(`#sos${b.dataset.to}`).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  else if (b.dataset.to) $('#' + b.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  else if (b.dataset.say) { const [de, how, zh] = SAY[b.dataset.say]; sos.insertAdjacentHTML('beforeend', `<div id="big"><p lang="de">${de}</p><small>${how}</small><span>${zh}</span><button class="btn main" type="button" data-small>關閉</button></div>`); $('#big button').focus(); }
+  else if ('small' in b.dataset) $('#big').remove();
+  else if (b.dataset.card) navigator.share({ files: [cardFile] }).catch(e => { if (e.name !== 'AbortError') toast('打不開分享選單，改按「下載 PDF」'); });
   else if (b.dataset.place) { sos.hidden = true; const p = places[b.dataset.place]; show(p); fly(p); openSheet(true); }
   else if ('here' in b.dataset) {
     b.textContent = '找位置中'; b.disabled = true;
@@ -431,7 +438,7 @@ sos.onclick = e => {
       e => bad(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置。先看路牌和門牌。' : '暫時收不到 GPS。先看路牌和門牌，或到窗邊、戶外再試。'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
   }
 };
-addEventListener('keydown', e => { if (e.key === 'Escape') sos.hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#big')) $('#big').remove(); else sos.hidden = true; } });
 
 /* ---------- 離線下載 ---------- */
 const dlg = $('#dlg'), mb = b => Math.round(b / 1048576);
