@@ -46,7 +46,10 @@ try {
     await js(`document.querySelector('#grip').click()`); await wait(500); check('面板拉開時收起按鈕', await js(`return getComputedStyle(document.querySelector('#ctl')).visibility==='hidden'`)); await js(`document.querySelector('#grip').click()`);
   }
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
-  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 330 : 60), await js(`return document.querySelector('#offlineText').textContent`));
+  // GitHub 有時只有幾十 KB/s：線上版只要進度還在走就等，90 秒沒動或超過 25 分鐘才算失敗
+  let done = await until(`document.querySelector('#offline.ready')`, 60);
+  if (LIVE) for (let last = '', t = Date.now(), t0 = t; !done && Date.now() - t < 9e4 && Date.now() - t0 < 15e5;) { const s = await js(`return document.querySelector('#offlineText').textContent`).catch(() => last); if (s !== last) { last = s; t = Date.now(); } done = await until(`document.querySelector('#offline.ready')`, 5); }
+  check('下載完成且程式已存', done, await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) {
     for (const m of ['walk', 'bike']) {
       await js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')!=='true')b.click();__row('麵粉袋塔').click();document.querySelector('[data-go=${m}]').click()`);

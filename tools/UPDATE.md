@@ -15,7 +15,7 @@
 3. 時間寫法照現有卡片，例如「週一到週五 09:00–18:00、週六 09:00–14:00」；寫法不同，清單就認不出今天的時間。
 4. 每月檢查：把 `tools/check/confirmed.json` 裡的卡片名稱，加上這次人工確認過的，連同日期（YYYY-MM-DD）寫進 `tools/dates.json`。
 5. `python -X utf8 tools/places.py`，再 `python -X utf8 tools/pack.py`，提交。
-6. `bash tools/ship.sh`，最後一行要是 `SHIPPED`。測試沒過就不上線；只有測試裡寫死的舊時間跟這次改的卡片有關時，才改測試。
+6. `bash tools/ship.sh`，最後一行要是 `SHIPPED`。放背景跑，約 10 到 30 分鐘。`LIVE-FAILED` 而且只有下載沒過，多半是 GitHub 太慢，晚點再跑 `node tools/test.mjs <截圖資料夾> https://opnoob11neg-design.github.io/bodensee-3d/`。測試沒過就不上線；只有測試裡寫死的舊時間跟這次改的卡片有關時，才改測試。
 7. 上線後 `python -X utf8 tools/check_sources.py week --accept`（或 `month`），把這次的網頁存成新基準。
 
 全部沒變，或變動都跟卡片無關時，直接做第 7 步就好。每月檢查即使沒變，也要問使用者要不要更新查證日期。
