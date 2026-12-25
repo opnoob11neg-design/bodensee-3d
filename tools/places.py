@@ -1,7 +1,7 @@
 """從 OSM 匯出檔挑出要放的地點，補上中文名稱與說明，輸出 docs/places.json"""
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
-osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
+osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2', 'osm_rv3') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
 def find(name, lat, lon):
     best = min(osm, key=lambda e: (e['tags'].get('name') != name, abs(e.get('center', e)['lat'] - lat) + abs(e.get('center', e)['lon'] - lon)))
     c = best.get('center', best); assert best['tags'].get('name') == name and abs(c['lat'] - lat) + abs(c['lon'] - lon) < .002, (name, lat, lon)
@@ -36,7 +36,18 @@ osmp('move', '腓特烈港市區車站', 'Friedrichshafen Stadt', 47.65323, 9.47
 osmp('move', '腓特烈港港口車站', 'Friedrichshafen Hafen', 47.65148, 9.4824, '離渡輪碼頭和齊柏林博物館最近的車站。')
 osmp('move', '腓特烈港機場車站', 'Friedrichshafen Flughafen', 47.67228, 9.52386)
 osmp('move', '腓特烈港機場', 'Flughafen Friedrichshafen', 47.67138, 9.5119)
-osmp('move', '拉芬斯堡車站', 'Ravensburg', 47.78469, 9.60624)
+osmp('move', '拉芬斯堡車站', 'Ravensburg', 47.78469, 9.60624, '往腓特烈港、烏爾姆的火車都在這裡搭。走到主廣場約 10 分鐘。')
+own('move', '拉芬斯堡車站公車站', 'Ravensburg Bahnhof (ZOB)', 47.78547, 9.60699, '市區公車和往魏恩加滕、泰特南的公車都從這裡發車。月台很多，上車前對一下站牌上的月台號碼（Bussteig）。')
+own('move', '主廣場公車站（拉芬斯堡）', 'Ravensburg, Marienplatz', 47.78309, 9.61376, '離老城和商學院校區最方便的公車站。')
+own('move', 'Frauentor 公車站（拉芬斯堡）', 'Ravensburg, Frauentor', 47.78443, 9.61596, '老城北端，往魏恩加滕方向的公車會停。')
+own('move', '車站計程車（拉芬斯堡）', 'Taxi, Bahnhof', 47.78393, 9.60628, '行李多或太晚沒有公車時用。')
+own('move', '主廣場計程車（拉芬斯堡）', 'Taxi, Marienplatz', 47.78245, 9.61338)
+osmp('move', '電動腳踏車租借（拉芬斯堡車站西側）', 'tws.mobil E-Bike-Station Im Wiesental', 47.78599, 9.60298, '要先註冊才能借，冬天路滑要小心。')
+own('move', '魏恩加滕公車總站', 'Weingarten, Charlottenplatz', 47.80896, 9.63749, '魏恩加滕市中心，拉芬斯堡過來的公車會停這裡。')
+osmp('move', '魏恩加滕車站', 'Weingarten/Berg', 47.8168, 9.6169, '離魏恩加滕市中心約 2 公里，去市區搭公車比較方便。')
+osmp('move', '白瑟瑙車站（拉芬斯堡南邊）', 'Weißenau', 47.7659, 9.59435, '往腓特烈港方向的小站，不是每班火車都停。')
+osmp('move', '上采爾車站（拉芬斯堡南邊）', 'Oberzell', 47.75168, 9.5745, '往腓特烈港方向的小站，不是每班火車都停。')
+osmp('move', '梅肯博伊倫車站', 'Meckenbeuren', 47.70031, 9.55867, '在拉芬斯堡和腓特烈港中間。')
 osmp('move', '林道島車站', 'Lindau-Insel', 47.5442, 9.68083, '出站就是林道老城和港口。')
 osmp('move', '林道羅伊廷車站', 'Lindau-Reutin', 47.55246, 9.70311, '林道在陸地上的車站，跟島上的車站是兩站，買票時看清楚站名。')
 osmp('move', '康士坦茲車站', 'Konstanz', 47.65887, 9.17722)
@@ -101,7 +112,20 @@ osmp('see', '梅爾斯堡古堡', 'Burg Meersburg', 47.69386, 9.27067, '湖邊�
 osmp('see', '史前湖上木屋博物館', 'Pfahlbaumuseum Unteruhldingen', 47.72611, 9.22825, '蓋在水上的史前木屋，湖區的木樁遺址是世界遺產。冬天開放時間不一樣，去之前先查。', hours='每季不同，12 月到 2 月平日主要接待預約團體')
 own('see', '邁瑙島', 'Insel Mainau', 47.70505, 9.19700, '湖上的花島，春天到秋天最漂亮。要買門票。')
 osmp('see', '康士坦茲港口女神像', 'Imperia', 47.66075, 9.18111, '會慢慢旋轉的雕像，在康士坦茲港口。')
-osmp('see', '麵粉袋塔', 'Mehlsack', 47.77935, 9.61555, '拉芬斯堡的白色高塔，可以俯瞰老城。')
+osmp('see', '麵粉袋塔', 'Mehlsack', 47.77935, 9.61555, '拉芬斯堡的白色高塔，也是這座城市的地標。能上塔的日子很少，想上去先問遊客中心。')
+own('see', '主廣場（拉芬斯堡）', 'Marienplatz', 47.78180, 9.61340, '老城中心的長廣場，逛街、吃飯、搭公車都在這一帶。')
+osmp('see', '拉芬斯堡遊客中心', 'Tourist Information', 47.78186, 9.61322, '可以拿地圖、問高塔開放時間和市區導覽。')
+osmp('see', 'Blaserturm 鐘塔', 'Blaserturm', 47.7821, 9.6137, '主廣場旁 51 公尺高的塔，上去可以看整個老城。冬天不開放。', hours='約 4 月到 9 月 11:00–16:00', src='拉芬斯堡市政府官網、OpenStreetMap')
+osmp('see', '法伊茨堡觀景台', 'Aussichtspunkt Veitsburg', 47.77831, 9.61641, '老城旁的小山丘，從上面看得到麵粉袋塔和整片屋頂。從老城走上去，坡有點陡。')
+osmp('see', '胡姆皮斯老宅博物館', 'Museum Humpis-Quartier', 47.78048, 9.61574, '保存完整的中世紀商人住宅群，看以前的人怎麼生活。', hours='週二、週三、週五到週日 11:00–18:00\n週四 11:00–20:00')
+osmp('see', '拉芬斯堡美術館', 'Kunstmuseum Ravensburg', 47.78016, 9.61496, '現代與當代藝術。')
+osmp('see', 'Ravensburger 桌遊拼圖博物館', 'Museum Ravensburger', 47.78027, 9.61538, '桌遊和拼圖品牌 Ravensburger 就是這座城市的公司，館內可以玩遊戲。')
+osmp('see', '拉芬斯堡經濟博物館', 'Wirtschaftsmuseum Ravensburg', 47.78044, 9.61529)
+osmp('see', '聖母教堂（拉芬斯堡）', 'Liebfrauenkirche', 47.78298, 9.61499, '老城北邊的教堂，旁邊就是 Frauentor 城門。')
+osmp('see', '上城門（拉芬斯堡）', 'Obertor', 47.77952, 9.61659, '老城東南角的舊城門，走上法伊茨堡會經過附近。')
+osmp('see', '綠塔（拉芬斯堡）', 'Grüner Turm', 47.78385, 9.61463, '屋頂鋪綠色瓦片的舊城塔。')
+osmp('see', 'Ravensburger 遊樂園', 'Ravensburger Spieleland', 47.71207, 9.59583, '在拉芬斯堡和腓特烈港中間的主題樂園。季節性開放，冬天多半休園，去之前先查。')
+osmp('see', 'Flappach 湖邊浴場', 'Strandbad Flappach', 47.75057, 9.6302, '夏天游泳的小湖，在拉芬斯堡南邊。')
 osmp('see', '聖馬丁大教堂', 'Basilika St. Martin', 47.8092, 9.64461, '魏恩加滕的大型巴洛克教堂。')
 own('see', '普芬德山（奧地利）', 'Pfänder', 47.5075, 9.7797, '在布雷根茨搭纜車上山，能一次看到整座湖。')
 for i, p in enumerate(P): p['id'] = i

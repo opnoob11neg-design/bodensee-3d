@@ -1,0 +1,4059 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T06:16:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 29922996,
+  "lat": 47.7003052,
+  "lon": 9.5586727,
+  "tags": {
+    "name": "Meckenbeuren",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "189.0",
+    "railway:ref": "TMK",
+    "railway:station_category": "4",
+    "ref:IFOPT": "de:08435:4203",
+    "ref:ibnr": "8003930",
+    "ref:station": "4015",
+    "uic_ref": "8029156",
+    "wheelchair": "yes",
+    "wikidata": "Q11772812"
+  }
+},
+{
+  "type": "node",
+  "id": 53924334,
+  "lat": 47.7799324,
+  "lon": 9.6133538,
+  "tags": {
+    "access": "yes",
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "2/1",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "parking",
+    "capacity": "386",
+    "capacity:disabled": "6",
+    "fee": "yes",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "2.1",
+    "name": "Marienplatz Tiefgarage",
+    "opening_hours": "24/7",
+    "operator": "Stadtwerke Ravensburg / Dussmann Service Deutschland GmbH",
+    "parking": "underground",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "ref": "P1",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 291411622,
+  "lat": 47.7819271,
+  "lon": 9.6069281,
+  "tags": {
+    "historic": "memorial",
+    "name": "Kriegerdenkmal",
+    "wikimedia_commons": "File:Ravensburg Alter Friedhof 1.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 400039534,
+  "lat": 47.7616978,
+  "lon": 9.6286530,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg Abzweigung Flappach",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Hagmann, RAB",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 419817181,
+  "lat": 47.7113857,
+  "lon": 9.5938572,
+  "tags": {
+    "name": "Käpt’n Blaubärs Wunderland",
+    "railway": "halt",
+    "station": "miniature",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 419817194,
+  "lat": 47.7107510,
+  "lon": 9.5962435,
+  "tags": {
+    "name": "Grüne Oase",
+    "railway": "halt",
+    "station": "miniature",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 568475505,
+  "lat": 47.7831854,
+  "lon": 9.6137389,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg, Marienplatz Platz 1",
+    "network": "bodo",
+    "public_transport": "stop_position",
+    "ref": "1",
+    "shelter": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 568475639,
+  "lat": 47.7824522,
+  "lon": 9.6133768,
+  "tags": {
+    "amenity": "taxi",
+    "check_date": "2023-06-30"
+  }
+},
+{
+  "type": "node",
+  "id": 645451179,
+  "lat": 47.7812943,
+  "lon": 9.5877397,
+  "tags": {
+    "amenity": "car_sharing",
+    "name": "Fahrzeug-Stellplatz",
+    "operator": "Die Autonative e.V."
+  }
+},
+{
+  "type": "node",
+  "id": 648222017,
+  "lat": 47.7831305,
+  "lon": 9.6136689,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg, Marienplatz Platz 2",
+    "network": "bodo",
+    "public_transport": "stop_position",
+    "ref": "1;4",
+    "shelter": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 665157746,
+  "lat": 47.8068601,
+  "lon": 9.6407103,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "28",
+    "addr:postcode": "88250",
+    "addr:street": "Karlstraße",
+    "check_date": "2026-08-16",
+    "description": "Archäologisches Museum",
+    "email": "museen@weingarten-online.de",
+    "fee": "yes",
+    "internet_access": "wlan",
+    "name": "Alamannenmuseum",
+    "opening_hours": "We-Su 14:00-17:00; Mo-Tu off; PH 14:00-17:00; Dec 25-Jan 01 off; Jan 06 off; Nov 01 off",
+    "phone": "+49 751 49343",
+    "tourism": "museum",
+    "website": "https://www.weingarten-online.de/,Lde/Startseite/Kultur+_+Museen/Alamannenmuseum.html",
+    "wikidata": "Q1313295"
+  }
+},
+{
+  "type": "node",
+  "id": 1267431895,
+  "lat": 47.7965129,
+  "lon": 9.6672716,
+  "tags": {
+    "name": "Zundelbacher Linde",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1448207936,
+  "lat": 47.7803339,
+  "lon": 9.6157264,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "47",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "amenity": "restaurant",
+    "cuisine": "german;regional",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "email": "info@humpis-gaststätte.de",
+    "entrance": "yes",
+    "fax": "+49 751 35459892",
+    "indoor_seating": "yes",
+    "name": "Humpisstube",
+    "opening_hours": "Mo-Fr 11:00-00:00; Su 10:00-00:00; Sa 09:00-00:00",
+    "outdoor_seating": "yes",
+    "phone": "+49 751 35459891",
+    "self_service": "no",
+    "smoking": "outside",
+    "toilets:wheelchair": "no",
+    "website": "https://humpis-gaststätte.de/",
+    "website:menu": "https://humpis-gaststätte.de/speisekarte/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1611132661,
+  "lat": 47.7783081,
+  "lon": 9.6164085,
+  "tags": {
+    "name": "Aussichtspunkt Veitsburg",
+    "noexit": "yes",
+    "tourism": "viewpoint",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078466,
+  "lat": 47.7809921,
+  "lon": 9.6210343,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station I",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078470,
+  "lat": 47.7808924,
+  "lon": 9.6210310,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station II",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078481,
+  "lat": 47.7808073,
+  "lon": 9.6211148,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station III",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078486,
+  "lat": 47.7808242,
+  "lon": 9.6213488,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station IV",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078490,
+  "lat": 47.7806158,
+  "lon": 9.6213833,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station IX",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078493,
+  "lat": 47.7808226,
+  "lon": 9.6215186,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station V",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078496,
+  "lat": 47.7807322,
+  "lon": 9.6216215,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station VI",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078507,
+  "lat": 47.7806615,
+  "lon": 9.6216079,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station VII",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078512,
+  "lat": 47.7805835,
+  "lon": 9.6215052,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station VIII",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078514,
+  "lat": 47.7807196,
+  "lon": 9.6212848,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station X",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078517,
+  "lat": 47.7807177,
+  "lon": 9.6211904,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station XI",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078521,
+  "lat": 47.7806174,
+  "lon": 9.6212497,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station XII",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078541,
+  "lat": 47.7805051,
+  "lon": 9.6212766,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station XIII",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727078546,
+  "lat": 47.7804206,
+  "lon": 9.6213416,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Kreuzweg Station XIV",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727079559,
+  "lat": 47.7803299,
+  "lon": 9.6213565,
+  "tags": {
+    "historic": "wayside_cross",
+    "inscription": "Rette deine Seele",
+    "name": "Missionskreuz",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 1727096649,
+  "lat": 47.7810747,
+  "lon": 9.6210174,
+  "tags": {
+    "name": "Mariengrotte",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 1771259409,
+  "lat": 47.7749816,
+  "lon": 9.6117018,
+  "tags": {
+    "historic": "memorial",
+    "material": "stone",
+    "memorial": "war_memorial",
+    "name": "Gedenkstein Inf.-Regiment 123",
+    "wheelchair": "yes",
+    "wikimedia_commons": "File:Gedenkstein_an_Inf.-Regiment_123.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2099432769,
+  "lat": 47.7829927,
+  "lon": 9.6135428,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg, Marienplatz PLatz 3",
+    "network": "bodo",
+    "public_transport": "stop_position",
+    "ref": "1;4",
+    "shelter": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2191096658,
+  "lat": 47.7846888,
+  "lon": 9.6062415,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "5",
+    "addr:postcode": "88214",
+    "addr:street": "Bahnhofplatz",
+    "name": "Ravensburg",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "178.2",
+    "railway:ref": "TRB",
+    "railway:station_category": "4",
+    "ref:IFOPT": "de:08436:8000",
+    "ref:ibnr": "8004965",
+    "ref:station": "5150",
+    "train": "yes",
+    "uic_ref": "8029153",
+    "wheelchair": "yes",
+    "wikidata": "Q11172012"
+  }
+},
+{
+  "type": "node",
+  "id": 2192811538,
+  "lat": 47.7667161,
+  "lon": 9.6528569,
+  "tags": {
+    "ele": "591",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Grünkraut",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 2261590927,
+  "lat": 47.7830055,
+  "lon": 9.6157771,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg, Konzerthaus",
+    "public_transport": "stop_position",
+    "ref": "7A;21;7535;7542"
+  }
+},
+{
+  "type": "node",
+  "id": 2267985153,
+  "lat": 47.7852858,
+  "lon": 9.6068726,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg Bahnhof Bussteig 11",
+    "network": "Bodo",
+    "not:network:wikidata": "Q889680",
+    "public_transport": "platform",
+    "ref": "11",
+    "ref:IFOPT": "de:08436:8000:1:11",
+    "ref:IFOPT:description": "Steig 11",
+    "route_ref": "700;7534;7537",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2267985157,
+  "lat": 47.7854684,
+  "lon": 9.6069874,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg Bahnhof Bussteig 12",
+    "public_transport": "platform",
+    "ref": "R70",
+    "ref:IFOPT": "de:08436:8000:1:12",
+    "ref:IFOPT:description": "Steig 12",
+    "route_ref": "7538;7539",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2267985159,
+  "lat": 47.7858353,
+  "lon": 9.6072121,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg Bahnhof Bussteig 14",
+    "public_transport": "platform",
+    "ref": "14",
+    "ref:IFOPT": "de:08436:8000:1:14",
+    "ref:IFOPT:description": "Steig 14",
+    "route_ref": "7A;S40;R40",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2296908047,
+  "lat": 47.8042863,
+  "lon": 9.6491056,
+  "tags": {
+    "name": "Sechserbrunnen",
+    "tourism": "viewpoint",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2421356810,
+  "lat": 47.8089494,
+  "lon": 9.6427598,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Münsterplatz",
+    "check_date:opening_hours": "2026-05-09",
+    "information": "office",
+    "name": "Tourist-Information Weingarten",
+    "opening_hours": "Tu-Fr 09:30-13:00,14:00-16:00; Mo 09:30-13:00",
+    "phone": "+49 751 405 232",
+    "tourism": "information",
+    "website": "https://www.weingarten-online.de/,Lde/Startseite/Tourismus/Tourist-Information.html",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2436498557,
+  "lat": 47.7105354,
+  "lon": 9.5967677,
+  "tags": {
+    "operator": "Ravensburger Freizeit und Promotion GmbH",
+    "railway": "halt",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 2544772297,
+  "lat": 47.7509808,
+  "lon": 9.6308051,
+  "tags": {
+    "name": "Flappach",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2887011001,
+  "lat": 47.7817564,
+  "lon": 9.6683545,
+  "tags": {
+    "ele": "585",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Schlier",
+    "ref": "08436 069_204",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 2905324432,
+  "lat": 47.7835236,
+  "lon": 9.6095656,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "bust",
+    "name": "Kaiser Wilhelm",
+    "panoramax": "85ab41bf-9f03-4099-a0b2-356c84c3f4aa"
+  }
+},
+{
+  "type": "node",
+  "id": 2961964082,
+  "lat": 47.7809220,
+  "lon": 9.6139827,
+  "tags": {
+    "designation": "Youth Information Centre",
+    "email": "info@aha-ravensburg.de",
+    "information": "office",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "aha - Tipps & Infos für junge Leute",
+    "opening_hours": "Tu-Fr 13:00-18:00; Sa 10:00-14:00",
+    "phone": "+49 751 35294470",
+    "tourism": "information",
+    "website": "https://www.aha-ravensburg.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 2988702776,
+  "lat": 47.7817717,
+  "lon": 9.6154546,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Dr. Fritz Rose Jg. 1876 Schutzhaft 1938 Zwangsarbeit",
+    "memorial": "stolperstein",
+    "memorial:addr": "Gespinstmarkt 27, 88212 Ravensburg",
+    "name": "Dr. Fritz Rose",
+    "start_date": "2006-09",
+    "wikidata": "Q68173316",
+    "wikimedia_commons": "File:Stolperstein_für_Dr._Fritz_Rose.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988702777,
+  "lat": 47.7817700,
+  "lon": 9.6154558,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Helmut Rose Jg. 1922 Deportiert 1944 KZ Leimbach Befreit",
+    "memorial": "stolperstein",
+    "memorial:addr": "Gespinstmarkt 27, 88212 Ravensburg",
+    "name": "Helmut Rose",
+    "start_date": "2006-09",
+    "wikidata": "Q68173319",
+    "wikimedia_commons": "File:Stolperstein für Helmut Rose.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988702778,
+  "lat": 47.7817718,
+  "lon": 9.6154576,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Martha Rose geb. Maier Jg. 1897 Gestapohaft 1941–43 Tot 1943 Haftfolgen",
+    "memorial": "stolperstein",
+    "memorial:addr": "Gespinstmarkt 27, 88212 Ravensburg",
+    "name": "Martha Rose geb. Maier",
+    "start_date": "2006-09",
+    "wikidata": "Q68173321",
+    "wikimedia_commons": "File:Stolperstein für Marta Rose.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988706039,
+  "lat": 47.7827289,
+  "lon": 9.6140749,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HIER WOHNTE DAVID HARBURGER JG. 1860 TOT 1938",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kirchstraße 11, 88212 Ravensburg",
+    "name": "David Harburger",
+    "start_date": "2006-09",
+    "wikidata": "Q68173324"
+  }
+},
+{
+  "type": "node",
+  "id": 2988706040,
+  "lat": 47.7827264,
+  "lon": 9.6140781,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HIER WOHNTE JAKOB HARBURGER JG. 1897 VERHAFTET 1939 KZ DACHAU ERMORDET 1942 IN AUSCHWITZ",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kirchstraße 11, 88212 Ravensburg",
+    "name": "Jakob Harburger",
+    "start_date": "2006-09",
+    "wikidata": "Q68173327"
+  }
+},
+{
+  "type": "node",
+  "id": 2988706041,
+  "lat": 47.7827289,
+  "lon": 9.6140812,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HIER WOHNTE ROSA HARBURGER GEB. MEYER JG. 1873 VERSCHLEPPT 1940 ???",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kirchstraße 11, 88212 Ravensburg",
+    "name": "Rosa Harburger",
+    "start_date": "2006-09",
+    "wikidata": "Q68173329"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710294,
+  "lat": 47.7817362,
+  "lon": 9.6133440,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Betty Landauer geb. Uhlfelder Jg. 1877 deportiert 1942 Theresienstadt ermordet 1945 im Ghetto Riga",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 31, 88212 Ravensburg",
+    "name": "Betty Landauer",
+    "start_date": "2006-09",
+    "wikidata": "Q68173336",
+    "wikimedia_commons": "File:Ravensburg Marienplatz31 Stolpersteine Landauer.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710295,
+  "lat": 47.7831512,
+  "lon": 9.6134482,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Brigitte Adler Jg. 1931 Flucht 1939 USA überlebt",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 61, 88212 Ravensburg",
+    "name": "Brigitte Adler",
+    "start_date": "2006-09",
+    "wikidata": "Q68173341",
+    "wikimedia_commons": "File:Ravensburg Marienplatz61 Stolpersteine Adler Familie.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710296,
+  "lat": 47.7811996,
+  "lon": 9.6134952,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HIER WOHNTE ELSA FINSTERHÖLZL GEB. LANDAUER JG. 1880 DEPORTIERT 1942 RICHTUNG OSTEN ERMORDET IN EINEM KZ",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 17, 88212 Ravensburg",
+    "name": "Elsa Finsterhölzl",
+    "start_date": "2006-09",
+    "wikidata": "Q68173331",
+    "wikimedia_commons": "File:Ravensburg Marienplatz17 Stolpersteine Finsterhölzl Elsa.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710297,
+  "lat": 47.7817330,
+  "lon": 9.6133483,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HIER WOHNTE FRIEDRICH LANDAUER JG. 1872 DEPORTIERT 1942 THERESIENSTADT ERMORDET 1945 IM GHETTO RIGA",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 31, 88212 Ravensburg",
+    "name": "Friedrich Landauer",
+    "start_date": "2006-09",
+    "wikidata": "Q68173338"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710298,
+  "lat": 47.7831514,
+  "lon": 9.6134478,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Gustav Adler Jg. 1890 Flucht 1939 USA überlebt",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 61, 88212 Ravensburg",
+    "name": "Gustav Adler",
+    "start_date": "2006-09",
+    "wikidata": "Q68173343",
+    "wikimedia_commons": "File:Ravensburg Marienplatz61 Stolpersteine Adler Familie.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710299,
+  "lat": 47.7831512,
+  "lon": 9.6134478,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Hannelore Adler Jg. 1927 Flucht 1939 USA überlebt",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 61, 88212 Ravensburg",
+    "name": "Hannelore Adler",
+    "start_date": "2006-09",
+    "wikidata": "Q68173345",
+    "wikimedia_commons": "File:Ravensburg Marienplatz61 Stolpersteine Adler Familie.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2988710300,
+  "lat": 47.7831514,
+  "lon": 9.6134482,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Lotte Adler geb. Stern Jg. 1904 Flucht 1939 USA überlebt",
+    "memorial": "stolperstein",
+    "memorial:addr": "Marienplatz 61, 88212 Ravensburg",
+    "name": "Lotte Adler",
+    "start_date": "2006-09",
+    "wikidata": "Q68173350",
+    "wikimedia_commons": "File:Ravensburg Marienplatz61 Stolpersteine Adler Familie.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 3142493123,
+  "lat": 47.7584675,
+  "lon": 9.6228449,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Aufgeforstete Sturmfläche 1951",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3142493126,
+  "lat": 47.7562023,
+  "lon": 9.6242136,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Fichte",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3142499829,
+  "lat": 47.7579055,
+  "lon": 9.6232702,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Mehlbeere/Elsbeere",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3142500016,
+  "lat": 47.7566998,
+  "lon": 9.6233831,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Tanne",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3234281268,
+  "lat": 47.7816088,
+  "lon": 9.5990580,
+  "tags": {
+    "check_date": "2022-03-02",
+    "hiking": "yes",
+    "information": "map",
+    "map_type": "topo",
+    "name": "Willkommen zum Wandern in Ravensburg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3993324972,
+  "lat": 47.8167982,
+  "lon": 9.6168974,
+  "tags": {
+    "name": "Weingarten/Berg",
+    "note": "Haltepunkt (railway=halt), kein Bahnhof (railway=station)",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "174.9",
+    "railway:ref": "TWEB",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08436:8159",
+    "ref:ibnr": "8087067",
+    "ref:station": "7977",
+    "source:railway:halt": "https://download-data.deutschebahn.com/static/datasets/betriebsstellen/DBNetz-Betriebsstellenverzeichnis-Stand2021-10.csv",
+    "train": "yes",
+    "uic_ref": "8001229",
+    "wheelchair": "yes",
+    "wikidata": "Q107715953"
+  }
+},
+{
+  "type": "node",
+  "id": 4112376441,
+  "lat": 47.8092670,
+  "lon": 9.6615934,
+  "tags": {
+    "information": "board",
+    "name": "Tafel Russischer Friedhof",
+    "start_date": "2003",
+    "tourism": "information",
+    "website": "https://russenhoelzle.de/index.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 4218224512,
+  "lat": 47.8089632,
+  "lon": 9.6374879,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "kerb": "raised",
+    "kerb:approach_aid": "no",
+    "lit": "yes",
+    "name": "Weingarten, Charlottenplatz Bstg. 2",
+    "passenger_information_display": "no",
+    "public_transport": "platform",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4580099582,
+  "lat": 47.8089754,
+  "lon": 9.6367494,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Weingarten, Charlottenplatz Bstg. 5",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4580099583,
+  "lat": 47.8089771,
+  "lon": 9.6364048,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Weingarten, Charlottenplatz Bstg. 3",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "operator": "Hagmann, Müller, RAB",
+    "public_transport": "platform",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4580101689,
+  "lat": 47.7844320,
+  "lon": 9.6159597,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "kerb": "raised",
+    "kerb:approach_aid": "yes",
+    "lit": "yes",
+    "name": "Ravensburg, Frauentor",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH (RAB)",
+    "passenger_information_display": "yes",
+    "passenger_information_display:speech_output": "no",
+    "public_transport": "platform",
+    "ref": "1;3;5;10;11;20;21;30;31;7534;7535;7542;7573",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4580101703,
+  "lat": 47.7856507,
+  "lon": 9.6071016,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg Bahnhof Bussteig 13",
+    "public_transport": "platform",
+    "ref": "13",
+    "ref:IFOPT": "de:08436:8000:1:13",
+    "ref:IFOPT:description": "Steig 13",
+    "route_ref": "7538",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5038693752,
+  "lat": 47.7818591,
+  "lon": 9.6132247,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "35",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "check_date": "2026-03-22",
+    "email": "tourist-info@ravensburg.de",
+    "fax": "+49 751 82466",
+    "information": "office",
+    "internet_access": "wlan",
+    "name": "Tourist Information",
+    "opening_hours": "Mo-Fr 10:00-16:00; Sa 09:30-13:00; Su,PH off",
+    "phone": "+49 751 82800",
+    "tourism": "information",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5043048559,
+  "lat": 47.7970246,
+  "lon": 9.6304323,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "77",
+    "addr:postcode": "88212",
+    "addr:street": "St.-Martinus-Straße",
+    "alt_name": "Humpis-Schule Ravensburg",
+    "amenity": "school",
+    "level": "1",
+    "name": "Humpis-Schule",
+    "operator": "Landkreis Ravensburg",
+    "phone": "+49 751 368 300",
+    "website": "https://www.humpis-schule.de/",
+    "wikidata": "Q26972729"
+  }
+},
+{
+  "type": "node",
+  "id": 5070031458,
+  "lat": 47.8026681,
+  "lon": 9.6640869,
+  "tags": {
+    "generator:method": "run-of-the-river",
+    "generator:output:electricity": "11 kW",
+    "generator:source": "hydro",
+    "generator:type": "water_wheel",
+    "name": "Wasserrad Nessenreben",
+    "note": "oberschlächtiges Wasserrad",
+    "opening_hours": "24/7",
+    "operator": "BürgerEnergiegenossenschaft Weingarten",
+    "power": "generator",
+    "reservation": "no",
+    "start_date": "2014-04",
+    "tourism": "attraction",
+    "website": "https://bega-wasserkraft.de/referenz/88250%20Weingarten.html",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5140860101,
+  "lat": 47.8084779,
+  "lon": 9.6419327,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "11",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchstraße",
+    "check_date": "2026-08-16",
+    "level": "0",
+    "name": "Galerie Weingarten",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 5144363688,
+  "lat": 47.8085542,
+  "lon": 9.5860228,
+  "tags": {
+    "hiking": "yes",
+    "information": "map",
+    "map_size": "region",
+    "map_type": "topo",
+    "name": "Willkommen zum Wandern in Berg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 5148463366,
+  "lat": 47.7827542,
+  "lon": 9.6186885,
+  "tags": {
+    "amenity": "taxi",
+    "name": "Taxi Jung",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:paypal": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 751 13533",
+    "website": "http://www.taxi-jung.com"
+  }
+},
+{
+  "type": "node",
+  "id": 5157869651,
+  "lat": 47.7805486,
+  "lon": 9.6117778,
+  "tags": {
+    "amenity": "taxi",
+    "email": "info@taxi-haage.de",
+    "fax": "+49 751 13118",
+    "name": "Taxi Haage",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa 00:00-24:00; Su 08:00-21:00",
+    "payment:cash": "yes",
+    "payment:girocard": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 751 3001",
+    "website": "http://www.taxi-haage.de"
+  }
+},
+{
+  "type": "node",
+  "id": 5227842705,
+  "lat": 47.7843461,
+  "lon": 9.6156482,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg, Frauentor",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH (RAB)",
+    "public_transport": "platform",
+    "ref": "1;3;5;10;11;20;21;30;31;7534;7535;7542;7573",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5323800323,
+  "lat": 47.7839334,
+  "lon": 9.6062774,
+  "tags": {
+    "amenity": "taxi",
+    "ref:IFOPT": "de:08436:8000:85",
+    "ref:IFOPT:description": "Taxi"
+  }
+},
+{
+  "type": "node",
+  "id": 6581691214,
+  "lat": 47.7792455,
+  "lon": 9.6155975,
+  "tags": {
+    "information": "map",
+    "map_type": "hiking",
+    "mapillary": "313196460370865",
+    "name": "Wandern um Ravensburg",
+    "tourism": "information",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6581922049,
+  "lat": 47.7767565,
+  "lon": 9.6156874,
+  "tags": {
+    "check_date": "2024-01-01",
+    "information": "board",
+    "name": "Arbeitsweise des Torkel",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6581925275,
+  "lat": 47.7765790,
+  "lon": 9.6157442,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "mapillary": "921433731984773",
+    "name": "Der Weinbau in Ravensburg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6997642997,
+  "lat": 47.8086349,
+  "lon": 9.6373100,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2026-05-31",
+    "highway": "bus_stop",
+    "kerb": "raised",
+    "kerb:approach_aid": "no",
+    "lit": "yes",
+    "name": "Weingarten, Charlottenplatz Bstg. 1",
+    "passenger_information_display": "no",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7128859074,
+  "lat": 47.7807460,
+  "lon": 9.5882413,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "capacity": "12",
+    "currency:EUR": "yes",
+    "currency:others": "no",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Mittelöschplatz",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:cash": "no",
+    "payment:credit_cards": "no",
+    "payment:cryptocurrencies": "no",
+    "payment:customer_card": "yes",
+    "payment:debit_cards": "no",
+    "payment:electronic_purses": "no",
+    "phone": "+49 751 804 4980",
+    "rental": "ebike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7128864293,
+  "lat": 47.8070705,
+  "lon": 9.6391310,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "brand": "twsRad",
+    "brand:wikidata": "Q130301986",
+    "capacity": "12",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Stadtgarten",
+    "network": "twsRad",
+    "operator": "Technische Werke Schussental",
+    "operator:type": "public",
+    "operator:wikidata": "Q2399365",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7320161720,
+  "lat": 47.7093055,
+  "lon": 9.5956678,
+  "tags": {
+    "bus": "yes",
+    "name": "Meckenbeuren, Liebenau (Spieleland)",
+    "public_transport": "stop_position",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7415897891,
+  "lat": 47.7658979,
+  "lon": 9.5943538,
+  "tags": {
+    "name": "Weißenau",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "180.4",
+    "railway:ref": "TWSN",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08436:8121",
+    "ref:ibnr": "8006296",
+    "ref:station": "6631",
+    "train": "yes",
+    "uic_ref": "8029154",
+    "website": "https://www.bob-fn.de/de/fahrplan/fahrstrecke/fahrstrecke.php?city=weissenau",
+    "wikidata": "Q107485015"
+  }
+},
+{
+  "type": "node",
+  "id": 7560051070,
+  "lat": 47.8091800,
+  "lon": 9.6357471,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Weingarten, Charlottenplatz Bstg. 6",
+    "public_transport": "platform",
+    "ref": "5;31;7573",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7560051071,
+  "lat": 47.8093803,
+  "lon": 9.6356428,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Weingarten, Charlottenplatz Bstg. 4",
+    "public_transport": "platform",
+    "ref": "5;31;7573",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7574484881,
+  "lat": 47.7830164,
+  "lon": 9.6134421,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg, Marienplatz Platz 3",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7574484882,
+  "lat": 47.7830899,
+  "lon": 9.6137590,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2026-05-30",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg, Marienplatz Platz 2",
+    "network": "bodo",
+    "not:network:wikidata": "Q889680",
+    "public_transport": "platform",
+    "ref": "1;4",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7574484883,
+  "lat": 47.7832187,
+  "lon": 9.6136406,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2026-05-30",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Ravensburg, Marienplatz Platz 1",
+    "network": "bodo",
+    "not:network:wikidata": "Q889680",
+    "passenger_information_display": "yes",
+    "public_transport": "platform",
+    "ref": "4",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7575096282,
+  "lat": 47.8140542,
+  "lon": 9.6440513,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "kerb": "raised",
+    "kerb:approach_aid": "yes",
+    "lit": "no",
+    "name": "Weingarten, Bahnhofstraße",
+    "passenger_information_display": "no",
+    "public_transport": "platform",
+    "ref": "1",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7575096283,
+  "lat": 47.8136264,
+  "lon": 9.6436599,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "kerb": "raised",
+    "kerb:approach_aid": "yes",
+    "lit": "no",
+    "name": "Weingarten, Bahnhofstraße",
+    "passenger_information_display": "no",
+    "public_transport": "platform",
+    "ref": "1",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7615739879,
+  "lat": 47.7859874,
+  "lon": 9.6029828,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "capacity": "12",
+    "currency:EUR": "yes",
+    "currency:others": "no",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Im Wiesental",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:cash": "no",
+    "payment:credit_cards": "no",
+    "payment:cryptocurrencies": "no",
+    "payment:customer_card": "yes",
+    "payment:debit_cards": "no",
+    "payment:electronic_purses": "no",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7738541964,
+  "lat": 47.7976930,
+  "lon": 9.6220572,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "capacity": "12",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Hähnlehofstraße",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7739079422,
+  "lat": 47.7944397,
+  "lon": 9.6080592,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "capacity": "12",
+    "currency:EUR": "yes",
+    "currency:others": "no",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Technisches Rathaus",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:cash": "no",
+    "payment:credit_cards": "no",
+    "payment:cryptocurrencies": "no",
+    "payment:customer_card": "yes",
+    "payment:debit_cards": "no",
+    "payment:electronic_purses": "no",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7774178890,
+  "lat": 47.8132558,
+  "lon": 9.6548383,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "brand": "twsRad",
+    "brand:wikidata": "Q130301986",
+    "capacity": "12",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station RWU Welfencampus",
+    "network": "twsRad",
+    "operator": "Technische Werke Schussental",
+    "operator:type": "public",
+    "operator:wikidata": "Q2399365",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7995222453,
+  "lat": 47.8170324,
+  "lon": 9.6167855,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "level": "0",
+    "name": "BOB-Bahnhof",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08436:8159",
+    "ref:IFOPT:description": "Weingarten-Berg BOB-Bahnhof",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7997448844,
+  "lat": 47.7516770,
+  "lon": 9.5744951,
+  "tags": {
+    "name": "Oberzell",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:ref": "TOBZ",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08436:8122",
+    "ref:ibnr": "8004605",
+    "ref:station": "4714",
+    "uic_ref": "8029155",
+    "wikidata": "Q108706566"
+  }
+},
+{
+  "type": "node",
+  "id": 7998236183,
+  "lat": 47.7829038,
+  "lon": 9.6157461,
+  "tags": {
+    "bus": "yes",
+    "name": "Ravensburg, Konzerthaus",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 8222508527,
+  "lat": 47.7799082,
+  "lon": 9.6134212,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "name": "Tiefgarage Marienplatz (Ebene 1)",
+    "opening_hours": "06:00-22:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8238432988,
+  "lat": 47.8086599,
+  "lon": 9.6373866,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "brand": "twsRad",
+    "brand:wikidata": "Q130301986",
+    "capacity": "12",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Charlottenplatz",
+    "network": "twsRad",
+    "operator": "Technische Werke Schussental",
+    "operator:type": "public",
+    "operator:wikidata": "Q2399365",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 8238432989,
+  "lat": 47.8093513,
+  "lon": 9.6462768,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "brand": "twsRad",
+    "brand:wikidata": "Q130301986",
+    "capacity": "12",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Hiltrudschule",
+    "network": "twsRad",
+    "operator": "Technische Werke Schussental",
+    "operator:type": "public",
+    "operator:wikidata": "Q2399365",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 8353555331,
+  "lat": 47.8166889,
+  "lon": 9.6166538,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "capacity": "18",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Bahnhof Weingarten-Berg",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:customer_card": "yes",
+    "phone": "+49 751 804 4980",
+    "rental": "ebike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 8828269483,
+  "lat": 47.7662633,
+  "lon": 9.5943515,
+  "tags": {
+    "ele": "434",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Bahnhof Weißenau",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 9150285748,
+  "lat": 47.7810208,
+  "lon": 9.6209664,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "image": "http://www.wegzeichen-oberschwaben.de/kreuzwege-oberschwaben.html#ravensburg_kreuzweg",
+    "name": "Ölberggrotte",
+    "religion": "christian",
+    "website": "https://www.kath-rv.de/fileadmin/benutzerdaten/kath-rv-de/se_mitte/gemeinde_liebfrauen/bilder/Schwarzw%C3%A4ldle/2020/3_kreuzberg_aktualisiert_2022.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 9238636390,
+  "lat": 47.8075487,
+  "lon": 9.6456541,
+  "tags": {
+    "board_type": "geology",
+    "check_date": "2026-09-20",
+    "description": "\"Über 80 Steine und Findlinge sind gut lesbar beschriftet mit Herkunft und Fundort. Zum Teil wird auch die geologische Zusammensetzung beschrieben.\" - http://www.netzwerk-umwelt.de/geologischer-steingarten-weingarten/",
+    "information": "board",
+    "name": "Geologischer Steingarten Weingarten",
+    "operator": "Pädagogische Hochschule Weingarten",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 9313224836,
+  "lat": 47.7759768,
+  "lon": 9.6002418,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "docking_station",
+    "capacity": "12",
+    "name": "tws.mobil E-Bike-Station",
+    "rental": "e-bike"
+  }
+},
+{
+  "type": "node",
+  "id": 9825933386,
+  "lat": 47.7799563,
+  "lon": 9.6133680,
+  "tags": {
+    "amenity": "charging_station",
+    "authentication:contactless": "yes",
+    "authentication:none": "yes",
+    "bicycle": "no",
+    "capacity": "18",
+    "covered": "yes",
+    "fee": "yes",
+    "motorcar": "yes",
+    "name": "Marienplatz Tiefgarage",
+    "network": "twsEmobil",
+    "opening_hours": "24/7",
+    "parking:fee": "yes",
+    "socket:type2": "18",
+    "socket:type2:output": "11 kW"
+  }
+},
+{
+  "type": "node",
+  "id": 11019494654,
+  "lat": 47.7822015,
+  "lon": 9.6134829,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Siegfried Sondermann",
+    "wikidata": "Q137738418",
+    "wikimedia_commons": "File:Stolperstein für Siegfried Sondermann.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11148449677,
+  "lat": 47.7777742,
+  "lon": 9.5959850,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Wasserwächterinnen",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11283755069,
+  "lat": 47.7759788,
+  "lon": 9.6381262,
+  "tags": {
+    "information": "map",
+    "name": "Waldparkplatz",
+    "name:de": "Waldparkplatz \"Streiflisberg\"",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11500779875,
+  "lat": 47.7822008,
+  "lon": 9.6134684,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Hilda Sondermann",
+    "wikidata": "Q137738414",
+    "wikimedia_commons": "File:Stolperstein für Hilda Sondermann.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11510793131,
+  "lat": 47.7710106,
+  "lon": 9.6156569,
+  "tags": {
+    "board_type": "nature",
+    "direction": "150",
+    "information": "board",
+    "name": "Bienenweide",
+    "panoramax": "96238ae8-ce1d-4d82-b1ba-00526d063f75",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12308209909,
+  "lat": 47.8112032,
+  "lon": 9.6435023,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "20",
+    "addr:postcode": "88250",
+    "addr:street": "Heinrich-Schatz-Straße",
+    "check_date": "2026-02-13",
+    "fee": "yes",
+    "name": "Museum für Klosterkultur",
+    "opening_hours": "Fr-Su 14:00-17:00; Mo-Th,PH off",
+    "phone": "+49 751 405 255",
+    "tourism": "museum",
+    "website": "https://www.stadt-weingarten.de/museen-galerien/museum+fuer+klosterkultur"
+  }
+},
+{
+  "type": "node",
+  "id": 12598453877,
+  "lat": 47.8043637,
+  "lon": 9.6580553,
+  "tags": {
+    "hiking": "yes",
+    "information": "map",
+    "map_size": "site",
+    "map_type": "scheme",
+    "name": "Waldsportpfad Nessenreben",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13030310335,
+  "lat": 47.7938276,
+  "lon": 9.6351946,
+  "tags": {
+    "board_type": "nature",
+    "direction": "170",
+    "information": "board",
+    "name": "Die Wiese – ein bunter Lebensraum",
+    "operator": "Heinz Sielmann Stiftung",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13042183453,
+  "lat": 47.7892780,
+  "lon": 9.6284079,
+  "tags": {
+    "board_type": "nature",
+    "direction": "135",
+    "information": "board",
+    "name": "Geschütztes Waldbiotop",
+    "operator": "Stadt Ravensburg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13042183454,
+  "lat": 47.7898384,
+  "lon": 9.6290971,
+  "tags": {
+    "board_type": "nature",
+    "direction": "135",
+    "information": "board",
+    "name": "Bienenweiden (Blühwiesen)",
+    "operator": "Stadt Ravensburg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13261393158,
+  "lat": 47.7874768,
+  "lon": 9.6301313,
+  "tags": {
+    "board_type": "information",
+    "information": "board",
+    "name": "Gossenberger Erholungswald Infotafel",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13261605368,
+  "lat": 47.7783173,
+  "lon": 9.6334572,
+  "tags": {
+    "description:de": "Abschnitt Weingarten - Brochenzell",
+    "information": "route_marker",
+    "material": "metal",
+    "name": "Wandern im Schussental - Jakobusweg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13263873925,
+  "lat": 47.7779470,
+  "lon": 9.6276487,
+  "tags": {
+    "description:de": "Abschnitt Weingarten - Brochenzell",
+    "information": "route_marker",
+    "material": "metal",
+    "name": "Wandern im Schussental - Jakobusweg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13263873926,
+  "lat": 47.7832826,
+  "lon": 9.6188741,
+  "tags": {
+    "description:de": "Abschnitt Weingarten - Brochenzell",
+    "information": "route_marker",
+    "material": "metal",
+    "name": "Wandern im Schussental - Jakobusweg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13264751880,
+  "lat": 47.7800593,
+  "lon": 9.6269572,
+  "tags": {
+    "description:de": "Abschnitt Weingarten - Brochenzell",
+    "information": "route_marker",
+    "material": "metal",
+    "name": "Wandern im Schussental - Jakobusweg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13271084104,
+  "lat": 47.7834532,
+  "lon": 9.6384709,
+  "tags": {
+    "description:de": "Abschnitt Weingarten - Brochenzell",
+    "information": "route_marker",
+    "material": "metal",
+    "name": "Wandern im Schussental - Jakobusweg",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13333707972,
+  "lat": 47.7802001,
+  "lon": 9.6179896,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Siegfried Sondermann",
+    "start_date": "2007-10",
+    "wikidata": "Q137738417"
+  }
+},
+{
+  "type": "node",
+  "id": 13333707973,
+  "lat": 47.7801978,
+  "lon": 9.6179866,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Rolf Sondermann",
+    "start_date": "2007-10",
+    "wikidata": "Q137738416"
+  }
+},
+{
+  "type": "node",
+  "id": 13333707974,
+  "lat": 47.7801997,
+  "lon": 9.6179847,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Kurt Sondermann",
+    "start_date": "2007-10",
+    "wikidata": "Q137738415"
+  }
+},
+{
+  "type": "node",
+  "id": 13333707975,
+  "lat": 47.7801986,
+  "lon": 9.6179885,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Hilda Sondermann",
+    "start_date": "2007-10",
+    "wikidata": "Q137738413"
+  }
+},
+{
+  "type": "node",
+  "id": 13333707976,
+  "lat": 47.7802010,
+  "lon": 9.6179865,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Hans Sondermann",
+    "start_date": "2007-10",
+    "wikidata": "Q137738412"
+  }
+},
+{
+  "type": "node",
+  "id": 13356079266,
+  "lat": 47.7801154,
+  "lon": 9.6157047,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Ravensburger Heimatlied",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13479308631,
+  "lat": 47.8093927,
+  "lon": 9.6439602,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Basilika St. Martin und Oswald",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13507711228,
+  "lat": 47.8039328,
+  "lon": 9.6416311,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Der Kreuzberg in Weingarten",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13699426089,
+  "lat": 47.8118936,
+  "lon": 9.6505390,
+  "tags": {
+    "board_type": "welcome_sign",
+    "information": "board",
+    "name": "Eugen Bolz Studentenwohnheim",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 14004561300,
+  "lat": 47.7825013,
+  "lon": 9.6141413,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Essis Cafe Bar und Galerie",
+    "opening_hours": "We-Sa 10:00-02:00+",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14054794122,
+  "lat": 47.7832357,
+  "lon": 9.6155931,
+  "tags": {
+    "name": "Atelier Stritzel",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14178178857,
+  "lat": 47.8137851,
+  "lon": 9.6538617,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Weingarten Hochschule",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "public_transport": "platform",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14296625059,
+  "lat": 47.7805251,
+  "lon": 9.6214559,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "name": "Marienstatue",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 14296625060,
+  "lat": 47.7804247,
+  "lon": 9.6214453,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "name": "Auferstehung",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 24504064,
+  "center": {
+    "lat": 47.8091958,
+    "lon": 9.6446136
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "alt_name": "Saint Martin's Abbey",
+    "amenity": "place_of_worship",
+    "architect": "Donato Giuseppe Frisoni, Giacomo Antonio Corbellini",
+    "architect:wikidata": "Q1240708;Q1442061",
+    "basilica": "minor",
+    "building": "church",
+    "building:architecture": "baroque",
+    "by:religious_title": "Pius XII.",
+    "date:religious_title": "1956",
+    "denomination": "roman_catholic",
+    "description": "This site houses the relic of the Most Precious Blood of Christ.",
+    "diocese": "Bistum Rottenburg-Stuttgart",
+    "heritage": "yes",
+    "heritage:operator": "lda",
+    "historic": "church",
+    "name": "Basilika St. Martin",
+    "name:en": "Saint Martin Basilica",
+    "note": "Benediktinerabtei Sankt Martinus",
+    "religion": "christian",
+    "religious_title": "Basilica minor",
+    "start_date": "1724-09-10",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q810116",
+    "wikimedia_commons": "Category:Basilika St. Martin (Weingarten)",
+    "wikipedia": "de:Basilika St. Martin (Weingarten)",
+    "year_of_construction": "1715-1724"
+  }
+},
+{
+  "type": "way",
+  "id": 26473431,
+  "center": {
+    "lat": 47.7120717,
+    "lon": 9.5958304
+  },
+  "tags": {
+    "addr:city": "Meckenbeuren",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88074",
+    "addr:street": "Am Hangenwald",
+    "attraction": "tourism",
+    "fee": "yes",
+    "name": "Ravensburger Spieleland",
+    "phone": "+49 7542 4000",
+    "tourism": "theme_park",
+    "website": "https://www.spieleland.de/",
+    "wheelchair": "yes",
+    "wikidata": "Q2133667",
+    "wikipedia": "de:Ravensburger Spieleland"
+  }
+},
+{
+  "type": "way",
+  "id": 26834501,
+  "center": {
+    "lat": 47.7520804,
+    "lon": 9.6296488
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "no",
+    "name": "Parkplatz am Flappachbad",
+    "parking": "surface",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 29374160,
+  "center": {
+    "lat": 47.7488029,
+    "lon": 9.6292572
+  },
+  "tags": {
+    "boat": "no",
+    "canoe": "no",
+    "motorboat": "no",
+    "name": "Flappachweiher",
+    "natural": "water",
+    "ship": "no",
+    "water": "pond",
+    "wikidata": "Q22691885"
+  }
+},
+{
+  "type": "way",
+  "id": 53868510,
+  "center": {
+    "lat": 47.7676134,
+    "lon": 9.6218015
+  },
+  "tags": {
+    "name": "Triebwerkskanal / Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 75516846,
+  "center": {
+    "lat": 47.7814084,
+    "lon": 9.6076432
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 118688189,
+  "center": {
+    "lat": 47.7779359,
+    "lon": 9.6409008
+  },
+  "tags": {
+    "attraction": "animal",
+    "name": "Damwildgehege Locherholz",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 131996324,
+  "center": {
+    "lat": 47.7828747,
+    "lon": 9.6165987
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88212",
+    "addr:street": "Wilhelmstraße",
+    "amenity": "theatre",
+    "building": "yes",
+    "check_date": "2026-10-15",
+    "name": "Konzerthaus",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q1464212",
+    "wikimedia_commons": "File:Ravensburg_Konzerthaus_Hauptfassade.jpg",
+    "wikipedia": "de:Konzerthaus Ravensburg"
+  }
+},
+{
+  "type": "way",
+  "id": 143090569,
+  "center": {
+    "lat": 47.7807930,
+    "lon": 9.6139257
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "12",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "building": "public",
+    "building:colour": "white",
+    "building:levels": "2",
+    "building:material": "plaster",
+    "historic": "granary",
+    "name": "Kornhaus",
+    "roof:levels": "3",
+    "roof:material": "roof_tiles",
+    "roof:shape": "half-hipped",
+    "wheelchair": "yes",
+    "wikidata": "Q34319988",
+    "wikimedia_commons": "File:Ravensburg Kornhaus 2011.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 143090582,
+  "center": {
+    "lat": 47.7850268,
+    "lon": 9.6106205
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housename": "Gemalter Turm",
+    "addr:housenumber": "42",
+    "addr:postcode": "88212",
+    "addr:street": "Grüner-Turm-Straße",
+    "building": "yes",
+    "building:colour": "lightgrey",
+    "building:levels": "9",
+    "building:material": "plaster",
+    "height": "23",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Gemalter Turm",
+    "name:de": "Gemalter Turm",
+    "name:en": "Painted Tower",
+    "roof:height": "3",
+    "roof:levels": "2",
+    "roof:material": "roof_tiles",
+    "roof:shape": "pyramidal",
+    "tower:type": "defensive",
+    "wikidata": "Q34342344",
+    "wikimedia_commons": "File:Gemalter Turm von der Veitsburg.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 143095620,
+  "center": {
+    "lat": 47.7821047,
+    "lon": 9.6137003
+  },
+  "tags": {
+    "access": "customers",
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "30",
+    "addr:street": "Marienplatz",
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "plaster",
+    "description": "Zentraler Feuerwacht, Uhren- und Spähturm der Stadt. Nach Einsturz im Jahr 1552 neu errichtet. Bis 1911 mit einem Turmwächter (Blaser) besetzt. Höhe: 51m, 212 Stufen",
+    "height": "40",
+    "historic": "yes",
+    "image": "https://360.in-rv.de/F1YYNiXv1b/33350128p&19.46h&82.54t",
+    "man_made": "tower",
+    "name": "Blaserturm",
+    "opening_hours": "Apr 1-Oct 3 Mo-Sa 11:00-16:00",
+    "source:description": "inscription",
+    "tourism": "viewpoint",
+    "tower:type": "observation",
+    "wheelchair": "no",
+    "wikidata": "Q34338370",
+    "wikimedia_commons": "File:Ravensburg Blaserturm Marienplatz.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 143095622,
+  "center": {
+    "lat": 47.7829753,
+    "lon": 9.6149942
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "18",
+    "addr:postcode": "88212",
+    "addr:street": "Kirchstraße",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-01-30",
+    "denomination": "roman_catholic",
+    "name": "Liebfrauenkirche",
+    "religion": "christian",
+    "wheelchair": "yes",
+    "wikidata": "Q34358817",
+    "wikimedia_commons": "File:Ravensburg Liebfrauenkirche.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 143112866,
+  "center": {
+    "lat": 47.7779806,
+    "lon": 9.6168723
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "1",
+    "addr:postcode": "88212",
+    "addr:street": "Veitsburgstraße",
+    "building": "yes",
+    "check_date": "2026-10-31",
+    "email": "JH-Ravensburg@jugendherberge.de",
+    "internet_access": "wlan",
+    "name": "Jugendherberge Veitsburg Ravensburg",
+    "operator": "DJH Landesverband Baden-Württemberg e.V.",
+    "phone": "+49 751 25363",
+    "toilets:wheelchair": "yes",
+    "tourism": "hostel",
+    "website": "http://www.jugendherberge-ravensburg.de",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 147379004,
+  "center": {
+    "lat": 47.8054441,
+    "lon": 9.6392675
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Scherzachstraße",
+    "building": "yes",
+    "check_date": "2026-02-12",
+    "description": "Kulturgeschichtliches Museum",
+    "email": "museen@weingarten-online.de",
+    "fee": "yes",
+    "name": "Stadtmuseum im Schlössle",
+    "opening_hours": "We-Su 14:00-17:00; Mo,Tu off",
+    "phone": "+49 751 405255",
+    "tourism": "museum",
+    "website": "https://www.stadt-weingarten.de/museen-galerien/stadtmuseum-schloessle",
+    "wheelchair": "yes",
+    "wikimedia_commons": "File:Weingarten Schlössle.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 150996103,
+  "center": {
+    "lat": 47.7815274,
+    "lon": 9.6091737
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housename": "Untertor",
+    "addr:housenumber": "72",
+    "addr:postcode": "88214",
+    "addr:street": "Bachstraße",
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "plaster",
+    "description": "1363 in Richtung Meersburg erbautes Tor. Der mit Wasser gefüllte Stadtgraben, Vortor und Zwinger sind nicht mehr erhalten. Höhe: 36 Meter.",
+    "height": "36",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Untertor",
+    "name:de": "Untertor",
+    "roof:height": "5",
+    "roof:material": "roof_tiles",
+    "roof:shape": "gabled",
+    "source:description": "inscription",
+    "start_date": "1363",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q34368853",
+    "wikimedia_commons": "File:Ravensburg Untertor 2.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 158221010,
+  "center": {
+    "lat": 47.7090944,
+    "lon": 9.5945730
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Parkplatz Ravensburger Spieleland",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 162665103,
+  "center": {
+    "lat": 47.7813658,
+    "lon": 9.6112733
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 162665104,
+  "center": {
+    "lat": 47.7817926,
+    "lon": 9.6126955
+  },
+  "tags": {
+    "layer": "-2",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 175237323,
+  "center": {
+    "lat": 47.7110427,
+    "lon": 9.5917287
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Ravensburger Spieleland Feriendorf",
+    "tourism": "chalet",
+    "website": "https://www.spieleland.de/",
+    "wheelchair": "yes",
+    "wikipedia": "de:Ravensburger Spieleland"
+  }
+},
+{
+  "type": "way",
+  "id": 176231095,
+  "center": {
+    "lat": 47.7819846,
+    "lon": 9.6041880
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 176805783,
+  "center": {
+    "lat": 47.7793528,
+    "lon": 9.6155534
+  },
+  "tags": {
+    "access": "yes",
+    "addr:housenumber": "10",
+    "addr:street": "Mehlsackweg",
+    "building": "yes",
+    "building:colour": "white",
+    "fee": "yes",
+    "height": "51",
+    "historic": "yes",
+    "image": "https://360.in-rv.de/F1YYNiXv1b/34145857p&162.87h&71.81t",
+    "man_made": "tower",
+    "name": "Mehlsack",
+    "opening_hours": "Su 11:00-16:00",
+    "start_date": "~1425",
+    "step_count": "10",
+    "tower:type": "observation",
+    "wheelchair": "no",
+    "wikidata": "Q1917278",
+    "wikimedia_commons": "File:Mehlsack Ravensburg.jpg",
+    "wikipedia": "de:Mehlsack (Ravensburg)"
+  }
+},
+{
+  "type": "way",
+  "id": 194026927,
+  "center": {
+    "lat": 47.7833381,
+    "lon": 9.6147114
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "plaster",
+    "height": "35",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Frauentor",
+    "wikidata": "Q34340888",
+    "wikimedia_commons": "File:Ravensburg Frauentor vom Marienplatz.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 194026958,
+  "center": {
+    "lat": 47.7802651,
+    "lon": 9.6153790
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "building": "commercial",
+    "building:colour": "red",
+    "building:levels": "4",
+    "fee": "yes",
+    "name": "Museum Ravensburger",
+    "opening_hours": "Tu-Su 10:00-17:00; Mo off",
+    "payment:cash": "yes",
+    "payment:cryptocurrencies": "no",
+    "payment:electronic_purses": "no",
+    "payment:girocard": "yes",
+    "phone": "+49 751 861377",
+    "roof:levels": "2",
+    "tourism": "museum",
+    "website": "https://www.museum-ravensburger.de",
+    "wheelchair": "yes",
+    "wikidata": "Q18760637"
+  }
+},
+{
+  "type": "way",
+  "id": 194026964,
+  "center": {
+    "lat": 47.7838461,
+    "lon": 9.6146309
+  },
+  "tags": {
+    "access": "private",
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "56",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "building": "yes",
+    "building:colour": "gray",
+    "building:levels": "6",
+    "building:material": "stone",
+    "height": "30",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Grüner Turm",
+    "name:de": "Grüner Turm",
+    "name:en": "Green Tower",
+    "roof:colour": "green",
+    "roof:height": "13",
+    "roof:levels": "3",
+    "roof:material": "roof_tiles",
+    "roof:shape": "pyramidal",
+    "tower:type": "observation",
+    "wikidata": "Q34342361",
+    "wikimedia_commons": "File:Grüner Turm vom Frauentorplatz.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 194026979,
+  "center": {
+    "lat": 47.7795186,
+    "lon": 9.6165933
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housename": "Obertor",
+    "addr:housenumber": "44",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "building": "yes",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Obertor",
+    "wikidata": "Q34363727",
+    "wikimedia_commons": "File:Ravensburg_Marktstraße_Obertor_2011b.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 194026986,
+  "center": {
+    "lat": 47.7802112,
+    "lon": 9.6175815
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Wehrturm",
+    "tower:type": "defensive",
+    "wikimedia_commons": "File:Ravensburg Wehrturm Gaensbuehl.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 194701404,
+  "center": {
+    "lat": 47.7959563,
+    "lon": 9.6393008
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88250",
+    "addr:street": "Am Vorderochsen",
+    "building": "yes",
+    "fee": "yes",
+    "name": "Fasnetsmuseum der Plätzlerzunft",
+    "opening_hours": "PH,Su 14:00-17:00",
+    "operator": "Plätzlerzunft Altdorf-Weingarten 1348 e. V.",
+    "tourism": "museum",
+    "website": "https://www.plaetzlerzunft.de/",
+    "wikidata": "Q63823114"
+  }
+},
+{
+  "type": "way",
+  "id": 202030660,
+  "center": {
+    "lat": 47.7801563,
+    "lon": 9.6149624
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "9",
+    "addr:postcode": "88212",
+    "addr:street": "Burgstraße",
+    "building": "yes",
+    "check_date": "2026-08-09",
+    "contact:email": "kunstmuseum@ravensburg.de",
+    "contact:instagram": "kunstmuseumravensburg",
+    "fee": "yes",
+    "museum": "art",
+    "name": "Kunstmuseum Ravensburg",
+    "opening_hours": "We, Fr-Su 11:00-18:00; Tu 14:00-18:00; Th 11:00-19:00",
+    "phone": "+49 751 822685",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.kunstmuseum-ravensburg.de/",
+    "wheelchair": "yes",
+    "wikidata": "Q1792548",
+    "wikipedia": "de:Kunstmuseum Ravensburg"
+  }
+},
+{
+  "type": "way",
+  "id": 206184867,
+  "center": {
+    "lat": 47.7767505,
+    "lon": 9.6156493
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housename": "Burghaldentorkel",
+    "addr:housenumber": "23",
+    "addr:street": "Philosophenweg",
+    "building": "yes",
+    "historic": "yes",
+    "mapillary": "153033416788544",
+    "name": "Burghaldentorkel",
+    "source": "Bing, 2013-02",
+    "wikimedia_commons": "File:Ravensburg Burghaldentorkel.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 208857626,
+  "center": {
+    "lat": 47.7840889,
+    "lon": 9.6109970
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "36",
+    "addr:postcode": "88212",
+    "addr:street": "Charlottenstraße",
+    "alt_name": "Heimatmuseum im Vogthaus",
+    "building": "yes",
+    "building:material": "timber_framing",
+    "historic": "building",
+    "name": "Vogthaus",
+    "website": "https://www.bodensee-top-sites.de/sehenswuerdigkeiten/ravensburg-vogthaus.html",
+    "wikidata": "Q34368908",
+    "wikimedia_commons": "File:Ravensburg Vogthaus.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 216813289,
+  "center": {
+    "lat": 47.7812713,
+    "lon": 9.6179337
+  },
+  "tags": {
+    "alt_name": "Schellenberger Turm",
+    "building": "yes",
+    "building:colour": "darkgray",
+    "building:levels": "6",
+    "building:material": "stone",
+    "historic": "yes",
+    "loc_name": "Katzenlieselesturm",
+    "man_made": "tower",
+    "name": "Katzenlieselesturm",
+    "name:de": "Katzenlieselesturm",
+    "roof:shape": "flat",
+    "tower:type": "defensive",
+    "wikidata": "Q34368697"
+  }
+},
+{
+  "type": "way",
+  "id": 226617959,
+  "center": {
+    "lat": 47.7441457,
+    "lon": 9.6255696
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 241116781,
+  "center": {
+    "lat": 47.7831744,
+    "lon": 9.6098600
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "35",
+    "addr:postcode": "88212",
+    "addr:street": "Eisenbahnstraße",
+    "building": "yes",
+    "building:colour": "orange",
+    "building:levels": "2",
+    "historic": "yes",
+    "name": "Altshauser Hof",
+    "roof:levels": "2",
+    "roof:shape": "mansard",
+    "wikidata": "Q13830760",
+    "wikimedia_commons": "File:Altshauser_Hof.jpg",
+    "wikipedia": "de:Altshauser Hof"
+  }
+},
+{
+  "type": "way",
+  "id": 255663215,
+  "center": {
+    "lat": 47.7842076,
+    "lon": 9.6136659
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "88212",
+    "addr:street": "Grüner-Turm-Straße",
+    "building": "yes",
+    "building:colour": "gray",
+    "building:material": "stone",
+    "height": "10",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Wehrturm",
+    "tower:type": "defensive",
+    "wikidata": "Q34369006",
+    "wikimedia_commons": "File:Ravensburg Wehrturm Schussenstraße West.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 256541600,
+  "center": {
+    "lat": 47.7706592,
+    "lon": 9.6221756
+  },
+  "tags": {
+    "name": "Triebwerkskanal / Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 262653717,
+  "center": {
+    "lat": 47.7801997,
+    "lon": 9.6113155
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "plaster",
+    "height": "22",
+    "historic": "tower",
+    "man_made": "tower",
+    "name": "Wehrturm am Hirschgraben",
+    "tower:type": "defensive",
+    "wikidata": "Q34368990",
+    "wikimedia_commons": "File:Ravensburg Hirschgraben Wehrturm 2012-08 img02.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 266593753,
+  "center": {
+    "lat": 47.7846485,
+    "lon": 9.6121079
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "gray",
+    "building:material": "stone",
+    "height": "10",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Wehrturm",
+    "tower:type": "defensive",
+    "wikimedia_commons": "File:Ravensburg Wehrturm Schussenstraße Ost.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 267027702,
+  "center": {
+    "lat": 47.7805500,
+    "lon": 9.6091350
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88214",
+    "addr:street": "Hirschgraben",
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "plaster",
+    "description": "1363 zur Sicherung der Stadtmauern errichteter Turm. Auch \"Sauturm\" genannt, nach den ehemaligen Schweineställen des Spitals, die bis zum 18. Jahrhundert am Fuß des Turms standen. Höhe: 44 Meter",
+    "height": "44",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Spitalturm",
+    "name:de": "Spitalturm",
+    "roof:height": "12",
+    "roof:material": "roof_tiles",
+    "roof:shape": "pyramidal",
+    "source:description": "inscription",
+    "start_date": "1363",
+    "tourism": "attraction",
+    "tower:type": "defensive",
+    "wikidata": "Q34368776",
+    "wikimedia_commons": "File:Ravensburg Spitalturm Ostseite.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 267199592,
+  "center": {
+    "lat": 47.7804417,
+    "lon": 9.6152933
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "yellow",
+    "building:levels": "3",
+    "check_date:opening_hours": "2026-06-18",
+    "fee": "yes",
+    "name": "Wirtschaftsmuseum Ravensburg",
+    "opening_hours": "Tu-Su 11:00-18:00",
+    "phone": "+49 751 35505777",
+    "roof:levels": "2",
+    "tourism": "museum",
+    "website": "https://www.wirtschaftsmuseum-ravensburg.de/",
+    "wheelchair": "limited",
+    "wikidata": "Q2585923"
+  }
+},
+{
+  "type": "way",
+  "id": 267214276,
+  "center": {
+    "lat": 47.7804813,
+    "lon": 9.6157377
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "45",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "building": "yes",
+    "charge": "7 €",
+    "check_date": "2026-05-29",
+    "description": "Kulturgeschichtliches Museum",
+    "email": "museum-humpis-quartier@ravensburg.de",
+    "fee": "yes",
+    "name": "Museum Humpis-Quartier",
+    "opening_hours": "Tu-Su 11:00-18:00; Th 11:00-20:00; \"Öffentliche Führungen: Do 18:00, Familienführungen: Sa 15:00\"",
+    "phone": "+49 751 82664",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.museum-humpis-quartier.de",
+    "wheelchair": "yes",
+    "wikidata": "Q1637298",
+    "wikipedia": "de:Humpis-Quartier"
+  }
+},
+{
+  "type": "way",
+  "id": 267214279,
+  "center": {
+    "lat": 47.7812618,
+    "lon": 9.6152436
+  },
+  "tags": {
+    "building": "apartments",
+    "name": "Haus des Onofrius Humpis",
+    "wikidata": "Q34351053"
+  }
+},
+{
+  "type": "way",
+  "id": 277855824,
+  "center": {
+    "lat": 47.7513441,
+    "lon": 9.6312159
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "no",
+    "name": "Volleyballfeld Flappachbad",
+    "sport": "beachvolleyball",
+    "surface": "sand",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 277855933,
+  "center": {
+    "lat": 47.7509985,
+    "lon": 9.6294966
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "4/1",
+    "addr:place": "Strietach",
+    "addr:postcode": "88212",
+    "building": "kiosk",
+    "name": "Eingang Flappachbad"
+  }
+},
+{
+  "type": "way",
+  "id": 284552005,
+  "center": {
+    "lat": 47.7819066,
+    "lon": 9.6130357
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 287410058,
+  "center": {
+    "lat": 47.7787136,
+    "lon": 9.6211423
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "man_made": "tower",
+    "name": "Kletterturm",
+    "sport": "climbing",
+    "tower:type": "climbing",
+    "website": "https://www.dav-ravensburg.info/einrichtungen/kletterturm.html"
+  }
+},
+{
+  "type": "way",
+  "id": 291263540,
+  "center": {
+    "lat": 47.7780348,
+    "lon": 9.6166572
+  },
+  "tags": {
+    "castle_type": "defensive",
+    "castle_type:de": "burg",
+    "historic": "castle",
+    "historic:civilization": "medieval",
+    "name": "Veitsburg",
+    "old_name": "Ravensburg",
+    "start_date": "930",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited",
+    "wikidata": "Q1445741",
+    "wikimedia_commons": "File:Ravensburg_Veitsburg_Schlösschen_2.jpg",
+    "wikipedia": "de:Veitsburg"
+  }
+},
+{
+  "type": "way",
+  "id": 335542263,
+  "center": {
+    "lat": 47.7819491,
+    "lon": 9.6139105
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542268,
+  "center": {
+    "lat": 47.7818474,
+    "lon": 9.6149400
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542271,
+  "center": {
+    "lat": 47.7813627,
+    "lon": 9.6096765
+  },
+  "tags": {
+    "layer": "-2",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542283,
+  "center": {
+    "lat": 47.7810490,
+    "lon": 9.6159612
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542284,
+  "center": {
+    "lat": 47.7803218,
+    "lon": 9.6166293
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542286,
+  "center": {
+    "lat": 47.7823448,
+    "lon": 9.6029525
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 335542288,
+  "center": {
+    "lat": 47.7826616,
+    "lon": 9.6018923
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 443226683,
+  "center": {
+    "lat": 47.7815309,
+    "lon": 9.6059969
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 443226684,
+  "center": {
+    "lat": 47.7818637,
+    "lon": 9.6045293
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 443226685,
+  "center": {
+    "lat": 47.7817371,
+    "lon": 9.6048991
+  },
+  "tags": {
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 444555677,
+  "center": {
+    "lat": 47.7605061,
+    "lon": 9.6265871
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 444555678,
+  "center": {
+    "lat": 47.7658260,
+    "lon": 9.6212956
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 444555679,
+  "center": {
+    "lat": 47.7656196,
+    "lon": 9.6213118
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 444555681,
+  "center": {
+    "lat": 47.7659209,
+    "lon": 9.6212884
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455186681,
+  "center": {
+    "lat": 47.7792939,
+    "lon": 9.6172137
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455186682,
+  "center": {
+    "lat": 47.7795412,
+    "lon": 9.6171462
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455186683,
+  "center": {
+    "lat": 47.7795981,
+    "lon": 9.6171970
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455186684,
+  "center": {
+    "lat": 47.7797124,
+    "lon": 9.6172211
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455800197,
+  "center": {
+    "lat": 47.7751142,
+    "lon": 9.6190533
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 455800202,
+  "center": {
+    "lat": 47.7776161,
+    "lon": 9.6179391
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 514572927,
+  "center": {
+    "lat": 47.7505661,
+    "lon": 9.6302022
+  },
+  "tags": {
+    "lifeguard": "yes",
+    "name": "Strandbad Flappach",
+    "natural": "beach",
+    "sport": "swimming",
+    "supervised": "yes",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 562004288,
+  "center": {
+    "lat": 47.7623604,
+    "lon": 9.6249262
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 562004289,
+  "center": {
+    "lat": 47.7620751,
+    "lon": 9.6254614
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 562004323,
+  "center": {
+    "lat": 47.7640390,
+    "lon": 9.6227955
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 562004324,
+  "center": {
+    "lat": 47.7626226,
+    "lon": 9.6243356
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 562724004,
+  "center": {
+    "lat": 47.7718672,
+    "lon": 9.6218993
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach / Triebwerkskanal",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 569138840,
+  "center": {
+    "lat": 47.7697839,
+    "lon": 9.6218524
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach / Triebwerkskanal",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 725061653,
+  "center": {
+    "lat": 47.7660177,
+    "lon": 9.6212919
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 725061654,
+  "center": {
+    "lat": 47.7660630,
+    "lon": 9.6213852
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 725061655,
+  "center": {
+    "lat": 47.7660944,
+    "lon": 9.6214905
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 725061656,
+  "center": {
+    "lat": 47.7661213,
+    "lon": 9.6215760
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 734137759,
+  "center": {
+    "lat": 47.7734895,
+    "lon": 9.6206996
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 746405799,
+  "center": {
+    "lat": 47.7798861,
+    "lon": 9.6171129
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 749919250,
+  "center": {
+    "lat": 47.7815397,
+    "lon": 9.6120382
+  },
+  "tags": {
+    "layer": "-2",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 749919251,
+  "center": {
+    "lat": 47.7816809,
+    "lon": 9.6124645
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 991049025,
+  "center": {
+    "lat": 47.7814905,
+    "lon": 9.6157068
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "tunnel": "yes",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 991049026,
+  "center": {
+    "lat": 47.7816429,
+    "lon": 9.6154633
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1000015565,
+  "center": {
+    "lat": 47.7094593,
+    "lon": 9.5952815
+  },
+  "tags": {
+    "access": "disabled",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Parkplatz Ravensburger Spieleland",
+    "parking": "surface",
+    "surface": "compacted"
+  }
+},
+{
+  "type": "way",
+  "id": 1259807617,
+  "center": {
+    "lat": 47.7820526,
+    "lon": 9.6428172
+  },
+  "tags": {
+    "attraction": "animal",
+    "fence": "chain_link",
+    "name": "Wildschweingehege Locherholz",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 1344645450,
+  "center": {
+    "lat": 47.7088919,
+    "lon": 9.5924034
+  },
+  "tags": {
+    "access": "customers",
+    "capacity:caravans": "40",
+    "caravans": "yes",
+    "contact:email": "spieleland@ravensburger.de",
+    "contact:phone": "+49 7542 4000",
+    "contact:website": "https://www.spieleland.de/de/feriendorf/wohnmobil-stellplaetze/index.html",
+    "drinking_water": "yes",
+    "fee": "yes",
+    "kitchen": "no",
+    "name": "Ravensburger Spieleland Feriendorf Stellplätze",
+    "operator": "Ravensburger Spieleland Feriendorf",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "power_supply": "yes",
+    "sanitary_dump_station": "yes",
+    "shower": "no",
+    "static_caravans": "no",
+    "tents": "no",
+    "toilets": "no",
+    "tourism": "caravan_site",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1370696372,
+  "center": {
+    "lat": 47.7564481,
+    "lon": 9.6288458
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1421447817,
+  "center": {
+    "lat": 47.7522223,
+    "lon": 9.6292810
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Flappach",
+    "note": "genauer Bachlauf und ob unter oder oberirdisch hier um Parkplatz und Flappach muss vor Ort überprüft werden",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1464393920,
+  "center": {
+    "lat": 47.7505111,
+    "lon": 9.6290742
+  },
+  "tags": {
+    "name": "Flappach",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1547278775,
+  "center": {
+    "lat": 47.7833984,
+    "lon": 9.6059335
+  },
+  "tags": {
+    "amenity": "car_sharing",
+    "capacity": "2",
+    "network": "Flinkster",
+    "operator": "OberSchwabenMobil E.V.",
+    "operator:type": "community",
+    "website": "https://die-autonative.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1547280566,
+  "center": {
+    "lat": 47.7798214,
+    "lon": 9.6106406
+  },
+  "tags": {
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "network": "Flinkster",
+    "operator": "OberSchwabenMobil E.V.",
+    "operator:type": "community",
+    "website": "https://die-autonative.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1547280568,
+  "center": {
+    "lat": 47.7756269,
+    "lon": 9.6106927
+  },
+  "tags": {
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "network": "Flinkster",
+    "operator": "OberSchwabenMobil E.V.",
+    "operator:type": "community",
+    "website": "https://die-autonative.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1557476367,
+  "center": {
+    "lat": 47.7969535,
+    "lon": 9.6307382
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "Humpis-Schule und Edith-Stein-Schule"
+  }
+},
+{
+  "type": "relation",
+  "id": 1301708,
+  "center": {
+    "lat": 47.7970851,
+    "lon": 9.6306960
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "77",
+    "addr:postcode": "88212",
+    "addr:street": "St.-Martinus-Straße",
+    "building": "school",
+    "name": "Humpis-Schule und Edith-Stein-Schule",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 3884513,
+  "center": {
+    "lat": 47.7374126,
+    "lon": 9.4402006
+  },
+  "tags": {
+    "colour": "#60bb7b",
+    "fee": "yes",
+    "from": "Ravensburg Marienplatz",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-537-1",
+    "gtfs:shape_id": "rab-14-537-1-1-49-H-50",
+    "gtfs:trip_id:sample": "rab-14-537-1-1-49-H-50-Special#210-56-134",
+    "name": "Bus 7537: Ravensburg Marienplatz => Meersburg, Fähre",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7537",
+    "ref_trips": "rab-14-537-1-1-49-H-50-Special#210-56-134",
+    "route": "bus",
+    "to": "Meersburg, Fähre",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3884516,
+  "center": {
+    "lat": 47.7688087,
+    "lon": 9.6190489
+  },
+  "tags": {
+    "colour": "#8677c3",
+    "fee": "yes",
+    "from": "Ravensburg Bahnhof",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-307-1",
+    "gtfs:shape_id": "rab-14-307-1-3-2-H-0",
+    "gtfs:trip_id:sample": "rab-14-307-1-3-2-H-0-Special#270-13-15",
+    "name": "Buslinie 7A (Badebus): Ravensburg Bahnhof -> Flappachbad",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "not:network:wikidata": "Q889680",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7A",
+    "ref_trips": "rab-14-307-1-3-2-H-0-Special#270-13-15",
+    "route": "bus",
+    "source": "http://www.bodo.de/fileadmin/redakteur/pdf/linien/stadtverkehr/rv_wgt/rv_0007_a.pdf",
+    "to": "Flappachbad",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 10871155,
+  "center": {
+    "lat": 47.6805462,
+    "lon": 9.3877250
+  },
+  "tags": {
+    "colour": "#CA5BA2",
+    "fee": "yes",
+    "from": "Meckenbeuren, Liebenau (Spieleland)",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-394-1",
+    "gtfs:shape_id": "rab-14-394-1-3-11-H-9",
+    "gtfs:trip_id:sample": "rab-14-394-1-3-11-H-9-Special#157-49-88",
+    "name": "Linie 7394: Meckenbeuren, Liebenau (Spieleland) => Friedrichshafen => Meersburg Fähre => Kontanz Fähre => Konstanz Bahnhof",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7394",
+    "ref_trips": "rab-14-394-1-3-11-H-9-Special#157-49-88",
+    "route": "bus",
+    "to": "Konstanz Bahnhof",
+    "type": "route",
+    "via": "Friedrichshafen;Meersburg Fähre;Kontanz Fähre"
+  }
+},
+{
+  "type": "relation",
+  "id": 10872471,
+  "center": {
+    "lat": 47.6805303,
+    "lon": 9.3863313
+  },
+  "tags": {
+    "colour": "#CA5BA2",
+    "fee": "yes",
+    "from": "Konstanz Bahnhof",
+    "gtfs:feed": "DE-BW-bodo",
+    "gtfs:route_id": "rab-14-394-1",
+    "gtfs:shape_id": "rab-14-394-1-3-5-R-7",
+    "gtfs:trip_id:sample": "rab-14-394-1-3-5-R-7-Special#157-26-44",
+    "name": "Linie 7394: Konstanz Bahnhof => Konstanz Fähre => Meersburg Fähre => Friedrichshafen => Meckenbeuren, Liebenau (Spieleland)",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:guid": "DE-BW-bodo",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "network:wikipedia": "de:Bodensee-Oberschwaben Verkehrsverbund",
+    "operator": "Regionalverkehr Alb-Bodensee GmbH",
+    "operator:short": "RAB",
+    "public_transport:version": "2",
+    "ref": "7394",
+    "ref_trips": "rab-14-394-1-3-5-R-7-Special#157-26-44",
+    "route": "bus",
+    "to": "Meckenbeuren, Liebenau (Spieleland)",
+    "type": "route",
+    "via": "Konstanz Fähre;Meersburg Fähre;Friedrichshafen"
+  }
+}
+
+  ]
+}
