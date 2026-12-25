@@ -1,0 +1,3006 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T06:24:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 29181882,
+  "lat": 47.6573108,
+  "lon": 9.4935967,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "67",
+    "addr:postcode": "88046",
+    "addr:street": "Schubertstraße",
+    "amenity": "bank",
+    "bic": "SOLADES1KNZ",
+    "brand": "Sparkasse",
+    "brand:wikidata": "Q157963",
+    "brand:wikipedia": "de:Sparkasse",
+    "name": "Sparkasse Bodensee",
+    "opening_hours": "Mo-Fr 09:00-12:30, Th 13:30-17:00",
+    "operator": "Sparkasse Bodensee",
+    "operator:wikidata": "Q2307325",
+    "operator:wikipedia": "de:Sparkasse Bodensee",
+    "website": "https://www.sparkasse-bodensee.de/de/home/toolbar/filialen/sparkasse-bodensee-filiale-schubertstrasse-112711.html"
+  }
+},
+{
+  "type": "node",
+  "id": 247479384,
+  "lat": 47.6651094,
+  "lon": 9.4446513,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:floor": "0",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "restaurant",
+    "check_date": "2026-07-03",
+    "cuisine": "italian;pizza",
+    "diet:vegetarian": "yes",
+    "email": "ciao@fratelli-fn.de",
+    "level": "0",
+    "name": "I Fratelli",
+    "opening_hours": "11:00-14:00, Tu-Th,Su 17:00-21:30; Fr,Sa 17:00-22:30; Mo off",
+    "outdoor_seating": "yes",
+    "phone": "+49 7541 3763066",
+    "smoking": "outside",
+    "toilets": "yes",
+    "toilets:wheelchair": "yes",
+    "website": "https://fratelli-fn.de/",
+    "website:menu": "https://fratelli-fn.de/menu",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 249119972,
+  "lat": 47.6690694,
+  "lon": 9.4195867,
+  "tags": {
+    "access": "yes",
+    "leisure": "playground",
+    "name": "Jugendtreff"
+  }
+},
+{
+  "type": "node",
+  "id": 249601890,
+  "lat": 47.6653362,
+  "lon": 9.4451293,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "disused:amenity": "cinema",
+    "name": "Kino Studio 17",
+    "note": "Wird Stand 2024-05 saniert. Stattdessen Vorführugen im Cinema 17 im KMG.",
+    "opening_hours:signed": "no",
+    "wheelchair": "no",
+    "wikidata": "Q50842347"
+  }
+},
+{
+  "type": "node",
+  "id": 297734132,
+  "lat": 47.6644638,
+  "lon": 9.4815292,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Meistershofener Straße",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "en:Burger King",
+    "check_date": "2026-04-25",
+    "contact:fax": "+49 7541 287954",
+    "contact:phone": "+49 7541 287780",
+    "contact:website": "https://www.burgerking.de",
+    "cuisine": "burger",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Burger King",
+    "opening_hours": "Mo-Th 09:30-00:30, Fr 09:30-04:00, Sa 09:00-04:00, Su 11:00-00:30, PH 11:00-00:30",
+    "outdoor_seating": "yes",
+    "ref:shop:num": "14611",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 300592387,
+  "lat": 47.6587536,
+  "lon": 9.4824855,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "13",
+    "addr:postcode": "88046",
+    "addr:street": "Ehlersstraße",
+    "check_date": "2026-10-19",
+    "contact:phone": "+49 7541 7060",
+    "contact:website": "http://www.fa-friedrichshafen.de/",
+    "government": "tax",
+    "name": "Finanzamt Friedrichshafen",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:00-12:30, Mo-We 14:00-15:30, Th 14:00-17:30",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no",
+    "wheelchair:description": "Aufzug und Behindertenparkplatz vorhanden"
+  }
+},
+{
+  "type": "node",
+  "id": 303190046,
+  "lat": 47.6538794,
+  "lon": 9.4758452,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Charlottenstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "SOLADES1KNZ",
+    "brand": "Sparkasse",
+    "brand:wikidata": "Q157963",
+    "brand:wikipedia": "de:Sparkasse",
+    "check_date": "2026-07-16",
+    "name": "Sparkasse Bodensee Hauptstelle",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "operator": "Sparkasse Bodensee",
+    "operator:wikidata": "Q2307325",
+    "operator:wikipedia": "de:Sparkasse Bodensee",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "website": "https://www.sparkasse-bodensee.de/de/home/toolbar/filialen/sparkasse-bodensee-hauptstelle-friedrichshafen-112697.html",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 303190049,
+  "lat": 47.6570888,
+  "lon": 9.4804970,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "52",
+    "addr:postcode": "88045",
+    "addr:street": "Scheffelstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "GENODEF1S02",
+    "brand": "Sparda-Bank Baden-Württemberg",
+    "brand:wikidata": "Q1637412",
+    "brand:wikipedia": "de:Sparda-Bank Baden-Württemberg",
+    "check_date": "2026-09-01",
+    "email": "kontakt@sparda-bw.de",
+    "name": "Sparda-Bank Baden-Württemberg",
+    "opening_hours": "Mo-Fr 09:00-13:00, Mo,Th 14:00-19:00, Tu,We 14:00-16:00; Sa,Su,PH off",
+    "phone": "+49 711 2006 2006",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "source:opening_hours": "entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 961282048,
+  "lat": 47.6525029,
+  "lon": 9.4839961,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2024-11-23",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "88046",
+    "ref": "101"
+  }
+},
+{
+  "type": "node",
+  "id": 1129852485,
+  "lat": 47.6523965,
+  "lon": 9.4727119,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Bahnhofplatz",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "PBNKDEFF",
+    "brand": "Postbank",
+    "brand:wikidata": "Q708835",
+    "brand:wikipedia": "de:Postbank",
+    "check_date": "2026-05-25",
+    "level": "0",
+    "name": "Postbank",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off",
+    "phone": "+49 228 55005900",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1281880594,
+  "lat": 47.6703852,
+  "lon": 9.4129544,
+  "tags": {
+    "amenity": "townhall",
+    "email": "buergerservice@friedrichshafen.de",
+    "information": "office",
+    "name": "Bürgeramt und Tourist-Information Fischbach",
+    "opening_hours": "Mo 08:00-13:00,14:00-16:00; Tu 08:00-13:00,14:00-16:00; We,Fr 08:00-13:00; Th 08:00-13:00,14:00-18:00; Sa,Su,PH off",
+    "phone": "+49 7541 41546",
+    "tourism": "information",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1510094884,
+  "lat": 47.6652220,
+  "lon": 9.4450746,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "bar",
+    "designation": "Club",
+    "email": "info@club-metropol.de",
+    "name": "Club Metropol",
+    "opening_hours:signed": "no",
+    "operator": "Oliver Engler",
+    "phone": "+49 170 3154396",
+    "website": "https://www.club-metropol.de/",
+    "wifi": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1511396130,
+  "lat": 47.6649085,
+  "lon": 9.4476136,
+  "tags": {
+    "access": "yes",
+    "amenity": "fast_food",
+    "fast_food": "cafeteria",
+    "indoor_seating": "yes",
+    "name": "Mensa DHBW Fallenbrunnen",
+    "opening_hours": "Mo-Th 08:00-15:00; Fr 08:00-14:00",
+    "opening_hours:kitchen": "Mo-Fr 11:30-13:30",
+    "operator": "Sabine Reiserer",
+    "outdoor_seating": "yes",
+    "phone": "+49 7531 9782 348",
+    "website": "https://seezeit.com/essen/speiseplaene/mensa-friedrichshafen/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1796618151,
+  "lat": 47.6507550,
+  "lon": 9.4781222,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "DEUTDEFFXXX",
+    "brand": "Deutsche Bank",
+    "brand:wikidata": "Q66048",
+    "brand:wikipedia": "en:Deutsche Bank",
+    "name": "Deutsche Bank",
+    "opening_hours": "Mo,We 09:30-13:00,14:00-18:00; Tu,Th,Fr 09:30-13:00,14:00-16:00",
+    "phone": "+49 7541 7020",
+    "source": "Survey 20120613 dcp",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1877434884,
+  "lat": 47.6545543,
+  "lon": 9.4794365,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "34",
+    "addr:postcode": "88045",
+    "addr:street": "Charlottenstraße",
+    "amenity": "bank",
+    "bic": "SOLADEST600",
+    "brand": "LBS",
+    "brand:wikidata": "Q13604004",
+    "check_date": "2026-10-19",
+    "email": "Bodensee@lbs-sw.de",
+    "name": "LBS",
+    "opening_hours": "Mo,Tu,Th,Fr 09:00-12:30,13:30-17:00; We 09:00-12:30",
+    "phone": "+49 7541 2861-0",
+    "website": "https://www.lbs.de/beratung/sw/bodensee/friedrichshafen/index_107083.jsp",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2426817195,
+  "lat": 47.6497162,
+  "lon": 9.4800543,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "33",
+    "addr:postcode": "88045",
+    "addr:street": "Karlstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "VOFEDE61XXX",
+    "brand": "Volksbank",
+    "brand:wikidata": "Q695110",
+    "brand:wikipedia": "en:Volksbank",
+    "check_date": "2026-09-02",
+    "contact:email": "info@vb-bo.de",
+    "contact:phone": "+49 7541 709-220",
+    "contact:website": "https://www.vb-bo.de",
+    "name": "Volksbank Bodensee-Oberschwaben - GS Adenauerplatz",
+    "opening_hours": "Mo,Tu,Th,Fr 09:00-12:15",
+    "operator": "Volksbank Bodensee-Oberschwaben",
+    "phone": "+49 7541 709220",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2426829930,
+  "lat": 47.6521941,
+  "lon": 9.4740257,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Bahnhofplatz",
+    "check_date": "2025-10-15",
+    "description": "Tickets FlixBus, Vermittlung und Reservierung von Unterkünften, Vermittlung von Reiseführern (z. B. Busbegleitung) und Radguides, Vermittlung von Stadtführungen (deutsch, englisch, französisch, spanisch, italienisch). Keine Vermittlungsgebühr.",
+    "email": "tourist-info@friedrichshafen.de",
+    "information": "office",
+    "name": "Tourist-Information",
+    "opening_hours": "09:00-17:00; Sa 09:00-13:00; Jun-Aug: Mo-Fr 09:00-18:00; Jun-Aug: Sa 09:00-13:00; Nov-Mar: Mo-Th 09:00-16:00; Nov-Mar: Fr 09:00-13:00; Su,PH off",
+    "phone": "+49 7541 20355444",
+    "tourism": "information",
+    "website": "https://www.friedrichshafen.de/tourismus/",
+    "wheelchair": "no",
+    "wikidata": "Q28016982"
+  }
+},
+{
+  "type": "node",
+  "id": 2427156009,
+  "lat": 47.6664158,
+  "lon": 9.4443905,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "18",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "check_date": "2026-03-09",
+    "disused:amenity": "university",
+    "name": "Verwaltungsgebäude Zeppelin Universität",
+    "note": "In dem Gebäude ist Stand 2022-09 nichts mehr drin.",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2428968642,
+  "lat": 47.6518419,
+  "lon": 9.4812653,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "97",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "COBADEFFXXX",
+    "brand": "Commerzbank",
+    "brand:wikidata": "Q157617",
+    "brand:wikipedia": "de:Commerzbank",
+    "contact:phone": "+49 7541 30080",
+    "description": "Selbstbedienungszone: täglich 6:00 - 22:00",
+    "level": "0",
+    "name": "Commerzbank",
+    "opening_hours": "Mo, We 10:00-13:00, 14:00-16:00; Tu, Th 10:00-13:00, 14:00-18:00; Fr 10:00-14:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3088224512,
+  "lat": 47.6518650,
+  "lon": 9.4795332,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "87",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "contact:mobile": "+4915737966166",
+    "level": "0",
+    "mobile_phone:repair": "yes",
+    "name": "lala handy shop FN",
+    "opening_hours": "Mo-Sa 09:00-20:00; Su,PH off",
+    "post_office": "post_partner",
+    "post_office:service_provider": "DPD",
+    "shop": "mobile_phone",
+    "start_date": "2023-11",
+    "website": "https://lalahandyshop.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3088242853,
+  "lat": 47.6525386,
+  "lon": 9.4755846,
+  "tags": {
+    "description": "Ein Unfall oder eine Krankheit hat Ihre ganze Lebenssituation verändert, auch beruflich. Jetzt wollen Sie wieder auf dem Arbeitsmarkt neu starten. RehaStep bietet Ihnen die notwendige Unterstützung.",
+    "email": "friedrichshafen.brh@srh.de",
+    "level": "1",
+    "name": "SRH Berufliche Rehabilitation",
+    "office": "educational_institution",
+    "phone": "+4975419362510",
+    "website": "https://www.srh-bfw-heidelberg.de/regionale-angebote/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 3092208429,
+  "lat": 47.6547098,
+  "lon": 9.4714594,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "41",
+    "addr:postcode": "88045",
+    "addr:street": "Eugenstraße",
+    "brand": "Agentur für Arbeit",
+    "brand:wikidata": "Q1478016",
+    "brand:wikipedia": "de:Bundesagentur für Arbeit",
+    "check_date": "2023-07-11",
+    "name": "Agentur für Arbeit",
+    "office": "employment_agency",
+    "phone": "+49 180 1 555111",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3331490493,
+  "lat": 47.6883528,
+  "lon": 9.4908021,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88048",
+    "addr:street": "Hauptstraße",
+    "addr:suburb": "Ailingen",
+    "check_date": "2026-03-04",
+    "information": "office",
+    "name": "Tourist-Information Ailingen",
+    "opening_hours": "Mo-Fr 09:00-12:00, Mo 15:00-17:00",
+    "operator": "Ailingen",
+    "phone": "+49 7541 507-222",
+    "toilets:wheelchair": "yes",
+    "tourism": "information",
+    "website": "https://www.ailingen.de/",
+    "wheelchair": "yes",
+    "wheelchair:description": "im Erdgeschoss des Ailinger Rathauses über eine Aufahrtsrampe am Eingang barrierefrei erreichbar. Ein Schlüssel für die Rollstuhltoilette kann in der Tourist-Information geholt werden."
+  }
+},
+{
+  "type": "node",
+  "id": 3395925113,
+  "lat": 47.6645987,
+  "lon": 9.4327450,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88048",
+    "addr:street": "Stockerholzstraße",
+    "addr:suburb": "Fischbach",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "SOLADES1KNZ",
+    "brand": "Sparkasse",
+    "brand:wikidata": "Q157963",
+    "brand:wikipedia": "de:Sparkasse",
+    "email": "info@sparkasse-bodensee.de",
+    "name": "Sparkasse",
+    "opening_hours": "Mo,Fr 09:00-12:30; Tu 14:00-17:00",
+    "operator": "Sparkasse Bodensee",
+    "operator:wikidata": "Q2307325",
+    "operator:wikipedia": "de:Sparkasse Bodensee",
+    "phone": "+49 7541 7044 474",
+    "website": "https://www.sparkasse.de/standorte/filialen/sparkasse-bodensee-beratungscenter-stockerholz-112714"
+  }
+},
+{
+  "type": "node",
+  "id": 3417588538,
+  "lat": 47.6511846,
+  "lon": 9.4838361,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "23",
+    "addr:postcode": "88045",
+    "addr:street": "Seestraße",
+    "contact:phone": "+49 7541 3 88 73 40",
+    "government": "customs",
+    "level": "0",
+    "name": "Zollamt Friedrichshafen, Abfertigungsstelle Fähre",
+    "office": "government",
+    "opening_hours": "Mo-Fr 05:30-19:45; Sa 06:30-12:00",
+    "website": "https://www.zoll.de/SharedDocs/Dienststellen/DE/1_DSSD_Importer/Hauptzollamt/HZA_Ulm/ZA/ZA_Bodensee-Oberschwaben_AbfSt_Faehre_9420/ZA_Bodensee-Oberschwaben_AbfSt_Faehre_9420.html"
+  }
+},
+{
+  "type": "node",
+  "id": 3611264530,
+  "lat": 47.6496061,
+  "lon": 9.4805047,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "28",
+    "addr:postcode": "88045",
+    "addr:street": "Karlstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "CMCIDEDDXXX",
+    "brand": "Targobank",
+    "brand:wikidata": "Q1455437",
+    "brand:wikipedia": "en:Targobank",
+    "check_date:opening_hours": "2021-05-15",
+    "level": "0",
+    "name": "Targobank",
+    "opening_hours": "Mo-Fr 10:00-13:00,14:00-18:00; PH off",
+    "phone": "+49 7541 289736",
+    "website": "https://www.targobank.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3621604514,
+  "lat": 47.6517125,
+  "lon": 9.4797222,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "42",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "level": "0",
+    "name": "Vodafone Fachhandel - Store",
+    "office": "telecommunication",
+    "opening_hours": "Mo-Fr 09:30-18:00; Sa 10:00-15:00; Su,PH off",
+    "phone": "+49 7541 3579551",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 3621796921,
+  "lat": 47.6518414,
+  "lon": 9.4803568,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "93",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "alt_name": "TK",
+    "brand": "Techniker Krankenkasse",
+    "brand:short": "TK",
+    "brand:wikidata": "Q607531",
+    "brand:wikipedia": "de:Techniker Krankenkasse",
+    "email": "friedrichshafen@tk.de",
+    "insurance": "health",
+    "name": "Techniker Krankenkasse",
+    "office": "insurance",
+    "opening_hours": "Mo 09:00-16:00; Tu,We 09:00-13:00; Th 09:00-17:00; Fr 09:00-12:00; Sa,Su,PH off",
+    "phone": "+49 7541 926150",
+    "short_name": "TK",
+    "website": "https://www.tk.de/service/app/2025060/filiale/detail.app",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3629756544,
+  "lat": 47.6578315,
+  "lon": 9.5020687,
+  "tags": {
+    "name": "Büro Böhm",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 7541 27272",
+    "shop": "stationery",
+    "website": "https://bueroboehm.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 3643261599,
+  "lat": 47.6577854,
+  "lon": 9.5018525,
+  "tags": {
+    "name": "Alianz Versicherung Eberhardt",
+    "office": "insurance"
+  }
+},
+{
+  "type": "node",
+  "id": 3748966733,
+  "lat": 47.6532355,
+  "lon": 9.4837307,
+  "tags": {
+    "email": "merkur.friedrichshafen@merkur-zeitarbeit.org",
+    "name": "Merkur Zeitarbeit",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 7541 388 72 0",
+    "website": "https://www.merkur-zeitarbeit.de/standorte/friedrichshafen-jobangebote-stellenangebote.html"
+  }
+},
+{
+  "type": "node",
+  "id": 3835589085,
+  "lat": 47.6726883,
+  "lon": 9.4899691,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88046",
+    "addr:street": "Wichernstraße",
+    "brand": "AXA",
+    "brand:wikidata": "Q160054",
+    "brand:wikipedia": "en:Axa",
+    "check_date:opening_hours": "2024-06-30",
+    "email": "clemens.thomae@axa.de",
+    "name": "AXA",
+    "office": "insurance",
+    "opening_hours": "08:30-12:00; Sa,Su,PH off",
+    "phone": "+49 7541 591904",
+    "website": "https://www.axa-betreuer.de/clemens_thomae"
+  }
+},
+{
+  "type": "node",
+  "id": 3835595465,
+  "lat": 47.6576650,
+  "lon": 9.4816681,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:floor": "0",
+    "addr:housenumber": "39",
+    "addr:postcode": "88045",
+    "addr:street": "Scheffelstraße",
+    "brand": "O2",
+    "brand:wikidata": "Q1759255",
+    "brand:wikipedia": "en:O2 (brand)",
+    "check_date": "2026-09-01",
+    "contact:phone": "+49 7541 391824",
+    "contact:website": "http://www.o2online.de/",
+    "level": "0",
+    "name": "O2",
+    "opening_hours": "Mo-Th 09:30-13:00,14:00-18:00; Fr 09:30-13:00; Sa 10:00-13:00; Su,PH off",
+    "shop": "mobile_phone",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3835595661,
+  "lat": 47.6535060,
+  "lon": 9.4824826,
+  "tags": {
+    "check_date": "2025-03-09",
+    "check_date:opening_hours": "2020-12-08",
+    "email": "papierwelt@gpz-fn.de",
+    "name": "GpZ Papierwelt",
+    "opening_hours": "Mo-We 08:00-16:00, Th 08:00-18:00, Fr 08:00-15:00",
+    "operator": "Fr. Heim, Herr Diemer, Frau Stegmaier",
+    "phone": "+49 7541 4094 118",
+    "shop": "copyshop",
+    "website": "http://papierwelt.gpz-fn.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3887264457,
+  "lat": 47.6502342,
+  "lon": 9.4810008,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88045",
+    "addr:street": "Wilhelmstraße",
+    "alt_name": "T-Shop",
+    "brand": "Deutsche Telekom",
+    "brand:wikidata": "Q9396",
+    "brand:wikipedia": "en:Deutsche Telekom",
+    "contact:phone": "+49 7541 93033",
+    "name": "Telekom Shop",
+    "opening_hours": "Sa 09:30-16:00; PH off; Mo-Fr 09:30-18:00",
+    "shop": "mobile_phone",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3887945963,
+  "lat": 47.6555547,
+  "lon": 9.4751466,
+  "tags": {
+    "check_date": "2025-06-03",
+    "name": "Ralf Hartmann - Büro für Vorsorge und Finanzen",
+    "office": "insurance",
+    "phone": "+49 7541 4870230",
+    "toilets:wheelchair": "yes",
+    "website": "http://www.ralf.hartmann.ergo.de/",
+    "wheelchair": "yes",
+    "wheelchair:description": "Behindertenparkplatz vorhanden"
+  }
+},
+{
+  "type": "node",
+  "id": 4078337762,
+  "lat": 47.6582021,
+  "lon": 9.4814613,
+  "tags": {
+    "contact:email": "kontakt@strohmedia.de",
+    "contact:phone": "+49 7541 376231",
+    "contact:website": "http://www.strohmedia.de/",
+    "name": "Strohmedia",
+    "opening_hours": "Mo-Fr 09:30-16:00; Sa 09:30-12:00; PH,Su off",
+    "operator": "Michael Stroh",
+    "post_office": "post_partner",
+    "post_office:service_provider": "GLS;DPD;UPS",
+    "shop": "stationery"
+  }
+},
+{
+  "type": "node",
+  "id": 4112310896,
+  "lat": 47.6549566,
+  "lon": 9.4816290,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "88046",
+    "addr:street": "Ailinger Straße",
+    "check_date": "2025-05-23",
+    "contact:phone": "+49 7541 953642",
+    "craft": "electronics_repair",
+    "electronics_repair": "phone",
+    "name": "Yüksel Engin Mobilfunk",
+    "opening_hours": "Mo-Fr 11:00-12:00,14:00-18:00, Sa 10:00-15:00",
+    "shop": "mobile_phone",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4112311437,
+  "lat": 47.6690379,
+  "lon": 9.4751233,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "9",
+    "addr:postcode": "88045",
+    "addr:street": "Faberstraße",
+    "check_date": "2026-08-17",
+    "name": "Link Ulrich Versicherungsmakler",
+    "office": "insurance",
+    "opening_hours": "\"Nach Vereinbarung\""
+  }
+},
+{
+  "type": "node",
+  "id": 4272229180,
+  "lat": 47.6527299,
+  "lon": 9.4745754,
+  "tags": {
+    "check_date": "2026-02-27",
+    "email": "friedrichshafen@tempton.de",
+    "name": "TEMPTON Friedrichshafen Personaldienstleistungen",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 75 41 2899570",
+    "website": "https://www.tempton.de/standorte/friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 4331257230,
+  "lat": 47.6874911,
+  "lon": 9.4903426,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88048",
+    "addr:street": "Bodenseestraße",
+    "addr:suburb": "Ailingen",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "GENODES1TET",
+    "brand": "Bundesverband der Deutschen Volksbanken und Raiffeisenbanken",
+    "brand:wikidata": "Q1009029",
+    "brand:wikipedia": "de:Bundesverband der Deutschen Volksbanken und Raiffeisenbanken",
+    "check_date": "2026-09-02",
+    "contact:email": "info@vb-bo.de",
+    "contact:phone": "+49 7541 709254",
+    "contact:website": "https://www.vb-bo.de",
+    "name": "Volksbank Bodensee-Oberschwaben - GS Ailingen",
+    "opening_hours": "Mo,Th 09:00-12:00,14:00-16:00; Fr 09:00-12:00",
+    "operator": "Volksbank Bodensee-Oberschwaben",
+    "operator:wikidata": "Q15134120",
+    "operator:wikipedia": "de:Volksbank Bodensee-Oberschwaben"
+  }
+},
+{
+  "type": "node",
+  "id": 4431393363,
+  "lat": 47.6512413,
+  "lon": 9.4794546,
+  "tags": {
+    "check_date": "2026-08-15",
+    "contact:email": "friedrichshafen@dippyshandyklinik.de",
+    "contact:facebook": "https://www.facebook.com/Dippys-Handyklinik-1040778175960768",
+    "contact:phone": "+49 7541 955 40 41",
+    "contact:website": "https://www.dippyshandyklinik.de/friedrichshafen.html",
+    "craft": "electronics_repair",
+    "electronics_repair": "phone",
+    "name": "Dippy’s Handyklinik",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:30-15:00; PH off",
+    "post_office": "post_partner",
+    "post_office:service_provider": "GLS;DPD",
+    "shop": "mobile_phone",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4839569964,
+  "lat": 47.6527534,
+  "lon": 9.4664735,
+  "tags": {
+    "alt_name": "Deutsche Apotheker und Ärztebank",
+    "amenity": "bank",
+    "bic": "DAAEDEDDXXX",
+    "email": "filiale.friedrichshafen@apobank.de",
+    "name": "apoBank",
+    "opening_hours": "Mo,Tu,Th 08:30-16:00; We 08:30-17:00; Fr 08:30-15:00; PH off",
+    "operator": "Harald Zentgraf",
+    "phone": "+49 7541 38414 0",
+    "website": "https://www.apobank.de/service/filiale-finden/l/friedrichshafen/werastrasse-22/328365#!/l/friedrichshafen/otto-lilienthal-strasse-4/328365"
+  }
+},
+{
+  "type": "node",
+  "id": 4852612458,
+  "lat": 47.6510897,
+  "lon": 9.4795445,
+  "tags": {
+    "name": "J Star",
+    "opening_hours": "Mo-Sa 10:00-15:00",
+    "operator": "Jawad Qayoum",
+    "post_office": "post_partner",
+    "post_office:service_provider": "DHL",
+    "shop": "mobile_phone",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4852612460,
+  "lat": 47.6508958,
+  "lon": 9.4794838,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Schanzstraße",
+    "name": "Stadtverwaltung",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:00-12:00, Mo 14:00-16:00, Th 14:00-18:00",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5406038606,
+  "lat": 47.6551506,
+  "lon": 9.4661527,
+  "tags": {
+    "email": "info@schreibwaren-gut.de",
+    "name": "gut schreiben | schenken | lesen",
+    "opening_hours": "Mo-Fr 09:00-13:30,14:30-18:00; Sa 09:00-13:00",
+    "operator": "Rüdiger Bauer",
+    "phone": "+49 7541 24844",
+    "shop": "stationery",
+    "website": "https://schreibwaren-gut.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 5438419961,
+  "lat": 47.6683246,
+  "lon": 9.4474523,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "29",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "disused:waterway": "boatyard",
+    "old_name": "Werner Bootservice"
+  }
+},
+{
+  "type": "node",
+  "id": 5471649483,
+  "lat": 47.6538317,
+  "lon": 9.4927883,
+  "tags": {
+    "name": "Dietenberger",
+    "office": "insurance",
+    "opening_hours": "Mo-Th 09:00-12:30,13:30-16:00; Fr 09:00-13:00",
+    "phone": "+49 7541 385890",
+    "website": "https://dvm-gmbh.de"
+  }
+},
+{
+  "type": "node",
+  "id": 5738558149,
+  "lat": 47.6541387,
+  "lon": 9.4662796,
+  "tags": {
+    "brand": "Generali",
+    "brand:wikidata": "Q670482",
+    "email": "Thomas.Welser@allfinanz.ag",
+    "level": "0",
+    "name": "Allfinanz Deutsche Vermögensberatung",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:30-12:30",
+    "operator": "Thomas Welser",
+    "phone": "+49 7541 374870",
+    "website": "https://www.allfinanz.ag/thomas.welser/index.html"
+  }
+},
+{
+  "type": "node",
+  "id": 5919262847,
+  "lat": 47.6671810,
+  "lon": 9.4474107,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "32",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 5919262848,
+  "lat": 47.6672659,
+  "lon": 9.4472364,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "31",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 5992908909,
+  "lat": 47.6499748,
+  "lon": 9.4672346,
+  "tags": {
+    "brand": "Württembergische",
+    "brand:wikidata": "Q1412465",
+    "check_date": "2026-03-04",
+    "email": "walter.frey@wuerttembergische.de",
+    "fax": "+49 7541 300777",
+    "name": "Württembergische Versicherung: Walter Frey",
+    "office": "insurance",
+    "opening_hours": "Mo-Th 08:00-12:00,13:00-17:00; Fr 08:00-12:00",
+    "phone": "+49 7541 300799",
+    "website": "https://www.wuerttembergische.de:443/versicherungen/stephanie.frey"
+  }
+},
+{
+  "type": "node",
+  "id": 6003296921,
+  "lat": 47.6693875,
+  "lon": 9.4921728,
+  "tags": {
+    "alt_name": "Packstation",
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "display": "yes",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "134",
+    "short_name": "DHL"
+  }
+},
+{
+  "type": "node",
+  "id": 6139294166,
+  "lat": 47.6710111,
+  "lon": 9.4931373,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "5",
+    "addr:postcode": "88046",
+    "addr:street": "Rheinstraße",
+    "alt_name": "IGMG Ortsverein Friedrichshafen",
+    "amenity": "place_of_worship",
+    "name": "Haus der islamischen Jugend e.V.",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6311414403,
+  "lat": 47.6627700,
+  "lon": 9.5004237,
+  "tags": {
+    "insurance": "health",
+    "name": "BKK ZF",
+    "office": "insurance",
+    "opening_hours": "Mo-Th 08:30-15:00; Fr 08:30-13:00",
+    "phone": "+49754139080",
+    "website": "https://www.zfbkk.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 6395848285,
+  "lat": 47.6510067,
+  "lon": 9.4823103,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "6-8",
+    "addr:postcode": "88045",
+    "addr:street": "Buchhornplatz",
+    "check_date": "2026-08-15",
+    "email": "buero.friedrichshafen@wgv.de",
+    "level": "0",
+    "name": "WGV Versicherungen",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 09:00-13:00, Mo,Tu,Th 14:00-18:00; Sa,Su,PH off",
+    "operator": "Herbert Müller",
+    "phone": "+4975413786355",
+    "website": "https://friedrichshafen.wgv.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 6424244346,
+  "lat": 47.6536412,
+  "lon": 9.4738541,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2/1",
+    "addr:postcode": "88045",
+    "addr:street": "Franziskusplatz",
+    "email": "cmc.friedrichshafen@cmc-personal.de",
+    "name": "CMC Personal",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-12:00,13:00-17:00",
+    "phone": "+49 7541 38820",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "website": "https://www.cmc-personal.de/kontakt/friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 6442439173,
+  "lat": 47.6662873,
+  "lon": 9.4479688,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "12/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "community_centre",
+    "club": "culture",
+    "community_centre": "cultural_centre",
+    "name": "Die Blaue Blume",
+    "opening_hours": "Mo 19:00-21:30; Tu 00:00-18:00; Th 20:00-00:00; Su 15:00-18:00",
+    "phone": "+49 1577 3378766",
+    "website": "https://dieblaueblume.org/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6483887271,
+  "lat": 47.6522386,
+  "lon": 9.4676271,
+  "tags": {
+    "amenity": "language_school",
+    "email": "info@aps-aprendo.com",
+    "name": "APRENDO - Sprachschulungen GmbH",
+    "phone": "+49 7541 9 53 01 01",
+    "website": "https://aps-aprendo.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6579873148,
+  "lat": 47.6553645,
+  "lon": 9.4770526,
+  "tags": {
+    "brand": "Allianz",
+    "brand:wikidata": "Q487292",
+    "brand:wikipedia": "en:Allianz",
+    "name": "Allianz - Günter Scheriau",
+    "office": "insurance",
+    "opening_hours": "Mo-Th 10:00-12:00, Tu,Th 14:00-17:00",
+    "operator": "Günter Scheriau",
+    "phone": "+49 7541 4067411",
+    "website": "https://vertretung.allianz.de/guenter.scheriau"
+  }
+},
+{
+  "type": "node",
+  "id": 6582205674,
+  "lat": 47.6616242,
+  "lon": 9.5037733,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "Hermes Paketshop",
+    "brand:wikidata": "Q1613532",
+    "brand:wikipedia": "en:Hermes Group",
+    "name": "Hermes Paketshop",
+    "opening_hours": "Mo-Su 06:00-22:00",
+    "operator": "Hermes",
+    "operator:wikidata": "Q1613532",
+    "operator:wikipedia": "en:Hermes Group",
+    "post_office": "post_partner"
+  }
+},
+{
+  "type": "node",
+  "id": 6589914940,
+  "lat": 47.6657573,
+  "lon": 9.4448477,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "coworking_space",
+    "email": "mail@suedsicht.de",
+    "name": "Südspace",
+    "office": "coworking",
+    "operator": "Südsicht Medien GmbH",
+    "phone": "+49 7541 2899550",
+    "website": "https://suedspace.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 6603994143,
+  "lat": 47.6523725,
+  "lon": 9.4727137,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "Deutsche Post",
+    "brand:wikidata": "Q157645",
+    "brand:wikipedia": "en:Deutsche Post",
+    "check_date": "2026-05-25",
+    "level": "0",
+    "name": "Deutsche Post",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00; PH off",
+    "operator": "Deutsche Post",
+    "operator:wikidata": "Q157645",
+    "operator:wikipedia": "de:Deutsche Post AG",
+    "post_office": "bureau",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6617844690,
+  "lat": 47.6522374,
+  "lon": 9.4725864,
+  "tags": {
+    "amenity": "school",
+    "check_date": "2026-02-27",
+    "club": "yes",
+    "contact:facebook": "https://www.facebook.com/WissenswerkstattFriedrichshafen/",
+    "contact:youtube": "https://www.youtube.com/channel/UCVMBH2lAWMfZ06zNw8Z7Lcg",
+    "description": "Wie kommt der Strom in die Steckdose? Was unterscheidet ein Flugzeug von einer Rakete? Ohne Technik läuft nichts: kein Strom, kein Flugzeug, keine Rakete. Wie durch Technik etwas bewegt wird, erfährst und erlebst du (5-18 Jahre) in der Wissenswerkstatt.",
+    "education": "school",
+    "fee": "no",
+    "level": "2",
+    "name": "Wissenswerkstatt Friedrichshafen e.V.",
+    "office": "educational_institution",
+    "phone": "+49 7541 402 99 11",
+    "short_name": "wiwe",
+    "website": "https://www.wiwe-fn.de"
+  }
+},
+{
+  "type": "node",
+  "id": 6617844691,
+  "lat": 47.6522645,
+  "lon": 9.4724308,
+  "tags": {
+    "brand": "DAK",
+    "brand:wikidata": "Q1151671",
+    "brand:wikipedia": "de:DAK-Gesundheit",
+    "check_date": "2026-05-25",
+    "insurance": "health",
+    "level": "2",
+    "name": "DAK",
+    "office": "insurance",
+    "phone": "+49 7541 97 10 40"
+  }
+},
+{
+  "type": "node",
+  "id": 6617844694,
+  "lat": 47.6522885,
+  "lon": 9.4726685,
+  "tags": {
+    "amenity": "language_school",
+    "check_date": "2026-02-27",
+    "contact:facebook": "https://www.facebook.com/inlinguaFNRV/",
+    "contact:phone": "+49 7541 28680",
+    "contact:website": "https://www.inlingua-friedrichshafen.de",
+    "email": "info@mp-group.net",
+    "language:de": "yes",
+    "language:en": "yes",
+    "language:es": "yes",
+    "language:fr": "yes",
+    "language:it": "yes",
+    "level": "3",
+    "name": "inlingua Sprachcenter",
+    "opening_hours": "Mo-Th 08:00-19:00; Fr 08:00-17:00; Sa,Su,PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 6718239333,
+  "lat": 47.6653218,
+  "lon": 9.4860744,
+  "tags": {
+    "alt_name": "T-Shop",
+    "brand": "Deutsche Telekom",
+    "brand:wikidata": "Q9396",
+    "brand:wikipedia": "en:Deutsche Telekom",
+    "level": "0",
+    "name": "Telekom Shop",
+    "opening_hours": "Mo-Sa 09:00-20:00; PH,Su off",
+    "phone": "+49 7541 700 56 13",
+    "shop": "mobile_phone",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6937616307,
+  "lat": 47.6657028,
+  "lon": 9.4458051,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "school",
+    "contact:facebook": "https://www.facebook.com/iwtinno/",
+    "contact:instagram": "https://www.instagram.com/iwtinno/",
+    "contact:twitter": "https://twitter.com/IWT_Innovation",
+    "education": "school",
+    "name": "Lernfabrik Fallenbrunnen",
+    "operator": "IWT",
+    "operator:type": "public",
+    "phone": "+49 7541 40294 10",
+    "website": "https://iwt-bodensee.de/lernfabrik/"
+  }
+},
+{
+  "type": "node",
+  "id": 7120421604,
+  "lat": 47.6514925,
+  "lon": 9.4679642,
+  "tags": {
+    "brand": "Gothaer",
+    "brand:wikidata": "Q28154519",
+    "brand:wikipedia": "en:Gothaer Group",
+    "check_date": "2026-03-04",
+    "contact:mobile": "+49 171 4895178",
+    "email": "filippo_greco@gothaer.de",
+    "name": "Gothaer",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:30-12:30, Th 15:00-17:30; Sa,Su,PH off",
+    "operator": "Filippo Greco",
+    "phone": "+49 7541 21797",
+    "website": "https://agentur.barmeniagothaer.de/friedrichshafen/greco"
+  }
+},
+{
+  "type": "node",
+  "id": 7323436181,
+  "lat": 47.6499304,
+  "lon": 9.4975883,
+  "tags": {
+    "bus": "yes",
+    "name": "Jugendherberge",
+    "public_transport": "stop_position",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7323436182,
+  "lat": 47.6498013,
+  "lon": 9.4980037,
+  "tags": {
+    "bus": "yes",
+    "name": "Jugendherberge",
+    "public_transport": "stop_position",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7553771514,
+  "lat": 47.6594387,
+  "lon": 9.4712762,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2024-10-11",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "postal_code": "88045",
+    "ref": "133",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7626886261,
+  "lat": 47.6552983,
+  "lon": 9.4732562,
+  "tags": {
+    "contact:whatsapp": "+49 160 96060708",
+    "name": "Allianz - Manfred Springer",
+    "office": "insurance",
+    "opening_hours": "Mo,Tu,Th 09:00-12:30,14:00-17:00; We,Fr 09:00-12:30; Sa,Su,PH off",
+    "operator": "Manfred Springer;Simone Springer",
+    "phone": "+49 7541 32801",
+    "website": "https://vertretung.allianz.de/manfred.springer/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7640928661,
+  "lat": 47.6751281,
+  "lon": 9.5012213,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "88046",
+    "addr:street": "Spatenstraße",
+    "description": "Bürobedarf & Postfiliale",
+    "email": "info@glaser-buerocenter.de",
+    "name": "Glaser Bürocenter",
+    "opening_hours": "Mo-Fr 08:30-17:00; Sa 09:00-12:00; Su,PH off",
+    "phone": "+49 7541 56034",
+    "post_office": "post_partner",
+    "post_office:service_provider": "DHL",
+    "shop": "stationery",
+    "website": "https://www.xn--brombel-bodensee-pwb8h.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 7673499700,
+  "lat": 47.6626865,
+  "lon": 9.4334148,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "147"
+  }
+},
+{
+  "type": "node",
+  "id": 7728410386,
+  "lat": 47.6645494,
+  "lon": 9.4290332,
+  "tags": {
+    "board_type": "public_transport",
+    "covered": "no",
+    "information": "board",
+    "name": "Tarifinformationen bodo",
+    "support": "billboard",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7902930892,
+  "lat": 47.6595148,
+  "lon": 9.4966812,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2026-09-03",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "151"
+  }
+},
+{
+  "type": "node",
+  "id": 7970505513,
+  "lat": 47.6551562,
+  "lon": 9.4681007,
+  "tags": {
+    "email": "friedrichshafen@unique-personal.de",
+    "name": "Unique",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 7541 30 779 0",
+    "website": "https://unique-personal.de/niederlassungen/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 7974591586,
+  "lat": 47.6558952,
+  "lon": 9.4711260,
+  "tags": {
+    "email": "eva.versicherungsagentur@web.de",
+    "name": "EVA Engel Versicherungs-Agentur",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 09:00-15:00",
+    "phone": "+49 7541 71233",
+    "website": "https://www.engelversicherungen.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 8024983178,
+  "lat": 47.6544815,
+  "lon": 9.4661721,
+  "tags": {
+    "email": "friedrichshafen@sauter-personal.de",
+    "level": "0",
+    "name": "Sauter Personaldienste",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 7541 3990940",
+    "website": "https://www.avjs-gruppe.de/portfolio-item/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 8272189370,
+  "lat": 47.6772142,
+  "lon": 9.4790772,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "description": "Mit Bildschirm",
+    "display": "yes",
+    "name": "DHL Packstation",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "137"
+  }
+},
+{
+  "type": "node",
+  "id": 8272189371,
+  "lat": 47.6632399,
+  "lon": 9.5068965,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "ref": "109"
+  }
+},
+{
+  "type": "node",
+  "id": 8590960503,
+  "lat": 47.6758770,
+  "lon": 9.5010559,
+  "tags": {
+    "brand": "SV SparkassenVersicherung",
+    "brand:wikidata": "Q2208645",
+    "brand:wikipedia": "de:SV Sparkassenversicherung Holding",
+    "level": "2",
+    "name": "SV SparkassenVersicherung: Generalagentur Fischer & Arakilyan",
+    "office": "insurance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9349474670,
+  "lat": 47.6569364,
+  "lon": 9.4640175,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Amazon Hub",
+    "brand:wikidata": "Q100274430",
+    "brand:wikipedia": "en:Amazon Locker",
+    "name": "Amazon Hub Locker",
+    "operator": "Amazon",
+    "parcel_mail_in": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9562332136,
+  "lat": 47.6573901,
+  "lon": 9.4538588,
+  "tags": {
+    "check_date": "2026-06-21",
+    "contact:email": "gesundheitsamt@bodenseekreis.de",
+    "contact:fax": "+49 7541 204 8807",
+    "contact:phone": "+49 7541 204 5852",
+    "contact:website": "https://www.bodenseekreis.de/landratsamt-a-z/aemteruebersicht/gesundheitsamt/",
+    "government": "healthcare",
+    "name": "Gesundheitsamt",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:00-12:00, Th 14:00-17:00; PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 9658433090,
+  "lat": 47.6512544,
+  "lon": 9.4684131,
+  "tags": {
+    "check_date": "2026-03-04",
+    "contact:facebook": "https://www.facebook.com/KulturbueroFriedrichshafen",
+    "contact:instagram": "https://www.instagram.com/kulturbuero_friedrichshafen/",
+    "email": "kulturbuero@friedrichshafen.de",
+    "government": "public_service",
+    "name": "Kulturbüro Friedrichshafen",
+    "office": "government",
+    "phone": "+49 7541 203 3300",
+    "website": "https://www.friedrichshafen.de/kultur-freizeit-einkaufen/kulturbuero-friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 9813079376,
+  "lat": 47.6683461,
+  "lon": 9.4732243,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Kenzelweg",
+    "check_date": "2024-07-20",
+    "club": "social",
+    "name": "Evangelisches Jugendwerk Ravensburg"
+  }
+},
+{
+  "type": "node",
+  "id": 9949289401,
+  "lat": 47.6608229,
+  "lon": 9.4639194,
+  "tags": {
+    "amenity": "community_centre",
+    "community_centre": "youth_centre",
+    "contact:instagram": "https://www.instagram.com/jugendtreff.pro",
+    "contact:mobile": "+49 175 4313875",
+    "email": "b.thiemann@friedrichshafen.de",
+    "name": "Jugendtreff PRO",
+    "opening_hours": "Mo,Tu,Fr 15:00-20:00; We,Th 16:00-18:00",
+    "operator": "Birgit Thiemann",
+    "operator:type": "public",
+    "website": "https://www.friedrichshafen.de/buerger-stadt/stadtportraet/stadtplan/einrichtungen-detail/fuid/4074/facility/jugendtreff-pro-albert-merglen-schule/"
+  }
+},
+{
+  "type": "node",
+  "id": 10915942878,
+  "lat": 47.6516816,
+  "lon": 9.4775570,
+  "tags": {
+    "brand": "DEVK",
+    "brand:wikidata": "Q1153049",
+    "email": "Agentur-Ruppert@vtp.devk.de",
+    "name": "DEVK Versicherung: Torsten Ruppert",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 09:30-12:30, Tu,Th 14:00-17:00; Sa,Su,PH off",
+    "operator": "Torsten Ruppert",
+    "phone": "+497541 373404",
+    "website": "https://torsten-ruppert.devk.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 10922294997,
+  "lat": 47.6864970,
+  "lon": 9.4916286,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "ref": "167"
+  }
+},
+{
+  "type": "node",
+  "id": 11420351163,
+  "lat": 47.6509480,
+  "lon": 9.4792310,
+  "tags": {
+    "education": "first_aid",
+    "email": "info@lukes-ehk.de",
+    "name": "LUKE'S Erste-Hilfe-Kurs Friedrichshafen",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-14:00; Su 09:00-13:00",
+    "phone": "+49 93418589350",
+    "website": "https://lukes-ehk.de/erste-hilfe-kurs-friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 11495474854,
+  "lat": 47.6783404,
+  "lon": 9.4808822,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "description": "Ohne Bildschirm",
+    "display": "no",
+    "name": "DHL Packstation",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "ref": "168"
+  }
+},
+{
+  "type": "node",
+  "id": 11510849802,
+  "lat": 47.6668861,
+  "lon": 9.4450359,
+  "tags": {
+    "government": "transportation",
+    "level": "0",
+    "name": "Rechtsamt inklusive Bußgeldstelle",
+    "office": "government",
+    "source:url": "https://www.friedrichshafen.de/buerger-stadt/nachrichten-videos-bilder/alle-nachrichten/detailseite/news/neuer-verwaltungsstandort-fallenbrunnen-bezogen/",
+    "start_date": "2023-12-06"
+  }
+},
+{
+  "type": "node",
+  "id": 11510849803,
+  "lat": 47.6662285,
+  "lon": 9.4457194,
+  "tags": {
+    "description": "Standort des Bürgermeisters, Amt für Digitalisierung, Smart City und Informationstechnik.",
+    "government": "office",
+    "name": "Verwaltungsstandort Fallenbrunnen",
+    "office": "government",
+    "source:url": "https://www.friedrichshafen.de/buerger-stadt/nachrichten-videos-bilder/alle-nachrichten/detailseite/news/neuer-verwaltungsstandort-fallenbrunnen-bezogen/",
+    "start_date": "2023-11-27"
+  }
+},
+{
+  "type": "node",
+  "id": 11519040566,
+  "lat": 47.6565898,
+  "lon": 9.4628528,
+  "tags": {
+    "name": "Promedis24",
+    "office": "employment_agency",
+    "phone": "+49 7541959990",
+    "website": "https://promedis24.de/standort/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11766529748,
+  "lat": 47.6503830,
+  "lon": 9.4801993,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Adenauerplatz",
+    "email": "standesamt@friedrichshafen.de",
+    "government": "register_office",
+    "name": "Standesamt",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:00-12:00, Mo 14:00-17:00, Th 14:00-18:00",
+    "phone": "+49 7541 203-2171",
+    "website": "https://www.standesamt.friedrichshafen.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 11766529749,
+  "lat": 47.6882506,
+  "lon": 9.4906056,
+  "tags": {
+    "description": "Im Zimmer 5",
+    "email": "standesamt@ailingen.de",
+    "government": "register_office",
+    "level": "0",
+    "name": "Standesamt – Außenstelle Ailingen",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:00-12:00, Mo 14:00-17:00, Th 14:00-18:00",
+    "phone": "+49 7541 507-140",
+    "website": "https://www.standesamt.friedrichshafen.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 11810547847,
+  "lat": 47.6574845,
+  "lon": 9.4921288,
+  "tags": {
+    "brand": "Randstad",
+    "brand:wikidata": "Q267840",
+    "level": "1",
+    "name": "Randstad",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Th 08:00-17:00; Fr 08:00-16:00",
+    "phone": "+49754128640",
+    "website": "https://www.randstad.de/standorte/randstad-friedrichshafen_3573/"
+  }
+},
+{
+  "type": "node",
+  "id": 11810547848,
+  "lat": 47.6574736,
+  "lon": 9.4920759,
+  "tags": {
+    "email": "ebru.nacak@inter.de",
+    "mobile": "+49 1577 1441156",
+    "name": "INTER Versicherungsgruppe Ebru Nacak-Ceyhan",
+    "office": "insurance",
+    "website": "https://beratung.inter.de/ebru-nacak-ceyhan"
+  }
+},
+{
+  "type": "node",
+  "id": 11810547850,
+  "lat": 47.6562183,
+  "lon": 9.4910006,
+  "tags": {
+    "name": "synergie Jugendhilfe",
+    "office": "company",
+    "operator": "Michael Erpenbach;Ulrich G. Nickles",
+    "phone": "+49 177 3550428",
+    "website": "https://www.synergie.li/"
+  }
+},
+{
+  "type": "node",
+  "id": 11816239193,
+  "lat": 47.6679120,
+  "lon": 9.4697264,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "ref": "138"
+  }
+},
+{
+  "type": "node",
+  "id": 11959191996,
+  "lat": 47.6539870,
+  "lon": 9.4796255,
+  "tags": {
+    "brand": "Ergo",
+    "brand:wikidata": "Q541909",
+    "facebook": "https://www.facebook.com/ergo.aschwin.klett",
+    "mobile": "+49 173 6531634",
+    "name": "Ergo",
+    "office": "insurance",
+    "opening_hours": "Mo-Sa 09:00-19:00",
+    "operator": "Aschwin Klett",
+    "phone": "+49 7541 4066986",
+    "website": "https://aschwin-klett.ergo.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 11970950069,
+  "lat": 47.6542484,
+  "lon": 9.4743116,
+  "tags": {
+    "level": "1",
+    "name": "PersonalMatrix GmbH",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Th 08:00-17:00; Fr 08:00-15:00",
+    "phone": "+49 75419593030",
+    "website": "https://www.personalmatrix.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 12039870099,
+  "lat": 47.6581872,
+  "lon": 9.4951527,
+  "tags": {
+    "email": "info-Friedrichshafen@abaLogistics.de",
+    "level": "1",
+    "name": "aba Logistics",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+4975413751270",
+    "website": "https://www.aba-abakus.de/geschaeftsstellen/aba-logistics-friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 12293351041,
+  "lat": 47.6670029,
+  "lon": 9.4495745,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "37",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 12293351042,
+  "lat": 47.6684283,
+  "lon": 9.4486578,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "44",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 12293351043,
+  "lat": 47.6680654,
+  "lon": 9.4487004,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "35",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 12293351044,
+  "lat": 47.6673446,
+  "lon": 9.4476041,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "33",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 12394897267,
+  "lat": 47.6702781,
+  "lon": 9.4919841,
+  "tags": {
+    "alt_name": "Packstation",
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "display": "no",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "152",
+    "short_name": "DHL"
+  }
+},
+{
+  "type": "node",
+  "id": 12407613825,
+  "lat": 47.6525145,
+  "lon": 9.4677850,
+  "tags": {
+    "brand": "Adecco",
+    "brand:wikidata": "Q353494",
+    "email": "Antje.Schweiger@adecco.de",
+    "level": "0",
+    "name": "Adecco Medical",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+49 7541 4894771",
+    "website": "https://www.adecco.com/de-de/standorte/baden-wuerttemberg/friedrichshafen/adecco-friedrichshafen-care"
+  }
+},
+{
+  "type": "node",
+  "id": 12476182638,
+  "lat": 47.6649954,
+  "lon": 9.4479284,
+  "tags": {
+    "amenity": "library",
+    "name": "DHBW Bibliothek",
+    "opening_hours": "Mo-Tu,Th-Fr 09:00-18:00; Sa 10:00-14:00",
+    "website": "https://www.ravensburg.dhbw.de/service-einrichtungen/bibliothek",
+    "wikidata": "Q28745033"
+  }
+},
+{
+  "type": "node",
+  "id": 12476497307,
+  "lat": 47.6667240,
+  "lon": 9.4479954,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "12/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 13930842864,
+  "lat": 47.6514526,
+  "lon": 9.4808256,
+  "tags": {
+    "name": "GFN",
+    "office": "educational_institution",
+    "opening_hours": "Mo-Fr 08:00-19:00",
+    "website": "https://www.gfn.de/standorte/friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 13947003270,
+  "lat": 47.6506561,
+  "lon": 9.4791934,
+  "tags": {
+    "addr:room": "1.080",
+    "appointment": "only",
+    "email": "s.molnar@friedrichshafen.de",
+    "government": "administrative",
+    "name": "Stadtkasse",
+    "office": "government",
+    "opening_hours": "We,Fr 08:00-12:00; Th 08:00-12:00,14:00-18:00",
+    "operator": "S. Molnar",
+    "phone": "+49 7541 203 51300",
+    "website": "https://www.service-bw.de/zufi/organisationseinheiten/6011110"
+  }
+},
+{
+  "type": "node",
+  "id": 13987637319,
+  "lat": 47.6655143,
+  "lon": 9.4864801,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "myflexbox",
+    "brand:wikidata": "Q117313525",
+    "opening_hours": "Mo-Sa 07:00-22:00; Su,PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 14207320453,
+  "lat": 47.6667662,
+  "lon": 9.4478731,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "46",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen"
+  }
+},
+{
+  "type": "node",
+  "id": 14481008650,
+  "lat": 47.6506946,
+  "lon": 9.4807693,
+  "tags": {
+    "amenity": "language_school",
+    "contact:email": "kern.friedrichshafen@kerntraining.com",
+    "contact:phone": "+49 7541 9548010",
+    "contact:website": "https://www.kerntraining.com/de/sprachentraining/sprachschulen/sprachschule-friedrichshafen/",
+    "name": "KERN Sprachschule",
+    "opening_hours": "Mo-Fr 08:00-18:00"
+  }
+},
+{
+  "type": "way",
+  "id": 35318088,
+  "center": {
+    "lat": 47.6648610,
+    "lon": 9.4465050
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "commercial",
+    "building:levels": "2",
+    "roof:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 35318089,
+  "center": {
+    "lat": 47.6655176,
+    "lon": 9.4491752
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 35318090,
+  "center": {
+    "lat": 47.6663750,
+    "lon": 9.4440973
+  },
+  "tags": {
+    "abandoned": "yes",
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "18",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "addr:suburb": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 35318091,
+  "center": {
+    "lat": 47.6672355,
+    "lon": 9.4435648
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "19",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "addr:suburb": "Fallenbrunnen",
+    "building": "dormitory",
+    "building:levels": "3",
+    "name": "Seezeit Wohnanlage",
+    "phone": "+497531887352",
+    "roof:levels": "1",
+    "website": "https://www.seezeit.com/wohnen/wohnanlagen/fallenbrunnen/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 36326956,
+  "center": {
+    "lat": 47.6586420,
+    "lon": 9.4338658
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88045",
+    "addr:street": "Am Seemooser Horn",
+    "amenity": "university",
+    "building": "university",
+    "email": "check-in@zu.de",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Zeppelin Universität",
+    "phone": "+49754160091000",
+    "website": "https://www.zu.de/",
+    "wheelchair": "limited",
+    "wikidata": "Q191426",
+    "wikipedia": "de:Zeppelin Universität"
+  }
+},
+{
+  "type": "way",
+  "id": 89309371,
+  "center": {
+    "lat": 47.6612070,
+    "lon": 9.4675183
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "30",
+    "addr:postcode": "88045",
+    "addr:street": "Leutholdstraße",
+    "building": "office",
+    "email": "info@bkkgs.de",
+    "insurance": "health",
+    "name": "BKK Gildemeister Seidensticker",
+    "office": "insurance",
+    "opening_hours": "Fr 08:00-16:00; Mo-Th 08:00-17:00",
+    "operator": "BKK Gildemeister Seidensticker",
+    "phone": "0800 0255255",
+    "website": "https://www.bkkgs.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 93660609,
+  "center": {
+    "lat": 47.6719656,
+    "lon": 9.5031057
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "104",
+    "addr:postcode": "88046",
+    "addr:street": "Allmannsweilerstraße",
+    "amenity": "college",
+    "building": "yes",
+    "name": "Bernd-Blindow-Schulen GmbH"
+  }
+},
+{
+  "type": "way",
+  "id": 94597621,
+  "center": {
+    "lat": 47.6598335,
+    "lon": 9.4754096
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "29",
+    "addr:postcode": "88045",
+    "addr:street": "Margaretenstraße",
+    "building": "school",
+    "name": "Jugendverkehrsschule",
+    "roof:shape": "skillion"
+  }
+},
+{
+  "type": "way",
+  "id": 96258703,
+  "center": {
+    "lat": 47.6678486,
+    "lon": 9.4517862
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "5",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96258704,
+  "center": {
+    "lat": 47.6684001,
+    "lon": 9.4508426
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96258707,
+  "center": {
+    "lat": 47.6673143,
+    "lon": 9.4500311
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 96258712,
+  "center": {
+    "lat": 47.6679919,
+    "lon": 9.4509079
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "5/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96259613,
+  "center": {
+    "lat": 47.6692594,
+    "lon": 9.4472919
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "27",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96646519,
+  "center": {
+    "lat": 47.6666371,
+    "lon": 9.4477564
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "12",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Heizhaus"
+  }
+},
+{
+  "type": "way",
+  "id": 131992549,
+  "center": {
+    "lat": 47.6568831,
+    "lon": 9.4825140
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "30",
+    "addr:postcode": "88046",
+    "addr:street": "Ailinger Straße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "GENODES1TET",
+    "brand": "Bundesverband der Deutschen Volksbanken und Raiffeisenbanken",
+    "brand:wikidata": "Q1009029",
+    "brand:wikipedia": "de:Bundesverband der Deutschen Volksbanken und Raiffeisenbanken",
+    "building": "yes",
+    "contact:email": "info@vb-bo.de",
+    "contact:phone": "+49 7541 709 0",
+    "contact:website": "https://www.vb-bo.de",
+    "name": "Volksbank Bodensee-Oberschwaben - HS Friedrichshafen",
+    "opening_hours": "Mo-Th 09:00-12:00,14:00-16:00; We,Fr 09:00-12:00",
+    "operator": "Volksbank Bodensee-Oberschwaben",
+    "operator:wikidata": "Q15134120",
+    "operator:wikipedia": "de:Volksbank Bodensee-Oberschwaben",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de"
+  }
+},
+{
+  "type": "way",
+  "id": 137821692,
+  "center": {
+    "lat": 47.6651295,
+    "lon": 9.4476770
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "university",
+    "roof:shape": "hipped"
+  }
+},
+{
+  "type": "way",
+  "id": 181190623,
+  "center": {
+    "lat": 47.6633164,
+    "lon": 9.4813824
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "88045",
+    "addr:street": "Meistershofener Straße",
+    "amenity": "community_centre",
+    "community_centre": "youth_centre",
+    "community_centre:for": "juvenile",
+    "contact:facebook": "https://www.facebook.com/JuZeMOLKE",
+    "contact:instagram": "https://www.instagram.com/jugendzentrummolke/",
+    "email": "molke@friedrichshafen.de",
+    "max_age": "27",
+    "min_age": "14",
+    "name": "Jugendzentrum MOLKE",
+    "opening_hours": "Tu-Th 15:00-20:00; Fr 16:00-21:00",
+    "phone": "+497541 20355500",
+    "website": "https://molke.friedrichshafen.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 191407076,
+  "center": {
+    "lat": 47.6545141,
+    "lon": 9.4774515
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "15/1",
+    "addr:postcode": "88045",
+    "addr:street": "Charlottenstraße",
+    "brand": "AOK",
+    "brand:wikidata": "Q835141",
+    "brand:wikipedia": "de:Allgemeine Ortskrankenkasse",
+    "building": "office",
+    "check_date": "2026-10-19",
+    "insurance": "health",
+    "name": "AOK",
+    "office": "insurance",
+    "phone": "+49 7524 9939662",
+    "website": "https://www.aok.de"
+  }
+},
+{
+  "type": "way",
+  "id": 201025968,
+  "center": {
+    "lat": 47.6505026,
+    "lon": 9.4967914
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88046",
+    "addr:street": "Lindauer Straße",
+    "beds": "237",
+    "brand": "DJH",
+    "brand:wikidata": "Q1205753",
+    "building": "yes",
+    "contact:email": "JH-Friedrichshafen@jugendherberge.de",
+    "contact:phone": "+49 7541 72404",
+    "contact:website": "https://www.jugendherberge.de/jugendherbergen/friedrichshafen/",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Graf-Zeppelin-Jugendherberge Friedrichshafen",
+    "operator": "Deutsches Jugendherbergswerk",
+    "rooms": "70",
+    "sauna": "no",
+    "service:bicycle:charging": "yes",
+    "service:bicycle:parking": "yes",
+    "swimming_pool": "no",
+    "tourism": "hostel",
+    "wheelchair": "no",
+    "wikimedia_commons": "Category:Jugendherberge Friedrichshafen"
+  }
+},
+{
+  "type": "way",
+  "id": 219618446,
+  "center": {
+    "lat": 47.6681895,
+    "lon": 9.4508392
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "7",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 219619229,
+  "center": {
+    "lat": 47.6686014,
+    "lon": 9.4482582
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "43",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "note": "Geplantes Gebäude für Quartier \"Fallenbrunnen Nordost\".",
+    "proposed:building": "yes",
+    "source:url": "https://bodenseekreis.adfc.de/artikel/das-jahrhundertbauwerk"
+  }
+},
+{
+  "type": "way",
+  "id": 219815125,
+  "center": {
+    "lat": 47.6665832,
+    "lon": 9.4513866
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 222184229,
+  "center": {
+    "lat": 47.6648479,
+    "lon": 9.4449116
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:housenumber": "17/2",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "kindergarten",
+    "building": "container",
+    "email": "kita.zauberwald@friedrichshafen.de",
+    "name": "Kita Zauberwald / Krippe Flüsterwald",
+    "old_name": "DHBW",
+    "opening_hours": "Mo-Fr 07:30-16:30",
+    "operator": "Ceren Acur",
+    "operator:type": "public",
+    "phone": "+49 7541 203 55780",
+    "website": "https://kindergarten.friedrichshafen.de/Friedrichshafen/Kita+Zauberwald+%2F+Krippe+Fl%C3%BCsterwald"
+  }
+},
+{
+  "type": "way",
+  "id": 389046954,
+  "center": {
+    "lat": 47.6692330,
+    "lon": 9.4459949
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "21",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 389046955,
+  "center": {
+    "lat": 47.6692879,
+    "lon": 9.4462722
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 389046958,
+  "center": {
+    "lat": 47.6692071,
+    "lon": 9.4463014
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "25",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 389046961,
+  "center": {
+    "lat": 47.6691505,
+    "lon": 9.4463135
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "24",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 433012947,
+  "center": {
+    "lat": 47.6654484,
+    "lon": 9.4475577
+  },
+  "tags": {
+    "access": "permissive",
+    "amenity": "parking",
+    "name": "DHBW",
+    "parking": "surface",
+    "supervised": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 456429444,
+  "center": {
+    "lat": 47.6682914,
+    "lon": 9.4431070
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "service",
+    "name": "Energiezentrale Fallenbrunnen",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 556952971,
+  "center": {
+    "lat": 47.6669249,
+    "lon": 9.4449087
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "16",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "apartments",
+    "building:levels": "4",
+    "operator": "Städtische Wohnungsbaugesellschaft Friedrichshafen mbH"
+  }
+},
+{
+  "type": "way",
+  "id": 556952972,
+  "center": {
+    "lat": 47.6657828,
+    "lon": 9.4470093
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "13",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "university",
+    "building:levels": "2",
+    "construction": "house",
+    "name": "DHBW - Fakultät Technik",
+    "operator": "DHBW Ravensburg",
+    "roof:shape": "flat",
+    "website": "https://www.ravensburg.dhbw.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 557584181,
+  "center": {
+    "lat": 47.6655701,
+    "lon": 9.4460590
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "office",
+    "building:levels": "2",
+    "name": "RITZ - Regionales Innovations- und Technologietransfer Zentrum",
+    "short_name": "RITZ",
+    "website": "https://ritz-innovationszentrum.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 627019767,
+  "center": {
+    "lat": 47.6690831,
+    "lon": 9.4460523
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "23",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "demolished:building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 740017644,
+  "center": {
+    "lat": 47.6656077,
+    "lon": 9.4491367
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "alt_name": "HauptCampus",
+    "amenity": "university",
+    "name": "Zeppelin Universität - ZF Campus",
+    "old_name": "Zeppelin Universität FAB3",
+    "operator": "Zeppelin University GmbH",
+    "operator:type": "private",
+    "start_date": "2015-09-12",
+    "website": "https://www.zu.de/universitaet/standorte/zf-campus.php"
+  }
+},
+{
+  "type": "way",
+  "id": 820512275,
+  "center": {
+    "lat": 47.6601264,
+    "lon": 9.4757244
+  },
+  "tags": {
+    "alt_name": "Verkehrsübungsplatz",
+    "amenity": "traffic_park",
+    "name": "Jugendverkehrsschule"
+  }
+},
+{
+  "type": "way",
+  "id": 1013867747,
+  "center": {
+    "lat": 47.6665320,
+    "lon": 9.4451229
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "15/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "hotel",
+    "building:levels": "4"
+  }
+},
+{
+  "type": "way",
+  "id": 1013867748,
+  "center": {
+    "lat": 47.6672841,
+    "lon": 9.4447074
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "16/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "apartments",
+    "building:levels": "4",
+    "layer": "1",
+    "operator": "Städtische Wohnungsbaugesellschaft Friedrichshafen mbH"
+  }
+},
+{
+  "type": "way",
+  "id": 1013867749,
+  "center": {
+    "lat": 47.6673782,
+    "lon": 9.4451591
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "16/2",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "apartments",
+    "building:levels": "4",
+    "operator": "Städtische Wohnungsbaugesellschaft Friedrichshafen mbH"
+  }
+},
+{
+  "type": "way",
+  "id": 1013867755,
+  "center": {
+    "lat": 47.6654608,
+    "lon": 9.4474273
+  },
+  "tags": {
+    "amenity": "university",
+    "check_date": "2026-06-17",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "eduroam",
+    "name": "DHBW Ravensburg Campus Friedrichshafen",
+    "website": "https://www.ravensburg.dhbw.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1196064881,
+  "center": {
+    "lat": 47.6521220,
+    "lon": 9.4775211
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "name": "Parkplatz Steak & Burger House",
+    "parking": "street_side"
+  }
+},
+{
+  "type": "way",
+  "id": 1303747198,
+  "center": {
+    "lat": 47.6646960,
+    "lon": 9.4453068
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17/1",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1571422359,
+  "center": {
+    "lat": 47.6577490,
+    "lon": 9.4642557
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "40",
+    "addr:postcode": "88045",
+    "addr:street": "Hochstraße",
+    "building": "yes",
+    "check_date:opening_hours": "2023-05-06",
+    "email": "info@bkk-mtu.de",
+    "fax": "+49 7541 9071-33",
+    "insurance": "health",
+    "name": "BKK MTU",
+    "name:full": "Betriebskrankenkasse der MTU Friedrichshafen GmbH",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:00-16:00",
+    "phone": "+49 7541 9071-00",
+    "website": "https://www.bkk-mtu.de/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2904857,
+  "center": {
+    "lat": 47.6655062,
+    "lon": 9.4446475
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Fallenbrunnen",
+    "amenity": "events_venue",
+    "building": "commercial",
+    "building:levels": "2",
+    "contact:facebook": "https://www.facebook.com/kulturhaus.caserne/",
+    "contact:instagram": "https://www.instagram.com/kulturhauscaserne/",
+    "name": "Kulturhaus Caserne",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "type": "multipolygon",
+    "website": "https://www.kulturhaus-caserne.de/",
+    "wikidata": "Q142124378"
+  }
+},
+{
+  "type": "relation",
+  "id": 20800787,
+  "center": {
+    "lat": 47.6577870,
+    "lon": 9.4525077
+  },
+  "tags": {
+    "email": "info@bodenseekreis.de",
+    "government": "administrative",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Landratsamt Bodenseekreis",
+    "office": "government",
+    "opening_hours": "Mo,Th 07:30-17:00; Tu,We,Fr 07:30-13:00",
+    "operator": "Landkreis Bodenseekreis",
+    "phone": "+49 7541 2040",
+    "toilets:wheelchair": "yes",
+    "type": "multipolygon",
+    "website": "https://www.bodenseekreis.de/",
+    "wheelchair": "yes"
+  }
+}
+
+  ]
+}

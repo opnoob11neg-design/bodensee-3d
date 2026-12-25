@@ -52,6 +52,7 @@ const style = {
     { id: 'hills', type: 'hillshade', source: 'shade', paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#40555c', 'hillshade-highlight-color': '#fffdf2' } },
     { id: 'wide-water', type: 'fill', source: 'wide', 'source-layer': 'water', minzoom: 10, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': F.water } },
     ...lines,
+    { id: 'buildings2d', type: 'fill', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'], layout: { visibility: 'none' }, paint: { 'fill-color': '#d9c8b4', 'fill-outline-color': '#a8947d' } },
     { id: 'buildings3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'],
       paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'height'], 6], 3, '#e6ddd0', 15, '#d9c8b4', 40, '#c4a98f'], 'fill-extrusion-height': ['coalesce', ['get', 'height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-opacity': 0.92 } },
     ...labels,
@@ -84,6 +85,7 @@ $('#view3d').onclick = () => {
   $('#view3d').setAttribute('aria-pressed', is3d); $('#view3d').textContent = is3d ? '3D' : '平面';
   map.setTerrain(is3d ? { source: 'dem', exaggeration: EXAG } : null);
   map.setLayoutProperty('buildings3d', 'visibility', is3d ? 'visible' : 'none');
+  map.setLayoutProperty('buildings2d', 'visibility', is3d ? 'none' : 'visible');
   map.easeTo({ pitch: is3d ? 60 : 0, bearing: is3d ? map.getBearing() : 0, duration: calm ? 0 : 600 });
 };
 
