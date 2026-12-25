@@ -1,0 +1,3647 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T06:38:48Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 29530137,
+  "lat": 47.6532337,
+  "lon": 9.4737004,
+  "tags": {
+    "name": "Friedrichshafen Stadt",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "TF",
+    "railway:station_category": "3",
+    "ref:IFOPT": "de:08435:44002",
+    "ref:ibnr": "8000112",
+    "ref:station": "1947",
+    "toilets:wheelchair": "yes",
+    "uic_ref": "8029162",
+    "wheelchair": "limited",
+    "wikidata": "Q406198",
+    "wikipedia": "de:Bahnhof Friedrichshafen Stadt"
+  }
+},
+{
+  "type": "node",
+  "id": 29783499,
+  "lat": 47.6486161,
+  "lon": 9.4820736,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:postcode": "88045",
+    "addr:street": "Seestraße",
+    "direction": "0-360",
+    "level": "9",
+    "name": "Aussichtsplattform Moleturm",
+    "name:en": "Viewing platform Moleturm",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 29922996,
+  "lat": 47.7003052,
+  "lon": 9.5586727,
+  "tags": {
+    "name": "Meckenbeuren",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "189.0",
+    "railway:ref": "TMK",
+    "railway:station_category": "4",
+    "ref:IFOPT": "de:08435:4203",
+    "ref:ibnr": "8003930",
+    "ref:station": "4015",
+    "uic_ref": "8029156",
+    "wheelchair": "yes",
+    "wikidata": "Q11772812"
+  }
+},
+{
+  "type": "node",
+  "id": 34092964,
+  "lat": 47.6722131,
+  "lon": 9.4176958,
+  "tags": {
+    "disused:railway": "station",
+    "name": "Friedrichshafen-Fischbach",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "46.8",
+    "railway:ref": "TFF",
+    "railway:station_category": "7",
+    "ref:IFOPT": "de:08435:14039",
+    "ref:ibnr": "8002111",
+    "ref:station": "7435",
+    "uic_ref": "8029166",
+    "wheelchair": "yes",
+    "wikidata": "Q9263830"
+  }
+},
+{
+  "type": "node",
+  "id": 59974952,
+  "lat": 47.6651940,
+  "lon": 9.4868559,
+  "tags": {
+    "bus": "yes",
+    "name": "Bodensee-Center",
+    "public_transport": "stop_position",
+    "uic_ref": "490967",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 71136767,
+  "lat": 47.6648744,
+  "lon": 9.4821765,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Meistershofener Straße",
+    "amenity": "cinema",
+    "brand": "Cineplex",
+    "brand:wikidata": "Q1092476",
+    "brand:wikipedia": "de:Cineplex",
+    "check_date": "2026-05-04",
+    "level": "1",
+    "name": "Cineplex Friedrichshafen",
+    "opening_hours": "Sa,Su 15:45-20:45; Mo-Fr 18:45-20:45",
+    "phone": "+49 180 5 546636",
+    "website": "https://www.cineplex.de/friedrichshafen/",
+    "wheelchair": "no",
+    "wikidata": "Q47188611"
+  }
+},
+{
+  "type": "node",
+  "id": 91611113,
+  "lat": 47.6526679,
+  "lon": 9.4735106,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "check_date": "2026-05-25",
+    "check_date:wheelchair": "2024-11-21",
+    "name": "Friedrichshafen Stadtbahnhof",
+    "public_transport": "station",
+    "uic_ref": "493511",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 258889578,
+  "lat": 47.6457963,
+  "lon": 9.5017360,
+  "tags": {
+    "name": "Seedole",
+    "tourism": "viewpoint",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 303094717,
+  "lat": 47.6498449,
+  "lon": 9.4807073,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "41",
+    "addr:postcode": "88045",
+    "addr:street": "Karlstraße",
+    "check_date": "2026-06-06",
+    "level": "0",
+    "name": "Maybach Schaudepot",
+    "opening_date": "2026-09-15",
+    "opening_hours": "Tu-Su 11:00-17:00",
+    "toilets:wheelchair": "no",
+    "tourism": "museum",
+    "website": "https://maybach.org/schaudepot/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 310925941,
+  "lat": 47.6507094,
+  "lon": 9.4775518,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "statue",
+    "name": "Kriegerdenkmal",
+    "wikidata": "Q134574084",
+    "wikimedia_commons": "Category:Kriegerdenkmal Stadtgarten (Friedrichshafen)"
+  }
+},
+{
+  "type": "node",
+  "id": 314975410,
+  "lat": 47.6729532,
+  "lon": 9.4311306,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Klinikum",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4029:0:1",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "uic_ref": "490933"
+  }
+},
+{
+  "type": "node",
+  "id": 361463719,
+  "lat": 47.6875859,
+  "lon": 9.4407351,
+  "tags": {
+    "name": "Aussichtspunkt Unterraderach",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 366594202,
+  "lat": 47.6512452,
+  "lon": 9.4767540,
+  "tags": {
+    "circumference": "7",
+    "denotation": "natural_monument",
+    "description": "Riesenmammutbaum",
+    "diameter": "2.5 m",
+    "genus": "Sequoiadendron",
+    "height": "45",
+    "leaf_cycle": "evergreen",
+    "leaf_type": "needleleaved",
+    "name": "Häfler Mammutbaum",
+    "natural": "tree",
+    "species": "Sequoiadendron giganteum",
+    "species:de": "Riesenmammutbaum",
+    "species:en": "giant redwood",
+    "start_date": "1864",
+    "tourism": "attraction",
+    "url": "https://www.baumkunde.de/baumregister/9295-riesen_mammutbaum_im_stadtgarten_friedrichshafen/",
+    "website": "https://www.monumentaltrees.com/de/deu/badenwurttemberg/bodensee/4710_bodensees/9555/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 420130437,
+  "lat": 47.6330963,
+  "lon": 9.5165136,
+  "tags": {
+    "alt_name": "Altes Strandbad",
+    "direction": "250",
+    "name": "Aussichtsplatform Eriskircher Ried",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 614312932,
+  "lat": 47.6539447,
+  "lon": 9.4735633,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 645214017,
+  "lat": 47.6730765,
+  "lon": 9.5233923,
+  "tags": {
+    "direction": "330",
+    "name": "Besucherterrasse Bodensee-Airport",
+    "name:en": "Visitor terrace Bodensee-Airport",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "tourism": "viewpoint",
+    "website": "https://www.bodensee-airport.eu/passagiere-besucher/airlebnis-flughafen/besucherterrasse/"
+  }
+},
+{
+  "type": "node",
+  "id": 713845655,
+  "lat": 47.6577490,
+  "lon": 9.4737341,
+  "tags": {
+    "artwork_type": "bust",
+    "name": "Karl Maybach",
+    "tourism": "artwork",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1038701247,
+  "lat": 47.6518935,
+  "lon": 9.4733643,
+  "tags": {
+    "artist_name": "Toni Schneider-Manzell",
+    "height": "13",
+    "historic": "memorial",
+    "inscription": "Man muss nur wollen und daran glauben, dann wird es gelingen.",
+    "material": "bronze",
+    "memorial": "column",
+    "name": "Zeppelin-Denkmal",
+    "start_date": "1985",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1082639665,
+  "lat": 47.6517407,
+  "lon": 9.4693182,
+  "tags": {
+    "amenity": "parking_entrance",
+    "foot": "no",
+    "maxheight": "2",
+    "name": "Tiefgarage Graf-Zeppelin-Haus",
+    "parking": "underground",
+    "vehicle": "permissive",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1109741497,
+  "lat": 47.6499409,
+  "lon": 9.4751687,
+  "tags": {
+    "amenity": "fountain",
+    "drinking_water": "no",
+    "fountain": "jet_water",
+    "height": "25",
+    "name": "Zeppelin-Seefontäne",
+    "opening_hours": "May-Oct",
+    "start_date": "1993",
+    "tourism": "attraction",
+    "wikimedia_commons": "Category:Zeppelin-Fontäne (Friedrichshafen)"
+  }
+},
+{
+  "type": "node",
+  "id": 1123427465,
+  "lat": 47.6521710,
+  "lon": 9.4691392,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "check_date": "2026-03-04",
+    "description": "Kulturgeschichtliches Museum",
+    "email": "info@schulmuseum-fn.de",
+    "fee": "yes",
+    "name": "Schulmuseum",
+    "opening_hours": "Apr-Oct: Tu-Su 10:00-17:00; Nov-Mar: Tu-Su 14:00-17:00",
+    "phone": "+49 7541 32622",
+    "tourism": "museum",
+    "website": "https://www.schulmuseum-fn.de/",
+    "wheelchair": "no",
+    "wikidata": "Q10000136",
+    "wikipedia": "de:Schulmuseum Friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 1510098931,
+  "lat": 47.6654271,
+  "lon": 9.4444094,
+  "tags": {
+    "amenity": "theatre",
+    "capacity": "75",
+    "description": "Das Theater bietet insbesondere lokalen Künstler und Künstlerinnen eine Plattform für ihre Darstellungen.",
+    "name": "Atrium"
+  }
+},
+{
+  "type": "node",
+  "id": 1581784589,
+  "lat": 47.6591082,
+  "lon": 9.4608452,
+  "tags": {
+    "historic": "memorial",
+    "name": "Gedenkstein Hindenburg-Katastrophe"
+  }
+},
+{
+  "type": "node",
+  "id": 1651466641,
+  "lat": 47.6666892,
+  "lon": 9.4778297,
+  "tags": {
+    "name": "Zeppelindorf",
+    "place": "neighbourhood",
+    "postal_code": "88045"
+  }
+},
+{
+  "type": "node",
+  "id": 1682347760,
+  "lat": 47.6580851,
+  "lon": 9.4340151,
+  "tags": {
+    "access": "private",
+    "club": "sport",
+    "leisure": "sports_centre",
+    "name": "PSG Friedrichshafen",
+    "phone": "+49 7541 377045",
+    "website": "https://www.psg-fn.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1916681511,
+  "lat": 47.6794959,
+  "lon": 9.5129202,
+  "tags": {
+    "amenity": "taxi",
+    "check_date": "2025-06-28"
+  }
+},
+{
+  "type": "node",
+  "id": 2065709097,
+  "lat": 47.6515950,
+  "lon": 9.4829207,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2024-10-14",
+    "highway": "bus_stop",
+    "level": "0",
+    "lit": "yes",
+    "name": "Friedrichshafen Hafenbahnhof, Platz 5",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:44001:3:5",
+    "ref:IFOPT:description": "Platz 5",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2065709098,
+  "lat": 47.6513412,
+  "lon": 9.4830425,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Friedrichshafen Hafenbahnhof, Platz 7",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:44001:3:7",
+    "ref:IFOPT:description": "Platz 7",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2065709099,
+  "lat": 47.6517103,
+  "lon": 9.4827884,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2024-10-14",
+    "highway": "bus_stop",
+    "level": "0",
+    "lit": "yes",
+    "name": "Friedrichshafen Hafenbahnhof, Platz 6",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:44001:3:6",
+    "ref:IFOPT:description": "Platz 6",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2065709100,
+  "lat": 47.6514651,
+  "lon": 9.4828758,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "level": "0",
+    "lit": "yes",
+    "name": "Friedrichshafen Hafenbahnhof, Platz 8",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:44001:3:8",
+    "ref:IFOPT:description": "Platz 8",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2065709101,
+  "lat": 47.6515800,
+  "lon": 9.4827362,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "level": "0",
+    "lit": "yes",
+    "name": "Friedrichshafen Hafenbahnhof, Platz 9",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:44001:3:9",
+    "ref:IFOPT:description": "Platz 9",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2072119869,
+  "lat": 47.6669352,
+  "lon": 9.4796637,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Zoller Hof",
+    "sport": "9pin"
+  }
+},
+{
+  "type": "node",
+  "id": 2207126938,
+  "lat": 47.6830060,
+  "lon": 9.5480918,
+  "tags": {
+    "name": "Kehlen",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "191.0",
+    "railway:ref": "TKEH",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08435:32007",
+    "ref:ibnr": "8003220",
+    "ref:station": "3149",
+    "uic_ref": "8029157",
+    "wikidata": "Q11738634"
+  }
+},
+{
+  "type": "node",
+  "id": 2427194724,
+  "lat": 47.6634417,
+  "lon": 9.4790604,
+  "tags": {
+    "email": "info@karate-team.de",
+    "leisure": "sports_centre",
+    "name": "Karate Team Bodensee",
+    "phone": "0800 1301405",
+    "sport": "martial_arts",
+    "website": "https://www.karate-team.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2885316887,
+  "lat": 47.6750358,
+  "lon": 9.5081184,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "134",
+    "addr:postcode": "88046",
+    "addr:street": "Messestraße",
+    "addr:suburb": "Allmannsweiler",
+    "alt_name": "Zeppelin Hangar FN",
+    "amenity": "restaurant",
+    "email": "info@zeppelin-hangar-fn.de",
+    "name": "Zeppelin Hangar Steakhouse",
+    "note": "Allmannsweilerstr. wurde in Messestraße umbenannt",
+    "opening_hours": "Mo-Su 10:30-18:30",
+    "outdoor_seating": "yes",
+    "phone": "+49 7541 7005868",
+    "source": "https://www.zeppelin-hangar-fn.de/eventdetails/",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.steakhouse-fn.de/restaurant",
+    "website:menu": "https://s2e431e799afa21ad.jimcontent.com/download/version/1626770171/module/12462666899/name/Speisekarte%202021%20ZHFN.pdf",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2927393572,
+  "lat": 47.6491862,
+  "lon": 9.4798171,
+  "tags": {
+    "ele": "404",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Uferpromenade \"Italia\"",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 2987857184,
+  "lat": 47.6227407,
+  "lon": 9.5190218,
+  "tags": {
+    "addr:city": "Eriskirch",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88097",
+    "addr:street": "Strandbad",
+    "amenity": "restaurant",
+    "cuisine": "regional;german;pizza",
+    "email": "info@wirtshaus-im-eriskircher-ried.de",
+    "name": "Wirtshaus im Eriskircher Ried",
+    "opening_hours": "Mo-We,Fr-Su 11:00-18:00",
+    "outdoor_seating": "yes",
+    "phone": "+49 7541 7005607",
+    "website": "https://wirtshaus-im-eriskircher-ried.de/",
+    "website:menu": "https://wirtshaus-im-eriskircher-ried.de/speisekarte"
+  }
+},
+{
+  "type": "node",
+  "id": 2987857185,
+  "lat": 47.6488337,
+  "lon": 9.4959141,
+  "tags": {
+    "name": "Rotachmündung",
+    "tourism": "viewpoint",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3084812836,
+  "lat": 47.6465726,
+  "lon": 9.5030385,
+  "tags": {
+    "bicycle": "no",
+    "ele": "402",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Eriskircher Ried Seewiesenstraße",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3084812856,
+  "lat": 47.6257711,
+  "lon": 9.5231943,
+  "tags": {
+    "ele": "402",
+    "hiking": "yes",
+    "information": "guidepost",
+    "name": "Naturschutzgebiet Eriskircher Ried",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3119246817,
+  "lat": 47.6514090,
+  "lon": 9.4695353,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "statue",
+    "name": "Ferdinand Graf von Zeppelin"
+  }
+},
+{
+  "type": "node",
+  "id": 3119246818,
+  "lat": 47.6506179,
+  "lon": 9.4769603,
+  "tags": {
+    "historic": "memorial",
+    "material": "stone",
+    "memorial": "stele",
+    "name": "Gustav-Schwab-Gedenkstein"
+  }
+},
+{
+  "type": "node",
+  "id": 3119246819,
+  "lat": 47.6509974,
+  "lon": 9.4760282,
+  "tags": {
+    "artist:wikidata": "Q993188",
+    "artist:wikipedia": "de:Bruno Diamant",
+    "artist_name": "Bruno Diamant",
+    "artwork_type": "bust",
+    "material": "bronze",
+    "name": "Kaiser-Wilhelm-Denkmal",
+    "start_date": "1889-07-03",
+    "subject:wikidata": "Q150652",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 3119259261,
+  "lat": 47.6577583,
+  "lon": 9.4737312,
+  "tags": {
+    "artwork_type": "bust",
+    "name": "Wilhelm Maybach",
+    "tourism": "artwork",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3585934493,
+  "lat": 47.6482820,
+  "lon": 9.4651171,
+  "tags": {
+    "direction": "180",
+    "name": "Schlosshorn",
+    "tourism": "viewpoint",
+    "wheelchair": "yes",
+    "wheelchair:description": "barrierefrei"
+  }
+},
+{
+  "type": "node",
+  "id": 3620787534,
+  "lat": 47.6500645,
+  "lon": 9.4835366,
+  "tags": {
+    "artist_name": "Waldemar Grzimek",
+    "artwork_type": "sculpture",
+    "material": "bronze",
+    "name": "Wellenreiter",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 3626495588,
+  "lat": 47.6497712,
+  "lon": 9.4965324,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "shop",
+    "email": "rezeption@cap-rotach.de",
+    "name": "CAP Rotach",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+49 7541 70077777",
+    "shop": "rental",
+    "website": "https://www.cap-rotach.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3653308850,
+  "lat": 47.6499791,
+  "lon": 9.4801125,
+  "tags": {
+    "amenity": "marketplace",
+    "email": "k.schmid@friedrichshafen.de",
+    "name": "Schlemmermarkt",
+    "opening_hours": "Sa 09:00-14:00; Apr-Oct Sa[1] 09:00-15:00",
+    "website": "https://www.schlemmermarkt-fn.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3653331184,
+  "lat": 47.6500129,
+  "lon": 9.4800043,
+  "tags": {
+    "amenity": "marketplace",
+    "email": "marktwesen@friedrichshafen.de",
+    "market": "outdoor",
+    "name": "Wochenmarkt",
+    "opening_hours": "Fr 07:00-13:00; PH off",
+    "website": "https://www.friedrichshafen.de/kultur-freizeit-einkaufen/einkaufen-gastronomie/maerkte/wochenmaerkte/"
+  }
+},
+{
+  "type": "node",
+  "id": 3653331185,
+  "lat": 47.6541240,
+  "lon": 9.4778919,
+  "tags": {
+    "amenity": "marketplace",
+    "email": "marktwesen@friedrichshafen.de",
+    "market": "outdoor",
+    "name": "Wochenmarkt",
+    "opening_hours": "Tu 08:00-13:00; PH off",
+    "website": "https://www.friedrichshafen.de/kultur-freizeit-einkaufen/einkaufen-gastronomie/maerkte/wochenmaerkte/"
+  }
+},
+{
+  "type": "node",
+  "id": 3743377432,
+  "lat": 47.6522740,
+  "lon": 9.4709931,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "31",
+    "addr:postcode": "88045",
+    "addr:street": "Friedrichstraße",
+    "description": "Petra und Frieder Gros verwalten den künstlerischen Nachlass von Prof. André Ficus.",
+    "email": "FGros@t-online.de",
+    "fee": "no",
+    "name": "Galerie Gros",
+    "operator": "Petra und Frieder Gros",
+    "phone": "+49 7541 9530624",
+    "tourism": "gallery",
+    "website": "https://galerie-gros.jimdo.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3992212958,
+  "lat": 47.6643369,
+  "lon": 9.4291292,
+  "tags": {
+    "name": "Friedrichshafen-Manzell",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "48.0",
+    "railway:ref": "TMAN",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08435:4505",
+    "ref:ibnr": "8003850",
+    "ref:station": "6456",
+    "uic_ref": "8029165",
+    "wheelchair": "yes",
+    "wikidata": "Q11698913"
+  }
+},
+{
+  "type": "node",
+  "id": 4427585094,
+  "lat": 47.6509396,
+  "lon": 9.4826896,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88045",
+    "addr:street": "Buchhornplatz",
+    "contact:email": "mail@kunstverein-friedrichshafen.de",
+    "contact:phone": "+49 7541 21950",
+    "contact:website": "http://www.kunstverein-friedrichshafen.de/",
+    "fee": "no",
+    "name": "Kunstverein",
+    "opening_hours": "We-Fr 14:00-17:00; Sa,Su 11:00-17:00; PH 11:00-17:00",
+    "source": "survey",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 4832382528,
+  "lat": 47.6337769,
+  "lon": 9.5176640,
+  "tags": {
+    "disused:tourism": "information",
+    "name": "Aussichtsplatform Eriskircher Ried"
+  }
+},
+{
+  "type": "node",
+  "id": 4852608118,
+  "lat": 47.6504019,
+  "lon": 9.4795342,
+  "tags": {
+    "artist_name": "Esther Seidel",
+    "artwork_type": "statue",
+    "image": "https://commons.wikimedia.org/wiki/Category:Sculptures_in_Friedrichshafen#/media/File:Friedrichshafen_-_Statuen_-_Vor_der_Kirche_001.jpg",
+    "material": "bronze",
+    "name": "Der Denker",
+    "start_date": "2000",
+    "tourism": "artwork",
+    "wikimedia_commons": "File:Friedrichshafen - Statuen - Vor der Kirche 001.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 4907218324,
+  "lat": 47.6512015,
+  "lon": 9.4998989,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "aircraft",
+    "name": "Dornier-Flugzeug an der CDS",
+    "name:de": "Dornier-Flugzeug an der CDS",
+    "name:en": "Dornier-airplane at CDS"
+  }
+},
+{
+  "type": "node",
+  "id": 5316666554,
+  "lat": 47.6491222,
+  "lon": 9.4799656,
+  "tags": {
+    "artist_name": "Christian Günther Behrens",
+    "artwork_type": "sculpture",
+    "image": "https://www.friedrichshafen.de//fileadmin/BENUTZERDATEN/friedrichshafen.de/Statische_Seiten/Seiten/Tourismus/Sehensw%C3%BCrdigkeiten_und_Stadt/br%C3%BCcken_der_begegnung.jpg",
+    "name": "Brücken der Begegnung",
+    "start_date": "1994",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/buerger-stadt/stadtportraet/stadtplan/sehenswuerdigkeiten-detail/fuid/526/fcat/kunst-im-oeffentlichen-raum/sehenswuerdigkeit/bruecken-der-begegnung",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5411532665,
+  "lat": 47.6749245,
+  "lon": 9.5079879,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "134",
+    "addr:postcode": "88046",
+    "addr:street": "Messestraße",
+    "addr:suburb": "Allmannsweiler",
+    "amenity": "restaurant",
+    "cuisine": "barbecue;steak_house",
+    "email": "info@buffalo-steakhouse-fn.de",
+    "name": "Zeppelin Hangar Steakhouse",
+    "note": "Allmannsweilerstr. wurde in Messestraße umbenannt",
+    "old_name": "Buffalo Steakhouse FN",
+    "opening_hours": "Tu-Sa 17:30-22:00",
+    "phone": "+49 7541 7005868",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.steakhouse-fn.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5803265617,
+  "lat": 47.6501030,
+  "lon": 9.4781899,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stone",
+    "name": "Marinefliegergeschwader 3 \"Graf Zeppelin\"",
+    "wikidata": "Q1649037",
+    "wikipedia": "de:Marinefliegergeschwader 3 „Graf Zeppelin“"
+  }
+},
+{
+  "type": "node",
+  "id": 5922166462,
+  "lat": 47.6769544,
+  "lon": 9.4761122,
+  "tags": {
+    "leisure": "sports_centre",
+    "level": "1",
+    "name": "Die Pagode",
+    "sport": "taijiquan",
+    "website": "https://www.die-pagode.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 6274838646,
+  "lat": 47.6658172,
+  "lon": 9.4562017,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2026-05-10",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Fallenbrunnen Ost",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4024:0:2",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6389219120,
+  "lat": 47.6711495,
+  "lon": 9.5200820,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "76/3",
+    "addr:postcode": "88046",
+    "addr:street": "Am Flugplatz",
+    "check_date": "2026-07-09",
+    "contact:email": "info@calloffun.de",
+    "contact:facebook": "https://www.facebook.com/calloffunfn/",
+    "contact:phone": "+49 7541 3988680",
+    "contact:website": "https://www.calloffun.de/",
+    "description": "1 Spiel - 15 Minuten - 9,50 € p.P. 2 Spiele - 30 Minuten - 19 € p.P. 3 Spiele - 45 Minuten - 23 € p.P.",
+    "fee": "yes",
+    "internet_access": "wlan",
+    "leisure": "sports_centre",
+    "name": "Call of Fun",
+    "opening_hours": "Tu-Th 16:00-22:00; Fr 16:00-24:00; Sa 10:00-24:00; Su 10:00-22:00",
+    "sport": "laser_tag"
+  }
+},
+{
+  "type": "node",
+  "id": 6404078206,
+  "lat": 47.6743454,
+  "lon": 9.5016696,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "22",
+    "addr:postcode": "88046",
+    "addr:street": "Pflugweg",
+    "email": "fn77@web.de",
+    "name": "Ferienwohnung am Zeppelin Hangar",
+    "phone": "+49 179 5540639",
+    "tourism": "apartment",
+    "website": "https://am-zeppelin-hangar.twebsite.info/"
+  }
+},
+{
+  "type": "node",
+  "id": 6424238951,
+  "lat": 47.6584271,
+  "lon": 9.4738759,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hüni-Leuthold zu Ehren",
+    "memorial": "stone",
+    "name": "Hüni-Leuthold zu Ehren",
+    "wikidata": "Q1652386",
+    "wikipedia": "de:Hüni + Co"
+  }
+},
+{
+  "type": "node",
+  "id": 6443935610,
+  "lat": 47.6654480,
+  "lon": 9.4453852,
+  "tags": {
+    "amenity": "car_sharing",
+    "check_date": "2026-06-17",
+    "description": "Zugang kann für Studenten über Universität beantragt werden, Fahrzeuge sind Renault Zoes",
+    "email": "campusmobil@e-wald.eu",
+    "name": "CampusMobil",
+    "operator": "E-WALD",
+    "website": "https://drive.e-wald.eu/suche/campus-mobil"
+  }
+},
+{
+  "type": "node",
+  "id": 6753150651,
+  "lat": 47.6514767,
+  "lon": 9.4824025,
+  "tags": {
+    "name": "Friedrichshafen Hafen",
+    "note": "Bahnhofsteil des Bf Friedrichshafen Stadt",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "0.8",
+    "railway:ref": "TFH",
+    "railway:station_category": "5",
+    "ref:IFOPT": "de:08435:44001",
+    "ref:ibnr": "8002110",
+    "ref:station": "1945",
+    "uic_ref": "8029163",
+    "wheelchair": "yes",
+    "wikidata": "Q800791",
+    "wikipedia": "de:Bahnhof Friedrichshafen Hafen"
+  }
+},
+{
+  "type": "node",
+  "id": 6918685920,
+  "lat": 47.6747514,
+  "lon": 9.5078898,
+  "tags": {
+    "camera:direction": "150",
+    "camera:mount": "wall",
+    "camera:type": "panning",
+    "contact:webcam": "https://webcam.zeppelin-nt.de/#view",
+    "description": "Sehen Sie Zeppelin beim Start und der Landung am Zeppelin Hangar am Bodensee live über unsere Webcam. Erleben Sie das Geschehen hautnah und persönlich. Sie können sogar die Webcam interaktiv steuern und somit ein einzigartiges Seherlebnis genießen.",
+    "description:en": "Watch Zeppelin take off and land at the Zeppelin Hangar on Lake Constance with our Live View webcam. Experience the action up close and personal. You can even control the webcam interactively for a unique viewing experience.",
+    "man_made": "surveillance",
+    "name": "Webcam Zeppelin-Hangar",
+    "surveillance": "webcam",
+    "surveillance:type": "camera",
+    "surveillance:zone": "airport"
+  }
+},
+{
+  "type": "node",
+  "id": 7128431313,
+  "lat": 47.6655227,
+  "lon": 9.4902711,
+  "tags": {
+    "amenity": "marketplace",
+    "fixme": "Findet der wirklich wöchentlich statt?",
+    "market": "flea_market",
+    "name": "Flohmarkt Friedrichshafen",
+    "note": "Viele Aussteller fangen wohl schon um 13 Uhr an abzubauen.",
+    "opening_hours": "Sa 09:00-16:00"
+  }
+},
+{
+  "type": "node",
+  "id": 7156118441,
+  "lat": 47.6530073,
+  "lon": 9.4572031,
+  "tags": {
+    "name": "Strandbad Friedrichshafen",
+    "payment:cash": "yes",
+    "shop": "ticket",
+    "website": "http://friedrichshafen.de/tourismus-freizeit/baeder/strandbad-friedrichshafen/"
+  }
+},
+{
+  "type": "node",
+  "id": 7277802284,
+  "lat": 47.6742280,
+  "lon": 9.5027509,
+  "tags": {
+    "bus": "yes",
+    "name": "Zeppelin Hangar",
+    "public_transport": "stop_position",
+    "uic_ref": "490243"
+  }
+},
+{
+  "type": "node",
+  "id": 7277820490,
+  "lat": 47.6652769,
+  "lon": 9.4867448,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Bodensee-Center",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4065:0:2",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "490967",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7277820491,
+  "lat": 47.6653296,
+  "lon": 9.4871959,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Bodensee-Center",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4065:0:1",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "490967",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7283182918,
+  "lat": 47.6655228,
+  "lon": 9.4455130,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Hochschulen",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4154:0:1",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "uic_ref": "494631",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7283182920,
+  "lat": 47.6651909,
+  "lon": 9.4455055,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Hochschulen",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4154:0:2",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "uic_ref": "494631",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7285303776,
+  "lat": 47.6660485,
+  "lon": 9.4560514,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Fallenbrunnen Ost",
+    "passenger_information_display": "yes",
+    "public_transport": "platform",
+    "ref:IFOPT": "de:08435:4024:0:1",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7310211450,
+  "lat": 47.6545802,
+  "lon": 9.4581987,
+  "tags": {
+    "bus": "yes",
+    "name": "Friedrichshafen Strandbad",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 7332167153,
+  "lat": 47.6722836,
+  "lon": 9.5238585,
+  "tags": {
+    "alt_name": "Friedrichshafen, Bodensee-Airport",
+    "name": "Friedrichshafen Flughafen",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "193.2",
+    "railway:ref": "TFFL",
+    "railway:station_category": "5",
+    "ref:IFOPT": "de:08435:4151",
+    "ref:ibnr": "8002120",
+    "ref:station": "5987",
+    "train": "yes",
+    "uic_ref": "8037288",
+    "website": "https://www.bahnhof.de/friedrichshafen-flughafen",
+    "wheelchair": "yes",
+    "wikidata": "Q9263832"
+  }
+},
+{
+  "type": "node",
+  "id": 7449534688,
+  "lat": 47.7165341,
+  "lon": 9.3891324,
+  "tags": {
+    "ele": "435",
+    "image": "https://commons.wikimedia.org/wiki/File:Bahnhof_Markdorf_(Baden)_Juni_2024.jpg",
+    "name": "Markdorf (Baden)",
+    "network": "Bodensee-Oberschwaben Verkehrsverbund",
+    "network:short": "bodo",
+    "network:wikidata": "Q889680",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "41.2",
+    "railway:ref": "RMAD",
+    "railway:station_category": "5",
+    "ref:IFOPT": "de:08435:4646",
+    "ref:ibnr": "8003871",
+    "ref:station": "3955",
+    "toilets:wheelchair": "yes",
+    "train": "yes",
+    "uic_ref": "8014625",
+    "wheelchair": "yes",
+    "wikidata": "Q11770333"
+  }
+},
+{
+  "type": "node",
+  "id": 7449534689,
+  "lat": 47.6880820,
+  "lon": 9.4095761,
+  "tags": {
+    "name": "Friedrichshafen-Kluftern",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "44.8",
+    "railway:ref": "TKLU",
+    "railway:station_category": "7",
+    "ref:IFOPT": "de:08435:14129",
+    "ref:ibnr": "8003345",
+    "ref:station": "7430",
+    "uic_ref": "8084736",
+    "wheelchair": "yes",
+    "wikidata": "Q11698911"
+  }
+},
+{
+  "type": "node",
+  "id": 7471761473,
+  "lat": 47.6613782,
+  "lon": 9.4992179,
+  "tags": {
+    "name": "Löwental",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "195.4",
+    "railway:ref": "TLOE",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08435:32005",
+    "ref:ibnr": "8003733",
+    "ref:station": "3798",
+    "train": "yes",
+    "uic_ref": "8029159",
+    "wikidata": "Q11764489"
+  }
+},
+{
+  "type": "node",
+  "id": 7474730113,
+  "lat": 47.6514117,
+  "lon": 9.5020865,
+  "tags": {
+    "name": "Friedrichshafen Ost",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:position": "2.4",
+    "railway:ref": "TFOS",
+    "railway:station_category": "6",
+    "ref:IFOPT": "de:08435:32003",
+    "ref:ibnr": "8002030",
+    "ref:station": "1946",
+    "train": "yes",
+    "uic_ref": "8029169",
+    "wikidata": "Q9263834"
+  }
+},
+{
+  "type": "node",
+  "id": 8084242560,
+  "lat": 47.6511057,
+  "lon": 9.4699323,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "description": "Geöffnet von 6 bis 22 Uhr täglich (Ostern bis Ende September)\nAusstattung: D/H\nKosten: kostenlos\nBarrierefrei: Nein",
+    "fee": "no",
+    "level": "-1",
+    "name": "WC Graf-Zeppelin-Haus",
+    "opening_hours": "Apr-Sep: 06:00-22:00",
+    "toilets:disposal": "flush",
+    "unisex": "yes",
+    "website": "https://www.friedrichshafen.de/buerger-stadt/stadtportraet/stadtplan/einrichtungen-detail/fuid/4724/facility/wc-graf-zeppelin-haus/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8238444751,
+  "lat": 47.6257609,
+  "lon": 9.5231757,
+  "tags": {
+    "board_type": "nature",
+    "check_date": "2026-06-30",
+    "information": "board",
+    "name": "Naturschutzgebiet im Eriskircher Ried",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 8252238438,
+  "lat": 47.6506876,
+  "lon": 9.4785665,
+  "tags": {
+    "amenity": "community_centre",
+    "community_centre": "parish_hall",
+    "name": "Gemeindesaal St. Nikolaus"
+  }
+},
+{
+  "type": "node",
+  "id": 8299821939,
+  "lat": 47.6531093,
+  "lon": 9.4644939,
+  "tags": {
+    "name": "Galerie Bernd Lutze",
+    "opening_hours": "We-Fr 14:00-19:00; Sa 10:00-13:00",
+    "phone": "+497541 22 713",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 8299859695,
+  "lat": 47.6546631,
+  "lon": 9.4660885,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "shop",
+    "description": "Die Fahrräder können ab 9:00 Uhr abgeholt werden und spätester Rückgabetermin am Rückgabetag ist 22:00 Uhr",
+    "email": "info@fahrradverleih-friedrichshafen.com",
+    "fee": "yes",
+    "name": "Fahrradverleih Friedrichshafen",
+    "note": "Im Gasthof “Rebstock” Friedrichshafen.",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Gasthof Rebstock",
+    "operator:type": "private",
+    "phone": "+49 7541 950 1640",
+    "website": "https://fahrradverleih-friedrichshafen.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8571664753,
+  "lat": 47.6651464,
+  "lon": 9.4446467,
+  "tags": {
+    "email": "b.messmer@kulturhaus-caserne.de",
+    "fee": "yes",
+    "name": "Galerie Caserne",
+    "old_name": "Kunsthaus Caserne",
+    "tourism": "gallery",
+    "website": "https://www.kulturhaus-caserne.de/kunsthaus_caserne-1-21.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 8644330915,
+  "lat": 47.6571557,
+  "lon": 9.4519991,
+  "tags": {
+    "name": "Friedrichshafen Landratsamt",
+    "operator": "DB InfraGO AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:ref": "TFLA",
+    "railway:station_category": "7",
+    "ref:IFOPT": "de:08435:4503",
+    "ref:ibnr": "8002122",
+    "ref:station": "2718",
+    "start_date": "2001",
+    "train": "yes",
+    "uic_ref": "8064618",
+    "wheelchair": "yes",
+    "wikidata": "Q9263836"
+  }
+},
+{
+  "type": "node",
+  "id": 8718700089,
+  "lat": 47.6725721,
+  "lon": 9.4311219,
+  "tags": {
+    "artist_name": "Berthold Müller",
+    "artwork_type": "sculpture",
+    "description": "Adam- und Eva-Figuren recken sich nach den „Früchten im Paradies“",
+    "material": "bronze",
+    "name": "Früchte im Paradies",
+    "note": "Quelle: https://www.suedkurier.de/region/bodenseekreis/friedrichshafen/Klinikum-zeigt-Kunst-von-Herbert-Leichtle;art372474,9259225\nMöglicherweise ist diese Bronze hier eine andere als in dem Artikel beschrieben.",
+    "start_date": "1962",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 8764122451,
+  "lat": 47.6540121,
+  "lon": 9.4776641,
+  "tags": {
+    "artist_name": "Ingo Koblischek",
+    "artwork_type": "sculpture",
+    "image": "https://commons.wikimedia.org/wiki/Category:Marktfrauengruppe_(Friedrichshafen)#/media/File:FN_Marktfrauengruppe_1.jpg",
+    "material": "bronze",
+    "name": "Marktfrauengruppe",
+    "start_date": "2003",
+    "tourism": "artwork",
+    "wikimedia_commons": "Category:Marktfrauengruppe (Friedrichshafen)"
+  }
+},
+{
+  "type": "node",
+  "id": 8930754494,
+  "lat": 47.6520878,
+  "lon": 9.5032046,
+  "tags": {
+    "charge": "12.90 EUR",
+    "climbing:boulder": "yes",
+    "climbing:speed": "no",
+    "climbing:sport": "no",
+    "climbing:toprope": "no",
+    "contact:facebook": "https://www.facebook.com/BouldernFriedrichshafen/",
+    "contact:instagram": "https://www.instagram.com/greifbar_friedrichshafen/",
+    "contact:website": "https://greifbar-bouldern.de/",
+    "description": "Boulderhalle",
+    "email": "erreichbar@greifbar-bouldern.de",
+    "fee": "yes",
+    "indoor": "yes",
+    "leisure": "sports_centre",
+    "name": "Greifbar",
+    "opening_hours": "Mo-Fr 12:00-22:00; Sa,Su,PH 10:00-20:30",
+    "phone": "+49 7541 9505828",
+    "service:climbing_shoes:rental": "yes",
+    "service:climbing_shoes:rental:fee": "yes",
+    "sport": "climbing"
+  }
+},
+{
+  "type": "node",
+  "id": 9129209691,
+  "lat": 47.6653266,
+  "lon": 9.4757698,
+  "tags": {
+    "historic": "memorial",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/D-Friedrichshafen-Zeppelin-Pfad-Station7.JPG",
+    "inscription": "Graf Ferdinand von Zeppelin",
+    "material": "stone",
+    "memorial": "bust",
+    "name": "Ferdinand von Zeppelin"
+  }
+},
+{
+  "type": "node",
+  "id": 9287776508,
+  "lat": 47.6716084,
+  "lon": 9.4989894,
+  "tags": {
+    "name": "Apartment 1 an der Messe Friedrichshafen",
+    "tourism": "apartment",
+    "website": "https://www.airbnb.de/rooms/49721675"
+  }
+},
+{
+  "type": "node",
+  "id": 9665737354,
+  "lat": 47.6518891,
+  "lon": 9.4861223,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Unserer ostdeutschen Heimat zum steten Gedenken",
+    "material": "stone",
+    "memorial": "stone",
+    "name": "Mahn- & Gedenkstätte für Vertriebene"
+  }
+},
+{
+  "type": "node",
+  "id": 10046096577,
+  "lat": 47.6839893,
+  "lon": 9.4714939,
+  "tags": {
+    "artwork_type": "sculpture",
+    "material": "bronze",
+    "name": "Kühe",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 10678980902,
+  "lat": 47.6509934,
+  "lon": 9.4690559,
+  "tags": {
+    "activation": "blackout;phone_breakdown",
+    "contact:city": "Friedrichshafen",
+    "contact:country": "DE",
+    "contact:housenumber": "20",
+    "contact:postcode": "88045",
+    "contact:street": "Olgastraße",
+    "covering": "-",
+    "disaster_help_point:alert": "ja",
+    "disaster_help_point:drinking_water": "ja",
+    "disaster_help_point:electricity": "ja",
+    "disaster_help_point:healthcare": "ja",
+    "disaster_help_point:information": "ja",
+    "disaster_help_point:shelter": "ja",
+    "emergency": "disaster_help_point",
+    "location": "Graf-Zeppelin-Haus",
+    "name": "Graf-Zeppelin-Haus",
+    "operator": "Stadt Friedrichshafen",
+    "source": "https://www.suedkurier.de/region/bodenseekreis/friedrichshafen/stromausfall-und-jetzt-stadt-informiert-ueber-notfalltreffpunkte-und-gibt-tipps;art372474,11433024",
+    "temporary": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10884526014,
+  "lat": 47.6506766,
+  "lon": 9.4798762,
+  "tags": {
+    "artist_name": "Carl Honecker",
+    "artwork_type": "sculpture",
+    "material": "terrazzo",
+    "name": "Große Woge",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11269111826,
+  "lat": 47.6503364,
+  "lon": 9.4779073,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "Bierkrug",
+    "note": "Bierkrug Peoria",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11307959943,
+  "lat": 47.6534936,
+  "lon": 9.4859534,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88046",
+    "addr:street": "Wolfgangstraße",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "name": "BodenseeMobil Fzg. - CarSharing - Standort",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11307959946,
+  "lat": 47.6551590,
+  "lon": 9.4778053,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "19",
+    "addr:postcode": "88045",
+    "addr:street": "Katharinenstraße",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "name": "BodenseeMobil",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "website": "https://www.BodenseeMobil.de/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11330724122,
+  "lat": 47.6217232,
+  "lon": 9.5180352,
+  "tags": {
+    "name": "Strandbad Eriskirch",
+    "name:de": "Strandbad Eriskirch",
+    "name:en": "Eriskirch beach",
+    "natural": "beach"
+  }
+},
+{
+  "type": "node",
+  "id": 11333558655,
+  "lat": 47.6522187,
+  "lon": 9.4739384,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Bahnhofplatz",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "level": "0",
+    "operator": "FRIZZ Carsharing",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 11370617468,
+  "lat": 47.6542708,
+  "lon": 9.4732888,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "61",
+    "addr:postcode": "88045",
+    "addr:street": "Eugenstraße",
+    "amenity": "car_sharing",
+    "capacity": "2",
+    "name": "BodenseeMobil Fzg. - CarSharing - Standort",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "website": "https://www.BodenseeMobil.de/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11392568765,
+  "lat": 47.6704788,
+  "lon": 9.4798864,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "7-11",
+    "addr:postcode": "88045",
+    "addr:street": "Kurzer Weg",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "name": "BodenseeMobil Fzg. - CarSharing - Standort",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "website": "https://www.BodenseeMobil.de/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11392568766,
+  "lat": 47.6574595,
+  "lon": 9.4527901,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "77",
+    "addr:postcode": "88045",
+    "addr:street": "Albrechtstraße",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "name": "BodenseeMobil Fzg. - CarSharing - Standort",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "website": "https://www.BodenseeMobil.de/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11392568767,
+  "lat": 47.6548251,
+  "lon": 9.4913378,
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "30",
+    "addr:postcode": "88046",
+    "addr:street": "Georgstraße",
+    "amenity": "car_sharing",
+    "capacity": "1",
+    "name": "BodenseeMobil Fzg. - CarSharing - Standort",
+    "operator": "BodenseeMobil e.V.",
+    "operator:type": "private",
+    "website": "https://www.BodenseeMobil.de/friedrichshafen"
+  }
+},
+{
+  "type": "node",
+  "id": 11658114375,
+  "lat": 47.6730178,
+  "lon": 9.4293900,
+  "tags": {
+    "artist_name": "Herbert Leichtle",
+    "artwork_type": "statue",
+    "material": "bronze",
+    "name": "Bettler",
+    "source:url": "https://www.suedkurier.de/region/bodenseekreis/friedrichshafen/Klinikum-zeigt-Kunst-von-Herbert-Leichtle;art372474,9259225",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11693978859,
+  "lat": 47.6552171,
+  "lon": 9.4735133,
+  "tags": {
+    "direction": "220",
+    "historic": "memorial",
+    "inscription": "Den Opfern des Nationalsozialismus, Einheimischen und Fremden aus vielen Ländern Europas. Ihr Leid verpflichtet uns zu Wachsamkeit für Menschenrechte und Menschenwürde.",
+    "material": "metal",
+    "memorial": "plaque",
+    "name": "Mahnmal für die Opfer des Nationalsozialismus",
+    "source:url": "https://www.dsk-nsdoku-oberschwaben.de/erinnerungswege/stadt-ulm-und-landkreise-alb-donau-und-biberach/friedrichshafen-mahnmal-fuer-die-opfer-des-nationalsozialismus/fridolin-endrass-platz/",
+    "start_date": "1998-04-29"
+  }
+},
+{
+  "type": "node",
+  "id": 11693978860,
+  "lat": 47.6552398,
+  "lon": 9.4734623,
+  "tags": {
+    "artist_name": "Klaus Schultze",
+    "artwork_type": "sculpture",
+    "name": "Skulpturenensemble",
+    "tourism": "artwork",
+    "website": "https://www.dsk-nsdoku-oberschwaben.de/erinnerungswege/stadt-ulm-und-landkreise-alb-donau-und-biberach/friedrichshafen-mahnmal-fuer-die-opfer-des-nationalsozialismus/fridolin-endrass-platz/"
+  }
+},
+{
+  "type": "node",
+  "id": 11693978861,
+  "lat": 47.6551883,
+  "lon": 9.4734675,
+  "tags": {
+    "artist_name": "Klaus Schultze",
+    "artwork_type": "sculpture",
+    "name": "Skulpturenensemble",
+    "tourism": "artwork",
+    "website": "https://www.dsk-nsdoku-oberschwaben.de/erinnerungswege/stadt-ulm-und-landkreise-alb-donau-und-biberach/friedrichshafen-mahnmal-fuer-die-opfer-des-nationalsozialismus/fridolin-endrass-platz/"
+  }
+},
+{
+  "type": "node",
+  "id": 11693978862,
+  "lat": 47.6551874,
+  "lon": 9.4735454,
+  "tags": {
+    "artist_name": "Klaus Schultze",
+    "artwork_type": "sculpture",
+    "name": "Skulpturenensemble",
+    "tourism": "artwork",
+    "website": "https://www.dsk-nsdoku-oberschwaben.de/erinnerungswege/stadt-ulm-und-landkreise-alb-donau-und-biberach/friedrichshafen-mahnmal-fuer-die-opfer-des-nationalsozialismus/fridolin-endrass-platz/"
+  }
+},
+{
+  "type": "node",
+  "id": 11750769914,
+  "lat": 47.6732578,
+  "lon": 9.4289088,
+  "tags": {
+    "artwork_type": "sculpture",
+    "material": "metal",
+    "name": "Stangenkletterer",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11795903702,
+  "lat": 47.6748682,
+  "lon": 9.5076795,
+  "tags": {
+    "artwork_type": "sculpture",
+    "material": "bronze",
+    "name": "Zeppelin",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11923529748,
+  "lat": 47.6570481,
+  "lon": 9.4732664,
+  "tags": {
+    "amenity": "cinema",
+    "charge": "6 EUR",
+    "fee": "yes",
+    "name": "Cinéma 17",
+    "opening_hours": "Fr,Su,Mo 20:00-22:00",
+    "screen": "1",
+    "source:url": "https://www.pressreader.com/germany/schwaebische-zeitung-friedrichshafen/20221008/281973201549798",
+    "website": "https://www.kulturhaus-caserne.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 11923540984,
+  "lat": 47.6844741,
+  "lon": 9.4720745,
+  "tags": {
+    "board_type": "history",
+    "direction": "255",
+    "information": "board",
+    "name": "Kirche St. Nikolaus, Berg",
+    "operator": "Geschichtspfad Friedrichshafen",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11926023342,
+  "lat": 47.6508297,
+  "lon": 9.4832088,
+  "tags": {
+    "description": "Sich jährlich ändernde Wechselausstellung. 2026/27: Die Ausstellung \"Gefühlte Wahrheiten. Zeppeline und Nationalsozialismus\" beleuchtet die Verstrickungen zwischen der Luftschifffahrt und dem NS-Staat.",
+    "fee": "yes",
+    "level": "0;2",
+    "name": "Gefühlte Wahrheiten",
+    "old_name": "Bild & Macht",
+    "opening_hours": "2026 May 22-2027 Apr 04: Tu-Su 10:00-17:00",
+    "operator": "Zeppelin Museum",
+    "tourism": "gallery",
+    "website": "https://www.zeppelin-museum.de/ausstellungen/gefuehlte-wahrheiten"
+  }
+},
+{
+  "type": "node",
+  "id": 11932948469,
+  "lat": 47.6568018,
+  "lon": 9.4772712,
+  "tags": {
+    "board_type": "history",
+    "direction": "260",
+    "information": "board",
+    "name": "Messe Friedrichshafen: Erster Standort",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11959110312,
+  "lat": 47.6501637,
+  "lon": 9.4793479,
+  "tags": {
+    "board_type": "history",
+    "direction": "280",
+    "information": "board",
+    "name": "Katholische Pfarrkirche St. Nikolaus",
+    "network": "Geschichtspfad",
+    "subject:wikidata": "Q1517762",
+    "subject:wikipedia": "de:Geschichtspfad Friedrichshafen",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11963578216,
+  "lat": 47.6604508,
+  "lon": 9.4676623,
+  "tags": {
+    "artwork_type": "bust",
+    "material": "bronze",
+    "name": "Alfred Colsman",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11970784031,
+  "lat": 47.6585010,
+  "lon": 9.4738137,
+  "tags": {
+    "board_type": "history",
+    "direction": "260",
+    "information": "board",
+    "name": "Messe Friedrichshafen 2. Standort",
+    "network": "Geschichtspfad",
+    "subject:wikidata": "Q1517762",
+    "subject:wikipedia": "de:Geschichtspfad Friedrichshafen",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11970840752,
+  "lat": 47.6502314,
+  "lon": 9.4771904,
+  "tags": {
+    "board_type": "history",
+    "direction": "310",
+    "information": "board",
+    "name": "Uferpromenade",
+    "network": "Geschichtspfad",
+    "subject:wikidata": "Q1517762",
+    "subject:wikipedia": "de:Geschichtspfad Friedrichshafen",
+    "tourism": "information",
+    "wikimedia_commons": "File:D-BW-Friedrichshafen - Maybachweg Station 6.JPG"
+  }
+},
+{
+  "type": "node",
+  "id": 11989900151,
+  "lat": 47.6491229,
+  "lon": 9.4795707,
+  "tags": {
+    "artist_name": "Klaus Schrot",
+    "artwork_type": "sculpture",
+    "name": "Windobjekt - Segel",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/tourismus/entdecken/sehenswuerdigkeiten/detailseite/fuid/534/fcat/kunst-im-oeffentlichen-raum/sight/windspiele/"
+  }
+},
+{
+  "type": "node",
+  "id": 11989900152,
+  "lat": 47.6490840,
+  "lon": 9.4795929,
+  "tags": {
+    "artist_name": "Klaus Schrot",
+    "artwork_type": "sculpture",
+    "name": "Windobjekt - Schleife",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/tourismus/entdecken/sehenswuerdigkeiten/detailseite/fuid/534/fcat/kunst-im-oeffentlichen-raum/sight/windspiele/"
+  }
+},
+{
+  "type": "node",
+  "id": 11989900153,
+  "lat": 47.6490906,
+  "lon": 9.4795281,
+  "tags": {
+    "artist_name": "Klaus Schrot",
+    "artwork_type": "sculpture",
+    "name": "Windobjekt - Pfeil",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/tourismus/entdecken/sehenswuerdigkeiten/detailseite/fuid/534/fcat/kunst-im-oeffentlichen-raum/sight/windspiele/"
+  }
+},
+{
+  "type": "node",
+  "id": 11990958276,
+  "lat": 47.6579464,
+  "lon": 9.4737880,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "Stern",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12041857094,
+  "lat": 47.6512562,
+  "lon": 9.4732454,
+  "tags": {
+    "alt_name": "75 Jahre Seehasenfest",
+    "artist_name": "Waldemar Schröder",
+    "artwork_type": "statue",
+    "description": "Der Seehas mit 2 kleinen Kindern.",
+    "material": "bronze",
+    "name": "Figurengruppe Seehasenfest",
+    "source:url": "https://www.schwaebische.de/regional/bodensee/friedrichshafen/figurengruppe-aus-bronze-erinnert-an-75-jahre-seehasenfest-2681887",
+    "start_date": "2024-07-08",
+    "tourism": "artwork",
+    "website": "https://www.seehasenfest.de/",
+    "wikidata": "Q134572459",
+    "wikimedia_commons": "Category:Figurengruppe Seehasenfest (Waldemar Schröder)"
+  }
+},
+{
+  "type": "node",
+  "id": 12062073569,
+  "lat": 47.6509588,
+  "lon": 9.4841067,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "Kurbelwelle",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12195147891,
+  "lat": 47.6522218,
+  "lon": 9.4702859,
+  "tags": {
+    "bus": "yes",
+    "name": "Graf-Zeppelin-Haus",
+    "public_transport": "stop_position",
+    "uic_ref": "490950",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12300319504,
+  "lat": 47.6519788,
+  "lon": 9.4733959,
+  "tags": {
+    "board_type": "history",
+    "information": "board",
+    "name": "Uferpromenade",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12585821410,
+  "lat": 47.6579026,
+  "lon": 9.4804193,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "stolperstein",
+    "name": "Alfons Schmidberger",
+    "start_date": "2025-02-21",
+    "wikidata": "Q137777317"
+  }
+},
+{
+  "type": "node",
+  "id": 12713739372,
+  "lat": 47.6604749,
+  "lon": 9.4601309,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "453 in Süddeutschland ums Leben gekommene Bürgerinnen und Bürger der Verschleppte und Kriegsgefangene aus der Sowjetunion",
+    "inscription:url": "http://www.denkmalprojekt.org/2013/friedrichshafen-hauptfrdhf_russ-graeberfeld_bodenseekreis_wk2_bawue.html",
+    "material": "stone",
+    "memorial": "stone",
+    "name": "Verschleppte und Kriegsgefangene aus der Sowjetunion"
+  }
+},
+{
+  "type": "node",
+  "id": 12751847854,
+  "lat": 47.6515684,
+  "lon": 9.4851316,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "Propeller",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12761915196,
+  "lat": 47.6590389,
+  "lon": 9.4621251,
+  "tags": {
+    "access": "yes",
+    "description": "Denkmal für zerstörte Grabstätten Aussegnungshalle Hauptfriedhof (Friedrichshafen).jpg",
+    "historic": "memorial",
+    "material": "wood",
+    "memorial": "war_memorial",
+    "name": "Denkmal für im Krieg zerstörte Grabstätten",
+    "not:wikidata": "Q4940699",
+    "not:wikipedia": "de:Luftangriffe auf Friedrichshafen",
+    "subject:wikidata": "Q4940699",
+    "subject:wikipedia": "de:Luftangriffe auf Friedrichshafen",
+    "wikimedia_commons": "File:Denkmal für zerstörte Grabstätten Aussegnungshalle Hauptfriedhof (Friedrichshafen).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12763365681,
+  "lat": 47.6597459,
+  "lon": 9.4603899,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "plaque",
+    "name": "Ehrenfeld Kriegstote"
+  }
+},
+{
+  "type": "node",
+  "id": 12814759591,
+  "lat": 47.6653156,
+  "lon": 9.4757945,
+  "tags": {
+    "information": "board",
+    "name": "7 Zeppelindorf",
+    "network": "Zeppelin-Pfad",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12863074237,
+  "lat": 47.6512596,
+  "lon": 9.4747856,
+  "tags": {
+    "artist_name": "Josef Bzdok",
+    "artwork_type": "sculpture",
+    "name": "Vogelbrunnen",
+    "tourism": "artwork",
+    "wikidata": "Q134575882",
+    "wikimedia_commons": "Category:Vogelbrunnen (Josef Bzdok)"
+  }
+},
+{
+  "type": "node",
+  "id": 12962132830,
+  "lat": 47.6502973,
+  "lon": 9.4801669,
+  "tags": {
+    "artist_name": "Fritz Melis",
+    "artwork_type": "sculpture",
+    "material": "copper",
+    "name": "Möwenschwarm",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/tourismus/entdecken/sehenswuerdigkeiten/detailseite/fuid/529/fcat/kunst-im-oeffentlichen-raum/sehenswuerdigkeit/moewen/"
+  }
+},
+{
+  "type": "node",
+  "id": 13189203212,
+  "lat": 47.6750536,
+  "lon": 9.5077073,
+  "tags": {
+    "aeroway": "terminal",
+    "name": "Zeppelin NT",
+    "website": "https://zeppelinflug.de"
+  }
+},
+{
+  "type": "node",
+  "id": 13462496180,
+  "lat": 47.6520452,
+  "lon": 9.4695528,
+  "tags": {
+    "board_type": "welcome_sign",
+    "direction": "50;170;290",
+    "information": "board",
+    "name": "Graf-Zeppelin-Haus",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13465426613,
+  "lat": 47.6508630,
+  "lon": 9.4825309,
+  "tags": {
+    "artist_name": "Axel F. Otterbach",
+    "artwork_type": "sculpture",
+    "material": "marble",
+    "name": "Brunnenskulptur",
+    "start_date": "1990",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13788903438,
+  "lat": 47.6510224,
+  "lon": 9.4792605,
+  "tags": {
+    "access": "yes",
+    "charge": "6 EUR",
+    "description": "Das Hallenbad ist 12 x 6m groß und ist ganzjährig geöffnet. Für Nicht-Hotelgäste von 7-16 Uhr.",
+    "fee": "yes",
+    "indoor": "yes",
+    "leisure": "sports_centre",
+    "name": "Hallenbad in Hotel City Krone",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "sport": "swimming",
+    "website": "https://www.hotel-city-krone.de/wellness/hallenbad/"
+  }
+},
+{
+  "type": "node",
+  "id": 13939209811,
+  "lat": 47.6502365,
+  "lon": 9.4654557,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "Omael",
+    "start_date": "2016",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13939212127,
+  "lat": 47.6654564,
+  "lon": 9.4802227,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "Feuerwehrmann",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 14014584697,
+  "lat": 47.6523837,
+  "lon": 9.4843137,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "description": "Durchwachsene Onlinebewertungen. Manche Räder in schlechtem technischen Zustand.",
+    "email": "info@radverleih-friedrichshafen.de",
+    "name": "Radverleih-Friedrichshafen.de",
+    "opening_hours": "May-Sep: 10:00-19:00; May-Sep Su 10:00-13:00",
+    "phone": "+49 7541 22465",
+    "website": "https://www.radverleih-friedrichshafen.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 14075391725,
+  "lat": 47.6764105,
+  "lon": 9.4424315,
+  "tags": {
+    "name": "Wetterstation",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "way",
+  "id": 10420077,
+  "center": {
+    "lat": 47.6502230,
+    "lon": 9.4796598
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Kirchplatz",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-08-15",
+    "denomination": "catholic",
+    "name": "St. Nikolaus",
+    "religion": "christian",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:function": "church",
+    "seamark:type": "landmark",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "wheelchair": "yes",
+    "wikidata": "Q40429634",
+    "wikipedia": "de:St. Nikolaus (Friedrichshafen)"
+  }
+},
+{
+  "type": "way",
+  "id": 30042809,
+  "center": {
+    "lat": 47.6651387,
+    "lon": 9.4846785
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "107",
+    "addr:postcode": "88046",
+    "addr:street": "Ailinger Straße",
+    "amenity": "pharmacy",
+    "check_date": "2025-10-10",
+    "contact:email": "herz@apobaer.de",
+    "contact:phone": "+49 7541 3858555",
+    "contact:website": "https://apobaer.de/herz-apotheke-friedrichshafen/",
+    "dispensing": "no",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Herz-Apotheke im Bodensee-Center",
+    "opening_hours": "Mo-Sa 08:00-20:30; Su,PH off",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 35929714,
+  "center": {
+    "lat": 47.6507874,
+    "lon": 9.4831473
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "22",
+    "addr:postcode": "88045",
+    "addr:street": "Seestraße",
+    "building": "museum",
+    "building:levels": "3",
+    "charge": "14.50 EUR",
+    "contact:email": "info@zeppelin-museum.de",
+    "contact:facebook": "https://www.facebook.com/ZeppelinMuseumFriedrichshafen",
+    "contact:fax": "+49 7541 380181",
+    "contact:instagram": "zeppelinmuseum",
+    "contact:linkedin": "https://www.linkedin.com/company/zeppelin-museum",
+    "contact:phone": "+49 7541 38010",
+    "contact:tiktok": "https://www.tiktok.com/@zeppelinmuseum",
+    "contact:website": "https://www.zeppelin-museum.de/",
+    "contact:youtube": "https://www.youtube.com/@ZeppelinMuseumFriedrichshafen",
+    "description": "Großmuseum mit verschiedenen Sparten. Ab 16 Uhr nur noch 9€ Eintritt.",
+    "fee": "yes",
+    "internet_access": "wlan",
+    "museum": "balloon",
+    "name": "Zeppelin Museum",
+    "name:es": "Museo Zeppelin",
+    "name:ru": "Музей дирижаблей",
+    "opening_hours": "May-Oct: Mo-Su 09:00-17:00; Nov-Apr: Tu-Su 10:00-17:00",
+    "operator": "Zeppelin Museum Friedrichshafen GmbH",
+    "operator:type": "government",
+    "roof:shape": "flat",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "wheelchair": "limited",
+    "wikidata": "Q191427",
+    "wikipedia": "de:Zeppelin Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 38922544,
+  "center": {
+    "lat": 47.6704722,
+    "lon": 9.5172691
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88046",
+    "addr:street": "Claude-Dornier-Platz",
+    "building": "museum",
+    "building:levels": "2",
+    "check_date": "2026-05-25",
+    "email": "info@dorniermuseum.de",
+    "museum": "aerospace",
+    "name": "Dornier-Museum",
+    "opening_hours": "Tu-Su 10:00-17:00",
+    "operator": "Dornier Stiftung für Luft- und Raumfahrt",
+    "phone": "+49 7541 487 36 00",
+    "roof:shape": "flat",
+    "tourism": "museum",
+    "website": "https://www.dorniermuseum.de/",
+    "wheelchair": "yes",
+    "wikidata": "Q786797",
+    "wikipedia": "de:Dornier-Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 88914008,
+  "center": {
+    "lat": 47.6562471,
+    "lon": 9.4767272
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "16",
+    "addr:postcode": "88045",
+    "addr:street": "Scheffelstraße",
+    "alt_name": "Alte Festhalle",
+    "building": "sports_hall",
+    "fee": "no",
+    "leisure": "sports_centre",
+    "name": "Turn- und Festhalle",
+    "sauna": "no",
+    "toilets": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 88914019,
+  "center": {
+    "lat": 47.6572048,
+    "lon": 9.4779049
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "28",
+    "addr:postcode": "88045",
+    "addr:street": "Katharinenstraße",
+    "building": "sports_hall",
+    "leisure": "sports_centre",
+    "name": "Bodenseesporthalle",
+    "source": "HiRes aerial imagery; LGL, www.lgl-bw.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 88960913,
+  "center": {
+    "lat": 47.6510926,
+    "lon": 9.4738461
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Stadtgarten",
+    "opening_hours": "24/7",
+    "wikidata": "Q134572842",
+    "wikimedia_commons": "Category:Stadtgarten Friedrichshafen"
+  }
+},
+{
+  "type": "way",
+  "id": 88963179,
+  "center": {
+    "lat": 47.6500323,
+    "lon": 9.4649582
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Schloßstraße",
+    "amenity": "place_of_worship",
+    "architect": "Christian Thumb",
+    "architect:wikidata": "Q1082101",
+    "building": "church",
+    "building:architecture": "baroque",
+    "denomination": "lutheran",
+    "diocese": "Evangelische Landeskirche in Württemberg",
+    "heritage": "yes",
+    "heritage:operator": "lda",
+    "historic": "church",
+    "name": "Schlosskirche",
+    "opening_hours": "Mo-We,Fr-Su 09:00-18:00; Th 11:00-18:00; Nov-Mar off",
+    "religion": "christian",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "start_date": "1702",
+    "tourism": "attraction",
+    "website": "https://www.schlosskirche-fn.de/",
+    "wheelchair": "yes",
+    "wikidata": "Q41166353",
+    "wikipedia": "de:Schlosskirche Friedrichshafen",
+    "year_of_construction": "1695-1702"
+  }
+},
+{
+  "type": "way",
+  "id": 88963180,
+  "center": {
+    "lat": 47.6508711,
+    "lon": 9.4690810
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88045",
+    "addr:street": "Olgastraße",
+    "amenity": "events_centre",
+    "building": "public",
+    "email": "info@gzh.de",
+    "events_centre:concert": "yes",
+    "events_centre:conference": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "layer": "1",
+    "name": "Graf-Zeppelin-Haus",
+    "phone": "+49 7541 2880",
+    "short_name": "GZH",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "toilets:wheelchair": "yes",
+    "website": "https://gzh.de/",
+    "wheelchair": "yes",
+    "wheelchair:description": "Behindertenparkplätze vorhanden, Aufzug im Haus",
+    "wikidata": "Q50937192"
+  }
+},
+{
+  "type": "way",
+  "id": 90181179,
+  "center": {
+    "lat": 47.6528854,
+    "lon": 9.4572935
+  },
+  "tags": {
+    "amenity": "public_bath",
+    "bath:open_air": "yes",
+    "bath:type": "lake",
+    "charge": "3.50 EUR",
+    "description": "Während des Winterhalbjahres kostenlos für die Öffentlichkeit begehbar.",
+    "fee": "yes",
+    "landuse": "meadow",
+    "name": "Strandbad Friedrichshafen",
+    "opening_hours": "May 15-Sep 15: 09:00-20:00",
+    "phone": "+49 7541 2 80 78",
+    "sport": "swimming",
+    "start_date": "1926",
+    "website": "https://www.friedrichshafen.de/tourismus-freizeit/baeder/strandbad-friedrichshafen/"
+  }
+},
+{
+  "type": "way",
+  "id": 90901227,
+  "center": {
+    "lat": 47.6865901,
+    "lon": 9.4829336
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88048",
+    "addr:street": "Leonie-Fürst-Straße",
+    "addr:suburb": "Ailingen",
+    "email": "wellenbad@ailingen.de",
+    "fee": "yes",
+    "landuse": "recreation_ground",
+    "leisure": "water_park",
+    "name": "Wellenfreibad Ailingen",
+    "opening_hours": "May 16-Sep 13: 09:00-20:00 \"Wetter abhängig\"",
+    "operator": "Stadt Friedrichshafen",
+    "outdoor": "yes",
+    "payment:cash": "yes",
+    "payment:girocard": "yes",
+    "phone": "+49 7541 20356150",
+    "seasonal": "summer",
+    "shower": "yes",
+    "sport": "swimming",
+    "toilets": "yes",
+    "toilets:wheelchair": "yes",
+    "website": "https://bäder.friedrichshafen.de/wellenfreibad/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 90901240,
+  "center": {
+    "lat": 47.6872059,
+    "lon": 9.4840834
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88048",
+    "addr:street": "Leonie-Fürst-Straße",
+    "addr:suburb": "Ailingen",
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Rotachhalle",
+    "sport": "multi"
+  }
+},
+{
+  "type": "way",
+  "id": 93784311,
+  "center": {
+    "lat": 47.6505356,
+    "lon": 9.4784517
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88045",
+    "addr:street": "Karlstraße",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "Pfarrhaus St. Nikolaus",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "source": "HiRes aerial imagery; LGL, www.lgl-bw.de"
+  }
+},
+{
+  "type": "way",
+  "id": 93784355,
+  "center": {
+    "lat": 47.6525086,
+    "lon": 9.4803133
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "12",
+    "addr:postcode": "88045",
+    "addr:street": "Sedanstraße",
+    "amenity": "kindergarten",
+    "building": "yes",
+    "email": "st-nikolaus@kindergarten-fn.de",
+    "name": "Kindergarten St. Nikolaus",
+    "opening_hours": "Mo-Fr 08:00-14:00",
+    "phone": "+49 7541 25181",
+    "source": "HiRes aerial imagery; LGL, www.lgl-bw.de",
+    "website": "http://www.kindergarten-fn.de/st-nikolaus-fn.html"
+  }
+},
+{
+  "type": "way",
+  "id": 97758873,
+  "center": {
+    "lat": 47.6516864,
+    "lon": 9.4850701
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "28",
+    "addr:postcode": "88045",
+    "addr:street": "Seestraße",
+    "amenity": "restaurant",
+    "building": "ship",
+    "contact:facebook": "https://www.facebook.com/SchussenFN",
+    "contact:phone": "+49 7541 9999596",
+    "contact:website": "http://www.grillhaus-schussen.de/",
+    "email": "info@grillhaus-schussen.de",
+    "historic": "ship",
+    "indoor_seating": "yes",
+    "name": "Schussen - Grillhaus am See",
+    "opening_hours": "11:30-23:00",
+    "operator": "Naveed Malik",
+    "outdoor_seating": "yes",
+    "ship:type": "ferry",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "tourism": "attraction",
+    "wheelchair": "no",
+    "wikidata": "Q2252043",
+    "wikipedia": "de:Schussen (Schiff)"
+  }
+},
+{
+  "type": "way",
+  "id": 100309562,
+  "center": {
+    "lat": 47.6547537,
+    "lon": 9.4966451
+  },
+  "tags": {
+    "building": "public",
+    "leisure": "sports_centre",
+    "name": "Turnhalle der Schreienesch-Grundschule"
+  }
+},
+{
+  "type": "way",
+  "id": 105538815,
+  "center": {
+    "lat": 47.6308534,
+    "lon": 9.5148789
+  },
+  "tags": {
+    "boundary": "protected_area",
+    "leisure": "nature_reserve",
+    "name": "Eriskircher Ried",
+    "note": "Umriß Naturschutzgebiet entsprechend Ried-Infotafel nachgearbeitet.",
+    "protect_class": "4",
+    "protection_title": "Naturschutzgebiet",
+    "seamark:restricted_area:category": "nature_reserve",
+    "seamark:restricted_area:restriction": "entry_prohibited",
+    "seamark:type": "restricted_area",
+    "short_protection_title": "NSG",
+    "wikidata": "Q1354855",
+    "wikipedia": "de:Eriskircher Ried"
+  }
+},
+{
+  "type": "way",
+  "id": 116682520,
+  "center": {
+    "lat": 47.6777079,
+    "lon": 9.5092060
+  },
+  "tags": {
+    "alt_name": "Neue Messe",
+    "amenity": "exhibition_centre",
+    "check_date": "2026-10-30",
+    "contact:facebook": "https://www.facebook.com/MesseFriedrichshafen",
+    "contact:fax": "+49 7541 708 110",
+    "contact:instagram": "https://www.instagram.com/messe_friedrichshafen",
+    "contact:linkedin": "https://www.linkedin.com/company/messe-friedrichshafen-gmbh",
+    "contact:phone": "+49 7541 708 0",
+    "contact:website": "https://www.messe-friedrichshafen.de/",
+    "landuse": "commercial",
+    "name": "Messe Friedrichshafen",
+    "wheelchair": "yes",
+    "wikidata": "Q1924021",
+    "wikipedia": "de:Messe Friedrichshafen"
+  }
+},
+{
+  "type": "way",
+  "id": 121252576,
+  "center": {
+    "lat": 47.6219499,
+    "lon": 9.5189670
+  },
+  "tags": {
+    "amenity": "public_bath",
+    "bath:type": "lake",
+    "fee": "yes",
+    "name": "Strandbad Eriskirch",
+    "opening_hours": "May 15-Sep 15: 09:00-20:00",
+    "phone": "+49 7541 82642",
+    "surface": "grass",
+    "website": "https://www.eriskirch.de/index.php?id=40"
+  }
+},
+{
+  "type": "way",
+  "id": 135399315,
+  "center": {
+    "lat": 47.6222795,
+    "lon": 9.5207562
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "charge": "1.20 EUR / hour",
+    "fee": "yes",
+    "fee:conditional": "no @ (00:00-06:00)",
+    "maxweight": "3.5",
+    "name": "Parkplatz Strandbad Eriskirch",
+    "operator": "Gemeinde Eriskirch",
+    "parking": "surface",
+    "surface": "fine_gravel",
+    "trailer": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 143309761,
+  "center": {
+    "lat": 47.6495477,
+    "lon": 9.4642960
+  },
+  "tags": {
+    "access": "permissive",
+    "leisure": "park",
+    "name": "Schlosspark"
+  }
+},
+{
+  "type": "way",
+  "id": 201025962,
+  "center": {
+    "lat": 47.6516095,
+    "lon": 9.4871719
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88046",
+    "addr:street": "Östliche Uferstraße",
+    "building": "yes",
+    "check_date": "2026-06-15",
+    "club": "sport",
+    "contact:email": "info@rvfn.de",
+    "contact:phone": "+49 7541 21656",
+    "contact:website": "http://rvfn.de/",
+    "leisure": "sports_centre",
+    "name": "Ruderverein Friedrichshafen e.V.",
+    "sport": "rowing",
+    "start_date": "1912"
+  }
+},
+{
+  "type": "way",
+  "id": 210573834,
+  "center": {
+    "lat": 47.6498168,
+    "lon": 9.4649136
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Schloßstraße",
+    "building": "yes",
+    "castle_type": "castle",
+    "historic": "castle",
+    "name": "Schloss Friedrichshafen",
+    "source": "HiRes aerial imagery;LGL, www.lgl-bw.de",
+    "wikidata": "Q1775360",
+    "wikipedia": "de:Kloster Hofen"
+  }
+},
+{
+  "type": "way",
+  "id": 220048406,
+  "center": {
+    "lat": 47.6574633,
+    "lon": 9.4831925
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Karl-Olga-Park"
+  }
+},
+{
+  "type": "way",
+  "id": 287045911,
+  "center": {
+    "lat": 47.6229126,
+    "lon": 9.5181900
+  },
+  "tags": {
+    "landuse": "recreation_ground",
+    "name": "Freizeitwiese am Strandbad Eriskirch"
+  }
+},
+{
+  "type": "way",
+  "id": 295114981,
+  "center": {
+    "lat": 47.6234439,
+    "lon": 9.5233796
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Eriskirch Strandbad",
+    "operator": "EnBW Regional AG",
+    "power": "substation"
+  }
+},
+{
+  "type": "way",
+  "id": 304705811,
+  "center": {
+    "lat": 47.6522499,
+    "lon": 9.4580851
+  },
+  "tags": {
+    "access": "customers",
+    "access:conditional": "yes @ Oct-Apr",
+    "leisure": "playground",
+    "name": "Spielplatz Strandbad"
+  }
+},
+{
+  "type": "way",
+  "id": 306737095,
+  "center": {
+    "lat": 47.6499087,
+    "lon": 9.4800101
+  },
+  "tags": {
+    "alt_name": "Buchhornbrunnen",
+    "amenity": "fountain",
+    "artist:wikidata": "Q1514437",
+    "artist:wikipedia": "de:Gernot Rumpf",
+    "artist_name": "Gernot Rumpf",
+    "artwork_type": "sculpture",
+    "drinking_water": "no",
+    "fountain": "decorative",
+    "image": "https://commons.wikimedia.org/wiki/Category:Buchhornbrunnen_(Friedrichshafen)#/media/File:Buchhornbrunnen_auf_dem_Adenauerplatz_in_Friedrichshafen_(2021).jpg",
+    "material": "bronze",
+    "name": "Rumpfbrunnen",
+    "natural": "water",
+    "source:name": "https://friedrichshafen-sitzungsdienst.komm.one/bi/getfile.asp?id=227570&type=do",
+    "start_date": "2021",
+    "tourism": "artwork",
+    "water": "basin",
+    "wikidata": "Q133031491",
+    "wikimedia_commons": "Category:Buchhornbrunnen (Friedrichshafen)"
+  }
+},
+{
+  "type": "way",
+  "id": 306902566,
+  "center": {
+    "lat": 47.6602951,
+    "lon": 9.4799274
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:street": "Riedlepark",
+    "building": "yes",
+    "disused:man_made": "water_tower",
+    "historic": "yes",
+    "name": "Wasserturm Riedlewald",
+    "website": "https://www.friedrichshafen.de/buerger-stadt/stadtportraet/stadtplan/einrichtungen-detail/fuid/4842/facility/wasserturm-riedlewald/"
+  }
+},
+{
+  "type": "way",
+  "id": 307345453,
+  "center": {
+    "lat": 47.6522871,
+    "lon": 9.4964326
+  },
+  "tags": {
+    "access": "yes",
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "21/1",
+    "addr:postcode": "88046",
+    "addr:street": "Vogelsangstraße",
+    "building": "sports_centre",
+    "climbing:boulder": "yes",
+    "climbing:grade:french:max": "10",
+    "climbing:grade:french:min": "3",
+    "climbing:grade:uiaa:max": "10",
+    "climbing:grade:uiaa:min": "3",
+    "climbing:length": "16",
+    "climbing:length:max": "16",
+    "climbing:routes": "65",
+    "climbing:sport": "yes",
+    "climbing:toprope": "yes",
+    "fee": "yes",
+    "indoor": "yes",
+    "leisure": "sports_centre",
+    "name": "Kletterhalle DAV Friedrichshafen",
+    "opening_hours": "Mo,Th 19:30-22:00; We,Fr 19:00-22:00; Sep-Apr: Su 14:00-18:00; PH off",
+    "service:climbing_belay_device:rental": "yes",
+    "service:climbing_harness:rental": "yes",
+    "service:climbing_rope:rental": "yes",
+    "service:climbing_shoes:rental": "yes",
+    "service:climbing_shoes:rental:fee": "no",
+    "shower": "no",
+    "sport": "climbing",
+    "website": "https://www.dav-fn.de/Kletterzentrum"
+  }
+},
+{
+  "type": "way",
+  "id": 307345454,
+  "center": {
+    "lat": 47.6635393,
+    "lon": 9.4838517
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "10/2",
+    "addr:postcode": "88045",
+    "addr:street": "Meistershofener Straße",
+    "building": "school",
+    "leisure": "sports_centre",
+    "name": "Sporthallen der Graf-Soden-Gemeinschaftsschule"
+  }
+},
+{
+  "type": "way",
+  "id": 336697134,
+  "center": {
+    "lat": 47.6643244,
+    "lon": 9.4800579
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88045",
+    "addr:street": "Sportpark",
+    "charge": "10 EUR;8 EUR/3 hours;5.50 EUR/1.5 hours",
+    "charge:discounted": "7.50 EUR;5.50 EUR/3 hours;4 EUR/1.5 hours",
+    "email": "baederbetriebe@friedrichshafen.de",
+    "fee": "yes",
+    "leisure": "sports_centre",
+    "name": "Sportbad",
+    "opening_hours": "Su-Th 09:00-21:00; Fr-Sa 09:00-22:00; May-Oct: Mo-Fr 14:00-20:00; May-Oct: Sa,Su,PH 10:00-18:00",
+    "operator": "Stadt Friedrichshafen",
+    "operator:type": "public",
+    "phone": "+49 7541 203 0",
+    "sport": "swimming",
+    "start_date": "2019-06-08",
+    "website": "https://xn--bder-loa.friedrichshafen.de/sportbad/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 387845460,
+  "center": {
+    "lat": 47.6679874,
+    "lon": 9.4163429
+  },
+  "tags": {
+    "amenity": "public_bath",
+    "bath:open_air": "yes",
+    "bath:type": "lake",
+    "charge": "4 EUR",
+    "fee": "yes",
+    "name": "Freibad und Seebad Fischbach",
+    "opening_hours": "May-Sep: Mo-Fr 07:00-20:00; May-Sep: Sa,Su,PH 09:00-20:00",
+    "phone": "+49754120356000",
+    "start_date": "2017-06-01",
+    "website": "https://bäder.friedrichshafen.de/frei-seebad"
+  }
+},
+{
+  "type": "way",
+  "id": 404311854,
+  "center": {
+    "lat": 47.6895731,
+    "lon": 9.4935830
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "19",
+    "addr:postcode": "88048",
+    "addr:street": "Fohlenstraße",
+    "addr:suburb": "Ailingen",
+    "building": "yes",
+    "contact:website": "https://www.ailingen.de/unsere-ortschaft/oeffentliche-einrichtungen/sport-und-mehrzweckhallen/",
+    "leisure": "sports_centre",
+    "name": "Sporthalle Ailingen",
+    "sport": "multi"
+  }
+},
+{
+  "type": "way",
+  "id": 519437825,
+  "center": {
+    "lat": 47.6731740,
+    "lon": 9.4307317
+  },
+  "tags": {
+    "amenity": "taxi",
+    "capacity": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 521018169,
+  "center": {
+    "lat": 47.6720749,
+    "lon": 9.4321307
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "taxi",
+    "capacity": "6",
+    "maxstay": "30 minutes",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 564018758,
+  "center": {
+    "lat": 47.6867797,
+    "lon": 9.4809937
+  },
+  "tags": {
+    "club": "sport",
+    "leisure": "sports_centre",
+    "name": "TC Ailingen",
+    "phone": "+49 7541 54609",
+    "sport": "tennis",
+    "website": "https://www.tc-ailingen.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 582069395,
+  "center": {
+    "lat": 47.6640344,
+    "lon": 9.4804327
+  },
+  "tags": {
+    "access": "yes",
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88045",
+    "addr:street": "Sportpark",
+    "amenity": "parking",
+    "building": "parking",
+    "building:levels": "4",
+    "capacity": "420",
+    "fee": "yes",
+    "name": "Parkhaus am Sportbad",
+    "opening_hours": "24/7",
+    "parking": "multi-storey",
+    "roof:levels": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 620573923,
+  "center": {
+    "lat": 47.6523867,
+    "lon": 9.4738239
+  },
+  "tags": {
+    "amenity": "taxi",
+    "capacity": "5",
+    "ref:IFOPT": "de:08435:44002:84",
+    "ref:IFOPT:description": "Taxi"
+  }
+},
+{
+  "type": "way",
+  "id": 687896448,
+  "center": {
+    "lat": 47.6799733,
+    "lon": 9.4727552
+  },
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Modellflugplatz",
+    "sport": "model_aerodrome",
+    "surface": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 702376470,
+  "center": {
+    "lat": 47.6667726,
+    "lon": 9.4788621
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "12",
+    "addr:postcode": "88045",
+    "addr:street": "König-Wilhelm-Platz",
+    "building": "yes",
+    "charge": "5.00 EUR",
+    "email": "anmeldung@zeppelin-museum.de",
+    "fee": "yes",
+    "name": "Schauhaus im Zeppelindorf",
+    "opening_hours": "May-Oct: Su 12:00-17:00",
+    "phone": "+49 7541 3801 25",
+    "tourism": "museum",
+    "website": "https://www.zeppelin-museum.de/de/museum/zeppelindorf.php"
+  }
+},
+{
+  "type": "way",
+  "id": 708284436,
+  "center": {
+    "lat": 47.6713389,
+    "lon": 9.5186735
+  },
+  "tags": {
+    "historic": "aircraft",
+    "model:wikidata": "Q19689163",
+    "name": "Do 228-100",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q312541",
+    "vehicle:wikipedia": "de:Dornier Do 228",
+    "wikimedia_commons": "Category:Dornier 228 D-CICE at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708284437,
+  "center": {
+    "lat": 47.6708842,
+    "lon": 9.5179903
+  },
+  "tags": {
+    "description": "Die Breguet Atlantic, auch BR 1150, ist ein Seefernaufklärer, der multinational entwickelt wurde. Das Flugzeug wird für Patrouillenflüge sowie zur U-Jagd eingesetzt.",
+    "description:de": "Die Breguet Atlantic, auch BR 1150, ist ein Seefernaufklärer, der multinational entwickelt wurde. Das Flugzeug wird für Patrouillenflüge sowie zur U-Jagd eingesetzt.",
+    "description:en": "The Breguet Atlantic, also known as the BR 1150, is a maritime patrol aircraft that was developed multinationally. The aircraft is used for patrol flights as well as for sub-hunting.",
+    "historic": "aircraft",
+    "model:wikidata": "Q662271",
+    "name": "Br1150 Breguet Atlantic",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q662271",
+    "vehicle:wikipedia": "de:Breguet Atlantic",
+    "wikimedia_commons": "Category:Breguet Atlantic 61+04 at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708284438,
+  "center": {
+    "lat": 47.6710803,
+    "lon": 9.5181781
+  },
+  "tags": {
+    "historic": "aircraft",
+    "model:wikidata": "Q312541",
+    "model:wikipedia": "de:Dornier Do 228",
+    "name": "Do 228",
+    "tourism": "attraction",
+    "wikimedia_commons": "Category:Dornier 228 D-ICDO at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708284439,
+  "center": {
+    "lat": 47.6709786,
+    "lon": 9.5181859
+  },
+  "tags": {
+    "historic": "aircraft",
+    "model:wikidata": "Q93618786",
+    "name": "Do 28 D Skyservant",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q537793",
+    "vehicle:wikipedia": "de:Dornier Do 28",
+    "wikimedia_commons": "Category:Dornier Do 28D 58+85 at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708284440,
+  "center": {
+    "lat": 47.6708560,
+    "lon": 9.5179332
+  },
+  "tags": {
+    "historic": "aircraft",
+    "model:wikidata": "Q324744",
+    "name": "Fiat G.91",
+    "operator": "Dornier Stiftung für Luft- und Raumfahrt",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q324744",
+    "vehicle:wikipedia": "de:Fiat G.91",
+    "wikimedia_commons": "Category:Fiat G.91 31+35 at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708284441,
+  "center": {
+    "lat": 47.6711692,
+    "lon": 9.5182811
+  },
+  "tags": {
+    "description": "Die Dornier 328 ist ein je nach Version mit Jet- oder Turboprop-Antrieb ausgestattetes Passagierflugzeug für Kurzstrecken, ausgestattet mit Druckkabine.",
+    "description:de": "Die Dornier 328 ist ein je nach Version mit Jet- oder Turboprop-Antrieb ausgestattetes Passagierflugzeug für Kurzstrecken, ausgestattet mit Druckkabine.",
+    "description:el": "Το Dornier 328 είναι ένα επιβατικό αεροσκάφος μικρών αποστάσεων εξοπλισμένο με κινητήρες jet ή turboprop, ανάλογα με την έκδοση, και εξοπλισμένο με καμπίνα υπό πίεση.",
+    "description:en": "The Dornier 328 is a turboprop-powered commuter airliner. Initially produced by Dornier Luftfahrt GmbH, the firm was acquired in 1996 by Fairchild Aircraft. The resulting firm, named Fairchild-Dornier, manufactured the 328 family in Oberpfaffenhofen, Germ",
+    "description:es": "El Dornier 328 es un avión de pasajeros de corta distancia equipado con motores a reacción o turbohélice, según la versión, y dotado de una cabina presurizada.",
+    "description:fr": "Le Dornier 328 est un avion de ligne court-courrier équipé de moteurs à réaction ou de turbopropulseurs, selon les versions, et doté d'une cabine pressurisée.",
+    "description:nl": "De Dornier 328 is een passagiersvliegtuig voor de korte afstand, uitgerust met straal- of schroefturbinemotoren, naar gelang van de versie, en voorzien van een drukcabine.",
+    "description:pt": "O Dornier 328 é um avião de passageiros de pequeno curso equipado com motores a jacto ou turbopropulsores, dependendo da versão, e equipado com uma cabine pressurizada.",
+    "historic": "aircraft",
+    "model:wikidata": "Q937949",
+    "name": "Do 328-300",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q937949",
+    "vehicle:wikipedia": "de:Dornier 328",
+    "wikimedia_commons": "Category:Dornier 328JET D-BEJR at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 708289025,
+  "center": {
+    "lat": 47.6703171,
+    "lon": 9.5181847
+  },
+  "tags": {
+    "description": "Die Dornier Do 31 war ein deutsches Senkrechtstarter-Frachtflugzeug. Wurde ab 1959 im Auftrag der Deutschen Bundeswehr entwickelt.",
+    "description:de": "Die Dornier Do 31 war ein deutsches Senkrechtstarter-Frachtflugzeug. Wurde ab 1959 im Auftrag der Deutschen Bundeswehr entwickelt.",
+    "description:en": "The Dornier Do 31 was a German vertical take-off cargo aircraft. It was developed from 1959 onwards on behalf of the German Bundeswehr.",
+    "description:es": "El Dornier Do 31 era un avión de carga alemán de despegue vertical. Se desarrolló a partir de 1959 por encargo de la Bundeswehr alemana.",
+    "description:fr": "Le Dornier Do 31 était un avion cargo allemand à décollage vertical. Il a été développé à partir de 1959 pour le compte de la Bundeswehr allemande.",
+    "description:ja": "ドルニエDo31は、ドイツの垂直離陸型貨物機である。 1959年以降、ドイツ連邦軍のために開発された。",
+    "description:nl": "De Dornier Do 31 was een Duits verticaal opstijgend vrachtvliegtuig. Het werd vanaf 1959 ontwikkeld in opdracht van de Duitse Bundeswehr.",
+    "description:pt": "O Dornier Do 31 era um avião de carga alemão de descolagem vertical. Foi desenvolvido a partir de 1959, em nome da Bundeswehr alemã.",
+    "description:ru": "Dornier Do 31 - немецкий грузовой самолет вертикального взлета. Он разрабатывался с 1959 года по заказу немецкого бундесвера.",
+    "historic": "aircraft",
+    "manufacturer": "Dornier",
+    "model": "Dornier Do-31",
+    "model:wikidata": "Q1245869",
+    "model:wikipedia": "de:Dornier Do 31",
+    "name": "Dornier Do-31",
+    "operator": "Dornier Stiftung für Luft- und Raumfahrt",
+    "tourism": "attraction",
+    "wheelchair": "no",
+    "wikimedia_commons": "Category:Dornier Do 31 D-9530 at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 714731805,
+  "center": {
+    "lat": 47.6508238,
+    "lon": 9.4741403
+  },
+  "tags": {
+    "area": "yes",
+    "artist_name": "Helmut Lutz",
+    "artwork_type": "sculpture",
+    "name": "Klangschiff",
+    "tourism": "artwork",
+    "website": "https://www.friedrichshafen.de/tourismus/entdecken/sehenswuerdigkeiten/detailseite/fuid/183/fcat/sehenswuerdigkeiten/sight/klangschiff/",
+    "wheelchair": "no",
+    "wikidata": "Q134572516",
+    "wikimedia_commons": "Category:Boat_of_sound_(Helmut_Lutz)"
+  }
+},
+{
+  "type": "way",
+  "id": 1092207521,
+  "center": {
+    "lat": 47.6579389,
+    "lon": 9.4738126
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Karl-Maybach-Platz"
+  }
+},
+{
+  "type": "way",
+  "id": 1258611892,
+  "center": {
+    "lat": 47.6873275,
+    "lon": 9.4918523
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "park",
+    "name": "Johannespark"
+  }
+},
+{
+  "type": "way",
+  "id": 1336226532,
+  "center": {
+    "lat": 47.6712629,
+    "lon": 9.5184811
+  },
+  "tags": {
+    "historic": "aircraft",
+    "model:wikidata": "Q19689163",
+    "name": "Do 228-100",
+    "tourism": "attraction",
+    "vehicle:wikidata": "Q312541",
+    "vehicle:wikipedia": "de:Dornier Do 228",
+    "wikimedia_commons": "Category:Dornier 228 D-CICE at Dornier Museum"
+  }
+},
+{
+  "type": "way",
+  "id": 1350449263,
+  "center": {
+    "lat": 47.6515888,
+    "lon": 9.4829619
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "level": "0",
+    "name": "ZOB Hafenbahnhof",
+    "public_transport": "station",
+    "uic_ref": "493510",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1387194533,
+  "center": {
+    "lat": 47.6518523,
+    "lon": 9.4827332
+  },
+  "tags": {
+    "amenity": "taxi",
+    "capacity": "3",
+    "level": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 1418601451,
+  "center": {
+    "lat": 47.6702050,
+    "lon": 9.5162497
+  },
+  "tags": {
+    "historic": "aircraft",
+    "manufacturer": "Dornier",
+    "model": "Dornier Do-24",
+    "model:wikidata": "Q1245866",
+    "model:wikipedia": "de:Dornier Do 24",
+    "name": "Do-24",
+    "operator": "Dornier Stiftung für Luft- und Raumfahrt",
+    "tourism": "attraction",
+    "wikimedia_commons": "Category:Dornier Do 24"
+  }
+},
+{
+  "type": "way",
+  "id": 1421015859,
+  "center": {
+    "lat": 47.6539561,
+    "lon": 9.4740332
+  },
+  "tags": {
+    "amenity": "bicycle_rental",
+    "bicycle_rental": "dropoff_point",
+    "level": "0",
+    "operator": "Tier"
+  }
+},
+{
+  "type": "way",
+  "id": 1431573595,
+  "center": {
+    "lat": 47.6710359,
+    "lon": 9.4960522
+  },
+  "tags": {
+    "email": "info@sc-tennis.de",
+    "leisure": "sports_centre",
+    "name": "SC Tennis Friedrichshafen",
+    "operator": "Unterabteilung Tennis des SC Friedrichshafen e.V.",
+    "phone": "+49 7541 55425",
+    "sport": "tennis",
+    "website": "https://www.sc-tennis.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1431573596,
+  "center": {
+    "lat": 47.6723273,
+    "lon": 9.4964138
+  },
+  "tags": {
+    "full_name": "SC Friedrichshafen 1950 e.V.",
+    "leisure": "sports_centre",
+    "name": "SC Friedrichshafen",
+    "sport": "soccer",
+    "website": "https://sc-friedrichshafen.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1434583439,
+  "center": {
+    "lat": 47.6505877,
+    "lon": 9.4695501
+  },
+  "tags": {
+    "check_date": "2026-09-03",
+    "landuse": "construction",
+    "name": "Energetische Sanierung - Graf-Zeppelin-Haus",
+    "opening_date": "2027-03-01",
+    "source:url": "https://www.schwaebische.de/regional/bodensee/friedrichshafen/s-bitte-mit-allen-bildern-2808-friedrichshafen-von-der-schweiz-bis-zum-gzh-seewasserleitung-mit-schiff-4815023"
+  }
+},
+{
+  "type": "way",
+  "id": 1451310281,
+  "center": {
+    "lat": 47.6517384,
+    "lon": 9.4783339
+  },
+  "tags": {
+    "fixme": "Abmessungen",
+    "leisure": "park",
+    "name": "Pop-Up-Park",
+    "source:url": "https://www.friedrichshafen.de/buerger-stadt/nachrichten-videos-bilder/alle-nachrichten/detailseite/nachrichten/pop-up-park-an-der-friedrichstrasse-fertiggestellt/",
+    "start_date": "2025-05-28"
+  }
+},
+{
+  "type": "way",
+  "id": 1557422885,
+  "center": {
+    "lat": 47.6669735,
+    "lon": 9.4397754
+  },
+  "tags": {
+    "contact:website": "https://www.tennis-tsvfischbach.de/",
+    "leisure": "sports_centre",
+    "name": "TSV Friedrichshafen-Fischbach 1914 e.V. Abteilung Tennis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "relation",
+  "id": 12772139,
+  "center": {
+    "lat": 47.6707324,
+    "lon": 9.5176477
+  },
+  "tags": {
+    "addr:city": "Friedrichshafen",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88046",
+    "addr:street": "Claude-Dornier-Platz",
+    "alt_name": "Luftfahrtmuseum Friedrichshafen",
+    "alt_name:de": "Luftfahrtmuseum Friedrichshafen",
+    "alt_name:en": "Friedrichshafen Aviation Museum",
+    "charge": "13.50 EUR",
+    "contact:email": "besucherservice@dorniermuseum.de",
+    "contact:facebook": "https://www.facebook.com/dorniermuseum/",
+    "contact:fax": "+49 7541 48736 51",
+    "contact:instagram": "https://www.instagram.com/dorniermuseum/",
+    "contact:phone": "+49 7541 48736 00",
+    "contact:website": "https://www.dorniermuseum.de",
+    "contact:youtube": "https://www.youtube.com/channel/UCLBN-bVTSjJmqN10oq_oirg",
+    "fee": "yes",
+    "fee:url": "https://www.dorniermuseum.de/museum/oeffnungszeiten-preise",
+    "museum": "aerospace",
+    "name": "Dornier Museum Friedrichshafen",
+    "name:de": "Dornier Museum Friedrichshafen",
+    "name:es": "Museo Dornier",
+    "name:pt": "Museu Dornier",
+    "opening_hours": "Tu-Su 10:00-17:00; May-Oct: 09:00-17:00",
+    "operator": "Dornier Stiftung für Luft- und Raumfahrt",
+    "operator:type": "private_non_profit",
+    "payment:cash": "yes",
+    "payment:cryptocurrencies": "no",
+    "payment:electronic_purses": "no",
+    "payment:girocard": "yes",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "type": "site",
+    "wheelchair": "yes",
+    "wheelchair:description": "Aufzug und Parkplätze vorhanden",
+    "wheelchair:description:de": "Aufzug und Parkplätze vorhanden",
+    "wikidata": "Q786797",
+    "wikipedia": "de:Dornier-Museum",
+    "wikipedia:en": "Dornier_Museum_Friedrichshafen"
+  }
+}
+
+  ]
+}

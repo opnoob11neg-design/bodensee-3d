@@ -1,7 +1,7 @@
 """從 OSM 匯出檔挑出要放的地點，補上中文名稱與說明，輸出 docs/places.json"""
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
-osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2', 'osm_rv3', 'osm_rv4', 'osm_fn2') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
+osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2', 'osm_rv3', 'osm_rv4', 'osm_fn2', 'osm_fn3') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
 def find(name, lat, lon):
     best = min(osm, key=lambda e: (e['tags'].get('name') != name, abs(e.get('center', e)['lat'] - lat) + abs(e.get('center', e)['lon'] - lon)))
     c = best.get('center', best); assert best['tags'].get('name') == name and abs(c['lat'] - lat) + abs(c['lon'] - lon) < .002, (name, lat, lon)
@@ -48,6 +48,16 @@ osmp('school', '拉芬斯堡市立圖書館', 'Stadtbücherei', 47.78123, 9.6094
 osmp('school', '腓特烈港市立圖書館', 'Medienhaus am See', 47.65021, 9.48232, '湖邊的公共圖書館。')
 
 osmp('move', '腓特烈港市區車站', 'Friedrichshafen Stadt', 47.65323, 9.4737, '腓特烈港的主要火車站，往拉芬斯堡、烏爾姆、林道都從這裡搭。旁邊就是公車總站。')
+own('move', '校區公車站（腓特烈港）', 'Hochschulen', 47.66535, 9.44551, '離 DHBW 校區最近的公車站，就在 Fallenbrunnen 旁邊。站名是「Hochschulen」，不是學校的名字。')
+own('move', '市區車站公車總站（腓特烈港）', 'Friedrichshafen Stadtbahnhof', 47.65267, 9.47351, '市區公車的主要轉車點，就在火車站前面。')
+own('move', '港口車站公車站（腓特烈港）', 'Friedrichshafen Hafenbahnhof (ZOB)', 47.65159, 9.48296, '離渡輪和快船碼頭最近的公車站。')
+own('move', '市區車站計程車（腓特烈港）', 'Taxi, Stadtbahnhof', 47.65239, 9.47382, '行李多或太晚沒有公車時用。')
+own('move', '港口車站計程車（腓特烈港）', 'Taxi, Hafenbahnhof', 47.65185, 9.48273)
+osmp('move', '郡政府車站（離校區最近）', 'Friedrichshafen Landratsamt', 47.65716, 9.452, '走到 DHBW 校區約 1 公里。小站，不是每班火車都停。')
+osmp('move', '曼策爾車站（腓特烈港西邊）', 'Friedrichshafen-Manzell', 47.66434, 9.42913, '離 Kaufland 近，走到校區約 1.5 公里。小站，不是每班火車都停。')
+osmp('move', '腓特烈港東站', 'Friedrichshafen Ost', 47.65141, 9.50209, '往林道方向的小站，不是每班火車都停。')
+osmp('move', '菲施巴赫車站（腓特烈港西邊）', 'Friedrichshafen-Fischbach', 47.67221, 9.4177, '小站，不是每班火車都停。')
+osmp('move', '腳踏車出租（腓特烈港）', 'Fahrradverleih Friedrichshafen', 47.65466, 9.46609, '湖邊有很長的自行車道，春天以後最適合騎。冬天去之前先打電話問有沒有營業。')
 osmp('move', '腓特烈港港口車站', 'Friedrichshafen Hafen', 47.65148, 9.4824, '離渡輪碼頭和齊柏林博物館最近的車站。')
 osmp('move', '腓特烈港機場車站', 'Friedrichshafen Flughafen', 47.67228, 9.52386)
 osmp('move', '腓特烈港機場', 'Flughafen Friedrichshafen', 47.67138, 9.5119)
@@ -68,7 +78,7 @@ osmp('move', '林道羅伊廷車站', 'Lindau-Reutin', 47.55246, 9.70311, '林�
 osmp('move', '康士坦茲車站', 'Konstanz', 47.65887, 9.17722)
 osmp('move', '羅曼斯霍恩車站（瑞士）', 'Romanshorn', 47.56553, 9.37929, '搭渡輪到瑞士後從這裡轉瑞士火車。瑞士用法郎，也不是歐盟國家，手機漫遊可能另外計費。')
 osmp('move', '往瑞士的汽車渡輪', 'Friedrichshafen Fähre', 47.651, 9.48423, '開往瑞士羅曼斯霍恩。帶護照和居留文件。')
-osmp('move', '往康士坦茲的雙體快船', 'Anlegestelle-Katamaran-Friedrichshafen', 47.64978, 9.48283, '直接橫越湖面到康士坦茲，不用繞湖。')
+osmp('move', '往康士坦茲的雙體快船', 'Anlegestelle-Katamaran-Friedrichshafen', 47.64978, 9.48283, '直接橫越湖面到康士坦茲，不用繞湖。冬季班次到 2027 年 3 月 19 日為止，風浪大時可能停開。', hours='週一到週六約每小時一班，末班 18:00\n週日、國定假日每 2 小時一班，10:00–16:00', src='腓特烈港與康士坦茲市政府公告')
 osmp('move', '梅爾斯堡汽車渡輪', 'Autofähre Meersburg - Staad', 47.69486, 9.26446, '往康士坦茲的施塔德碼頭。')
 
 SUN = '德國的超市和商店週日幾乎都不開，週六要先買好。'
@@ -147,7 +157,23 @@ osmp('office', '電信 O2 門市（腓特烈港）', 'O2', 47.65767, 9.48167, SI
 osmp('see', '齊柏林博物館', 'Zeppelin Museum', 47.65079, 9.48315, '看飛船興登堡號的客艙復原。')
 osmp('see', '防波堤觀景塔', 'Aussichtsplattform Moleturm', 47.64862, 9.48207, '爬上去看湖和對岸的阿爾卑斯山，天氣好的時候最清楚。')
 osmp('see', '多尼爾航空博物館', 'Dornier-Museum', 47.67047, 9.51727, '就在機場旁邊。')
-osmp('see', '宮殿教堂', 'Schlosskirche', 47.65003, 9.46496, '兩座洋蔥頂塔樓，是腓特烈港的地標。')
+osmp('see', '宮殿教堂', 'Schlosskirche', 47.65003, 9.46496, '兩座洋蔥頂塔樓，是腓特烈港的地標。11 月到 3 月裡面不開放，外面隨時能看。')
+own('see', '湖濱步道（腓特烈港）', 'Uferpromenade', 47.65023, 9.47719, '沿著湖邊走，天氣好時對岸就是阿爾卑斯山，隨時都能去。')
+osmp('see', '腓特烈港城堡', 'Schloss Friedrichshafen', 47.64982, 9.46491, '在宮殿教堂旁邊。城堡是私人住所，不開放參觀，只能從外面看。')
+osmp('see', '市區公園（腓特烈港）', 'Stadtgarten', 47.65109, 9.47385, '車站走到湖邊會經過的公園。')
+osmp('see', '聖尼古拉教堂（腓特烈港）', 'St. Nikolaus', 47.65022, 9.47966, '老城中心的教堂，就在市政廳旁邊。')
+osmp('see', '每週市集（腓特烈港市政廳前）', 'Wochenmarkt', 47.65001, 9.48, '買蔬菜、麵包、起司的露天市集。遇到國定假日不擺。')
+osmp('see', '邁巴赫展示館', 'Maybach Schaudepot', 47.64984, 9.48071, '看邁巴赫的引擎和老車，這個牌子就是從腓特烈港起家的。')
+osmp('see', '學校博物館', 'Schulmuseum', 47.65217, 9.46914, '重現以前的教室和上課情形。冬天只開下午。')
+osmp('see', '齊柏林村展示屋', 'Schauhaus im Zeppelindorf', 47.66677, 9.47886, '當年蓋給飛船公司員工住的社區。展示屋冬天不開，社區外面隨時能走走。')
+own('see', '齊柏林飛船機庫', 'Zeppelin NT', 47.67505, 9.50771, '現在還在飛的飛船從這裡起飛，在機場北邊。飛行有季節性，冬天可能看不到，參觀要先預約。')
+osmp('see', '機場觀景露台', 'Besucherterrasse Bodensee-Airport', 47.67308, 9.52339, '看飛機起降，也適合等人接機的時候去。')
+osmp('see', '腓特烈港藝術協會', 'Kunstverein', 47.65094, 9.48269, '小型當代藝術展覽，在齊柏林博物館附近。')
+osmp('see', '齊柏林伯爵會館', 'Graf-Zeppelin-Haus', 47.65087, 9.46908, '音樂會和表演的場地，就在湖邊，節目要上網查。')
+osmp('see', '埃里斯基希濕地', 'Eriskircher Ried', 47.63085, 9.51488, '湖邊的自然保護區，可以賞鳥，5 月底到 6 月有大片野生鳶尾花。只能走在步道上。')
+osmp('see', '室內游泳池 Sportbad', 'Sportbad', 47.66432, 9.48006, '冬天也能去的室內泳池。', hours='冬季：週日到週四 09:00–21:00\n週五、週六 09:00–22:00')
+osmp('see', '腓特烈港湖邊浴場', 'Strandbad Friedrichshafen', 47.65289, 9.45729, '夏天下湖游泳的地方，冬天不開。', hours='5 月 15 日到 9 月 15 日 09:00–20:00')
+osmp('see', '電影院 Cineplex', 'Cineplex Friedrichshafen', 47.66487, 9.48218, '電影多半是德語配音，想聽原音要找標示 OV 的場次。', hours='')
 osmp('see', '蒙福特城堡', 'Schloss Montfort', 47.5971, 9.53623, '朗根阿根湖邊的摩爾風格小城堡。')
 own('see', '林道港口', 'Hafen Lindau', 47.54442, 9.68351, '港口入口有石獅子和燈塔，旁邊是舊燈塔 Mangturm。')
 osmp('see', '梅爾斯堡古堡', 'Burg Meersburg', 47.69386, 9.27067, '湖邊山坡上的中世紀城堡。', hours='11 月到 2 月 10:00–18:00\n3 月到 10 月 09:00–18:30')
