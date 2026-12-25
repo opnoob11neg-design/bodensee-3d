@@ -23,7 +23,7 @@ try {
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
   check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
-  if (process.env.ONLY !== 'route') {
+  if (!process.env.ONLY) {
     const st = () => js(`return {z:__map.getZoom(),b:__map.getBearing(),p:__map.getPitch()}`), touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     const tap = async q => { const r = await js(`const r=document.querySelector('${q}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('${q}')!=null}`); await touch('touchStart', r.x, r.y); await touch('touchEnd'); return r; };
     const s0 = await st(); check('開場斜 40 度', Math.abs(s0.p - 40) < 1, s0.p);
@@ -54,6 +54,22 @@ try {
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
   check('斷網重開', await until('window.__map?.loaded()', 30)); check('斷網仍是綠燈', await until(`document.querySelector('#offline.ready')`));
+  if (!process.env.ONLY || process.env.ONLY === 'find') {
+    const type = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await wait(350); return js(`return [...document.querySelectorAll('#hits .row')].map(r=>r.innerText.replace(/\\n+/g,'｜'))`); };
+    check('放大鏡會打開並可直接打字', await js(`document.querySelector('#find').click();return document.activeElement.id==='q'&&!document.querySelector('#search').hidden`)); await wait(300); await shot('f1_empty');
+    for (const [q, want, top = 3] of [['看醫生', '醫院'], ['提款', '銀行'], ['買藥', '藥局'], ['超市', '超市'], ['亞洲', '華菱', 1], ['宿舍', '學生宿舍'], ['火車', '拉芬斯堡車站', 1], ['登記', '登記地址'], ['麵粉', '麵粉袋塔', 1], ['mehlsack', '麵粉袋塔', 1], ['kaufland 魏恩加滕', 'Kaufland（魏恩加滕）', 1], ['auslanderbehorde', '外國人事務處'], ['hafenbahnhof', '港口'], ['lidl', 'Lidl', 1]]) { const r = await type(q); check('搜尋 ' + q, r.slice(0, top).some(x => x.includes(want)), r.slice(0, 3).join(' / ')); }
+    for (const q of ['Tettnanger Straße', 'tettnanger strasse', 'tettnanger str.', 'tettnanger stra', 'Marktstrasse', 'gansbuhl', 'gaensbuehl']) { const r = await type(q); check('街道 ' + q, r.some(x => /拉芬斯堡$/.test(x) && x.toLowerCase().startsWith(q.slice(0, 3).replace('gan', 'gän').replace('gae', 'gän').toLowerCase())), `${r.length} 筆 ${r.slice(0, 3).join(' / ')}`); }
+    check('找不到會說明', !(await type('qqzzx')).length && await js(`return document.querySelector('#hits').innerText.includes('找不到')`)); await type('tettnanger'); await shot('f2_street');
+    await js(`[...document.querySelectorAll('#hits [data-s]')].find(r=>r.innerText.endsWith('拉芬斯堡')).click()`); await wait(800); await until('__map.areTilesLoaded()', 15); check('點街道會到那裡', await js(`const c=__map.unproject([innerWidth/2,200]);return document.querySelector('#search').hidden&&document.querySelector('#body h2').innerText==='Tettnanger Straße'&&!!document.querySelector('[data-go=walk]')&&Math.abs(__map.getCenter().lat-47.748)<.006`), await js(`return __map.getCenter().lat`)); await shot('f3_card');
+    await js(`document.querySelector('[data-cat=todo]').click()`); await wait(400); const td = await js(`return document.querySelector('#body').innerText`); check('待辦清單三段都在', ['出發前', '第一週', '第一個月', '兩週內登記地址'].every(x => td.includes(x)), td.slice(0, 12)); await shot('t1_todo');
+    await js(`const d=document.querySelector('[data-todo=anmeld]');d.querySelector('summary').click();d.querySelector('input').click()`); await wait(300); const t2 = await js(`const d=document.querySelector('[data-todo=anmeld]');d.scrollIntoView();return {done:d.classList.contains('done'),n:document.querySelector('.prog').innerText,open:d.open,y:document.querySelector('#body').scrollTop}`); check('打勾會記數', t2.done && t2.n.includes('1 /') && t2.open, JSON.stringify(t2)); await wait(200); await shot('t2_open');
+    await js(`document.querySelector('[data-todo=anmeld] [data-id]').click()`); check('從待辦連到市政廳卡片', await js(`return document.querySelector('#body h2').innerText.includes('市政廳')`)); await js(`document.querySelector('.back').click()`); check('回來時還在原位', await js(`return document.querySelector('[data-todo=anmeld]').open&&Math.abs(document.querySelector('#body').scrollTop-${t2.y})<3`));
+    check('待辦不會把地圖標記藏掉', await js(`return __map.getLayoutProperty('dot-more','visibility')!=='none'`));
+    await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); await js(`document.querySelector('[data-cat=todo]').click()`); check('重開後勾選還在', await js(`return document.querySelector('[data-todo=anmeld] input').checked`)); await js(`localStorage.removeItem('todo')`);
+    const w = await js(`return document.querySelector('#top').getBoundingClientRect().right`); check('上方按鈕沒有超出畫面', w <= 412, w);
+    if (process.env.ONLY) { check('搜尋和待辦沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
+    await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
+  }
   {
     const box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`), press = k => js(`document.querySelector('#route [data-r=${k}]').click()`), gps = (lat, lon) => cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 10 });
     const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });

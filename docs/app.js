@@ -1,6 +1,7 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
+import { TODO, SAME } from './todo.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -145,7 +146,7 @@ bar.onkeydown = e => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, Arr
 /* ---------- 定位 ---------- */
 let me = null, away = false; // away：人在地圖範圍外（例如還在台灣），舊位置不能再用
 function setMe(c) { const [w, s, e, n] = map.getMaxBounds().toArray().flat(); away = c.longitude < w || c.longitude > e || c.latitude < s || c.latitude > n; me = away ? null : [c.longitude, c.latitude]; }
-geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current) render(); onMove(e.coords.accuracy); });
+geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current && cat !== 'todo') render(); onMove(e.coords.accuracy); });
 geo.on('outofmaxbounds', e => { setMe(e.coords); toast('你現在不在地圖範圍內，到了波登湖附近再按'); });
 geo.on('error', e => toast(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置' : '暫時收不到 GPS，到戶外再試一次'));
 const dist = p => {
@@ -163,7 +164,8 @@ let y0 = null;
 $('#grip').addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true });
 $('#grip').addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 24) { e.preventDefault(); if (d < 0 && !current) render(); openSheet(d < 0); } });
 
-$('#cats').innerHTML = Object.entries(CATS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
+const TABS = { todo: ['待辦', '#8a4b08'], ...CATS };
+$('#cats').innerHTML = Object.entries(TABS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
 $('#cats').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   cat = cat === b.dataset.cat && !current ? null : b.dataset.cat; current = null;
@@ -173,11 +175,25 @@ $('#cats').onclick = e => {
 // 沒選分類時只突出重點地點；選了分類就全部列出
 function applyFilter() {
   if (!map.getLayer('place-dot')) return;
-  const key = ['==', ['get', 'key'], 1], one = ['==', ['get', 'cat'], cat];
-  for (const l of ['place-dot', 'place-name']) map.setFilter(l, cat ? one : key);
-  for (const l of ['dot-more', 'name-more']) { map.setFilter(l, ['!', key]); map.setLayoutProperty(l, 'visibility', cat ? 'none' : 'visible'); }
+  const key = ['==', ['get', 'key'], 1], one = ['==', ['get', 'cat'], cat], on = cat in CATS;
+  for (const l of ['place-dot', 'place-name']) map.setFilter(l, on ? one : key);
+  for (const l of ['dot-more', 'name-more']) { map.setFilter(l, ['!', key]); map.setLayoutProperty(l, 'visibility', on ? 'none' : 'visible'); }
 }
+/* 待辦：勾選只存在這支手機 */
+let ticks = new Set(); try { ticks = new Set(JSON.parse(localStorage.getItem('todo') || '[]')); } catch {}
+const byName = Object.fromEntries(places.map(p => [p.zh, p]));
+function renderTodo() {
+  const all = TODO.flatMap(s => s[2]), n = all.filter(i => ticks.has(i[0])).length;
+  $('#body').innerHTML = `<p class="prog"><span>做完 ${n} / ${all.length}</span><progress max="${all.length}" value="${n}"></progress></p>` + TODO.map(([t, sub, items]) => `<h3>${t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + items.map(([id, what, why, bring, ok, at]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'offline' ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}</details>`).join('')).join('') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
+}
+$('#body').addEventListener('change', e => {
+  const d = e.target.closest('[data-todo]'); if (!d) return;
+  ticks[e.target.checked ? 'add' : 'delete'](d.dataset.todo); d.classList.toggle('done', e.target.checked);
+  try { localStorage.setItem('todo', JSON.stringify([...ticks])); } catch { toast('這個瀏覽器不能存勾選，關掉就會不見'); }
+  const n = document.querySelectorAll('.todo.done').length; $('.prog span').textContent = `做完 ${n} / ${document.querySelectorAll('.todo').length}`; $('.prog progress').value = n;
+});
 function render() {
+  if (cat === 'todo') { renderTodo(); $('#body').scrollTop = 0; return; }
   const list = places.filter(p => !cat || p.cat === cat);
   if (me) list.sort((a, b) => dist(a) - dist(b));
   $('#body').innerHTML = list.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
@@ -187,7 +203,7 @@ function show(p) {
   current = p;
   if (p.pin) {
     const d = km(dist(p));
-    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>地圖上的點</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
+    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
     $('#body').scrollTop = 0; return;
   }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
@@ -203,12 +219,16 @@ function fly(p) {
   openSheet(false);
   map.flyTo({ center: [p.lon, p.lat], zoom: p.cat === 'see' ? 15 : 16, padding: { bottom: 130, top: 60, left: 0, right: 0 }, duration: calm ? 0 : 2200 });
 }
+let back = null; // 從待辦點進卡片，回來時還原展開和捲動位置
 $('#body').onclick = async e => {
-  const row = e.target.closest('.row');
-  if (row) show(places[row.dataset.id]);
-  else if (e.target.closest('.back')) { current = null; render(); }
+  const row = e.target.closest('[data-id]');
+  if (row) { const open = [...document.querySelectorAll('.todo[open]')].map(d => d.dataset.todo), y = $('#body').scrollTop; show(places[row.dataset.id]); if (open.length) back = { open, y }; }
+  else if (e.target.closest('.back')) {
+    current = null; render();
+    if (back && cat === 'todo') { for (const id of back.open) $(`[data-todo=${id}]`).open = true; $('#body').scrollTop = back.y; } back = null;
+  }
   else if (e.target.closest('[data-fly]')) fly(current);
-  else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: '地圖上的點' } : { p: [current.lon, current.lat], name: current.zh });
+  else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh });
   else if (e.target.closest('[data-from]')) { from = [current.lon, current.lat]; openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }
 };
@@ -217,6 +237,38 @@ map.on('click', e => {
   const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['place-dot', 'place-name', 'dot-more', 'name-more'] })[0];
   if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
 });
+
+/* ---------- 搜尋 ---------- */
+// 德文不用打對：ä=a=ae、ß=ss、Straße=Str.=strasse
+const norm = s => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/str(a|as|ass|asse)?(?![a-z])/g, 'str').replace(/[^\p{L}\p{N}]+/gu, '');
+const same = SAME.map(([w, r]) => [w.split(' ').map(norm), r]);
+const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || r.test?.(p.zh)).flatMap(s => s[0]) }));
+let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
+const score = (h, t) => h.zh.startsWith(t) || h.de.startsWith(t) || h.words.some(w => w === t) ? 0 : h.zh.includes(t) || h.de.includes(t) ? 2 : h.words.some(w => w.startsWith(t) || (t.length > 1 && t.includes(w) && w.length > 1)) ? 3 : h.all.includes(t) ? 4 : 99;
+async function search(q) {
+  const T = q.trim().split(/\s+/).map(norm).filter(Boolean); if (!T.length) return null;
+  const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 40).map(r => r[2]);
+  const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || a[1].k.length - b[1].k.length || (a[1].t === '拉芬斯堡' ? -1 : b[1].t === '拉芬斯堡' ? 1 : 0)).slice(0, 25).map(r => r[1]);
+  return { P, S };
+}
+let hits = { P: [], S: [] }, turn = 0;
+async function drawHits() {
+  const q = $('#q').value, n = ++turn, r = await search(q); if (n !== turn) return; hits = r || { P: [], S: [] };
+  $('#hits').innerHTML = !r ? `<p class="sub">可以打中文、德文，或直接說要做什麼。</p><div class="acts">${['看醫生', '提款', '超市', '宿舍', '火車', '買藥'].map(w => `<button class="btn" type="button" data-w="${w}">${w}</button>`).join('')}</div>`
+    : !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只有拉芬斯堡、魏恩加滕、腓特烈港和中間這一段。</p>'
+    : r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('');
+  $('#hits').scrollTop = 0;
+}
+const closeFind = () => { $('#search').hidden = true; $('#q').blur(); };
+$('#find').onclick = () => { $('#search').hidden = false; $('#q').focus(); $('#q').select(); drawHits(); loadStreets(); };
+$('#qx').onclick = closeFind; $('#q').oninput = drawHits;
+$('#q').onkeydown = e => { if (e.key === 'Escape') closeFind(); else if (e.key === 'Enter' && !e.isComposing) $('#q').blur(); };
+$('#hits').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.w) { $('#q').value = b.dataset.w; drawHits(); return; }
+  const s = hits.S[b.dataset.s], p = b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
+  closeFind(); show(p); map.jumpTo({ center: [p.lon, p.lat], zoom: 16, padding: { bottom: Math.min(innerHeight * .62, 560), top: 60, left: 0, right: 0 } }); openSheet(true);
+};
 
 /* ---------- 離線算路 ---------- */
 const VERB = { walk: '走到', bike: '騎到' }, box = $('#route');
@@ -336,8 +388,9 @@ $('#help').onclick = () => {
   $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
-    <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
+    <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能找街道，但找不到門牌。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
+    <dt>待辦</dt><dd>剛到時要辦的事，做完可以打勾。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡、魏恩加滕、腓特烈港和中間這一段；螢幕關掉時定位會停，打開就會繼續。</dd>
     <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
