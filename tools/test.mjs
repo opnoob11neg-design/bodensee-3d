@@ -37,6 +37,12 @@ try {
     const k = await until(`__map.queryRenderedFeatures({layers:['landmarks']}).length>=5`, 10), old = await js(`const d=(a,b)=>Math.hypot((a[0]-b[0])*74900,(a[1]-b[1])*111200);return __map.queryRenderedFeatures({layers:['buildings3d']}).filter(f=>[22,36,40,51,55].includes(f.properties.height)&&d([].concat(...[].concat(...f.geometry.coordinates)).slice(0,2),${JSON.stringify(c)})<25).length`);
     check('地標 ' + n, k && old === 0, `原方塊剩 ${old}`);
   }
+  const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('${t}')).click();return document.querySelector('#body').innerText`);
+  const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), c3 = await card('health', 'Goetheplatz');
+  check('已查證標示', c1.includes('已查證') && c1.includes('09:00–14:00') && c2.includes('整修中'), c2.slice(-60).replace(/\n+/g, ' '));
+  check('未能查證標示', c3.includes('未能查證') && !c3.includes('已查證'));
+  check('清單拉芬斯堡在前', await js(`document.querySelector('.back').click();return ['school','move','shop','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('.row')].map(r=>r.innerText),f=t.findIndex(x=>x.includes('腓特烈港'));return f>3&&!t.slice(f).some(x=>x.includes('拉芬斯堡')&&!x.includes('腓特烈港')&&!x.includes('以外'))})`));
+  await js(`const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')==='true')b.click()`);
   await js(`document.querySelector('#help').click()`); check('斷網看得到說明', await js(`return document.querySelector('#dlg').open&&document.querySelector('#dlgBody').innerText.includes('壞了怎麼辦')`)); await js(`document.querySelector('#dlg').close()`);
   await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 72, bearing: 165 });
   const el = await js(`return __map.queryTerrainElevation([9.7802,47.5074])`); check('普芬德山有高度', el !== null && Math.abs(el) > 100, el);

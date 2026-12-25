@@ -154,7 +154,7 @@ function show(p) {
     ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">導航（要網路）</a></div>
-    <p class="src">資料：${esc(p.src)}，${checked} 整理。時間可能變動，去之前先確認。</p>`;
+    <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
 function fly(p) {
@@ -225,7 +225,8 @@ $('#help').onclick = () => {
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉，兩指一起往上推會變斜。</dd>
     <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右邊的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
-    <dt>沒網路</dt><dd>左上角是綠燈就能離線用。導航和查班次還是要網路。</dd></dl>
+    <dt>沒網路</dt><dd>左上角是綠燈就能離線用。導航和查班次還是要網路。</dd>
+    <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>
     <h2>壞了怎麼辦</h2>
     <dl class="how"><dt>打不開</dt><dd>連上網路，從主畫面圖示再開一次。</dd>
     <dt>不是綠燈</dt><dd>連 Wi-Fi，按左上角繼續下載，已經存好的不會重抓。</dd>

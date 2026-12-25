@@ -220,6 +220,12 @@ own('see', '普芬德山（奧地利）', 'Pfänder', 47.5075, 9.7797, '在布�
 # 地圖上優先顯示的地點，其餘放大或選分類才出現
 KEY = '''DHBW 拉芬斯堡校區（商學）|DHBW 國際處|拉芬斯堡校區圖書館|DHBW 腓特烈港校區（工程）|拉芬斯堡車站|魏恩加滕車站|腓特烈港市區車站|腓特烈港港口車站|腓特烈港機場|林道島車站|康士坦茲車站|往瑞士的汽車渡輪|往康士坦茲的雙體快船|梅爾斯堡汽車渡輪|腓特烈港醫院|拉芬斯堡聖伊莉莎白醫院|拉芬斯堡市政廳：登記地址|拉芬斯堡外國人事務處：辦居留|腓特烈港市政廳：登記地址、辦居留|主廣場（拉芬斯堡）|麵粉袋塔|Blaserturm 鐘塔|宮殿教堂|防波堤觀景塔|齊柏林博物館|林道港口|梅爾斯堡古堡|邁瑙島|普芬德山（奧地利）|聖馬丁大教堂|華菱亞洲超市（拉芬斯堡）'''.split('|')
 assert not (bad := set(KEY) - {p['zh'] for p in P}), bad
+# 官網查證結果：有 ok 的才算已查證，其他欄位覆蓋上面的內容
+V = json.loads((here / 'verified.json').read_text(encoding='utf-8'))
+assert not (bad := set(V) - {p['zh'] for p in P}), bad
+for p in P:
+    v = dict(V.get(p['zh'], {})); p['ok'] = v.pop('ok', ''); p.update(v)
+P.sort(key=lambda p: p['lat'] < 47.74)  # 朋友在拉芬斯堡上課，拉芬斯堡和魏恩加滕排前面
 for i, p in enumerate(P): p['id'] = i; p['key'] = int(p['zh'] in KEY)
 (here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': '2026-12-25', 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(len(P)); [print(p['zh'], '|', p['hours'].replace('\n', ' / '), '|', p['tel']) for p in P if p['hours']]
