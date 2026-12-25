@@ -14,23 +14,22 @@ button{cursor:pointer}
 .pill[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}
 .ready .dot{background:var(--ok)}
-.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:calc(100px + var(--sb))}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(22,48,59,.16);height:min(62dvh,560px);transform:translateY(calc(100% - 100px - var(--sb)));transition:transform .28s ease;display:flex;flex-direction:column}
+.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:calc(148px + var(--sb))}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(22,48,59,.16);height:min(66dvh,600px);transform:translateY(calc(100% - 142px - var(--sb)));transition:transform .28s ease;display:flex;flex-direction:column}
 #sheet.open{transform:none}
 #grip{border:0;background:none;height:32px;width:100%;flex:none;display:grid;place-items:center}
 #grip i{width:44px;height:5px;border-radius:3px;background:#b9c7ca}
-#cats{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 12px;flex:none;scrollbar-width:none}
-#cats::-webkit-scrollbar{display:none}
-#cats button{flex:none;min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+#cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:2px 12px 12px;flex:none}#cats [data-cat=health]{grid-column:span 2}#cats [data-cat=todo],#cats [data-cat=fav]{background:#f6eddc}
+#cats button{min-width:0;min-height:44px;padding:0;justify-content:center;white-space:nowrap;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
 #cats button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-#cats button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#cats button[aria-pressed=true][data-cat]{background:var(--c);border-color:var(--c);color:#fff}
 #cats button[aria-pressed=true]::before{background:#fff}
 #body{overflow-y:auto;padding:0 16px calc(20px + var(--sb));flex:1;overscroll-behavior:contain}
 #sheet:not(.open) #body{visibility:hidden}
 .row{display:flex;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;gap:12px;align-items:baseline}
 .row::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
 .row b{display:block;font-size:16px}.row small{color:var(--mute);font-size:14px;display:block}
-.row span:first-child{flex:1;min-width:0}.row .d{color:var(--mute);font-size:14px;white-space:nowrap}
+.row>span:first-child{flex:1;min-width:0}.row .d,.row .end{color:var(--mute);font-size:14px;white-space:nowrap}.end{text-align:right}.end .d{display:block}
 .tag{display:table;margin:0 0 4px;padding:1px 10px;border-radius:9px;background:var(--c);color:#fff;font-size:13px;font-weight:600}
 .how{margin-bottom:18px}.how dt{color:var(--lake);font-weight:600;white-space:nowrap}
 .back{border:0;background:none;padding:10px 0;min-height:44px;color:var(--lake);font-weight:600}
@@ -54,7 +53,7 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 .src .yes{background:#dcefe2;color:#1d5c37}
 .src .no{background:#f6e6c8;color:#6b4708}
 
-#ctl{position:fixed;right:10px;bottom:calc(112px + var(--sb));z-index:3;display:flex;flex-direction:column;gap:6px;transition:opacity .2s;touch-action:none}
+#ctl{position:fixed;right:10px;bottom:calc(154px + var(--sb));z-index:3;display:flex;flex-direction:column;gap:6px;transition:opacity .2s;touch-action:none}
 #ctl button{width:50px;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--paper);display:grid;place-items:center;padding:0;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(22,48,59,.16);touch-action:manipulation}
 #ctl button:active{background:var(--soft)}
 #ctl svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -67,7 +66,7 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 #tilt i{position:absolute;left:13px;width:28px;height:28px;margin-bottom:-14px;border-radius:50%;background:var(--lake);border:3px solid #fff;box-shadow:0 1px 5px rgba(22,48,59,.4)}
 @media(max-width:799px){.sheet-open #ctl{opacity:0;visibility:hidden}}
 @media(min-width:800px){#ctl{bottom:16px}}
-@media(max-height:620px){#ctl{gap:3px}#ctl button{width:44px;height:44px}}
+@media(max-height:740px){#ctl{gap:3px}#ctl button{width:44px;height:44px}}
 
 #route{position:fixed;z-index:3;top:calc(64px + var(--st));left:12px;right:12px;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 2px 12px rgba(22,48,59,.2)}
 #route b{display:block;padding-right:40px}
@@ -132,3 +131,5 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 #big small{font-size:17px;color:#444}#big span{font-size:20px;margin-bottom:auto}#big .btn{min-height:54px;flex:none}
 .go,.cold ul{margin:6px 0 10px;padding-left:20px}.go li,.cold li{margin:0 0 8px}
 .cold{margin:0 0 10px;padding:4px 14px;border-radius:12px;background:#eef0f8}.cold summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.seg{position:sticky;top:0;z-index:1;display:flex;gap:4px;margin:0 0 4px;padding:4px;border-radius:12px;background:#e6ecec;box-shadow:0 0 0 4px var(--paper)}.seg button{flex:1;min-height:44px;padding:0 4px;border:0;border-radius:9px;background:none;font-weight:600;font-size:15px;white-space:nowrap}.seg [aria-pressed=true]{background:#fff;color:var(--lake);box-shadow:0 1px 4px rgba(22,48,59,.2)}.seg :disabled{color:#8d9da2}
+.cold{margin-top:10px}.cold summary{list-style:none}.cold summary::-webkit-details-marker{display:none}.cold summary::after{content:"";width:8px;height:8px;margin:0 0 4px auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}.cold[open] summary::after{transform:rotate(-135deg)}

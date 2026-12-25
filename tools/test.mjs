@@ -19,6 +19,10 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride', { width: 412, height: 915, deviceScaleFactor: 1.5, mobile: true }); await cdp('Emulation.setTouchEmulationEnabled', { enabled: true });
   await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] });
   await cdp('Emulation.setGeolocationOverride', { latitude: 47.6546, longitude: 9.4731, accuracy: 20 });
+  // 時間固定在平日週一，清單上的今天時間才驗得準
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `{const D=Date;globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super('2027-01-11T10:00:00Z')}}}` });
+  // 清單分城市，找卡片時三區都翻
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__row=t=>{const f=()=>[...document.querySelectorAll('#body .row')].find(r=>typeof t==='string'?r.innerText.includes(t):t(r));let r=f();for(const k of ['rv','fn','x']){if(r)break;document.querySelector('[data-reg='+k+']:not(:disabled)')?.click();r=f()}return r}` });
   await cdp('Page.navigate', { url: URL_ });
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
@@ -45,7 +49,7 @@ try {
   check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 330 : 60), await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) {
     for (const m of ['walk', 'bike']) {
-      await js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('麵粉袋塔')).click();document.querySelector('[data-go=${m}]').click()`);
+      await js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')!=='true')b.click();__row('麵粉袋塔').click();document.querySelector('[data-go=${m}]').click()`);
       if (m === 'walk') { await until(`document.querySelector('[data-r=pick]')`, 10); await js(`document.querySelector('[data-r=pick]').click();__map.fire('click',{lngLat:{lng:9.6066,lat:47.7834},point:{x:9,y:9}})`); }
       check('線上版能算路線 ' + m, await until(`document.querySelector('#route .sum')&&document.querySelector('#route b').innerText.startsWith('${m === 'walk' ? '走' : '騎'}')`, 30), await js(`return document.querySelector('#route').innerText.replace(/\\n+/g,' ')`));
     }
@@ -72,9 +76,13 @@ try {
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); await js(`document.querySelector('[data-cat=todo]').click()`); check('重開後勾選還在', await js(`return document.querySelector('[data-todo=anmeld] input').checked`)); await js(`localStorage.removeItem('todo')`);
     const w = await js(`return document.querySelector('#top').getBoundingClientRect().right`); check('上方按鈕沒有超出畫面', w <= 412, w);
     {
-      const open = c => js(`document.querySelector('#qx').click();if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click()`), tx = () => js(`return document.querySelector('#body').innerText`), row = t => js(`[...document.querySelectorAll('#body .row')].find(r=>r.innerText.includes('${t}')).click()`);
-      await open('winter'); await wait(300); check('冬天分類有外出準備和店家', (await tx()).includes('冬天出門前看一下') && await js(`return document.querySelectorAll('#body .row').length`) >= 20); await shot('n1_winter');
-      check('冬天分類有咖啡和甜點', (await tx()).includes('咖啡和甜點') && (await tx()).includes('Pano')); await js(`document.querySelectorAll('#body h3')[1].scrollIntoView()`); await wait(200); await shot('n2_cafe');
+      const open = c => js(`document.querySelector('#qx').click();if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click()`), tx = () => js(`return document.querySelector('#body').innerText`), row = t => js(`__row('${t}').click()`);
+      await open('todo'); await wait(200); check('冬天提醒在待辦裡，平常收合', await js(`const c=document.querySelector('#body .cold');return !!c&&!c.open&&c.innerText.includes('冬天出門前看一下')`)); await shot('n0_todo');
+      const chips = await js(`return [...document.querySelectorAll('#cats button')].map(b=>{const r=b.getBoundingClientRect();return [b.innerText,r.left>=0&&r.right<=innerWidth&&r.height>=44&&b.scrollWidth<=b.clientWidth+1]})`); check('九個分類都看得到', chips.length === 9 && chips.every(c => c[1]), JSON.stringify(chips));
+      await open('eat'); await wait(300); const eat = await tx(); check('吃喝有咖啡和學生餐廳', eat.includes('Pano') && eat.includes('學生餐廳') && !eat.includes('H&M')); check('先列拉芬斯堡', !eat.includes('（腓特烈港') && await js(`return document.querySelector('[data-reg=rv]').getAttribute('aria-pressed')==='true'`)); check('清單寫今天時間', /Pano[^]{0,60}08:00–19:00/.test(eat) && eat.includes('時間未查到') && !eat.includes('（拉芬斯堡）')); await shot('n1_eat');
+      await js(`document.querySelector('[data-reg=fn]').click()`); await open('shop'); await wait(200); const fnShop = await tx(); check('城市選擇會帶到別的分類', fnShop.includes('C&A') && !fnShop.includes('H&M')); await shot('n2_shop');
+      await js(`document.querySelector('[data-reg=x]').click()`); await open('health'); check('沒有卡片的城市退回拉芬斯堡', await js(`return document.querySelector('[data-reg=x]').disabled&&document.querySelector('[data-reg=rv]').getAttribute('aria-pressed')==='true'&&document.querySelectorAll('#body .row').length>5`)); await js(`document.querySelector('[data-reg=rv]').click()`);
+      await open('see'); const y0 = await js(`const b=document.querySelector('#body');b.scrollTop=300;const y=b.scrollTop;document.querySelectorAll('#body .row')[8].click();document.querySelector('.back').click();return [y,b.scrollTop]`); check('看完卡片回到清單原位', y0[0] > 100 && Math.abs(y0[0] - y0[1]) < 3, y0);
       await open('move'); await row('拉芬斯堡車站公車站'); await wait(300); const bus = await tx(); check('公車站寫往哪裡和班距', bus.includes('往哪裡、多久一班') && bus.includes('宿舍 Weingartshof 站') && bus.includes('6 號站牌') && bus.includes('bodo 官網')); await shot('n3_bus');
       await open('see'); await row('烏爾姆大教堂'); await wait(300); check('範圍外的景點不給離線導航', (await tx()).includes('離線地圖的範圍外') && !await js(`return !!document.querySelector('#body [data-go],#body [data-fly]')`)); await shot('n4_ulm'); await js(`document.querySelector('.back').click()`);
       for (const [w, t] of [['外套', 'C&A'], ['咖啡', 'Pano'], ['商場', 'Gänsbühl'], ['溫泉', '瓦爾德塞溫泉']]) { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value='${w}';i.dispatchEvent(new Event('input'))`); check('搜尋「' + w + '」', await until(`document.querySelector('#hits').innerText.includes('${t}')`, 5)); }
@@ -108,7 +116,7 @@ try {
   if (process.env.ONLY !== 'rest') {
     const box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`), press = k => js(`document.querySelector('#route [data-r=${k}]').click()`), gps = (lat, lon) => cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 10 });
     const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-    const openCard = (c, t) => js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('${t}')).click()`);
+    const openCard = (c, t) => js(`if(!document.querySelector('#sheet.open'))document.querySelector('#grip').click();document.querySelector('.back')?.click();const b=document.querySelector('[data-cat=${c}]');if(b.getAttribute('aria-pressed')!=='true')b.click();__row('${t}').click()`);
     const goto = async (c, t, m = 'walk') => { await openCard(c, t); await js(`document.querySelector('[data-go=${m}]').click()`); await wait(200); await until(`!document.querySelector('#route').innerText.includes('計算中')`, 15); };
     const lost = () => js(`return document.querySelector('#route').classList.contains('lost')`), dist = s => { const m = s.match(/([\d.]+) (km|m)・約/); return m ? m[1] * (m[2] === 'km' ? 1000 : 1) : 0; };
     await goto('see', '麵粉袋塔'); check('沒定位會問出發點', (await box()).includes('還不知道你從哪裡出發'), await box()); await shot('r1_ask');
@@ -144,11 +152,11 @@ try {
     const k = await until(`__map.queryRenderedFeatures({layers:['landmarks']}).length>=5`, 10), old = await js(`const d=(a,b)=>Math.hypot((a[0]-b[0])*74900,(a[1]-b[1])*111200);return __map.queryRenderedFeatures({layers:['buildings3d']}).filter(f=>[22,36,40,51,55].includes(f.properties.height)&&d([].concat(...[].concat(...f.geometry.coordinates)).slice(0,2),${JSON.stringify(c)})<25).length`);
     check('地標 ' + n, k && old === 0, `原方塊剩 ${old}`);
   }
-  const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('${t}')).click();return document.querySelector('#body').innerText`);
+  const card = (c, t) => js(`document.querySelector('.back')?.click();document.querySelector('[data-cat=${c}]').click();__row('${t}').click();return document.querySelector('#body').innerText`);
   const c1 = await card('health', 'Seehas'), c2 = await card('see', 'Blaserturm'), c3 = await card('health', 'Goetheplatz');
   check('已查證標示', c1.includes('已查證') && c1.includes('09:00–14:00') && c2.includes('整修中'), c2.slice(-60).replace(/\n+/g, ' '));
   check('未能查證標示', c3.includes('未能查證') && !c3.includes('已查證'));
-  check('清單拉芬斯堡在前', await js(`document.querySelector('.back').click();return ['school','move','shop','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('.row')].map(r=>r.innerText),f=t.findIndex(x=>x.includes('腓特烈港'));return f>3&&!t.slice(f).some(x=>x.includes('拉芬斯堡')&&!x.includes('腓特烈港')&&!x.includes('以外'))})`));
+  check('清單預設拉芬斯堡、重點在前', await js(`document.querySelector('.back').click();document.querySelector('[data-reg=rv]').click();return ['school','eat','shop','move','health','office','see'].every(c=>{const b=document.querySelector('[data-cat='+c+']');if(b.getAttribute('aria-pressed')!=='true')b.click();const t=[...document.querySelectorAll('#body .row')].map(r=>r.innerText);return t.length>4&&!t.some(x=>x.includes('腓特烈港'))})`));
   await js(`const b=document.querySelector('[data-cat=see]');if(b.getAttribute('aria-pressed')==='true')b.click()`);
   await js(`document.querySelector('#help').click()`); check('斷網看得到說明', await js(`return document.querySelector('#dlg').open&&document.querySelector('#dlgBody').innerText.includes('壞了怎麼辦')`)); await js(`document.querySelector('#dlg').close()`);
   await (await import('./test-sos.mjs')).default({ js, check, cdp, wait, until, shot });
@@ -159,12 +167,12 @@ try {
   await js(`document.querySelector('.maplibregl-ctrl-geolocate').click()`); check('GPS 藍點', await until(`document.querySelector('.maplibregl-user-location-dot')`)); await wait(3500); await until('__map.areTilesLoaded()'); await shot('6_gps');
   await js(`document.querySelector('[data-cat=shop]').click()`); await wait(500); await shot('7_list');
   check('清單依距離排序', (await js(`return document.querySelector('.row b').textContent`)).startsWith('REWE City'), await js(`return document.querySelector('.row').innerText.replace(/\\n/g,' ')`));
-  await js(`document.querySelector('[data-cat=office]').click();[...document.querySelectorAll('.row')].find(r=>r.innerText.includes('Rathaus\\n')||r.innerText.includes('腓特烈港市政廳')).click()`); await wait(400); await shot('8_card');
+  await js(`document.querySelector('[data-cat=office]').click();__row('腓特烈港市政廳').click()`); await wait(400); await shot('8_card');
   const over = await js(`return document.documentElement.scrollWidth-innerWidth`); check('沒有橫向溢出', over <= 0, over);
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
   for (const [city, tag, lat, lon, km, cats] of [
-    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 10], ['office', 12]]],
+    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 10], ['office', 12], ['eat', 12]]],
     ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 11], ['office', 14], ['move', 13], ['see', 15], ['shop', 17], ['health', 10]]]]) {
     await cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 20 });
     for (const [c, n] of cats) {

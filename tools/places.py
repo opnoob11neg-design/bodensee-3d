@@ -27,15 +27,15 @@ DH = 'DHBW Ravensburg 官網'
 osmp('school', 'DHBW 腓特烈港校區（工程）', 'DHBW Ravensburg Campus Friedrichshafen', 47.66546, 9.44743, '工程學院校區，主建築是 Fallenbrunnen 2。', addr='Fallenbrunnen 2, 88045 Friedrichshafen', tel='+49754120770', src=DH)
 osmp('school', 'DHBW 拉芬斯堡校區（商學）', 'DHBW Ravensburg', 47.77975, 9.61366, '商學院校區，在老城的主廣場旁。', src=DH)
 own('school', 'DHBW 國際處', 'International Office', 47.7815, 9.61478, '交換生報到、住宿、簽證文件有問題就找這裡。學校資料寫，住學生宿舍的人抵達當天，國際處會到拉芬斯堡車站或腓特烈港機場接人，出發前先把班次告訴他們。每年 1 月 6 日是當地國定假日，商店和辦公室大多不開。', 'Marktstraße 13-15, 88212 Ravensburg', tel='+49751189992752', src='DHBW 2026/2027 Fact Sheet')
-osmp('school', '拉芬斯堡校區學生餐廳', 'Mensa Ravensburg - Seezeit', 47.77982, 9.61355, '和商學院主樓同一個地址。午餐時段是平日 11:30–13:30。寒假休到 2027 年 1 月 8 日，1 月 11 日重新開放。', hours='週一到週四 08:00–15:00\n週五 08:00–14:30\n國定假日休息', src='Seezeit 官網')
+osmp('eat', '拉芬斯堡校區學生餐廳', 'Mensa Ravensburg - Seezeit', 47.77982, 9.61355, '和商學院主樓同一個地址。午餐時段是平日 11:30–13:30。寒假休到 2027 年 1 月 8 日，1 月 11 日重新開放。', hours='週一到週四 08:00–15:00\n週五 08:00–14:30\n國定假日休息', src='Seezeit 官網')
 own('school', '拉芬斯堡校區圖書館', 'DHBW Bibliothek, Klösterle', 47.77865, 9.60910, '門口有還書箱，閉館時也能還書。1 月 6 日國定假日休館。', 'Rudolfstraße 19, 88214 Ravensburg', '週一到週五 09:00–20:00\n週六 10:00–18:00', src=DH)
 osmp('school', '拉芬斯堡商學院教學樓', 'DHBW Bank,Industrie,International Business', 47.77975, 9.61554, '地圖上標的是銀行、工業和國際商務科系。學校有好幾棟樓分散在老城，上課前先看課表上的地址。', src='OpenStreetMap')
 osmp('school', '拉芬斯堡影印店', 'Copy Shop', 47.78012, 9.61614, '印報告、印辦居留要的文件。')
 osmp('school', '拉芬斯堡文具店', 'Schaal', 47.78173, 9.61323)
 osmp('school', '拉芬斯堡社區大學', 'Volkshochschule Ravensburg', 47.7822, 9.61789, '通常會開德文課，課表和費用要上網查。')
 osmp('school', '拉芬斯堡青年諮詢站', 'aha - Tipps & Infos für junge Leute', 47.78092, 9.61398, '給年輕人問生活、打工、活動資訊的地方。')
-osmp('school', '魏恩加滕學生餐廳', 'Mensa Weingarten - Seezeit', 47.81175, 9.64951, '另一所大學旁的學生餐廳，跟拉芬斯堡的餐廳是同一個單位經營。寒假休到 2027 年 1 月 6 日，1 月 7 日重新開放。', hours='週一到週五')
-osmp('school', '腓特烈港校區學生餐廳', 'Mensa DHBW Fallenbrunnen', 47.66491, 9.44761, '校區旁的學生餐廳。寒假休到 2027 年 1 月 8 日，1 月 11 日重新開放。', hours='週一到週五 08:00–14:00', src='Seezeit 官網')
+osmp('eat', '魏恩加滕學生餐廳', 'Mensa Weingarten - Seezeit', 47.81175, 9.64951, '另一所大學旁的學生餐廳，跟拉芬斯堡的餐廳是同一個單位經營。寒假休到 2027 年 1 月 6 日，1 月 7 日重新開放。', hours='週一到週五')
+osmp('eat', '腓特烈港校區學生餐廳', 'Mensa DHBW Fallenbrunnen', 47.66491, 9.44761, '校區旁的學生餐廳。寒假休到 2027 年 1 月 8 日，1 月 11 日重新開放。', hours='週一到週五 08:00–14:00', src='Seezeit 官網')
 osmp('school', '腓特烈港校區圖書館', 'DHBW Bibliothek', 47.665, 9.44793, '寒假休到 2027 年 1 月 10 日。下面是有館員的時間，其他時候只要大樓開著，刷學生證就能進去。', addr='Fallenbrunnen 2, 88045 Friedrichshafen', hours='週一、週三 09:00–14:00\n週二、週四 09:00–17:00\n週五 09:00–12:00\n（到 2027 年 1 月 27 日為止）', src=DH)
 osmp('school', '腓特烈港工程學院 13 號樓', 'DHBW - Fakultät Technik', 47.66578, 9.44701, '工程學院的另一棟樓。校區內用 Fallenbrunnen 加門牌號碼認樓，上課前先看課表。')
 osmp('school', '齊柏林大學（隔壁學校）', 'Zeppelin Universität - ZF Campus', 47.66561, 9.44914, '跟 DHBW 是不同的學校，就在旁邊，找教室時不要走錯。')
@@ -227,11 +227,11 @@ add('shop', 'Gänsbühl 購物中心（拉芬斯堡）', 'Gänsbühl Center', 47
 add('shop', 'Bodensee Center 購物中心（腓特烈港）', 'Bodensee Center', 47.66523, 9.4849, '腓特烈港東北邊的室內商場，裡面有賣冬衣和運動用品的 Intersport Locher。週日不開。', 'Ailinger Straße 109, 88046 Friedrichshafen', '週一到週六 09:00–20:00')
 add('shop', 'LAGO 購物中心（康士坦茲）', 'LAGO Shopping-Center', 47.65676, 9.17615, '康士坦茲車站旁的大型室內商場。週日商店不開，部分餐廳照常營業。', 'Bodanstraße 1, 78462 Konstanz', '週一到週五 10:00–20:00\n週六 09:30–20:00\nALDI 和 dm 週一到週六 08:00–20:00')
 add('shop', 'Lindaupark 購物中心（林道）', 'Lindaupark', 47.55397, 9.70302, '在林道羅伊廷車站附近的室內商場，不在島上。週日不開。', 'Kemptener Straße 1, 88131 Lindau', '商場 週一到週六 08:30–20:00\n多數店 10:00–19:00', '+498382277560')
-add('winter', 'H&M（拉芬斯堡 Gänsbühl 商場內）', 'H&M', 47.78050, 9.61680, '平價外套、毛衣、手套和帽子。', 'Gänsbühl 2, 88212 Ravensburg', '週一到週六 10:00–19:00', ok='Gänsbühl 商場官網')
-add('winter', 'Schmid 鞋子和運動用品（拉芬斯堡 Gänsbühl 商場內）', 'Schmid Schuhe Mode Sport', 47.78042, 9.61699, '買防水、止滑的冬靴。鞋底要有深紋路，平底球鞋在雪地上很滑。', 'Gänsbühl 2, 88212 Ravensburg', '週一到週六 10:00–19:00', ok='Gänsbühl 商場官網')
-add('winter', 'Reischmann 運動用品（拉芬斯堡）', 'Sport Reischmann', 47.78136, 9.61025, '當地的大型服飾和運動用品店，有厚外套、滑雪衣和登山鞋。', 'Bachstraße 52, 88214 Ravensburg', '週一到週五 10:00–18:30\n週六 10:00–18:00')
-add('winter', 'Intersport Locher（腓特烈港 Bodensee Center 內）', 'Intersport Locher', 47.6652, 9.48561, '運動用品店，有防水外套、手套和冬靴。', 'Ailinger Straße 109, 88046 Friedrichshafen', '週一到週六 09:30–19:00', '+4975412899540')
-add('winter', 'C&A（腓特烈港市區）', 'C&A', 47.65132, 9.48166, '平價外套、毛衣和保暖內衣。', 'Buchhornplatz 10, 88045 Friedrichshafen', '週一到週六 09:30–19:00', '+49754128940')
+add('shop', 'H&M（拉芬斯堡 Gänsbühl 商場內）', 'H&M', 47.78050, 9.61680, '平價外套、毛衣、手套和帽子。', 'Gänsbühl 2, 88212 Ravensburg', '週一到週六 10:00–19:00', ok='Gänsbühl 商場官網', wear=1)
+add('shop', 'Schmid 鞋子和運動用品（拉芬斯堡 Gänsbühl 商場內）', 'Schmid Schuhe Mode Sport', 47.78042, 9.61699, '買防水、止滑的冬靴。鞋底要有深紋路，平底球鞋在雪地上很滑。', 'Gänsbühl 2, 88212 Ravensburg', '週一到週六 10:00–19:00', ok='Gänsbühl 商場官網', wear=1)
+add('shop', 'Reischmann 運動用品（拉芬斯堡）', 'Sport Reischmann', 47.78136, 9.61025, '當地的大型服飾和運動用品店，有厚外套、滑雪衣和登山鞋。', 'Bachstraße 52, 88214 Ravensburg', '週一到週五 10:00–18:30\n週六 10:00–18:00', wear=1)
+add('shop', 'Intersport Locher（腓特烈港 Bodensee Center 內）', 'Intersport Locher', 47.6652, 9.48561, '運動用品店，有防水外套、手套和冬靴。', 'Ailinger Straße 109, 88046 Friedrichshafen', '週一到週六 09:30–19:00', '+4975412899540', wear=1)
+add('shop', 'C&A（腓特烈港市區）', 'C&A', 47.65132, 9.48166, '平價外套、毛衣和保暖內衣。', 'Buchhornplatz 10, 88045 Friedrichshafen', '週一到週六 09:30–19:00', '+49754128940', wear=1)
 for a in [('Pano 咖啡麵包店（拉芬斯堡）', 'Pano', 47.78145, 9.61213, '早餐、三明治和蛋糕。週日也開。', 'Bachstraße 15, 88214 Ravensburg', '週一到週五 08:00–19:00\n週六 07:30–19:00\n週日 09:00–17:00', '+4975137067829'),
  ('Café Reck 咖啡館（拉芬斯堡）', 'Café Reck', 47.78288, 9.61413, '聖母教堂附近的咖啡館。官網寫 1 月 6 日國定假日也開，09:00–17:00。', 'Kirchstraße 15, 88212 Ravensburg', '週一到週六 09:00–17:00\n週日 10:00–17:00', ''),
  ('Fiete & Frieda 蛋糕店（拉芬斯堡）', 'Fiete & Frieda', 47.78127, 9.61736, '自家烘焙的蛋糕，Gänsbühl 商場附近。週二公休。', 'Herrenstraße 43, 88212 Ravensburg', '週一、週三到週五 09:30–17:00\n週二休息\n週六 09:00–17:00\n週日 10:00–17:00', ''),
@@ -244,14 +244,14 @@ for a in [('Pano 咖啡麵包店（拉芬斯堡）', 'Pano', 47.78145, 9.61213, 
  ('巧克力工坊（拉芬斯堡車站附近）', 'Schokoladen Manufaktur Ravensburg', 47.78301, 9.61208, '手工巧克力。官網寫 12 月 22 日起冬季休息，沒寫哪天恢復，去之前先打電話。', 'Eisenbahnstraße 12, 88212 Ravensburg', '', '+4975195860349'),
  ('Kambly 餅乾直營店（拉芬斯堡老城）', 'Fabrikverkauf Tekrum Kambly', 47.78115, 9.61121, '瑞士餅乾品牌 Kambly 的工廠直營店，適合買零食和伴手禮。', 'Bachstraße 31, 88214 Ravensburg', '', '+497513760'),
  ('LOFT 早午餐（腓特烈港車站附近）', 'LOFT coffee & more', 47.65274, 9.47941, '早午餐和咖啡，每天都開。', 'Möttelistraße 2, 88045 Friedrichshafen', '每天 09:30–17:00', ''),
- ('Gessler 1862 書店咖啡（腓特烈港車站旁）', 'Café Gessler 1862', 47.65207, 9.4754, '書店裡的咖啡館。2027 年 1 月 11 日前休息。', 'Friedrichstraße 53, 88045 Friedrichshafen', '週二到週四 10:00–18:00\n週五 10:00–21:00\n週六 10:00–14:00', '+497541700662'),
+ ('Gessler 1862 書店咖啡（腓特烈港車站旁）', 'Café Gessler 1862', 47.65207, 9.4754, '書店裡的咖啡館。2027 年 1 月 11 日前休息。', 'Friedrichstraße 53, 88045 Friedrichshafen', '（2027 年 1 月 11 日前休息）\n週二到週四 10:00–18:00\n週五 10:00–21:00\n週六 10:00–14:00', '+497541700662'),
  ('Weber & Weiss 甜點店（腓特烈港車站旁）', 'Weber & Weiss Konditorei', 47.65426, 9.47695, '蛋糕和手工巧克力，本店就在腓特烈港。', 'Charlottenstraße 11, 88045 Friedrichshafen', '', '+49754121771'),
- ('Italia 冰淇淋咖啡館（腓特烈港湖邊）', 'Eiscafé Italia', 47.64925, 9.47985, '湖邊的冰淇淋咖啡館。', 'Seestraße 10, 88045 Friedrichshafen', '週二到週日 09:30 起\n週一休息', '+49754124451')]: add('winter', *a, sweet=1)
+ ('Italia 冰淇淋咖啡館（腓特烈港湖邊）', 'Eiscafé Italia', 47.64925, 9.47985, '湖邊的冰淇淋咖啡館。', 'Seestraße 10, 88045 Friedrichshafen', '週二到週日 09:30 起\n週一休息', '+49754124451')]: add('eat', *a)
 add('see', '巴特瓦爾德塞溫泉', 'Waldsee-Therme', 47.91567, 9.76187, '冬天泡溫泉的好選擇。拉芬斯堡車站搭 S30 公車，每小時一班，約 25 分鐘。帶泳衣和毛巾。', 'Badstraße 16, 88339 Bad Waldsee', '每天 09:00–22:00\n最後入場 21:00', '+497524941221')
 add('see', '施瓦本溫泉（奧倫多夫）', 'Schwaben-Therme', 47.95665, 9.63739, '有大泳池和多種三溫暖。拉芬斯堡搭火車到奧倫多夫約 12 分鐘。德國的三溫暖區通常要全裸，不習慣就只買泳池票。', 'Ebisweilerstraße 5, 88326 Aulendorf', '泳池 每天 10:30–21:00', '+4975259350')
 add('see', '康士坦茲湖邊溫泉', 'Bodensee-Therme Konstanz', 47.66454, 9.20895, '就在湖邊的溫泉，看得到湖。', 'Zur Therme 2, 78464 Konstanz', '溫泉 每天 09:00–22:00\n三溫暖 每天 10:00–22:00')
 add('see', '卡瓦岑博物館（林道）', 'Cavazzen Museum', 47.54718, 9.6866, '林道島上的巴洛克老屋博物館，一樓有咖啡館，可以進去取暖。', 'Marktplatz 6, 88131 Lindau', '週二到週日 11:00–17:00')
-add('see', '百水藝術館（林道）', 'Kunstforum Hundertwasser', 47.5457, 9.68115, '展出奧地利藝術家百水的作品。目前的展覽到 2027 年 1 月 10 日為止，之後先查官網。', 'Maximilianstraße 52, 88131 Lindau', '每天 10:00–18:00')
+add('see', '百水藝術館（林道）', 'Kunstforum Hundertwasser', 47.5457, 9.68115, '展出奧地利藝術家百水的作品。目前的展覽到 2027 年 1 月 10 日為止，之後先查官網。', 'Maximilianstraße 52, 88131 Lindau', '到 2027 年 1 月 10 日 每天 10:00–18:00')
 add('see', '沃爾夫埃格汽車博物館', 'Automuseum Wolfegg', 47.8218, 9.79371, '老爺車收藏。冬天平日要先預約。學生票 7.50 歐元。', 'Fritz-B.-Busch-Weg 1, 88364 Wolfegg', '11 月到 3 月 週末、國定假日 11:00–17:00\n4 月起 每天 11:00–18:00')
 add('see', '瓦爾德堡城堡', 'Schloss Waldburg', 47.75898, 9.71203, '山丘上的中世紀城堡，看得到阿爾卑斯山。冬天不開，3 月中才開門。拉芬斯堡車站搭 R35 公車約 20 分鐘。', '88289 Waldburg', '3 月中到 11 月初 10:00–18:00\n週一休息')
 add('see', '泰特南新城堡', 'Neues Schloss Tettnang', 47.66985, 9.58488, '華麗的巴洛克城堡，要跟導覽才能進去。11 月到 3 月售票處不開，冬天要參觀先查官網的導覽時間。拉芬斯堡車站搭 900 公車約 25 分鐘。', 'Montfortplatz 1, 88069 Tettnang', '4 月到 10 月 週二到週日 11:00–17:00')
@@ -294,6 +294,8 @@ for p in P:
     if p['zh'] in GO: p['go'], p['ok'] = GO[p['zh']][1], '、'.join(filter(None, [p['ok'], GO[p['zh']][0]]))
 assert len({p['zh'] for p in P}) == len(P)
 P.sort(key=lambda p: p['lat'] < 47.74 or p['lat'] > 47.85)  # 朋友在拉芬斯堡上課，拉芬斯堡和魏恩加滕排前面
+# 城市切換用：rv 拉芬斯堡和魏恩加滕、fn 腓特烈港、x 其他
+for p in P: p['r'] = 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
 for i, p in enumerate(P): p['id'] = i; p['key'] = int(p['zh'] in KEY)
 (here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': '2026-12-25', 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(len(P)); [print(p['zh'], '|', p['hours'].replace('\n', ' / '), '|', p['tel']) for p in P if p['hours']]
