@@ -32,6 +32,12 @@ try {
   const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
   await at('2_campus', { center: [9.4478, 47.6655], zoom: 15.9, pitch: 60, bearing: 160 });
   check('校區有 3D 建築', await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`) > 20);
+  for (const [n, c] of [['麵粉袋塔', [9.61555, 47.7795]], ['Blaserturm', [9.6137, 47.7822]], ['宮殿教堂', [9.4649, 47.6501]], ['觀景塔', [9.4821, 47.6487]], ['林道燈塔', [9.6836, 47.5430]]]) {
+    await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:17,pitch:60})`); await wait(600); await until('__map.areTilesLoaded()', 15);
+    const k = await until(`__map.queryRenderedFeatures({layers:['landmarks']}).length>=5`, 10), old = await js(`const d=(a,b)=>Math.hypot((a[0]-b[0])*74900,(a[1]-b[1])*111200);return __map.queryRenderedFeatures({layers:['buildings3d']}).filter(f=>[22,36,40,51,55].includes(f.properties.height)&&d([].concat(...[].concat(...f.geometry.coordinates)).slice(0,2),${JSON.stringify(c)})<25).length`);
+    check('地標 ' + n, k && old === 0, `原方塊剩 ${old}`);
+  }
+  await js(`document.querySelector('#help').click()`); check('斷網看得到說明', await js(`return document.querySelector('#dlg').open&&document.querySelector('#dlgBody').innerText.includes('壞了怎麼辦')`)); await js(`document.querySelector('#dlg').close()`);
   await at('3_alps', { center: [9.70, 47.47], zoom: 11.3, pitch: 72, bearing: 165 });
   const el = await js(`return __map.queryTerrainElevation([9.7802,47.5074])`); check('普芬德山有高度', el !== null && Math.abs(el) > 100, el);
   await at('4_lindau', { center: [9.6835, 47.5455], zoom: 15.3, pitch: 60, bearing: 200 });
@@ -55,6 +61,10 @@ try {
   }
   await js(`document.querySelector('#grip').click()`); await js(`__map.jumpTo({center:[9.4475,47.6652],zoom:16,pitch:50,bearing:0})`); await wait(800); await until('__map.areTilesLoaded()', 15); check('平面模式看得到建築', await js(`return __map.queryRenderedFeatures({layers:['buildings2d']}).length`) > 10); await js(`document.querySelector('[data-cat=school]').click();document.querySelector('#grip').click()`); await wait(1200); await shot('fn_map');
   await cdp('Emulation.setGeolocationOverride', { latitude: 22.99, longitude: 120.22, accuracy: 20 }); await wait(1500);
+  for (const [n, ua, w] of [['從 LINE 打開會提醒', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari Line/15.20.0', '先用瀏覽器打開'], ['iPhone 未加主畫面會提醒', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1', '先加到主畫面']]) {
+    await cdp('Emulation.setUserAgentOverride', { userAgent: ua }); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
+    const ok = await until(`document.querySelector('#dlg')?.open`); const tx = await js(`return document.querySelector('#dlgBody').innerText`); check(n, ok && tx.includes(w), tx.split('\n')[0]);
+  }
   check('斷網後沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || '));
   await cdp('Browser.close');
 } catch (e) { if (e !== 'done') check('測試程式', false, e.stack); }

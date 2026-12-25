@@ -8,9 +8,10 @@ const ua = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+const isLine = /Line\//i.test(ua);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const [manifest, { places, checked }] = await Promise.all(['data/manifest.json', 'places.json'].map(u => fetch(u).then(r => r.json())));
+const [manifest, { places, checked }, landmarks] = await Promise.all(['data/manifest.json', 'places.json', 'landmarks.json'].map(u => fetch(u).then(r => r.json())));
 
 /* ---------- 地圖 ---------- */
 const archives = Object.fromEntries(['map', 'terrain'].map(n => [n, new pmtiles.PMTiles(new ChunkSource(n, manifest))]));
@@ -23,14 +24,24 @@ maplibregl.addProtocol('bodensee', async ({ url }) => {
 
 const WIDE = [8.3, 46.8, 10.7, 48.4];
 const F = basemaps.namedFlavor('light');
-Object.assign(F, { background: '#e4e8dc', earth: '#e4e8dc', water: '#7fb4c8', buildings: '#d8cfc2', park_a: '#c4dbb0', park_b: '#a9cf95', wood_a: '#bcd6ae', wood_b: '#9dc48f' });
+Object.assign(F, { background: '#e9e9db', earth: '#e9e9db', water: '#6fabc4', buildings: '#d8cfc2', park_a: '#c9dcae', park_b: '#aecb8e', wood_a: '#b4cda0', wood_b: '#8fb67f' });
 const all = basemaps.layers('core', F, { lang: 'zh-Hant' });
 const drop = new Set(['background', 'buildings', 'landcover', 'pois', 'address_label', 'water_label_ocean', 'roads_oneway']);
 const ground = all.filter(l => l.id === 'earth');
 const landuse = all.filter(l => l['source-layer'] === 'landuse' && l.type === 'fill' && !drop.has(l.id)).map(l => ({ ...l, paint: { ...l.paint, 'fill-opacity': 0.65 } }));
 const lines = all.filter(l => !drop.has(l.id) && l.id !== 'earth' && l['source-layer'] !== 'landuse' && l.type !== 'symbol');
-const labels = all.filter(l => l.type === 'symbol' && !drop.has(l.id));
+const labels = all.filter(l => l.type === 'symbol' && !drop.has(l.id)).map(l => l.id === 'places_locality' ? { ...l, maxzoom: 15.5 } : l);
 const dem = { type: 'raster-dem', tiles: ['bodensee://terrain/{z}/{x}/{y}'], tileSize: 512, maxzoom: 12, encoding: 'terrarium', bounds: WIDE };
+
+// 地圖上的名字不必重複城市和用途，清單和卡片仍是全名
+const short = s => s.replace(/：.*$/, '').replace(/（(?!商學|工程)[^）]*）$/, '').replace(/^拉芬斯堡 /, '');
+const CAT_COLOR = ['match', ['get', 'cat'], ...Object.entries(CATS).flatMap(([k, v]) => [k, v[1]]), '#000'];
+const H = ['coalesce', ['get', 'height'], 6];
+// 地標自己有模型，原本的方塊拿掉；先比高度再算距離，才不會每棟都算
+const ownModel = ['all', ['in', H, ['literal', [22, 36, 40, 51, 55]]], ['<', ['distance', { type: 'MultiPoint', coordinates: [[9.615553, 47.779353], [9.6137005, 47.782105], [9.464655, 47.650082], [9.464706, 47.649917], [9.482092, 47.648624], [9.683591, 47.542921]] }], 2]];
+const solid = ['all', ['!=', ['get', 'kind'], 'address'], ['!', ownModel]];
+const dots = (id, minzoom, r) => ({ id, type: 'circle', source: 'places', minzoom, paint: { 'circle-color': CAT_COLOR, 'circle-radius': r, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'viewport' } });
+const names = (id, minzoom, size) => ({ id, type: 'symbol', source: 'places', minzoom, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': size, 'text-anchor': 'top', 'text-offset': [0, 0.8], 'text-max-width': 9, 'text-padding': 5, 'symbol-sort-key': ['match', ['get', 'cat'], 'school', 0, 'office', 1, 'move', 2, 'see', 3, 4] }, paint: { 'text-color': CAT_COLOR, 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } });
 
 const style = {
   version: 8,
@@ -41,25 +52,31 @@ const style = {
     // 湖區以外只有 z9 的資料，放大時拿來墊底，遠方的山才不會是空的
     wide: { type: 'vector', tiles: ['bodensee://map/{z}/{x}/{y}'], maxzoom: 9, bounds: WIDE },
     dem, shade: { ...dem },
-    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: p.zh } })) } }
+    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
+    landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 }
   },
+  light: { anchor: 'map', position: [1.4, 215, 38], color: '#fffaf0', intensity: 0.22 },
   layers: [
     { id: 'background', type: 'background', paint: { 'background-color': F.background } },
     { id: 'wide-earth', type: 'fill', source: 'wide', 'source-layer': 'earth', paint: { 'fill-color': F.earth } },
     ...ground,
-    { id: 'relief', type: 'color-relief', source: 'shade', paint: { 'color-relief-color': ['interpolate', ['linear'], ['elevation'], 390, '#e6ead9', 600, '#dbe5c6', 900, '#c3d6a8', 1300, '#a9c18f', 1700, '#b9bb9d', 2100, '#c9c5b8', 2500, '#e9e9e6', 2900, '#ffffff'] } },
+    { id: 'relief', type: 'color-relief', source: 'shade', paint: { 'color-relief-color': ['interpolate', ['linear'], ['elevation'], 390, '#ebeadb', 600, '#dde4c4', 900, '#c2d3a2', 1300, '#a3bb87', 1700, '#b6b797', 2100, '#c8c3b4', 2500, '#e9e9e6', 2900, '#ffffff'] } },
     ...landuse,
-    { id: 'hills', type: 'hillshade', source: 'shade', paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#40555c', 'hillshade-highlight-color': '#fffdf2' } },
+    { id: 'hills', type: 'hillshade', source: 'shade', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#46565f', 'hillshade-highlight-color': '#fffdf2' } },
     { id: 'wide-water', type: 'fill', source: 'wide', 'source-layer': 'water', minzoom: 10, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': F.water } },
     ...lines,
-    { id: 'buildings2d', type: 'fill', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'], layout: { visibility: 'none' }, paint: { 'fill-color': '#d9c8b4', 'fill-outline-color': '#a8947d' } },
-    { id: 'buildings3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'],
-      paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'height'], 6], 3, '#e6ddd0', 15, '#d9c8b4', 40, '#c4a98f'], 'fill-extrusion-height': ['coalesce', ['get', 'height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-opacity': 0.92 } },
+    { id: 'buildings2d', type: 'fill', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: ['!=', ['get', 'kind'], 'address'], layout: { visibility: 'none' }, paint: { 'fill-color': '#e0c4b0', 'fill-outline-color': '#b08d78' } },
+    { id: 'buildings3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: solid,
+      paint: { 'fill-extrusion-color': ['interpolate', ['linear'], H, 3, '#f1eadd', 15, '#ebe2d3', 40, '#dcd1c1'], 'fill-extrusion-height': H, 'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0] } },
+    // 屋頂薄片跟上一層共用同一份形狀，只多顏色和高度
+    { id: 'roofs3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: solid,
+      paint: { 'fill-extrusion-color': ['interpolate', ['linear'], H, 5, '#c69a84', 14, '#bd8d78', 22, '#c2ae9d', 40, '#cbbfb0'], 'fill-extrusion-height': ['+', H, 0.7], 'fill-extrusion-base': H } },
+    { id: 'landmarks', type: 'fill-extrusion', source: 'landmarks', minzoom: 13, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-vertical-gradient': false } },
     ...labels,
-    { id: 'place-dot', type: 'circle', source: 'places', minzoom: 9, paint: { 'circle-color': ['match', ['get', 'cat'], ...Object.entries(CATS).flatMap(([k, v]) => [k, v[1]]), '#000'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'viewport' } },
-    { id: 'place-name', type: 'symbol', source: 'places', minzoom: 12.5, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-anchor': 'top', 'text-offset': [0, 0.8], 'text-max-width': 9 }, paint: { 'text-color': '#16303b', 'text-halo-color': '#fff', 'text-halo-width': 2 } }
+    dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8]),
+    names('name-more', 16.6, 12.5), names('place-name', 12.5, 14)
   ],
-  sky: { 'sky-color': '#86b6cf', 'horizon-color': '#e6eef0', 'fog-color': '#dfe9ea', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
+  sky: { 'sky-color': '#7fb3d0', 'horizon-color': '#f3efe2', 'fog-color': '#e6ebe4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
 };
 
 const HOME = { center: [9.6137, 47.7796], zoom: 16, pitch: 58, bearing: 20 };
@@ -84,7 +101,7 @@ $('#view3d').onclick = () => {
   is3d = !is3d;
   $('#view3d').setAttribute('aria-pressed', is3d); $('#view3d').textContent = is3d ? '3D' : '平面';
   map.setTerrain(is3d ? { source: 'dem', exaggeration: EXAG } : null);
-  map.setLayoutProperty('buildings3d', 'visibility', is3d ? 'visible' : 'none');
+  for (const l of ['buildings3d', 'roofs3d', 'landmarks']) map.setLayoutProperty(l, 'visibility', is3d ? 'visible' : 'none');
   map.setLayoutProperty('buildings2d', 'visibility', is3d ? 'none' : 'visible');
   map.easeTo({ pitch: is3d ? 60 : 0, bearing: is3d ? map.getBearing() : 0, duration: calm ? 0 : 600 });
 };
@@ -116,18 +133,24 @@ $('#cats').onclick = e => {
   for (const x of $('#cats').children) x.setAttribute('aria-pressed', x.dataset.cat === cat);
   applyFilter(); render(); openSheet(!!cat);
 };
-function applyFilter() { if (map.getLayer('place-dot')) for (const l of ['place-dot', 'place-name']) map.setFilter(l, cat ? ['==', ['get', 'cat'], cat] : null); }
+// 沒選分類時只突出重點地點；選了分類就全部列出
+function applyFilter() {
+  if (!map.getLayer('place-dot')) return;
+  const key = ['==', ['get', 'key'], 1], one = ['==', ['get', 'cat'], cat];
+  for (const l of ['place-dot', 'place-name']) map.setFilter(l, cat ? one : key);
+  for (const l of ['dot-more', 'name-more']) { map.setFilter(l, ['!', key]); map.setLayoutProperty(l, 'visibility', cat ? 'none' : 'visible'); }
+}
 function render() {
   const list = places.filter(p => !cat || p.cat === cat);
   if (me) list.sort((a, b) => dist(a) - dist(b));
-  $('#body').innerHTML = list.map(p => `<button class="row" type="button" data-id="${p.id}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
+  $('#body').innerHTML = list.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
   $('#body').scrollTop = 0;
 }
 function show(p) {
   current = p;
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
-  $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
+  $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">導航（要網路）</a></div>
@@ -146,7 +169,7 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }
 };
 map.on('click', e => {
-  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['place-dot', 'place-name'] })[0];
+  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['place-dot', 'place-name', 'dot-more', 'name-more'] })[0];
   if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
 });
 
@@ -169,11 +192,11 @@ async function status() {
 const close = '<button class="btn" type="button" data-close>先看地圖</button>';
 async function offlineDialog() {
   const s = await status(); let h;
-  if (!s) h = `<h2>這個瀏覽器不能存離線資料</h2><p>關掉無痕模式，或改用 ${isIOS ? 'Safari' : 'Chrome'} 打開。</p><div class="acts">${close}</div>`;
+  if (inApp) h = `<h2>先用瀏覽器打開</h2><p>現在是在聊天軟體裡面看，資料存不住。${isLine ? '按下面的按鈕換過去；如果沒反應，' : ''}從選單選「用${isIOS ? ' Safari' : '預設瀏覽器'}開啟」。</p><div class="acts">${isLine ? '<a class="btn main" href="./?openExternalBrowser=1">用瀏覽器打開</a>' : ''}${close}</div>`;
+  else if (isIOS && !installed) h = `<h2>先加到主畫面，再下載</h2><p>iPhone 的 Safari 和主畫面圖示各存各的，所以順序不能反。</p><ol><li>用 Safari 打開這一頁，點「分享」</li><li>選「加入主畫面」</li><li>從主畫面的「波登湖地圖」打開</li><li>再按一次左上角的下載</li></ol><div class="acts">${close}</div>`;
+  else if (!s) h = `<h2>這個瀏覽器不能存離線資料</h2><p>關掉無痕模式，或改用 ${isIOS ? 'Safari' : 'Chrome'} 打開。</p><div class="acts">${close}</div>`;
   else if (s.ready) h = `<h2>可以離線使用</h2><p>地圖、地形和地點都存在這支手機裡，開飛航模式也能看。</p><p>${isIOS ? 'iPhone 可能會清掉太久沒打開的資料，' : ''}出發前一天再打開一次，確認這裡還是綠燈。</p><p class="src">圖資日期 ${manifest.built}，共 ${mb(s.total)} MB。導航和轉乘查詢仍然需要網路。</p><div class="acts"><button class="btn main" type="button" data-close>好</button></div>`;
   else if (s.data) h = `<h2>還差一步</h2><p>圖資已經存好，但網頁程式還沒存進手機，現在斷網會打不開。連著網路按下面的按鈕重新載入。</p><div class="acts"><button class="btn main" type="button" data-reload>重新載入</button>${close}</div>`;
-  else if (inApp) h = `<h2>先用瀏覽器打開</h2><p>現在是在聊天軟體裡面看，資料存不住。從選單選「用${isIOS ? ' Safari' : '預設瀏覽器'}開啟」，再下載。</p><div class="acts">${close}</div>`;
-  else if (isIOS && !installed) h = `<h2>先加到主畫面，再下載</h2><p>iPhone 的 Safari 和主畫面圖示各存各的，所以順序不能反。</p><ol><li>用 Safari 打開這一頁，點「分享」</li><li>選「加入主畫面」</li><li>從主畫面的「波登湖地圖」打開</li><li>再按一次左上角的下載</li></ol><div class="acts">${close}</div>`;
   else h = `<h2>下載離線地圖</h2><p>共 ${mb(s.total)} MB${s.done ? `，已經存了 ${mb(s.done)} MB，會接著下載` : ''}。用 Wi-Fi 下載，過程中不要關掉畫面。</p><progress max="${s.total}" value="${s.done}"></progress><p id="dlText" role="status"></p><div class="acts"><button class="btn main" type="button" data-dl>${s.done ? '繼續下載' : '開始下載'}</button>${close}</div>`;
   $('#dlgBody').innerHTML = h; if (!dlg.open) dlg.showModal();
   if (ctl) { const b = $('[data-dl]'); if (b) { b.disabled = true; b.textContent = '下載中'; } }
@@ -197,6 +220,21 @@ async function start() {
   } finally { lock?.release?.(); }
 }
 $('#offline').onclick = offlineDialog;
+$('#help').onclick = () => {
+  $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
+    <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉，兩指一起往上推會變斜。</dd>
+    <dt>找地點</dt><dd>點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
+    <dt>找自己</dt><dd>按右邊的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
+    <dt>沒網路</dt><dd>左上角是綠燈就能離線用。導航和查班次還是要網路。</dd></dl>
+    <h2>壞了怎麼辦</h2>
+    <dl class="how"><dt>打不開</dt><dd>連上網路，從主畫面圖示再開一次。</dd>
+    <dt>不是綠燈</dt><dd>連 Wi-Fi，按左上角繼續下載，已經存好的不會重抓。</dd>
+    <dt>畫面卡住</dt><dd>整個關掉重開；或按「3D」切成平面，會順很多。</dd>
+    <dt>找不到我</dt><dd>到手機設定允許定位，走到戶外再試。</dd></dl>
+    <p class="src">緊急電話：救護和消防 112，報警 110。</p>
+    <div class="acts"><button class="btn main" type="button" data-close>知道了</button></div>`;
+  dlg.showModal(); dlg.scrollTop = 0;
+};
 dlg.onclick = e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); else if (e.target.closest('[data-dl]')) start(); else if (e.target.closest('[data-reload]')) location.reload(); };
 
 /* ---------- 其他 ---------- */
@@ -214,3 +252,5 @@ if ('serviceWorker' in navigator) {
 }
 navigator.storage?.persist?.().catch(() => {});
 status();
+// 從聊天軟體打開、或 iPhone 還沒加到主畫面時，一打開就說該怎麼做
+if (inApp || (isIOS && !installed)) offlineDialog();

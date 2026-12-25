@@ -217,6 +217,9 @@ osmp('see', 'Ravensburger 遊樂園', 'Ravensburger Spieleland', 47.71207, 9.595
 osmp('see', 'Flappach 湖邊浴場', 'Strandbad Flappach', 47.75057, 9.6302, '夏天游泳的小湖，在拉芬斯堡南邊。')
 osmp('see', '聖馬丁大教堂', 'Basilika St. Martin', 47.8092, 9.64461, '魏恩加滕的大型巴洛克教堂。')
 own('see', '普芬德山（奧地利）', 'Pfänder', 47.5075, 9.7797, '在布雷根茨搭纜車上山，能一次看到整座湖。')
-for i, p in enumerate(P): p['id'] = i
+# 地圖上優先顯示的地點，其餘放大或選分類才出現
+KEY = '''DHBW 拉芬斯堡校區（商學）|DHBW 國際處|拉芬斯堡校區圖書館|DHBW 腓特烈港校區（工程）|拉芬斯堡車站|魏恩加滕車站|腓特烈港市區車站|腓特烈港港口車站|腓特烈港機場|林道島車站|康士坦茲車站|往瑞士的汽車渡輪|往康士坦茲的雙體快船|梅爾斯堡汽車渡輪|腓特烈港醫院|拉芬斯堡聖伊莉莎白醫院|拉芬斯堡市政廳：登記地址|拉芬斯堡外國人事務處：辦居留|腓特烈港市政廳：登記地址、辦居留|主廣場（拉芬斯堡）|麵粉袋塔|Blaserturm 鐘塔|宮殿教堂|防波堤觀景塔|齊柏林博物館|林道港口|梅爾斯堡古堡|邁瑙島|普芬德山（奧地利）|聖馬丁大教堂|華菱亞洲超市（拉芬斯堡）'''.split('|')
+assert not (bad := set(KEY) - {p['zh'] for p in P}), bad
+for i, p in enumerate(P): p['id'] = i; p['key'] = int(p['zh'] in KEY)
 (here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': '2026-12-25', 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(len(P)); [print(p['zh'], '|', p['hours'].replace('\n', ' / '), '|', p['tel']) for p in P if p['hours']]

@@ -13,7 +13,7 @@ if len(sys.argv) > 1:
     for f in data.glob('*.bin'):
         if f.name not in keep: f.unlink()
     (data / 'manifest.json').write_text(json.dumps({'built': datetime.date.today().isoformat(), 'partSize': PART, 'files': files}), encoding='utf-8')
-shell = sorted(p.relative_to(web).as_posix() for p in web.rglob('*') if p.is_file() and p.suffix != '.bin' and p.name != 'sw.js' and not p.name.startswith(('.', '_')))
+shell = sorted(p.relative_to(web).as_posix() for p in web.rglob('*') if p.is_file() and p.suffix != '.bin' and p.name not in ('sw.js', 'share.jpg') and not p.name.startswith(('.', '_')))
 ver = hashlib.sha256(b''.join(s.encode() + (web / s).read_bytes() for s in shell)).hexdigest()[:10]
 t = (web / 'sw.js').read_text(encoding='utf-8')
 t = re.sub(r"const VER = .*", f"const VER = '{ver}';", t); t = re.sub(r"const SHELL = .*", f"const SHELL = {json.dumps(['./'] + shell)};", t)
