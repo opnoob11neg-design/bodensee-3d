@@ -41,6 +41,13 @@ try {
   const over = await js(`return document.documentElement.scrollWidth-innerWidth`); check('沒有橫向溢出', over <= 0, over);
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
+  await cdp('Emulation.setGeolocationOverride', { latitude: 47.7815, longitude: 9.6137, accuracy: 20 });
+  for (const [c, n] of [['shop', 12], ['health', 8]]) {
+    await js(`document.querySelector('[data-cat=${c}]').click()`);
+    const ok = await until(`(()=>{const k=[...document.querySelectorAll('.row .d')].map(x=>x.textContent).map(s=>s?parseFloat(s)*(s.endsWith('km')?1:.001):99);return k.length>=${n}&&k.slice(0,${n}).every(v=>v<=2.2)})()`);
+    check('人在拉芬斯堡先列當地 ' + c, ok, await js(`return [...document.querySelectorAll('.row')].slice(0,3).map(r=>r.innerText.replace(/\\n+/g,' ')).join(' / ')`)); await wait(300); await shot('rv_' + c);
+  }
+  await js(`document.querySelector('#grip').click()`); await js(`__map.jumpTo({center:[9.6137,47.7815],zoom:15.2,pitch:50,bearing:0})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot('rv_map');
   await cdp('Emulation.setGeolocationOverride', { latitude: 22.99, longitude: 120.22, accuracy: 20 }); await wait(1500);
   check('斷網後沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || '));
   await cdp('Browser.close');

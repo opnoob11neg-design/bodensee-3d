@@ -1,7 +1,7 @@
 """從 OSM 匯出檔挑出要放的地點，補上中文名稱與說明，輸出 docs/places.json"""
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
-osm = [e for f in ('osm_fn', 'osm_rv') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
+osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
 def find(name, lat, lon):
     best = min(osm, key=lambda e: (e['tags'].get('name') != name, abs(e.get('center', e)['lat'] - lat) + abs(e.get('center', e)['lon'] - lon)))
     c = best.get('center', best); assert best['tags'].get('name') == name and abs(c['lat'] - lat) + abs(c['lon'] - lon) < .002, (name, lat, lon)
@@ -55,7 +55,19 @@ osmp('shop', 'Norma', 'Norma', 47.65551, 9.46666, '平價超市。' + SUN)
 osmp('shop', '華菱亞洲超市（拉芬斯堡）', 'Hua Ling Asia Supermarkt', 47.78222, 9.61545, '亞洲食材店。中文店名是照發音寫的，以招牌為準。')
 osmp('shop', 'Lidl（拉芬斯堡車站北邊）', 'Lidl', 47.7869, 9.60962, SUN)
 osmp('shop', 'Aldi Süd（拉芬斯堡）', 'Aldi Süd', 47.77855, 9.60629, SUN)
-osmp('shop', 'Feneberg（拉芬斯堡老城）', 'Feneberg', 47.78032, 9.61711, SUN)
+osmp('shop', 'Feneberg（拉芬斯堡老城）', 'Feneberg', 47.78032, 9.61711, '老城裡最方便的一般超市。' + SUN, tel='')
+osmp('shop', 'Penny（拉芬斯堡老城北端）', 'Penny', 47.78397, 9.61414, '平價超市，在老城裡。' + SUN)
+osmp('shop', 'Colombo Market（拉芬斯堡老城）', 'Colombo Market', 47.78187, 9.616, '老城裡的小超市。')
+osmp('shop', 'Markthalle（拉芬斯堡老城）', 'Markthalle', 47.78138, 9.61463, '在國際處旁邊，離商學院校區也近。')
+osmp('shop', 'Netto（拉芬斯堡市區）', 'Netto Marken-Discount', 47.77931, 9.60526, '平價超市，離 Aldi 很近。' + SUN)
+osmp('shop', 'Norma（拉芬斯堡市區）', 'Norma', 47.77704, 9.60407, '平價超市。' + SUN)
+osmp('shop', 'Denns 有機超市（拉芬斯堡）', 'Denns BioMarkt', 47.78072, 9.60638, '有機商品為主，價格比平價超市高。' + SUN)
+osmp('shop', 'Alnatura 有機超市（拉芬斯堡車站旁）', 'Alnatura Super Natur Markt', 47.78421, 9.60723, '有機商品為主，離火車站很近。' + SUN, addr='Eisenbahnstraße 42, 88212 Ravensburg')
+osmp('shop', 'Kaufland（拉芬斯堡南邊）', 'Kaufland', 47.76778, 9.60431, '大型超市，離主廣場約 1.7 公里，適合一次買齊。' + SUN)
+osmp('shop', 'Kaufland（魏恩加滕）', 'Kaufland', 47.79767, 9.62434, '大型超市，在拉芬斯堡北邊，離主廣場約 2 公里。' + SUN)
+osmp('shop', 'Lidl（拉芬斯堡北邊）', 'Lidl', 47.79344, 9.62213, '平價超市，離主廣場約 1.5 公里。' + SUN)
+osmp('shop', 'Penny（拉芬斯堡西邊）', 'Penny', 47.78057, 9.58929, '平價超市，在火車站另一側，離主廣場約 1.8 公里。' + SUN)
+osmp('shop', 'NAR 超市（拉芬斯堡南邊）', 'NAR-Supermarkt', 47.7722, 9.59931, '離主廣場約 1.5 公里。')
 
 osmp('health', '腓特烈港醫院', 'Klinikum Friedrichshafen', 47.67289, 9.43035, '有生命危險直接打 112。晚上或週末不舒服但不緊急，打 116117 找值班醫師。')
 osmp('health', '拉芬斯堡聖伊莉莎白醫院', 'St. Elisabethen-Klinikum', 47.788, 9.62257, '有生命危險直接打 112。晚上或週末不舒服但不緊急，打 116117 找值班醫師。')
@@ -63,6 +75,14 @@ APO = '一般感冒藥、止痛藥在藥局買，超市通常沒有。'
 osmp('health', '港口藥局', 'Apotheke am Hafen', 47.65047, 9.48179, APO)
 osmp('health', '湖濱購物中心藥局', 'Herz-Apotheke im Bodensee-Center', 47.66514, 9.48468, APO)
 osmp('health', '拉芬斯堡 Vetter 藥局', 'Apotheke Vetter', 47.78365, 9.61424, APO, hours='')
+osmp('health', '拉芬斯堡 Central 藥局', 'Central-Apotheke', 47.78173, 9.61334, '就在主廣場上。' + APO)
+osmp('health', '拉芬斯堡 Marien 藥局', 'Marien-Apotheke', 47.78126, 9.61479, '離國際處幾步路。' + APO)
+osmp('health', '拉芬斯堡 Spital 藥局', 'Apotheke im Spital', 47.78106, 9.61, APO, hours='週一、週二、週四 08:00–19:00\n週三、週五 08:00–18:30\n週六 09:30–13:30')
+osmp('health', '拉芬斯堡 Frauentor 藥局', 'Apotheke am Frauentor', 47.78451, 9.6145, '中午會休息。' + APO)
+osmp('health', '拉芬斯堡 Zeppelin 藥局', 'Zeppelinapotheke', 47.78529, 9.61683, APO)
+osmp('health', '拉芬斯堡 Goetheplatz 藥局', 'Apotheke am Goetheplatz', 47.77459, 9.60849, '中午會休息。' + APO)
+osmp('health', '聖伊莉莎白醫院旁藥局', 'Apotheke am Elisabethen Krankenhaus', 47.78744, 9.62252, '看完醫生可以直接拿處方來領藥。')
+osmp('health', '拉芬斯堡 Kaufland 藥局', 'Apotheke im Kaufland', 47.7682, 9.60406, '在南邊的 Kaufland 裡，買菜可以順便。' + APO)
 osmp('health', '腓特烈港警察局', 'Polizeirevier Friedrichshafen', 47.65969, 9.48605, '緊急報警打 110。')
 osmp('health', '拉芬斯堡警察局', 'Polizeirevier Ravensburg', 47.77821, 9.6123, '緊急報警打 110。')
 
