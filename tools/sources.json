@@ -74,7 +74,7 @@
    "https://www.biomarkt.de/ravensburg-jahnstr-5/marktseite"
   ],
   "Alnatura 有機超市（拉芬斯堡車站旁）": [
-   "https://www.alnatura.de/"
+   "https://www.alnatura.de/marktfinder/ravensburg-alnatura-super-natur-markt-0091"
   ],
   "Kaufland（拉芬斯堡南邊）": [
    "https://filiale.kaufland.de/service/filiale/ravensburg-7870.html"
@@ -116,7 +116,7 @@
    "https://www.weingarten-online.de/buerger-stadt/rathaus/oeffnungszeiten"
   ],
   "拉芬斯堡海關": [
-   "https://www.zolltarifnummern.de/zollamt/DE009404"
+   "https://www.ihk.de/bodensee-oberschwaben/international/news/intnews-6086020"
   ],
   "健保 AOK 服務處（拉芬斯堡）": [
    "https://www.aok.de/bw/termin"
@@ -128,10 +128,10 @@
    "https://www.museum-humpis-quartier.de"
   ],
   "拉芬斯堡美術館": [
-   "https://www.kunstmuseum-ravensburg.de/"
+   "https://www.kunstmuseum-ravensburg.de/km/besucher/index.php"
   ],
   "Ravensburger 桌遊拼圖博物館": [
-   "https://www.museum-ravensburger.de"
+   "https://museum-ravensburger.de/besuch-planen/"
   ],
   "拉芬斯堡經濟博物館": [
    "https://www.wirtschaftsmuseum-ravensburg.de/"
@@ -357,7 +357,7 @@
    "https://www.aok.de"
   ],
   "電信 O2 門市（腓特烈港）": [
-   "http://www.o2online.de/"
+   "https://www.o2online.de/shops/friedrichshafen/617/"
   ],
   "齊柏林博物館": [
    "https://www.zeppelin-museum.de/",
@@ -390,7 +390,7 @@
    "https://www.bodensee-airport.eu/passagiere-besucher/airlebnis-flughafen/besucherterrasse/"
   ],
   "腓特烈港藝術協會": [
-   "http://www.kunstverein-friedrichshafen.de/"
+   "https://kunstverein-friedrichshafen.de/"
   ],
   "齊柏林伯爵會館": [
    "https://gzh.de/",
@@ -701,6 +701,51 @@
   ],
   "Dr. Dürr 齒列矯正（拉芬斯堡）": [
    "https://www.dr-duerr-kfo.de/"
+  ],
+  "郵局 DHL（拉芬斯堡 Feneberg 同棟）": [
+   "https://www.deutschepost.de/de/s/standorte.html"
+  ],
+  "電信 Vodafone 門市（拉芬斯堡）": [
+   "https://shops.vodafone.de/ravensburg/marienplatz-49"
+  ],
+  "電信 O2 門市（拉芬斯堡）": [
+   "https://www.o2online.de/shops/ravensburg/1480/"
+  ],
+  "電信 Vodafone 門市（腓特烈港市區）": [
+   "https://shops.vodafone.de/friedrichshafen/wilhelmstr.-21"
+  ],
+  "Targobank 銀行（拉芬斯堡）": [
+   "https://www.targobank.de/de/filialen/index.html?amcbid=167&city=Ravensburg&street=Bachstr.+17%2F1&zip=88214"
+  ],
+  "BW-Bank 銀行（拉芬斯堡）": [
+   "https://www.bw-bank.de/de/home/toolbar/filialen/baden-wuerttembergische-bank-filiale-ravensburg-119604.html"
+  ],
+  "Commerzbank 銀行（拉芬斯堡）": [
+   "https://filialsuche.commerzbank.de/de/city/Ravensburg"
+  ],
+  "dm 藥妝店（拉芬斯堡）": [
+   "https://www.dm.de/store/d205/ravensburg/ziegelstrasse-6"
+  ],
+  "Rossmann 藥妝店（拉芬斯堡）": [
+   "https://www.rossmann.de/de/filialen/baden-wuerttemberg/ravensburg/gaensbuehl-2.html"
+  ],
+  "TEDi 平價雜貨（拉芬斯堡）": [
+   "https://www.tedi.com/stores/6416/de/BADEN-W%C3%9CRTTEMBERG/Ravensburg/Adlerstr-50"
+  ],
+  "L'Osteria 義大利餐廳（拉芬斯堡）": [
+   "https://losteria.net/en/restaurants/restaurant/ravensburg-bachstrasse/"
+  ],
+  "Shoetown Werdich 鞋店（拉芬斯堡）": [
+   "https://www.werdich.com/pages/standort/shoetown-werdich-ravensburg"
+  ],
+  "Rituals 沐浴保養品（拉芬斯堡）": [
+   "https://www.rituals.com/de-de/stores/ravensburg-1234"
+  ],
+  "Ciprians 咖啡館（拉芬斯堡）": [
+   "https://ciprians.de/"
+  ],
+  "Engel 餐廳（拉芬斯堡）": [
+   "https://hotel-ravensburg.com/"
   ]
  }
 }

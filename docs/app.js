@@ -445,7 +445,7 @@ const sos = $('#sos');
 let cardFile = null;
 fetch('card.pdf').then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
 function openSos(to) {
-  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">護照卡片</button><button type="button" data-to="sos2">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
+  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">迷路</button><button type="button" data-to="sos2">護照</button><button type="button" data-to="sos3">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
   sos.hidden = false; if (me) here(me, null); if (to) $('#' + to).scrollIntoView();
 }
 // 報位置用：最近的卡片地點加座標，沒有網路也算得出來
@@ -462,6 +462,7 @@ sos.onclick = e => {
   else if ('small' in b.dataset) $('#big').remove();
   else if (b.dataset.card) navigator.share({ files: [cardFile] }).catch(e => { if (e.name !== 'AbortError') toast('打不開分享選單，改按「下載 PDF」'); });
   else if (b.dataset.place) { sos.hidden = true; const p = places[b.dataset.place]; show(p); fly(p); openSheet(true); }
+  else if ('find' in b.dataset) { sos.hidden = true; openSheet(false); if (me && document.querySelector('.maplibregl-ctrl-geolocate-active')) map.easeTo({ center: me, zoom: Math.max(map.getZoom(), 16) }, { geolocateSource: true }); else geo.trigger(); }
   else if ('here' in b.dataset) {
     b.textContent = '找位置中'; b.disabled = true;
     const bad = s => { if ($('#here')) $('#here').innerHTML = `<p>${s}</p><button class="btn" type="button" data-here>再試一次</button>`; };
