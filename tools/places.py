@@ -1,7 +1,7 @@
 """從 OSM 匯出檔挑出要放的地點，補上中文名稱與說明，輸出 docs/places.json"""
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
-osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2', 'osm_rv3') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
+osm = [e for f in ('osm_fn', 'osm_rv', 'osm_rv2', 'osm_rv3', 'osm_rv4') for e in json.loads((here / f'{f}.json').read_text(encoding='utf-8'))['elements']]
 def find(name, lat, lon):
     best = min(osm, key=lambda e: (e['tags'].get('name') != name, abs(e.get('center', e)['lat'] - lat) + abs(e.get('center', e)['lon'] - lon)))
     c = best.get('center', best); assert best['tags'].get('name') == name and abs(c['lat'] - lat) + abs(c['lon'] - lon) < .002, (name, lat, lon)
@@ -26,7 +26,15 @@ def own(cat, zh, de, lat, lon, note='', addr='', hours='', tel='', src='OpenStre
 DH = 'DHBW Ravensburg 官網'
 osmp('school', 'DHBW 腓特烈港校區（工程）', 'DHBW Ravensburg Campus Friedrichshafen', 47.66546, 9.44743, '工程學院校區，主建築是 Fallenbrunnen 2。', addr='Fallenbrunnen 2, 88045 Friedrichshafen', tel='+49754120770', src=DH)
 osmp('school', 'DHBW 拉芬斯堡校區（商學）', 'DHBW Ravensburg', 47.77975, 9.61366, '商學院校區，在老城的主廣場旁。', src=DH)
-own('school', 'DHBW 國際處', 'International Office', 47.7815, 9.61478, '交換生報到、住宿、簽證文件有問題就找這裡。學校資料寫，住學生宿舍的人抵達當天，國際處會到拉芬斯堡車站或腓特烈港機場接人，出發前先把班次告訴他們。', 'Marktstraße 13-15, 88212 Ravensburg', tel='+49751189992752', src='DHBW 2026/2027 Fact Sheet')
+own('school', 'DHBW 國際處', 'International Office', 47.7815, 9.61478, '交換生報到、住宿、簽證文件有問題就找這裡。學校資料寫，住學生宿舍的人抵達當天，國際處會到拉芬斯堡車站或腓特烈港機場接人，出發前先把班次告訴他們。每年 1 月 6 日是當地國定假日，商店和辦公室大多不開。', 'Marktstraße 13-15, 88212 Ravensburg', tel='+49751189992752', src='DHBW 2026/2027 Fact Sheet')
+osmp('school', '拉芬斯堡校區學生餐廳', 'Mensa Ravensburg - Seezeit', 47.77982, 9.61355, '和商學院主樓同一個地址。午餐時段是平日 11:30–13:30。', hours='週一到週四 08:00–15:00\n週五 08:00–14:30\n國定假日休息', src='Seezeit 官網')
+own('school', '拉芬斯堡校區圖書館', 'DHBW Bibliothek, Klösterle', 47.77865, 9.60910, '門口有還書箱，閉館時也能還書。1 月 6 日國定假日休館。', 'Rudolfstraße 19, 88214 Ravensburg', '週一到週五 09:00–20:00\n週六 10:00–18:00', src=DH)
+osmp('school', '拉芬斯堡商學院教學樓', 'DHBW Bank,Industrie,International Business', 47.77975, 9.61554, '地圖上標的是銀行、工業和國際商務科系。學校有好幾棟樓分散在老城，上課前先看課表上的地址。', src='OpenStreetMap')
+osmp('school', '拉芬斯堡影印店', 'Copy Shop', 47.78012, 9.61614, '印報告、印辦居留要的文件。')
+osmp('school', '拉芬斯堡文具店', 'Schaal', 47.78173, 9.61323)
+osmp('school', '拉芬斯堡社區大學', 'Volkshochschule Ravensburg', 47.7822, 9.61789, '通常會開德文課，課表和費用要上網查。')
+osmp('school', '拉芬斯堡青年諮詢站', 'aha - Tipps & Infos für junge Leute', 47.78092, 9.61398, '給年輕人問生活、打工、活動資訊的地方。')
+osmp('school', '魏恩加滕學生餐廳', 'Mensa Weingarten - Seezeit', 47.81175, 9.64951, '另一所大學旁的學生餐廳，跟拉芬斯堡的餐廳是同一個單位經營。', hours='週一到週五')
 osmp('school', '腓特烈港校區學生餐廳', 'Mensa DHBW Fallenbrunnen', 47.66491, 9.44761, '校區旁的學生餐廳，寒暑假可能縮短時間。')
 osmp('school', '腓特烈港校區圖書館', 'DHBW Bibliothek', 47.665, 9.44793)
 osmp('school', '拉芬斯堡市立圖書館', 'Stadtbücherei', 47.78123, 9.60942)
@@ -101,6 +109,20 @@ REG = '搬進住處後兩週內要登記地址。帶護照、租約，還有房�
 osmp('office', '腓特烈港市政廳：登記地址、辦居留', 'Rathaus', 47.6506, 9.48027, '住在腓特烈港的人，登記地址和辦居留（Ausländeramt）都在這裡。' + REG, hours='週一、週二 08:00–13:00、14:00–16:00\n週三、週五 08:00–13:00\n週四 08:00–13:00、14:00–18:00\n週六 09:00–13:00', tel='+49754120352162', src='腓特烈港市政府官網')
 osmp('office', '拉芬斯堡市政廳：登記地址', 'Rathaus Ravensburg', 47.78156, 9.61407, '住在拉芬斯堡的人在這裡的 Bürgeramt 登記地址。' + REG, addr='Marienplatz 26, 88212 Ravensburg', hours='週一、週二 08:00–16:00\n週三、週五 08:00–12:00\n週四 08:00–17:30', tel='+49751821480', src='拉芬斯堡市政府公報')
 own('office', '拉芬斯堡外國人事務處：辦居留', 'Ausländerbehörde, Neues Rathaus', 47.77855, 9.61266, '只受理住在拉芬斯堡市區的人，要先預約才能去。', 'Seestraße 9, 88214 Ravensburg', tel='+49751822222', src='拉芬斯堡市政府官網')
+own('office', '郡政府移民處：住在拉芬斯堡市區以外的人', 'Landratsamt Ravensburg, Amt für Migration und Integration', 47.7927, 9.61935, '住在附近小鎮的人在這裡辦居留。住拉芬斯堡市區的人去新市政廳，住魏恩加滕的人先問魏恩加滕市府。', 'Schützenstraße 69, 88212 Ravensburg', tel='+49751859830', src='拉芬斯堡市政府官網')
+osmp('office', '魏恩加滕市府辦公樓：登記地址', 'Amtshaus', 47.80775, 9.64199, '住在魏恩加滕的人在這裡登記地址，外國人業務也在這棟，週五不受理。先打電話或上網預約。' + REG, hours='', tel='+49751405720', src='魏恩加滕市政府公報、buergerservice.info')
+BANK = '開戶通常要先預約，帶護照和登記地址後拿到的證明（Meldebescheinigung）。'
+osmp('office', '儲蓄銀行 Sparkasse（主廣場）', 'Kreissparkasse Ravensburg', 47.78196, 9.61375, BANK)
+osmp('office', '人民銀行 Volksbank（主廣場）', 'Volksbank', 47.78259, 9.61374, BANK)
+osmp('office', '郵局 DHL（Feneberg 超市同棟）', 'DHL', 47.78057, 9.61721, '寄包裹、領包裹。領的時候帶護照和通知單。')
+own('office', 'DHL 自助包裹櫃（車站）', 'DHL Packstation', 47.78481, 9.60667, '要先註冊 DHL 帳號才能用來收包裹。')
+osmp('office', '拉芬斯堡海關', 'Zollamt Ravensburg', 47.78658, 9.60866, '從台灣寄來的包裹有可能被海關留下，會寄通知信。看信上寫去哪裡領，帶信和購買證明。')
+INS = '在德國讀書註冊需要符合規定的健康保險，先問學校國際處要哪一種。'
+osmp('office', '健保 AOK 服務處', 'AOK-Kundencenter', 47.78471, 9.60731, INS)
+osmp('office', '健保 SBK 服務處', 'SBK - Krankenkasse', 47.78371, 9.60697, INS)
+SIM = '可以買預付卡（Prepaid），要帶護照驗證身分。'
+osmp('office', '電信 O2 門市', 'O2', 47.78243, 9.61306, SIM)
+osmp('office', '電信 Vodafone 門市', 'Vodafone', 47.78266, 9.61311, SIM)
 
 osmp('see', '齊柏林博物館', 'Zeppelin Museum', 47.65079, 9.48315, '看飛船興登堡號的客艙復原。')
 osmp('see', '防波堤觀景塔', 'Aussichtsplattform Moleturm', 47.64862, 9.48207, '爬上去看湖和對岸的阿爾卑斯山，天氣好的時候最清楚。')

@@ -1,0 +1,2317 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T06:21:25Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 51139599,
+  "lat": 47.8066212,
+  "lon": 9.6392562,
+  "tags": {
+    "amenity": "bank",
+    "check_date": "2026-08-17",
+    "name": "Sparkasse",
+    "opening_hours": "Mo-Fr 09:00-12:15, Mo,Tu,Fr 14:00-16:00, Th 14:00-18:00",
+    "operator": "Kreissparkasse",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 288738140,
+  "lat": 47.7812770,
+  "lon": 9.6084620,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "1",
+    "addr:street": "Meersburger Straße",
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "SOLADES1RVB",
+    "name": "Kreissparkasse Ravensburg",
+    "opening_hours": "Mo,Tu,Fr 09:00-12:15,14:00-16:00; Th 14:00-18:00; We 09:00-12:15",
+    "wheelchair": "yes",
+    "wikidata": "Q1385106"
+  }
+},
+{
+  "type": "node",
+  "id": 289419313,
+  "lat": 47.7819629,
+  "lon": 9.6137511,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "bic": "SOLADES1RVB",
+    "check_date": "2026-03-22",
+    "name": "Kreissparkasse Ravensburg",
+    "opening_hours": "Mo-We,Fr 09:00-16:00; Th 09:00-18:00",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes",
+    "wheelchair:description:de": "Stufen am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 289563581,
+  "lat": 47.7797534,
+  "lon": 9.6136558,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "2",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "university",
+    "branch": "Campus Ravensburg",
+    "name": "DHBW Ravensburg",
+    "phone": "+49 751 18999 2700",
+    "short_name": "DHBW",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.ravensburg.dhbw.de/",
+    "wheelchair": "yes",
+    "wikidata": "Q1262617"
+  }
+},
+{
+  "type": "node",
+  "id": 294157299,
+  "lat": 47.8080612,
+  "lon": 9.6420294,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "check_date": "2026-08-16",
+    "check_date:opening_hours": "2026-02-12",
+    "name": "VR Bank Ravensburg-Weingarten eG",
+    "opening_hours": "Mo-Tu,Th 09:00-12:00,14:00-16:00; We,Fr 09:00-12:00; Sa-Su,PH off",
+    "operator": "VR Bank Ravensburg-Weingarten eG",
+    "website": "https://www.vrbank-rv-wgt.de",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 360334397,
+  "lat": 47.8116092,
+  "lon": 9.6374095,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2026-08-16",
+    "currency:EUR": "yes",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "payment:credit_cards": "yes",
+    "payment:ec_cards": "yes",
+    "postal_code": "88250",
+    "ref": "106",
+    "website": "https://www.packstation.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 427926905,
+  "lat": 47.7651308,
+  "lon": 9.5991903,
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Ravensburger Straße",
+    "amenity": "bank",
+    "atm": "yes",
+    "fax": "+49 751 841910",
+    "name": "Sparkasse",
+    "opening_hours": "Mo,Tu,Fr 09:00-12:15,14:00-16:00; We 09:00-12:15; Th 09:00-12:15,14:00-18:00",
+    "operator": "Kreissparkasse",
+    "phone": "+49 751 841912"
+  }
+},
+{
+  "type": "node",
+  "id": 634387356,
+  "lat": 47.7838878,
+  "lon": 9.6070308,
+  "tags": {
+    "amenity": "bank",
+    "brand": "Postbank",
+    "brand:wikidata": "Q708835",
+    "brand:wikipedia": "de:Postbank",
+    "name": "Postbank",
+    "opening_hours": "Mo-Fr 10:00-13:00, Mo,Tu,Th 14:00-18:00, Fr 14:00-17:00; Sa,Su,PH off",
+    "operator": "Deutsche Postbank",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 676485060,
+  "lat": 47.7813788,
+  "lon": 9.6155183,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "4",
+    "addr:postcode": "88212",
+    "addr:street": "Roßbachstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Sparda-Bank Baden-Württemberg",
+    "brand:wikidata": "Q1637412",
+    "brand:wikipedia": "en:Sparda-Bank",
+    "check_date:opening_hours": "2026-06-18",
+    "name": "Sparda-Bank Baden-Württemberg",
+    "opening_hours": "Mo 09:00-13:00,14:00-19:00; Tu,We 09:00-13:00,14:00-16:00; Th 09:00-13:00,14:00-19:00; Fr 09:00-13:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 759912966,
+  "lat": 47.7697407,
+  "lon": 9.6206229,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2026-08-01",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "88212",
+    "ref": "105"
+  }
+},
+{
+  "type": "node",
+  "id": 891678183,
+  "lat": 47.7817945,
+  "lon": 9.6123111,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "BW-Bank",
+    "brand:wikidata": "Q798891",
+    "check_date:opening_hours": "2026-11-23",
+    "name": "BW-Bank",
+    "opening_hours": "Mo-Fr 09:30-12:30, Mo,Th 14:00-16:30; Sa,Su,PH off",
+    "operator": "BW Bank",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1234709171,
+  "lat": 47.8099592,
+  "lon": 9.6025951,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "check_date:opening_hours": "2025-03-08",
+    "name": "Kreissparkasse Berg",
+    "opening_hours": "Mo,Tu,Th,Fr 09:00-12:15, Th 14:00-18:00",
+    "operator": "Kreissparkasse Ravensburg",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1449644163,
+  "lat": 47.7817263,
+  "lon": 9.6132316,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "33",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "entrance": "yes",
+    "name": "Schaal",
+    "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:00-16:00",
+    "shop": "stationery",
+    "toilets:wheelchair": "no",
+    "website": "https://www.bueroschaal.de/",
+    "wheelchair": "yes",
+    "wheelchair:description": "Eingang hat Stufe in Schräglage. Seitlich eben, aber eng an Säule vorbei."
+  }
+},
+{
+  "type": "node",
+  "id": 1449772435,
+  "lat": 47.7812247,
+  "lon": 9.6067956,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "3",
+    "addr:street": "Meersburger Straße",
+    "name": "wgv Versicherung",
+    "office": "insurance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1533290912,
+  "lat": 47.7821034,
+  "lon": 9.6130763,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "37",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Deutsche Bank",
+    "brand:wikidata": "Q66048",
+    "brand:wikipedia": "en:Deutsche Bank",
+    "check_date": "2026-05-07",
+    "check_date:opening_hours": "2026-05-07",
+    "name": "Deutsche Bank",
+    "opening_hours": "Mo-Fr 09:30-12:30, Th 14:00-18:00; Sa,Su,PH off",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1600830758,
+  "lat": 47.7812262,
+  "lon": 9.6094198,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "57",
+    "addr:street": "Bachstraße",
+    "amenity": "library",
+    "check_date": "2026-06-01",
+    "description": "Stadtbücherei",
+    "email": "stadtbuecherei@ravensburg.de",
+    "fax": "+49 751 82 356",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "Stadtbücherei",
+    "old_name": "Stadtbücherei im Kornhaus",
+    "opening_hours": "Mo,Su off; Tu-Fr 10:00-18:00; Sa 10:00-14:00",
+    "operator": "Stadt Ravensburg",
+    "phone": "+49 751 82 340",
+    "toilets:wheelchair": "yes",
+    "website": "http://www.opac.ravensburg.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1607058285,
+  "lat": 47.8059259,
+  "lon": 9.6385038,
+  "tags": {
+    "check_date": "2026-06-02",
+    "check_date:opening_hours": "2026-06-02",
+    "name": "Gothaer",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:30-12:00, Th 15:00-17:30"
+  }
+},
+{
+  "type": "node",
+  "id": 1771256807,
+  "lat": 47.7821988,
+  "lon": 9.6178873,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "7",
+    "addr:postcode": "88212",
+    "addr:street": "Wilhelmstraße",
+    "amenity": "college",
+    "college": "adult_education",
+    "name": "Volkshochschule Ravensburg",
+    "website": "https://vhs-rv.de/Homepage",
+    "wheelchair": "yes",
+    "wikidata": "Q34368926"
+  }
+},
+{
+  "type": "node",
+  "id": 2723841861,
+  "lat": 47.7824291,
+  "lon": 9.6130634,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "43",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "brand": "O2",
+    "brand:wikidata": "Q1759255",
+    "brand:wikipedia": "en:O2 (brand)",
+    "check_date": "2026-03-22",
+    "name": "O2",
+    "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-16:00; Su,PH off",
+    "shop": "mobile_phone",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2723841864,
+  "lat": 47.7826601,
+  "lon": 9.6131126,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "49",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "brand": "Vodafone",
+    "brand:wikidata": "Q122141",
+    "brand:wikipedia": "en:Vodafone",
+    "name": "Vodafone",
+    "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-14:00; Su,PH off",
+    "shop": "mobile_phone",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3872420186,
+  "lat": 47.7787034,
+  "lon": 9.6061918,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2025-10-13",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "88214",
+    "ref": "131"
+  }
+},
+{
+  "type": "node",
+  "id": 3901038921,
+  "lat": 47.7805682,
+  "lon": 9.6172090,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "2",
+    "addr:postcode": "88212",
+    "addr:street": "Gänsbühl",
+    "amenity": "post_office",
+    "brand": "DHL",
+    "brand:wikidata": "Q489815",
+    "level": "0",
+    "name": "DHL",
+    "opening_hours": "Mo-Sa 08:00-18:45",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4096749200,
+  "lat": 47.8097110,
+  "lon": 9.6023852,
+  "tags": {
+    "addr:city": "Berg",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88276",
+    "addr:street": "Brunnenplatz",
+    "amenity": "post_office",
+    "name": "Deutsche Post",
+    "note": "Im Frisch Kost Laden Rosenhäusle",
+    "opening_hours": "Mo-Fr 15:00-17:00; Sa 10:00-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4110275919,
+  "lat": 47.7820002,
+  "lon": 9.6062039,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "1",
+    "addr:postcode": "88214",
+    "addr:street": "Georgstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "check_date": "2026-05-25",
+    "contact:email": "info@vb-bo.de",
+    "contact:phone": "+49 751 5006-0",
+    "contact:website": "https://www.vb-bo.de",
+    "name": "Volksbank Bodensee-Oberschwaben - HS Georgstraße",
+    "opening_hours": "Mo-Th 09:00-12:00,14:00-16:00; We,Fr 09:00-12:00",
+    "operator": "Volksbank Bodensee-Oberschwaben"
+  }
+},
+{
+  "type": "node",
+  "id": 5043327345,
+  "lat": 47.7965850,
+  "lon": 9.6308013,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "77",
+    "addr:postcode": "88212",
+    "addr:street": "St.-Martinus-Straße",
+    "amenity": "library",
+    "level": "1",
+    "name": "Kreismedienzentrum",
+    "phone": "+49 751 368 400",
+    "website": "https://kreismedienzentrum.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 5062870838,
+  "lat": 47.7801159,
+  "lon": 9.6161404,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "57",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "contact:fax": "+49 751 23414",
+    "contact:phone": "+49 751 23435",
+    "contact:website": "http://copyshop-rv.de",
+    "name": "Copy Shop",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:30-13:00; PH off",
+    "shop": "copyshop",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5156138955,
+  "lat": 47.7816922,
+  "lon": 9.6134964,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "check_date": "2026-03-22",
+    "email": "ravensburg@suedwestbank.de",
+    "fax": "+49 751 374-107",
+    "name": "Südwestbank",
+    "opening_hours": "Mo-Fr 09:00-12:30,14:00-16:00; We 09:00-12:30; Th 09:00-12:30,14:00-17:00",
+    "phone": "+49 751 374-0",
+    "website": "https://www.suedwestbank.de/filialen/ravensburg.php",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5156151432,
+  "lat": 47.7829183,
+  "lon": 9.6136909,
+  "tags": {
+    "check_date:opening_hours": "2026-07-13",
+    "name": "Handywelt Ravensburg",
+    "opening_hours": "Mo-Sa 09:00-19:00",
+    "shop": "mobile_phone",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5156152755,
+  "lat": 47.7825866,
+  "lon": 9.6137417,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "check_date": "2026-03-22",
+    "name": "Volksbank",
+    "opening_hours": "Mo-Fr 09:00-12:00, Mo,Tu,Th,Fr 14:00-16:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5302262195,
+  "lat": 47.7805270,
+  "lon": 9.6155823,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "43",
+    "addr:postcode": "88212",
+    "addr:street": "Marktstraße",
+    "email": "info@vogel-art.de",
+    "name": "Papierladen vogelArt",
+    "opening_hours": "Tu-Fr 10:10-15:10",
+    "phone": "+49 751 3590858",
+    "shop": "stationery",
+    "website": "http://www.vogel-art.de"
+  }
+},
+{
+  "type": "node",
+  "id": 5461804013,
+  "lat": 47.8077601,
+  "lon": 9.6452799,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "amenity": "library",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Hochschulbiliothek Weingarten",
+    "opening_hours": "Mo,Tu,Th,Fr 10:00-15:00; We 13:00-18:00",
+    "operator": "Pädagogische Hochschule wWeingarten und Hochschule Ravensburg - Weingarten",
+    "website": "https://bibliothek.ph-weingarten.de/",
+    "wikidata": "Q28733474"
+  }
+},
+{
+  "type": "node",
+  "id": 5462559217,
+  "lat": 47.7802403,
+  "lon": 9.6137372,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "4",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "Commerzbank",
+    "brand:wikidata": "Q157617",
+    "brand:wikipedia": "en:Commerzbank",
+    "check_date": "2026-12-14",
+    "check_date:opening_hours": "2026-12-14",
+    "contact:website": "https://www.commerzbank.de/filialen/de/Ravensburg",
+    "drive_through": "no",
+    "lockable": "yes",
+    "name": "Commerzbank",
+    "opening_hours": "Mo 10:00-13:00,14:00-16:00; Tu 10:00-13:00,14:00-18:00; We 10:00-13:00,14:00-16:00; Th 10:00-13:00,14:00-18:00; Fr 10:00-14:00",
+    "operator": "Commerzbank AG, 70140 Stuttgart",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5745207339,
+  "lat": 47.7852653,
+  "lon": 9.6211110,
+  "tags": {
+    "amenity": "canteen",
+    "name": "Mensa",
+    "website": "https://www.spohngymnasium.de/index.php/lebendige-schule/plaetze/mensa"
+  }
+},
+{
+  "type": "node",
+  "id": 5807731961,
+  "lat": 47.7840239,
+  "lon": 9.6120648,
+  "tags": {
+    "name": "WWK Versicherungen Team Ravensburg",
+    "office": "insurance",
+    "opening_hours": "Mo,Th 09:00-12:00,14:00-18:00; Tu,Fr 09:00-13:00; We 09:00-13:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5837018348,
+  "lat": 47.7820027,
+  "lon": 9.6109232,
+  "tags": {
+    "brand": "Vodafone",
+    "brand:wikidata": "Q122141",
+    "brand:wikipedia": "en:Vodafone",
+    "contact:website": "https://www.vodafone-shops.de/ravensburg-203329069/",
+    "name": "Vodafone",
+    "opening_hours": "Mo-Sa 09:30-18:30",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 6046526872,
+  "lat": 47.7837114,
+  "lon": 9.6069728,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "15",
+    "addr:street": "Georgstraße",
+    "check_date:opening_hours": "2026-08-18",
+    "name": "SBK - Krankenkasse",
+    "office": "insurance",
+    "opening_hours": "Mo,Tu,Th 08:00-16:00; We,Fr 08:00-13:00; Sa,Su,PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 6679945870,
+  "lat": 47.8012495,
+  "lon": 9.6219813,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "12/2",
+    "addr:postcode": "88250",
+    "addr:street": "Birkenweg",
+    "name": "DRK Bildungseinrichtung Ravensburg",
+    "office": "educational_institution",
+    "operator": "DRK-Landesschule Baden-Württemberg gGmbH",
+    "website": "https://www.drk-ls.de/die-landesschule/standorte/ravensburg.html"
+  }
+},
+{
+  "type": "node",
+  "id": 7172974682,
+  "lat": 47.8142092,
+  "lon": 9.6531721,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "70",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "addr:unit": "H-Gebäude",
+    "air_conditioning": "no",
+    "amenity": "cafe",
+    "brand": "Seezeit",
+    "changing_table": "no",
+    "check_date": "2026-04-27",
+    "check_date:diet:vegan": "2026-01-20",
+    "check_date:smoking": "2026-01-20",
+    "diet:vegan": "no",
+    "diet:vegetarian": "yes",
+    "internet_access": "yes",
+    "level": "0",
+    "name": "KaffeeBar - Seezeit",
+    "opening_hours": "Mo-Th 08:00-16:15; Fr 08:00-14:30",
+    "operator": "Seezeit Studierendenwerk",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "reusable_packaging:offer": "yes",
+    "smoking": "no",
+    "website": "https://www.seezeit.com/essen/mensa-cafeteria-co/kaffeebar/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7172974683,
+  "lat": 47.8081975,
+  "lon": 9.6460309,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "amenity": "cafe",
+    "brand": "Seezeit",
+    "name": "Cafeteria Weingarten - Seezeit",
+    "website": "https://www.seezeit.com/essen/mensa-cafeteria-co/cafeteria-ph-weingarten/"
+  }
+},
+{
+  "type": "node",
+  "id": 7739079422,
+  "lat": 47.7944397,
+  "lon": 9.6080592,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "capacity": "12",
+    "currency:EUR": "yes",
+    "currency:others": "no",
+    "email": "mobil@tws.de",
+    "name": "tws.mobil E-Bike-Station Technisches Rathaus",
+    "network": "tws.rad",
+    "operator": "Technische Werke Schussental GmbH & Co. KG",
+    "payment:app": "yes",
+    "payment:cash": "no",
+    "payment:credit_cards": "no",
+    "payment:cryptocurrencies": "no",
+    "payment:customer_card": "yes",
+    "payment:debit_cards": "no",
+    "payment:electronic_purses": "no",
+    "phone": "+49 751 804 4980",
+    "rental": "e-bike",
+    "website": "https://mobil.tws.de"
+  }
+},
+{
+  "type": "node",
+  "id": 7842653460,
+  "lat": 47.8122284,
+  "lon": 9.6354880,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2025-07-19",
+    "currency:EUR": "yes",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "payment:credit_cards": "yes",
+    "payment:ec_cards": "yes",
+    "postal_code": "88250",
+    "ref": "143",
+    "website": "https://www.packstation.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 8420336408,
+  "lat": 47.7806874,
+  "lon": 9.6141826,
+  "tags": {
+    "amenity": "bank",
+    "brand": "Oberbank",
+    "brand:wikidata": "Q2009139",
+    "brand:wikipedia": "de:Oberbank",
+    "name": "Oberbank",
+    "opening_hours": "Mo-Fr 08:00-19:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9238620501,
+  "lat": 47.8082159,
+  "lon": 9.6470504,
+  "tags": {
+    "name": "Verfasste Studierendenschaft PH Weingarten",
+    "office": "educational_institution",
+    "phone": "+49 751 5018231",
+    "website": "https://vs.ph-weingarten.de/wer-sind-wir/asta-allgemeiner-studierendenausschuss/"
+  }
+},
+{
+  "type": "node",
+  "id": 9562383463,
+  "lat": 47.7942002,
+  "lon": 9.6238491,
+  "tags": {
+    "check_date": "2026-06-01",
+    "contact:email": "ge@rv.de",
+    "contact:fax": "+49 751 85 5306",
+    "contact:phone": "+49 751 85 5310",
+    "contact:website": "https://www.rv.de/landkreis/verwaltung/aemter/gesundheitsamt",
+    "government": "healthcare",
+    "name": "Gesundheitsamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo-We 08:00-12:00,13:30-15:30; Th 08:00-12:00,13:30-17:30; Fr 08:00-12:00; PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 10296051735,
+  "lat": 47.7790075,
+  "lon": 9.6051632,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2025-08-20",
+    "name": "Packstation 132",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "132"
+  }
+},
+{
+  "type": "node",
+  "id": 10301563357,
+  "lat": 47.7934729,
+  "lon": 9.6218619,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-05-23",
+    "operator": "DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_pickup": "yes",
+    "ref": "142"
+  }
+},
+{
+  "type": "node",
+  "id": 10717302339,
+  "lat": 47.7848132,
+  "lon": 9.6066712,
+  "tags": {
+    "addr:floor": "0",
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-07-17",
+    "level": "0",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "panoramax": "07d9a4a5-0b76-4bae-91c8-befc737968ee",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "133"
+  }
+},
+{
+  "type": "node",
+  "id": 10853388965,
+  "lat": 47.7898418,
+  "lon": 9.6069677,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "25",
+    "addr:postcode": "88212",
+    "addr:street": "Escher-Wyss-Straße",
+    "name": "bfw – Unternehmen für Bildung",
+    "office": "educational_institution",
+    "phone": "+49 751 551794",
+    "website": "https://www.bfw.de/ravensburg/"
+  }
+},
+{
+  "type": "node",
+  "id": 11641171757,
+  "lat": 47.8105116,
+  "lon": 9.6481506,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "check_date": "2026-04-30",
+    "description": "House of Makers and Engineers - studentischer Makerspace.",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "1",
+    "name": "H.O.M.E. Weingarten",
+    "operator": "RWU",
+    "website": "https://home.rwu.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11681178022,
+  "lat": 47.7815635,
+  "lon": 9.6026412,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "3",
+    "addr:postcode": "88214",
+    "addr:street": "Wehrstraße",
+    "name": "Barmenia Versicherung - Karin Schitterle",
+    "office": "insurance",
+    "phone": "+49 171 9583660",
+    "website": "https://agentur.barmenia.de/karin_schitterle"
+  }
+},
+{
+  "type": "node",
+  "id": 11841783203,
+  "lat": 47.7830072,
+  "lon": 9.6122404,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "8",
+    "addr:postcode": "88212",
+    "addr:street": "Eisenbahnstraße",
+    "amenity": "post_office",
+    "name": "GLS Paketshop",
+    "opening_hours": "Mo-Fr 09:00-13:00, 14:00-17:00",
+    "operator": "GLS",
+    "operator:wikidata": "Q366182"
+  }
+},
+{
+  "type": "node",
+  "id": 13563132583,
+  "lat": 47.8064378,
+  "lon": 9.6402061,
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Löwenplatz",
+    "check_date": "2026-08-16",
+    "name": "Standesamt",
+    "office": "government",
+    "opening_hours": "Mo-Tu,Fr 09:00-12:00; We 09:00-13:00; Th 09:00-12:00,14:00-17:30; Sa-Su,PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 13699426089,
+  "lat": 47.8118936,
+  "lon": 9.6505390,
+  "tags": {
+    "board_type": "welcome_sign",
+    "information": "board",
+    "name": "Eugen Bolz Studentenwohnheim",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13724042778,
+  "lat": 47.8080459,
+  "lon": 9.6429723,
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:postcode": "88250",
+    "addr:street": "Sterngasse",
+    "brand": "AXA",
+    "brand:wikidata": "Q160054",
+    "check_date": "2026-08-23",
+    "check_date:opening_hours": "2026-04-11",
+    "email": "amadeus.graupner@axa.de",
+    "level": "0",
+    "name": "AXA",
+    "office": "insurance",
+    "opening_hours": "Mo-We 09:00-16:00; Th 14:00-18:00; Fr 09:00-14:00; Sa-Su,PH off",
+    "operator": "Amadeus Graupner",
+    "phone": "+49 751 551100",
+    "website": "https://www.axa-betreuer.de/amadeus_graupner"
+  }
+},
+{
+  "type": "node",
+  "id": 13846486212,
+  "lat": 47.8093120,
+  "lon": 9.6387120,
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "18",
+    "addr:postcode": "88250",
+    "addr:street": "Abt-Hyller-Straße",
+    "brand": "Debeka",
+    "brand:wikidata": "Q1181452",
+    "check_date": "2026-08-16",
+    "name": "Debeka",
+    "office": "insurance"
+  }
+},
+{
+  "type": "node",
+  "id": 13947439290,
+  "lat": 47.8140329,
+  "lon": 9.6529230,
+  "tags": {
+    "addr:door": "H 022",
+    "addr:floor": "0",
+    "addr:housenumber": "70",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "check_date": "2026-06-17",
+    "description": "Zulassungsamt und Prüfungsamt, Öffnungszeiten auch nach Vereinbarung.",
+    "email": "info@rwu.de",
+    "fax": "+49 751 5019874",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0",
+    "name": "Studierenden-Service",
+    "opening_hours": "Mo,Th 10:00-12:00,13:00-14:15; Tu-We,Fr 10:00-12:00; Sa-Su,PH off",
+    "operator": "Hochschule Ravensburg-Weingarten",
+    "operator:type": "university",
+    "phone": "+49 751 5019344; +49 751 5019320",
+    "website": "https://www.rwu.de/studium/service-fuer-studierende/studierenden-service",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14004601206,
+  "lat": 47.7825094,
+  "lon": 9.6150873,
+  "tags": {
+    "name": "Cleo",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Th 08:00-17:00; Fr 08:00-15:00",
+    "website": "https://www.hey-cleo.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 14029095314,
+  "lat": 47.7830972,
+  "lon": 9.6143466,
+  "tags": {
+    "name": "W&W Wüstenrot",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 09:00-12:30"
+  }
+},
+{
+  "type": "node",
+  "id": 14029313831,
+  "lat": 47.7797522,
+  "lon": 9.6155387,
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "level": "4",
+    "name": "DHBW Bank,Industrie,International Business"
+  }
+},
+{
+  "type": "node",
+  "id": 14049083723,
+  "lat": 47.7847088,
+  "lon": 9.6073074,
+  "tags": {
+    "name": "AOK-Kundencenter",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:30-13:00, Mo 14:00-17:00, Th 14:00-18:00",
+    "phone": "+4971176161923",
+    "website": "https://www.aok.de/bw/termin",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14078582730,
+  "lat": 47.8035730,
+  "lon": 9.6353186,
+  "tags": {
+    "name": "DBV Bernhard Morhard",
+    "office": "insurance",
+    "opening_hours": "\"Nach Vereinbarung\"",
+    "phone": "+4975143626",
+    "website": "http://www.dbv-betreuer.de/bernhard_morhard"
+  }
+},
+{
+  "type": "node",
+  "id": 14078621420,
+  "lat": 47.7825589,
+  "lon": 9.6114847,
+  "tags": {
+    "name": "W&W Frank",
+    "office": "insurance",
+    "opening_hours": "Mo-Fr 08:30-12:00,14:00-17:30"
+  }
+},
+{
+  "type": "node",
+  "id": 14098716373,
+  "lat": 47.8080378,
+  "lon": 9.6409203,
+  "tags": {
+    "addr:housenumber": "3-5",
+    "addr:postcode": "88250",
+    "addr:street": "Zeppelinstraße",
+    "check_date": "2026-08-16",
+    "description": "Familie und Senioren, Haus der Familie, Treff für Kids, Soziale Hilfen, Obdachlosenunterkunft",
+    "email": "d.konya@stadt-weingarten.de",
+    "government": "social_services",
+    "level": "1",
+    "name": "Amt für Familie und Soziales",
+    "office": "government",
+    "operator": "Stadtverwaltung Weingarten",
+    "phone": "+49 751 405177",
+    "website": "https://www.stadt-weingarten.de/service-und-verwaltung/verwaltung/verwaltungsuebersicht/dezernat-1-bildung-und-gesellschaft/familie-und-soziales"
+  }
+},
+{
+  "type": "node",
+  "id": 14098716378,
+  "lat": 47.8084303,
+  "lon": 9.6400180,
+  "tags": {
+    "addr:housenumber": "14/1",
+    "addr:postcode": "88250",
+    "addr:street": "Gartenstraße",
+    "check_date": "2026-08-16",
+    "description": "Vorsorge- & Vermögenscenter",
+    "email": "armin.hagel@wwk.de",
+    "name": "WWK Versicherungen",
+    "office": "insurance",
+    "opening_hours": "Mo,Fr 09:30-12:30; Tu,Th 09:30-12:30,15:00-17:00; We 15:00-17:00; Sa-Su,PH off",
+    "operator": "Armin Hagel",
+    "phone": "+49 751 145091; +49 171 1740932"
+  }
+},
+{
+  "type": "node",
+  "id": 14103853810,
+  "lat": 47.7836920,
+  "lon": 9.6068923,
+  "tags": {
+    "check_date:opening_hours": "2026-08-18",
+    "name": "Dippel Personalmanagement",
+    "office": "employment_agency",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14107647781,
+  "lat": 47.8069919,
+  "lon": 9.6400420,
+  "tags": {
+    "addr:housenumber": "9",
+    "addr:postcode": "88250",
+    "addr:street": "Löwenplatz",
+    "brand": "Allianz",
+    "brand:wikidata": "Q487292",
+    "check_date": "2026-08-17",
+    "description": "Alexander Herkenroth, Generalvertretung",
+    "name": "Allianz",
+    "office": "insurance",
+    "opening_hours": "\"nach Vereinbarung\"",
+    "operator": "Alexander Herkenroth",
+    "phone": "+49 751 99558888"
+  }
+},
+{
+  "type": "node",
+  "id": 14137926085,
+  "lat": 47.8181203,
+  "lon": 9.6426066,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703"
+  }
+},
+{
+  "type": "node",
+  "id": 14145105028,
+  "lat": 47.7650960,
+  "lon": 9.5979247,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "88214",
+    "addr:street": "Weingartshofer Straße",
+    "amenity": "post_office",
+    "name": "Weißenau Kiosk",
+    "post_office": "post_partner",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 14148757751,
+  "lat": 47.8190718,
+  "lon": 9.6435299,
+  "tags": {
+    "amenity": "college",
+    "name": "Pädagogische Hochschule Weingarten"
+  }
+},
+{
+  "type": "node",
+  "id": 14262421101,
+  "lat": 47.7786521,
+  "lon": 9.6091050,
+  "tags": {
+    "addr:housenumber": "19",
+    "addr:postcode": "88212",
+    "addr:street": "Rudolfstraße",
+    "amenity": "university",
+    "check_date": "2026-10-04",
+    "education": "university",
+    "name": "DHBW - Duale Hochschule Baden- Württemberg Ravensburg",
+    "website": "https://www.ravensburg.dhbw.de"
+  }
+},
+{
+  "type": "node",
+  "id": 14408778568,
+  "lat": 47.7813306,
+  "lon": 9.6121264,
+  "tags": {
+    "amenity": "bank",
+    "brand": "Targobank",
+    "brand:wikidata": "Q1455437",
+    "name": "Targobank",
+    "opening_hours": "Mo,Th 10:00-13:00,14:00-18:00; Tu,We,Fr 10:00-13:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14518852321,
+  "lat": 47.7843812,
+  "lon": 9.6125228,
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "24",
+    "addr:postcode": "88212",
+    "addr:street": "Grüner-Turm-Straße",
+    "brand": "Allianz",
+    "brand:wikidata": "Q160311",
+    "contact:whatsapp": "+49 751 25121",
+    "email": "agentur.foerster@allianz.de",
+    "name": "Allianz Generalvertretung Andreas Förster",
+    "office": "insurance",
+    "operator": "Andreas Förster",
+    "phone": "+49 751 25121",
+    "website": "https://vertretung.allianz.de/agentur.foerster/"
+  }
+},
+{
+  "type": "way",
+  "id": 24479991,
+  "center": {
+    "lat": 47.8146768,
+    "lon": 9.6543666
+  },
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "yes",
+    "check_date": "2026-04-27",
+    "name": "Sportzentrum PH-Weingarten",
+    "name:en": "Sports Ground PH-Weingarten",
+    "operator": "Pädagogische Hochschule Weingarten"
+  }
+},
+{
+  "type": "way",
+  "id": 24479992,
+  "center": {
+    "lat": 47.8143648,
+    "lon": 9.6532085
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "70",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-04-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "RWU Hochschule Ravensburg-Weingarten",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24497732,
+  "center": {
+    "lat": 47.8126778,
+    "lon": 9.6552064
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "12",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:colour": "white",
+    "check_date": "2026-04-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude B - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building B - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24497733,
+  "center": {
+    "lat": 47.8128937,
+    "lon": 9.6547225
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:colour": "white",
+    "check_date": "2026-04-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude A - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building A - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24497735,
+  "center": {
+    "lat": 47.8130337,
+    "lon": 9.6566970
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "9",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-04-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude D - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building D - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "roof:levels": "0",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24497736,
+  "center": {
+    "lat": 47.8124447,
+    "lon": 9.6558649
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "check_date": "2026-01-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "max_level": "2",
+    "min_level": "-1",
+    "name": "Gebäude C - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building C - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24497737,
+  "center": {
+    "lat": 47.8137793,
+    "lon": 9.6552589
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:colour": "beige",
+    "check_date": "2026-04-27",
+    "name": "W-Gebäude",
+    "name:de": "W Building"
+  }
+},
+{
+  "type": "way",
+  "id": 24498073,
+  "center": {
+    "lat": 47.8128375,
+    "lon": 9.6516092
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "42",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-01-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "max_level": "1",
+    "name": "T-Gebäude",
+    "name:en": "T Building",
+    "roof:levels": "0",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24498074,
+  "center": {
+    "lat": 47.8131056,
+    "lon": 9.6512716
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "40",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-04-05",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude L - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building L - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "roof:levels": "0",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24498075,
+  "center": {
+    "lat": 47.8127668,
+    "lon": 9.6507186
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "38",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-01-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "max_level": "1",
+    "name": "K-Gebäude",
+    "name:en": "K Building",
+    "roof:levels": "0",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 24504061,
+  "center": {
+    "lat": 47.8076722,
+    "lon": 9.6452415
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "10",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "amenity": "library",
+    "building": "university",
+    "historic": "yes",
+    "image": "File:Weingarten Kloster Fruchtkasten.jpg",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Hochschulbibliothek \"Fruchtkasten\"",
+    "name:en": "University Library \"Fruchtkasten\"",
+    "opening_hours": "Mo-Fr 07:00-20:30; Sa 08:00-16:00",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 24504062,
+  "center": {
+    "lat": 47.8081583,
+    "lon": 9.6461752
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "14",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "amenity": "university",
+    "building": "yes",
+    "name": "Naturwissenschaftliches Zentrum",
+    "name:de": "Naturwissenschaftliches Zentrum",
+    "name:en": "NZ Building",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 24504065,
+  "center": {
+    "lat": 47.8096459,
+    "lon": 9.6446701
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchplatz",
+    "amenity": "university",
+    "building": "yes",
+    "historic": "monastery",
+    "name": "Pädagogische Hochschule",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2120222",
+    "wikimedia_commons": "Category:Pädagogische Hochschule Weingarten"
+  }
+},
+{
+  "type": "way",
+  "id": 24504069,
+  "center": {
+    "lat": 47.8117480,
+    "lon": 9.6495053
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "28",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "restaurant",
+    "brand": "Seezeit",
+    "brand:wikidata": "Q110454799",
+    "building": "university",
+    "building:levels": "1",
+    "check_date": "2026-04-27",
+    "contact:email": "gastronomie@seezeit.com",
+    "contact:phone": "+4975319782340",
+    "cuisine": "regional;international;german;asian;western;european;pasta;salad;coffee_shop;bakery;breakfast;tea",
+    "description": "Daily changing lunch menu, coffee and baked goods",
+    "description:de": "Täglich wechselndes Mittagsangebot, Kaffee und Backwaren",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "drink:beer": "no",
+    "education": "university",
+    "indoor_seating": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "lunch": "yes",
+    "name": "Mensa Weingarten - Seezeit",
+    "opening_hours": "Mo-Fr",
+    "opening_hours:note": "Täglich wechselnde Speisekarte",
+    "operator": "Seezeit Studierendenwerk Bodensee",
+    "operator:type": "student_union",
+    "outdoor_seating": "terrace",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "reusable_packaging:offer": "yes",
+    "roof:levels": "0",
+    "smoking": "outside",
+    "takeaway": "yes",
+    "university": "RWU;PH Weingarten",
+    "website": "https://seezeit.com/essen/mensa-cafeteria-co/mensa-weingarten/",
+    "website:menu": "https://seezeit.com/essen/speiseplaene/mensa-weingarten/",
+    "website:menu:en": "https://seezeit.com/essen/speiseplaene/mensa-weingarten/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 27519372,
+  "center": {
+    "lat": 47.8161060,
+    "lon": 9.6291296
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "88250",
+    "addr:street": "Maybachstraße",
+    "amenity": "bank",
+    "atm": "yes",
+    "building": "yes",
+    "check_date:opening_hours": "2026-07-31",
+    "name": "Kreissparkasse Ravensburg - Filiale Untere Breite",
+    "opening_hours": "Mo,Tu,Fr 09:00-12:15,14:00-16:00; We 09:00-12:15; Th 09:00-12:15,14:00-18:00",
+    "operator": "Kreissparkasse Ravensburg",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 27657121,
+  "center": {
+    "lat": 47.8109854,
+    "lon": 9.6488216
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Lazarettstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "3",
+    "check_date": "2026-01-20",
+    "ebusinesslotse": "yes",
+    "ebusinesslotse:note": "Mittelstand-Digital, gefördert vom BMWI",
+    "ebusinesslotse:url": "http://www.ebusiness-lotse-oberschwaben-ulm.de",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "V-Gebäude",
+    "name:en": "V Building",
+    "office": "yes",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "url": "http://www.hs-weingarten.de",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 27657123,
+  "center": {
+    "lat": 47.8105752,
+    "lon": 9.6497223
+  },
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Lazarettstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "3",
+    "check_date": "2026-04-30",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "M-Gebäude",
+    "name:en": "M Building",
+    "operator": "PH Weingaraten (EG) und RWU (1. und 2. OG)",
+    "operator:type": "university",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 27657124,
+  "center": {
+    "lat": 47.8108160,
+    "lon": 9.6493103
+  },
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Lazarettstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "2",
+    "check_date": "2026-04-30",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "P-Gebäude",
+    "name:en": "P Building",
+    "operator": "RWU und PH Weingarten",
+    "operator:type": "university",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 31264369,
+  "center": {
+    "lat": 47.8120954,
+    "lon": 9.6540319
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "20",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "yes",
+    "check_date": "2026-04-30",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude G - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building G - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "source": "Bing, 2012-12",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 31264372,
+  "center": {
+    "lat": 47.8117289,
+    "lon": 9.6550748
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "15",
+    "addr:postcode": "88250",
+    "addr:street": "Leibnizstraße",
+    "amenity": "university",
+    "building": "university",
+    "check_date": "2026-04-30",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude E - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building E - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "source": "Bing, 2012-12",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 90651485,
+  "center": {
+    "lat": 47.8070865,
+    "lon": 9.6424686
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "12",
+    "addr:postcode": "88250",
+    "addr:street": "Broner Platz",
+    "building": "public",
+    "building:colour": "#3A5D5C",
+    "building:levels": "4",
+    "contact:phone": "+49 751 403-0",
+    "contact:website": "http://www.fa-ravensburg.de",
+    "government": "tax",
+    "name": "Finanzamt Ravensburg",
+    "office": "government",
+    "opening_hours": "\"by appointment\"",
+    "roof:material": "tar_paper",
+    "roof:shape": "flat",
+    "wheelchair": "yes",
+    "wikidata": "Q28841414"
+  }
+},
+{
+  "type": "way",
+  "id": 93699327,
+  "center": {
+    "lat": 47.8090419,
+    "lon": 9.6386029
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "19",
+    "addr:postcode": "88250",
+    "addr:street": "Abt-Hyller-Straße",
+    "amenity": "library",
+    "building": "public",
+    "building:colour": "tan",
+    "building:levels": "2",
+    "building:material": "cement_block",
+    "check_date": "2026-08-16",
+    "name": "Stadtbücherei und Volkshochschule",
+    "opening_hours": "Mo,Tu,Fr 15:30-18:30; We 17:00-20:00; Sa 10:00-13:00; PH off",
+    "roof:levels": "1",
+    "roof:shape": "gabled"
+  }
+},
+{
+  "type": "way",
+  "id": 121022777,
+  "center": {
+    "lat": 47.7926959,
+    "lon": 9.6193469
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "69",
+    "addr:postcode": "88212",
+    "addr:street": "Schützenstraße",
+    "building": "public",
+    "name": "Agentur für Arbeit Ravensburg",
+    "office": "employment_agency",
+    "opening_hours": "Mo-Fr 08:00-12:30, Mo,Tu,Th 14:00-16:00"
+  }
+},
+{
+  "type": "way",
+  "id": 132576735,
+  "center": {
+    "lat": 47.8113898,
+    "lon": 9.6513875
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "10",
+    "addr:postcode": "88250",
+    "addr:street": "Briachstraße",
+    "building": "dormitory",
+    "building:levels": "8",
+    "email": "info@studentenwerk-ev.de",
+    "name": "Briach Studentenwohnheim",
+    "operator": "Studentenwerk Weiße Rose e.V.",
+    "website": "https://www.studentenwerk-weisserose.de"
+  }
+},
+{
+  "type": "way",
+  "id": 143068303,
+  "center": {
+    "lat": 47.7865819,
+    "lon": 9.6086605
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "8",
+    "addr:postcode": "88212",
+    "addr:street": "Am Alten Gaswerk",
+    "building": "public",
+    "name": "Zollamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo 07:30-16:00; Tu-Th 07:30-17:00; Fr 07:30-16:00",
+    "website": "https://www.zolltarifnummern.de/zollamt/DE009404"
+  }
+},
+{
+  "type": "way",
+  "id": 147378986,
+  "center": {
+    "lat": 47.8066946,
+    "lon": 9.6431794
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "10",
+    "addr:postcode": "88250",
+    "addr:street": "Broner Platz",
+    "building": "public",
+    "building:levels": "3",
+    "check_date": "2025-05-01",
+    "government": "tax",
+    "name": "Finanzamt Ravensburg Ergänzungsbau",
+    "office": "government",
+    "roof:colour": "red",
+    "roof:levels": "1",
+    "roof:material": "roof_tiles",
+    "roof:shape": "gabled"
+  }
+},
+{
+  "type": "way",
+  "id": 147378993,
+  "center": {
+    "lat": 47.8077500,
+    "lon": 9.6419917
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchstraße",
+    "amenity": "townhall",
+    "building": "yes",
+    "check_date": "2026-01-27",
+    "description": "Das Amtshaus beherbergt mehrere Ämter der  Stadtverwaltung Weingarten.",
+    "name": "Amtshaus",
+    "opening_hours": "Mo,Tu,Th,Fr 08:30-12:00, We 08:30-13:00, Mo,Tu 14:00-16:00, Th 14:00-17:30",
+    "townhall:type": "city",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 147379009,
+  "center": {
+    "lat": 47.8077914,
+    "lon": 9.6414719
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "1",
+    "addr:postcode": "88250",
+    "addr:street": "Kirchstraße",
+    "amenity": "townhall",
+    "building": "yes",
+    "check_date": "2026-01-27",
+    "description": "Rathaus mit dem Büro des Oberbürgermeisters.",
+    "name": "Rathaus",
+    "opening_hours": "Mo-Fr 08:30-12:00; Mo-We 13:45-16:00; Th 13:45-17:30; Sa-Su,PH off",
+    "operator": "Stadt Weingarten",
+    "toilets:wheelchair": "yes",
+    "townhall:type": "city",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 190180752,
+  "center": {
+    "lat": 47.7815621,
+    "lon": 9.6140744
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:street": "Marienplatz",
+    "amenity": "townhall",
+    "building": "civic",
+    "building:colour": "orange",
+    "building:levels": "3",
+    "check_date": "2026-03-22",
+    "int_name": "Ravensburg town hall",
+    "name": "Rathaus Ravensburg",
+    "opening_hours": "Mo-We 08:00-16:00; Th 08:00-17:30; Fr 08:00-12:00; Sa 10:00-13:00",
+    "roof:levels": "2",
+    "roof:shape": "many",
+    "wheelchair": "yes",
+    "wikidata": "Q34368513",
+    "wikimedia_commons": "File:Ravensburg_Rathaus.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 193475236,
+  "center": {
+    "lat": 47.7946740,
+    "lon": 9.6082987
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "22",
+    "addr:street": "Salamanderweg",
+    "amenity": "townhall",
+    "building": "civic",
+    "name": "Technisches Rathaus Ravensburg"
+  }
+},
+{
+  "type": "way",
+  "id": 194242974,
+  "center": {
+    "lat": 47.7930926,
+    "lon": 9.6243773
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "100",
+    "addr:postcode": "88212",
+    "addr:street": "Gartenstraße",
+    "building": "office",
+    "building:levels": "4",
+    "check_date": "2026-07-16",
+    "check_date:opening_hours": "2026-07-16",
+    "government": "administrative",
+    "name": "Grundbuchamt",
+    "office": "government",
+    "opening_hours": "Mo-Fr 08:30-11:30, Th 13:30-15:00",
+    "roof:levels": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 207910405,
+  "center": {
+    "lat": 47.8150144,
+    "lon": 9.5952399
+  },
+  "tags": {
+    "addr:city": "Berg",
+    "addr:housenumber": "35",
+    "addr:street": "Bergstraße",
+    "amenity": "townhall",
+    "building": "civic",
+    "check_date": "2025-02-07",
+    "name": "Rathaus Berg",
+    "source": "Bing, 2013-03",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 257485582,
+  "center": {
+    "lat": 47.7794540,
+    "lon": 9.6132184
+  },
+  "tags": {
+    "addr:housename": "Staatsanwaltschaft Ravensburg",
+    "addr:housenumber": "1",
+    "addr:postcode": "88214",
+    "addr:street": "Seestraße",
+    "building": "civic",
+    "government": "prosecutor",
+    "name": "Staatsanwaltschaft Ravensburg",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 268634814,
+  "center": {
+    "lat": 47.7836373,
+    "lon": 9.6162333
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "3",
+    "addr:postcode": "88212",
+    "addr:street": "Friedhofstraße",
+    "building": "public",
+    "building:colour": "white",
+    "government": "cadaster",
+    "name": "Vermessungs- und Flurbereinigungsamt",
+    "office": "government",
+    "roof:material": "tar_paper",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 282833568,
+  "center": {
+    "lat": 47.8106091,
+    "lon": 9.6506348
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Briachstraße",
+    "building": "dormitory",
+    "building:levels": "4",
+    "email": "info@studentenwerk-ev.de",
+    "name": "Briach Studentenwohnheim Neubau",
+    "website": "https://www.studentenwerk-weisserose.de"
+  }
+},
+{
+  "type": "way",
+  "id": 305466909,
+  "center": {
+    "lat": 47.8104907,
+    "lon": 9.6486544
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Lazarettstraße",
+    "building": "dormitory",
+    "building:levels": "4",
+    "name": "Lazarettstraße Studentenwohnheim",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "website": "https://www.seezeit.com/wohnen/wohnanlagen/lazarettstrasse/"
+  }
+},
+{
+  "type": "way",
+  "id": 305466911,
+  "center": {
+    "lat": 47.8104058,
+    "lon": 9.6489829
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:country": "DE",
+    "addr:housenumber": "4",
+    "addr:postcode": "88250",
+    "addr:street": "Lazarettstraße",
+    "building": "dormitory",
+    "building:levels": "4",
+    "name": "Lazarettstraße Studentenwohnheim",
+    "roof:levels": "1",
+    "roof:shape": "hipped",
+    "website": "https://www.seezeit.com/wohnen/wohnanlagen/lazarettstrasse/"
+  }
+},
+{
+  "type": "way",
+  "id": 500540688,
+  "center": {
+    "lat": 47.7785480,
+    "lon": 9.6126616
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "9",
+    "addr:postcode": "88214",
+    "addr:street": "Seestraße",
+    "building": "civic",
+    "name": "Neues Rathaus",
+    "start_date": "2017-06-28",
+    "website": "https://www.ravensburg.de/rv/buergerservice-verwaltung/stadtverwaltung/aemter/amt-soziales-familie.php"
+  }
+},
+{
+  "type": "way",
+  "id": 722803940,
+  "center": {
+    "lat": 47.8144514,
+    "lon": 9.6525161
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "70",
+    "addr:postcode": "88250",
+    "addr:street": "Doggenriedstraße",
+    "amenity": "university",
+    "building": "university",
+    "building:levels": "1",
+    "check_date": "2026-04-27",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Gebäude J - RWU Hochschule Ravensburg-Weingarten",
+    "name:en": "Building J - RWU Ravensburg-Weingarten University",
+    "operator": "Staatliche Hochschule für angewandte Wissenschaften",
+    "operator:type": "university",
+    "ref": "J",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "website": "https://www.rwu.de/"
+  }
+},
+{
+  "type": "way",
+  "id": 1033924324,
+  "center": {
+    "lat": 47.7842917,
+    "lon": 9.5843281
+  },
+  "tags": {
+    "amenity": "fast_food",
+    "building": "school",
+    "fast_food": "cafeteria",
+    "name": "Mensa"
+  }
+},
+{
+  "type": "way",
+  "id": 1328755665,
+  "center": {
+    "lat": 47.8119906,
+    "lon": 9.6507016
+  },
+  "tags": {
+    "addr:city": "Weingarten",
+    "addr:housenumber": "2",
+    "addr:postcode": "88250",
+    "addr:street": "Eugen-Bolz-Weg",
+    "building": "dormitory",
+    "building:colour": "darkred",
+    "building:levels": "5",
+    "building:material": "wood",
+    "name": "Eugen-Bolz-Wohnheim",
+    "operator": "Diözese Rottenburg-Stuttgart",
+    "roof:shape": "flat",
+    "start_date": "2026-03-01",
+    "website": "https://www.ekhg-wgt.de/Eugen_Bolz_Wohnheim"
+  }
+},
+{
+  "type": "way",
+  "id": 1446495647,
+  "center": {
+    "lat": 47.7798179,
+    "lon": 9.6135480
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:housenumber": "2",
+    "addr:postcode": "88212",
+    "addr:street": "Marienplatz",
+    "amenity": "restaurant",
+    "building": "yes",
+    "diet:local": "yes",
+    "diet:meat": "yes",
+    "diet:organic": "yes",
+    "diet:pescetarian": "yes",
+    "diet:plant-based": "yes",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Mensa Ravensburg - Seezeit",
+    "opening_hours": "Mo-Fr",
+    "phone": "+49 7531 9782350",
+    "website": "https://seezeit.com/essen/mensa-cafeteria-co/mensa-ravensburg/"
+  }
+},
+{
+  "type": "relation",
+  "id": 3600225,
+  "center": {
+    "lat": 47.7875813,
+    "lon": 9.6173557
+  },
+  "tags": {
+    "addr:city": "Ravensburg",
+    "addr:country": "DE",
+    "addr:housenumber": "6",
+    "addr:postcode": "88212",
+    "addr:street": "Friedenstraße",
+    "building": "public",
+    "building:levels": "6",
+    "fax": "+49 751 851905",
+    "name": "Landratsamt Ravensburg",
+    "office": "government",
+    "opening_hours": "Mo-We 08:00-12:00,13:30-15:30; Th 08:00-12:00,13:30-17:30; Fr 08:00-12:00",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 751 850",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "type": "multipolygon",
+    "website": "https://www.landkreis-ravensburg.de"
+  }
+}
+
+  ]
+}

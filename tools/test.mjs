@@ -42,7 +42,7 @@ try {
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
   await cdp('Emulation.setGeolocationOverride', { latitude: 47.7815, longitude: 9.6137, accuracy: 20 });
-  for (const [c, n] of [['shop', 12], ['health', 8], ['move', 7], ['see', 12]]) {
+  for (const [c, n] of [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 10], ['office', 12]]) {
     await js(`document.querySelector('[data-cat=${c}]').click()`);
     const ok = await until(`(()=>{const k=[...document.querySelectorAll('.row .d')].map(x=>x.textContent).map(s=>s?parseFloat(s)*(s.endsWith('km')?1:.001):99);return k.length>=${n}&&k.slice(0,${n}).every(v=>v<=2.2)})()`);
     check('人在拉芬斯堡先列當地 ' + c, ok, await js(`return [...document.querySelectorAll('.row')].slice(0,3).map(r=>r.innerText.replace(/\\n+/g,' ')).join(' / ')`)); await wait(300); await shot('rv_' + c);
