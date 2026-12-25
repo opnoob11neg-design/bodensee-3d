@@ -20,9 +20,9 @@ try {
   await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] });
   await cdp('Emulation.setGeolocationOverride', { latitude: 47.6546, longitude: 9.4731, accuracy: 20 });
   await cdp('Page.navigate', { url: URL_ });
-  check('地圖載入', await until('window.__map?.loaded()', 30)); await shot('1_home');
+  check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await shot('1_home');
   await js(`document.querySelector('#offline').click()`); await until(`document.querySelector('[data-dl]')`); await js(`document.querySelector('[data-dl]').click()`);
-  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, 40), await js(`return document.querySelector('#offlineText').textContent`));
+  check('下載完成且程式已存', await until(`document.querySelector('#offline.ready')`, LIVE ? 200 : 40), await js(`return document.querySelector('#offlineText').textContent`));
   if (LIVE) { await shot('live'); check('線上版沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
   srv.kill(); await wait(500); let dead = false; try { await fetch(URL_); } catch { dead = true; } check('伺服器已關', dead);
   bad.length = 0; await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ });
