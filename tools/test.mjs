@@ -70,6 +70,28 @@ try {
     if (process.env.ONLY) { check('搜尋和待辦沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }
+  if (!process.env.ONLY || process.env.ONLY === 'fav') {
+    const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }), body = () => js(`return document.querySelector('#body').innerText.replace(/\\n+/g,' ')`), press = q => js(`document.querySelector('${q}').click()`);
+    const tab = () => js(`const b=document.querySelector('[data-cat=fav]');document.querySelector('.back')?.click();if(b.getAttribute('aria-pressed')!=='true')b.click()`), stars = () => js(`return __map.querySourceFeatures('favs').length`);
+    const put = (n, m) => js(`const a=document.querySelector('#fn'),b=document.querySelector('#fm');a.value=${JSON.stringify(n)};b.value=${JSON.stringify(m)};a.dispatchEvent(new Event('input',{bubbles:true}))`), stored = () => js(`return JSON.parse(localStorage.getItem('fav')||'[]')`);
+    await tab(); check('沒收藏時會教怎麼用', (await body()).includes('還沒有收藏')); await shot('v1_empty');
+    await press('[data-home]'); await wait(300); check('「找宿舍」直接列出宿舍', await js(`return !document.querySelector('#search').hidden&&document.querySelector('#hits').innerText.includes('學生宿舍 Tettnanger')`)); await js(`[...document.querySelectorAll('#hits .row')].find(r=>r.innerText.includes('學生宿舍 Tettnanger')).click()`); await wait(300);
+    await press('[data-edit]'); await wait(200); check('收藏後可直接打名字', await js(`return document.activeElement.id==='fn'`)); await put('我的宿舍', '洗衣房在地下室 <b>x</b>'); await shot('v2_edit'); await press('[data-ok]'); await wait(200);
+    const c = await body(); check('卡片顯示名字和筆記，原名還在', c.includes('★ 我的宿舍') && c.includes('洗衣房在地下室 <b>x</b>') && c.includes('學生宿舍 Tettnanger'), c.slice(0, 90)); await shot('v3_card');
+    await press('#grip'); await js(`__map.jumpTo({center:[9.6150,47.7700],zoom:16,padding:{top:0,bottom:0,left:0,right:0}})`); await wait(800); await touch('touchStart', 200, 420); await wait(800); await touch('touchEnd'); await wait(600);
+    await press('[data-edit]'); await put('秘密基地🏠', ''); await press('[data-ok]'); await wait(300); check('長按的點能收藏並命名', (await stored()).length === 2 && await js(`return document.querySelector('#body h2').innerText`) === '秘密基地🏠'); await press('#grip'); await until('__map.areTilesLoaded()', 10); await wait(700); check('地圖上有星星', await stars() > 0); await shot('v4_star');
+    const xy = await js(`const f=JSON.parse(localStorage.getItem('fav'))[1],p=__map.project([f.x,f.y]);return {x:p.x,y:p.y}`); await touch('touchStart', xy.x, xy.y); await wait(40); await touch('touchEnd'); await wait(700); check('點星星會打開收藏', (await body()).includes('秘密基地'));
+    await tab(); check('收藏清單列出兩個', await js(`return document.querySelectorAll('[data-fav]').length`) === 2, (await body()).slice(0, 80)); await shot('v5_list');
+    await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value='秘密';i.dispatchEvent(new Event('input'))`); await wait(300); check('搜尋找得到收藏', await js(`return document.querySelector('#hits .row')?.innerText.includes('秘密基地')`)); await press('#qx');
+    await js(`navigator.clipboard.writeText=async s=>{window.__c=s}`); await press('[data-bak]'); await wait(200); const bak = await js(`return window.__c`); check('備份文字', bak.includes('2 個收藏') && bak.includes('[BSF1:'), `${bak.length} 字`);
+    await js(`document.querySelector('[data-fav="1"]').click()`); await press('[data-edit]'); await press('[data-del]'); await wait(200); check('移除收藏', (await stored()).length === 1); await press('#toast'); await wait(200); check('移除後能復原', (await stored()).length === 2);
+    await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); await tab(); check('重開後收藏還在', (await body()).includes('我的宿舍') && (await body()).includes('秘密基地'));
+    await js(`localStorage.removeItem('fav')`); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); await tab(); await press('[data-res]');
+    await js(`document.querySelector('#ft').value=${JSON.stringify(bak.slice(0, -40))}`); await press('[data-go2]'); check('備份少一截會提醒', await js(`return document.querySelector('#fe').innerText.includes('少了一截')&&!document.querySelector('#form').hidden`)); await shot('v6_restore');
+    await js(`document.querySelector('#ft').value=${JSON.stringify(bak)}`); await press('[data-go2]'); await wait(300); check('貼上備份全部回來', (await stored()).length === 2 && (await body()).includes('我的宿舍') && (await body()).includes('秘密基地'));
+    await js(`localStorage.removeItem('fav')`); if (process.env.ONLY) { check('收藏沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
+    await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
+  }
   {
     const box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`), press = k => js(`document.querySelector('#route [data-r=${k}]').click()`), gps = (lat, lon) => cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 10 });
     const touch = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });

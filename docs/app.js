@@ -2,6 +2,7 @@ import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
 import { TODO, SAME } from './todo.js';
+import { idOf, tidy, pack, unpack, merge } from './favs.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,7 +57,8 @@ const style = {
     dem, shade: { ...dem },
     places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key } })) } },
     landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 },
-    route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+    route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+    favs: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
   },
   light: { anchor: 'map', position: [1.4, 215, 38], color: '#fffaf0', intensity: 0.22 },
   layers: [
@@ -82,7 +84,8 @@ const style = {
     ...labels,
     { id: 'route-end', type: 'circle', source: 'route', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 10, 'circle-color': ['match', ['get', 'k'], 'from', '#ffffff', '#1a56d6'], 'circle-stroke-width': 4, 'circle-stroke-color': ['match', ['get', 'k'], 'from', '#1a56d6', '#ffffff'], 'circle-pitch-alignment': 'viewport' } },
     dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8]),
-    names('name-more', 16.6, 12.5), names('place-name', 12.5, 14)
+    names('name-more', 16.6, 12.5), names('place-name', 12.5, 14),
+    { id: 'fav', type: 'symbol', source: 'favs', layout: { 'icon-image': 'star', 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 11, ['get', 'name']], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-max-width': 9, 'text-optional': true }, paint: { 'text-color': '#7a4f00', 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } }
   ],
   sky: { 'sky-color': '#7fb3d0', 'horizon-color': '#f3efe2', 'fog-color': '#e6ebe4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
 };
@@ -104,7 +107,7 @@ map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
 const EXAG = 1.3;
-map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); });
+map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); drawFavs(); });
 map.on('error', e => { if (!/no tile/.test(e.error?.message)) console.warn('map', e.error?.message); });
 
 let is3d = true;
@@ -146,7 +149,7 @@ bar.onkeydown = e => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, Arr
 /* ---------- 定位 ---------- */
 let me = null, away = false; // away：人在地圖範圍外（例如還在台灣），舊位置不能再用
 function setMe(c) { const [w, s, e, n] = map.getMaxBounds().toArray().flat(); away = c.longitude < w || c.longitude > e || c.latitude < s || c.latitude > n; me = away ? null : [c.longitude, c.latitude]; }
-geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current && cat !== 'todo') render(); onMove(e.coords.accuracy); });
+geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current && cat !== 'todo' && cat !== 'fav') render(); onMove(e.coords.accuracy); });
 geo.on('outofmaxbounds', e => { setMe(e.coords); toast('你現在不在地圖範圍內，到了波登湖附近再按'); });
 geo.on('error', e => toast(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置' : '暫時收不到 GPS，到戶外再試一次'));
 const dist = p => {
@@ -164,7 +167,7 @@ let y0 = null;
 $('#grip').addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true });
 $('#grip').addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 24) { e.preventDefault(); if (d < 0 && !current) render(); openSheet(d < 0); } });
 
-const TABS = { todo: ['待辦', '#8a4b08'], ...CATS };
+const TABS = { todo: ['待辦', '#8a4b08'], fav: ['收藏', '#946200'], ...CATS };
 $('#cats').innerHTML = Object.entries(TABS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
 $('#cats').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -179,12 +182,59 @@ function applyFilter() {
   for (const l of ['place-dot', 'place-name']) map.setFilter(l, on ? one : key);
   for (const l of ['dot-more', 'name-more']) { map.setFilter(l, ['!', key]); map.setLayoutProperty(l, 'visibility', on ? 'none' : 'visible'); }
 }
+/* ---------- 收藏 ---------- */
+let favs = []; try { favs = tidy(JSON.parse(localStorage.getItem('fav') || '[]')); } catch {}
+const favOf = p => favs.find(f => idOf(f) === (p.pin ? idOf({ x: p.lon, y: p.lat }) : p.zh));
+const titleOf = f => f.n || f.z || '我的點';
+const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x };
+function star() {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 60; g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = Math.PI * (i / 5 - .5), r = i % 2 ? 11 : 25; g.lineTo(30 + r * Math.cos(a), 32 + r * Math.sin(a)); }
+  g.closePath(); g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#7a4f00'; g.stroke(); g.fillStyle = '#f2b01e'; g.fill();
+  return g.getImageData(0, 0, 60, 60);
+}
+// 地圖字型沒有表情符號，標籤上先拿掉，清單裡照樣顯示
+const label = s => s.replace(/[^\u0020-\u024f\u1e00-\u1eff\u2010-\u2026\u3001-\u30ff\u3400-\u9fff\uff01-\uff5e]/g, '').trim();
+function drawFavs() { map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { name: f.z && !f.n ? '' : label(titleOf(f)) } })) }); }
+function saveFavs() { try { localStorage.setItem('fav', JSON.stringify(favs)); } catch { toast('這個瀏覽器不能存收藏，關掉就會不見'); } drawFavs(); }
+const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:#946200"><span><b>${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span></button>`;
+function renderFav() {
+  $('#body').innerHTML = (favs.length ? favs.map((f, i) => favRow(f, `data-fav="${i}"`)).join('') : '<p class="sub">還沒有收藏。打開地點卡片按「收藏」，或長按地圖加自己的點。</p><p class="sub">建議先把宿舍存起來。</p><div class="acts"><button class="btn main" type="button" data-home>找宿舍</button></div>')
+    + `<h3>備份</h3><p class="sub">收藏只存在這支手機，刪掉主畫面圖示就會不見。把備份文字存到 LINE 或備忘錄，之後可以貼回來。</p><div class="acts">${favs.length || ticks.size ? '<button class="btn" type="button" data-bak>複製備份文字</button>' : ''}<button class="btn" type="button" data-res>貼上還原</button></div>`;
+}
+const favBox = p => { const f = favOf(p); return f ? `<div class="note fav"><b>★ ${esc(f.n || '已收藏')}</b>${f.m ? `<p>${esc(f.m).replace(/\n/g, '<br>')}</p>` : ''}<button class="btn" type="button" data-edit>改名字和筆記</button></div>` : ''; };
+const form = $('#form'), shut = () => { form.hidden = true; document.activeElement?.blur(); };
+function editFav(p) {
+  let f = favOf(p); if (!f) { f = p.pin ? { x: p.lon, y: p.lat, n: p.street || '', m: '' } : { z: p.zh, x: p.lon, y: p.lat, n: '', m: '' }; favs.push(f); saveFavs(); }
+  form.innerHTML = `<div class="bar"><h2>收藏</h2><button type="button" data-ok>完成</button></div><div class="in"><p class="sub">${esc(p.pin ? p.de : p.zh)}</p><label>名字<input id="fn" maxlength="30" placeholder="例如：宿舍" autocomplete="off" value="${esc(f.n)}"></label><label>筆記<textarea id="fm" maxlength="500" rows="5" placeholder="例如：洗衣房在地下室">${esc(f.m)}</textarea></label><p class="src">邊打邊存，只存在這支手機。不要寫密碼。</p><button class="btn" type="button" data-del>移除收藏</button></div>`;
+  form.hidden = false; $('#fn').focus();
+  form.oninput = () => { f.n = $('#fn').value.trim(); f.m = $('#fm').value.trim(); saveFavs(); };
+  form.onclick = e => { if (e.target.closest('[data-del]')) { favs = favs.filter(x => x !== f); saveFavs(); shut(); current = null; if (cat === 'fav') render(); else show(p); toast('已移除，點這裡復原', () => { favs.push(f); saveFavs(); if (cat === 'fav' && !current) render(); else if (current) show(current); toast('已復原'); }); } else if (e.target.closest('[data-ok]')) { shut(); show(p.pin ? asPlace(f) : p); } };
+}
+function restore() {
+  form.innerHTML = '<div class="bar"><h2>貼上還原</h2><button type="button" data-ok>取消</button></div><div class="in"><label>把整段備份文字貼在這裡<textarea id="ft" rows="7"></textarea></label><p id="fe" class="tip" role="alert"></p><button class="btn main" type="button" data-go2>還原</button><p class="src">會跟現在的收藏合併，不會刪掉原本的。</p></div>';
+  form.hidden = false; $('#ft').focus(); form.oninput = null;
+  form.onclick = e => {
+    if (e.target.closest('[data-ok]')) return shut(); if (!e.target.closest('[data-go2]')) return;
+    try {
+      const { f, t } = unpack($('#ft').value), ids = new Set(TODO.flatMap(s => s[2].map(i => i[0])));
+      favs = merge(favs, f); saveFavs(); for (const x of t) if (ids.has(x)) ticks.add(x); try { localStorage.setItem('todo', JSON.stringify([...ticks])); } catch {}
+      shut(); render(); toast(`還原了 ${f.length} 個收藏`);
+    } catch (err) { $('#fe').textContent = err.message === 'broken' ? '這段文字被改過或少了一截，回去整段重新複製。' : '找不到備份內容，要從「波登湖地圖備份」開始整段貼上。'; }
+  };
+}
+async function backup() {
+  const s = pack(favs, [...ticks]);
+  try { await navigator.clipboard.writeText(s); toast('備份文字已複製，貼到 LINE 或備忘錄存好'); }
+  catch { form.innerHTML = `<div class="bar"><h2>備份文字</h2><button type="button" data-ok>完成</button></div><div class="in"><label>長按全選再複製<textarea rows="9" readonly>${s}</textarea></label></div>`; form.hidden = false; form.oninput = null; form.onclick = e => { if (e.target.closest('[data-ok]')) shut(); }; $('#form textarea').select(); }
+}
+
 /* 待辦：勾選只存在這支手機 */
 let ticks = new Set(); try { ticks = new Set(JSON.parse(localStorage.getItem('todo') || '[]')); } catch {}
 const byName = Object.fromEntries(places.map(p => [p.zh, p]));
 function renderTodo() {
   const all = TODO.flatMap(s => s[2]), n = all.filter(i => ticks.has(i[0])).length;
-  $('#body').innerHTML = `<p class="prog"><span>做完 ${n} / ${all.length}</span><progress max="${all.length}" value="${n}"></progress></p>` + TODO.map(([t, sub, items]) => `<h3>${t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + items.map(([id, what, why, bring, ok, at]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'offline' ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}</details>`).join('')).join('') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
+  $('#body').innerHTML = `<p class="prog"><span>做完 ${n} / ${all.length}</span><progress max="${all.length}" value="${n}"></progress></p>` + TODO.map(([t, sub, items]) => `<h3>${t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + items.map(([id, what, why, bring, ok, at]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'offline' || id === 'home' ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}</details>`).join('')).join('') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
 }
 $('#body').addEventListener('change', e => {
   const d = e.target.closest('[data-todo]'); if (!d) return;
@@ -193,7 +243,7 @@ $('#body').addEventListener('change', e => {
   const n = document.querySelectorAll('.todo.done').length; $('.prog span').textContent = `做完 ${n} / ${document.querySelectorAll('.todo').length}`; $('.prog progress').value = n;
 });
 function render() {
-  if (cat === 'todo') { renderTodo(); $('#body').scrollTop = 0; return; }
+  if (cat === 'todo' || cat === 'fav') { cat === 'todo' ? renderTodo() : renderFav(); $('#body').scrollTop = 0; return; }
   const list = places.filter(p => !cat || p.cat === cat);
   if (me) list.sort((a, b) => dist(a) - dist(b));
   $('#body').innerHTML = list.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="d">${km(dist(p))}</span></button>`).join('');
@@ -202,16 +252,16 @@ function render() {
 function show(p) {
   current = p;
   if (p.pin) {
-    const d = km(dist(p));
-    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p><div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button></div>`;
+    const d = km(dist(p)), f = favOf(p); if (f) p.zh = titleOf(f);
+    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}<div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${f ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}</div>`;
     $('#body').scrollTop = 0; return;
   }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
   $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
-    ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
+    ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
-    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
+    <div class="acts"><button class="btn main" type="button" data-fly>在地圖上看</button><button class="btn" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button>${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     <p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
   $('#body').scrollTop = 0;
 }
@@ -227,6 +277,11 @@ $('#body').onclick = async e => {
     current = null; render();
     if (back && cat === 'todo') { for (const id of back.open) $(`[data-todo=${id}]`).open = true; $('#body').scrollTop = back.y; } back = null;
   }
+  else if (e.target.closest('[data-fav]')) show(asPlace(favs[e.target.closest('[data-fav]').dataset.fav]));
+  else if (e.target.closest('[data-edit]')) editFav(current);
+  else if (e.target.closest('[data-bak]')) backup();
+  else if (e.target.closest('[data-res]')) restore();
+  else if (e.target.closest('[data-home]')) { $('#q').value = '宿舍'; $('#find').onclick(); }
   else if (e.target.closest('[data-fly]')) fly(current);
   else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh });
   else if (e.target.closest('[data-from]')) { from = [current.lon, current.lat]; openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
@@ -234,8 +289,8 @@ $('#body').onclick = async e => {
 };
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
-  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['place-dot', 'place-name', 'dot-more', 'name-more'] })[0];
-  if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
+  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more'] }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
+  if (hit?.layer.id === 'fav') { show(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
 });
 
 /* ---------- 搜尋 ---------- */
@@ -249,14 +304,15 @@ async function search(q) {
   const T = q.trim().split(/\s+/).map(norm).filter(Boolean); if (!T.length) return null;
   const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 40).map(r => r[2]);
   const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].k === one) - (a[1].k === one) || a[1].far - b[1].far).slice(0, 25).map(r => r[1]);
-  return { P, S };
+  const F = favs.filter(f => T.every(t => norm([f.n, f.z || '', f.m].join('|')).includes(t)));
+  return { F, P: P.filter(p => !F.some(f => f.z === p.zh)), S };
 }
-let hits = { P: [], S: [] }, turn = 0;
+let hits = { F: [], P: [], S: [] }, turn = 0;
 async function drawHits() {
-  const q = $('#q').value, n = ++turn, r = await search(q); if (n !== turn) return; hits = r || { P: [], S: [] };
+  const q = $('#q').value, n = ++turn, r = await search(q); if (n !== turn) return; hits = r || { F: [], P: [], S: [] };
   $('#hits').innerHTML = !r ? `<p class="sub">可以打中文、德文，或直接說要做什麼。</p><div class="acts">${['看醫生', '提款', '超市', '宿舍', '火車', '買藥'].map(w => `<button class="btn" type="button" data-w="${w}">${w}</button>`).join('')}</div>`
-    : !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只收可以離線算路的範圍。</p>'
-    : r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('');
+    : !r.F.length && !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只收可以離線算路的範圍。</p>'
+    : r.F.map((f, i) => favRow(f, `data-f="${i}"`)).join('') + r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('');
   $('#hits').scrollTop = 0;
 }
 const closeFind = () => { $('#search').hidden = true; $('#q').blur(); };
@@ -266,7 +322,7 @@ $('#q').onkeydown = e => { if (e.key === 'Escape') closeFind(); else if (e.key =
 $('#hits').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.w) { $('#q').value = b.dataset.w; drawHits(); return; }
-  const s = hits.S[b.dataset.s], p = b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
+  const s = hits.S[b.dataset.s], p = b.dataset.f ? asPlace(hits.F[b.dataset.f]) : b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, street: s.n, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
   closeFind(); show(p); map.jumpTo({ center: [p.lon, p.lat], zoom: 16, padding: { bottom: Math.min(innerHeight * .62, 560), top: 60, left: 0, right: 0 } }); openSheet(true);
 };
 
@@ -390,6 +446,7 @@ $('#help').onclick = () => {
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能找街道，但找不到門牌。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
+    <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖加自己的點，可以取名和寫筆記，地圖上會出現星星。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來。</dd>
     <dt>待辦</dt><dd>剛到時要辦的事，做完可以打勾。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>
     <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
