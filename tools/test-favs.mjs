@@ -8,3 +8,6 @@ assert.throws(() => unpack(s.slice(0, -30)), /broken/); assert.throws(() => unpa
 const M = merge([{ x: 9.6, y: 47.7, n: '舊的', m: '' }, { ...F[1], n: '手機上的' }], F); assert.equal(M.length, 3); assert.equal(M.find(f => idOf(f) === '麵粉袋塔').n, ''); console.log('PASS 還原是合併，不會刪掉原本的');
 assert.deepEqual(tidy([null, 5, { x: 'a', y: 1 }, { x: 121, y: 25 }, { x: 9.6, y: 47.7, n: 9, evil: 1 }]), [{ x: 9.6, y: 47.7, n: '', m: '' }]); assert.equal(tidy([{ x: 9.6, y: 47.7, m: 'a'.repeat(9999) }])[0].m.length, 500); console.log('PASS 怪資料會濾掉');
 const big = tidy(Array.from({ length: 300 }, (_, i) => ({ x: 9 + i / 1000, y: 47.7, n: '點' + i, m: '筆記'.repeat(50) }))); assert.equal(unpack(pack(big, [])).f.length, 300); console.log('PASS 300 個收藏也能備份');
+// 住處、地址、電話
+const H = [{ x: 9.6, y: 47.7, n: '窩', m: '', a: 'Saumweg 8', t: '0751 1', h: 1 }, { x: 9.61, y: 47.7, n: '舊', m: '', h: 1 }]; assert.equal(tidy(H).filter(f => f.h).length, 1); assert.deepEqual(unpack(pack([H[0]], [])).f, [H[0]]); console.log('PASS 住處只有一個，地址電話會備份');
+const K = merge([{ x: 9.5, y: 47.7, n: '現在住', m: '', h: 1 }], [H[0]]); assert.equal(K.length, 2); assert.equal(K.find(f => f.h).n, '現在住'); assert.equal(merge([{ ...H[0] }], [{ x: 9.6, y: 47.7, n: '備份', m: '' }]).find(f => f.h).n, '備份'); assert.equal(merge([], [H[0]])[0].h, 1); console.log('PASS 還原不會換掉現在的住處');

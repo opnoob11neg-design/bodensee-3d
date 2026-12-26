@@ -217,6 +217,8 @@ osmp('see', '聖馬丁大教堂', 'Basilika St. Martin', 47.8092, 9.64461, '魏�
 own('see', '普芬德山（奧地利）', 'Pfänder', 47.5075, 9.7797, '在布雷根茨搭纜車上山，能一次看到整座湖。')
 own('school', '學生宿舍 Tettnanger Straße（拉芬斯堡）', 'Wohnanlage Tettnanger Straße', 47.76480, 9.60752, '12 棟排屋，在市區南邊。Seezeit 官網寫這一處已經不再由它出租，收到這個地址的話，先問國際處房東是誰、找誰拿鑰匙。國際處會替交換生保留學生宿舍的房間，但不一定是這一處，以國際處給的地址為準。', 'Tettnanger Straße 130–136/2, 88214 Ravensburg', src='DAAD 宿舍資料')
 own('school', '學生宿舍 Weingartshof（拉芬斯堡）', 'Wohnanlage Weingartshof', 47.75745, 9.60304, 'Seezeit 經營的學生宿舍，在市區南邊。國際處會替交換生保留學生宿舍的房間，但不一定是這一處，以國際處給的地址為準。', 'Saumweg 8+10, 88214 Ravensburg', src='DAAD 宿舍資料')
+own('school', '學生宿舍 Lazarettstraße（魏恩加滕）', 'Wohnanlage Lazarettstraße', 47.81046, 9.64884, 'Seezeit 經營的學生宿舍，在魏恩加滕，到拉芬斯堡上課要搭公車。國際處會替交換生保留學生宿舍的房間，但不一定是這一處，以國際處給的地址為準。', 'Lazarettstraße 2–8, 88250 Weingarten', src='Seezeit 官網')
+own('school', '學生宿舍 Fallenbrunnen（腓特烈港）', 'Wohnanlage Fallenbrunnen', 47.66726, 9.44359, 'Seezeit 經營的學生宿舍，在腓特烈港的工程校區旁邊，到拉芬斯堡上課要先搭火車。國際處會替交換生保留學生宿舍的房間，但不一定是這一處，以國際處給的地址為準。', 'Fallenbrunnen 19, 88045 Friedrichshafen', src='Seezeit 官網')
 
 # ---------- 2026-12-26 新增：商場、冬衣、咖啡甜點、一小時內景點與車站（都對過官網） ----------
 N = '官網'

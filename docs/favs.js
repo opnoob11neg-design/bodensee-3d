@@ -1,11 +1,11 @@
-// 收藏：{ z 地點名稱（自己加的點沒有）, x 經度, y 緯度, n 自己取的名字, m 筆記 }，只存在這支手機
+// 收藏：{ z 地點名稱（自己加的點沒有）, x 經度, y 緯度, n 自己取的名字, m 筆記, a 地址, t 電話, h 1＝住處（最多一個）}，只存在這支手機
 export const idOf = f => f.z || `${(+f.x).toFixed(5)},${(+f.y).toFixed(5)}`;
 const cut = (s, n) => typeof s === 'string' ? [...s].slice(0, n).join('') : '';
 export function clean(f) { // 還原的內容可能被改過，只留認得的欄位
   if (!f || typeof f !== 'object' || !Number.isFinite(f.x) || !Number.isFinite(f.y) || f.x < 8.3 || f.x > 10.7 || f.y < 46.8 || f.y > 48.4) return null;
-  const r = { x: f.x, y: f.y, n: cut(f.n, 30), m: cut(f.m, 500) }; const z = cut(f.z, 80); if (z) r.z = z; return r;
+  const r = { x: f.x, y: f.y, n: cut(f.n, 30), m: cut(f.m, 500) }; const z = cut(f.z, 80); if (z) r.z = z; const a = cut(f.a, 120), t = cut(f.t, 30); if (a) r.a = a; if (t) r.t = t; if (f.h) r.h = 1; return r;
 }
-export const tidy = a => { const s = new Set(); return (Array.isArray(a) ? a : []).map(clean).filter(f => f && !s.has(idOf(f)) && s.add(idOf(f))).slice(0, 300); };
+export const tidy = a => { const s = new Set(); let home = false; return (Array.isArray(a) ? a : []).map(clean).filter(f => f && !s.has(idOf(f)) && s.add(idOf(f))).slice(0, 300).map(f => { if (f.h) { if (home) delete f.h; home = true; } return f; }); };
 const sum = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
 export function pack(favs, todo) {
   let b = ''; for (const c of new TextEncoder().encode(JSON.stringify({ f: favs, t: todo }))) b += String.fromCharCode(c);
@@ -19,5 +19,7 @@ export function unpack(text) {
   const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
   return { f: tidy(j.f), t: (Array.isArray(j.t) ? j.t : []).filter(x => typeof x === 'string' && /^\w{1,20}$/.test(x)) };
 }
-// 還原是合併：原本有的留著，同一個地點用備份的內容
-export const merge = (now, add) => tidy([...add, ...now]);
+// 還原是合併：原本有的留著，同一個地點用備份的內容；這支手機已經設了住處就不換
+export function merge(now, add) {
+  const L = tidy([...add, ...now]), cur = now.find(f => f.h); if (cur) for (const f of L) { delete f.h; if (idOf(f) === idOf(cur)) f.h = 1; } return L;
+}

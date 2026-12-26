@@ -19,3 +19,7 @@
 7. 上線後 `python -X utf8 tools/check_sources.py week --accept`（或 `month`），把這次的網頁存成新基準。
 
 全部沒變，或變動都跟卡片無關時，直接做第 7 步就好。每月檢查即使沒變，也要問使用者要不要更新查證日期。
+
+## 住處附近的公車站、超市、藥局
+
+`docs/near.json` 由 `tools/near.py` 從 OpenStreetMap 產生，查詢條件寫在檔案開頭。公車站改名或搬站時重抓一次，再跑 `tools/pack.py`。

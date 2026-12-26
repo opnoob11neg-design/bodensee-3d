@@ -73,6 +73,7 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 #route b{display:block;padding-right:40px}
 #route p{margin:2px 0;color:var(--mute);font-size:15px}
 #route .sum strong{color:var(--ink);font-size:20px}
+.row.sort{align-items:center}.sort .btn{min-width:48px;padding:0}.sort .btn:disabled{opacity:.3}.how{padding-left:22px;line-height:1.9}#near{margin-top:22px}
 #route .acts{margin:8px 0 0;gap:6px}
 #route .btn{min-height:44px;padding:0 13px;font-size:15px}
 #route .src{font-size:13px;margin-top:6px}
@@ -105,7 +106,7 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 #form label{display:block;margin:0 0 14px;font-weight:600}
 #form input,#form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--lake);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:400;resize:none}
 #form .src{margin:0 0 16px}.tip{color:var(--warn);font-weight:600}
-.fav b{color:#7a4f00}.fav p{margin:4px 0 0}.fav .btn{margin-top:10px;min-height:44px}
+.fav b{display:block;color:#7a4f00}.fav p{margin:4px 0 0}.fav .btn{margin-top:10px;min-height:44px}
 #route .btn[aria-pressed=true]{background:var(--lake);color:#fff}
 .warm summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--lake)}
 .warm[open]{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain}

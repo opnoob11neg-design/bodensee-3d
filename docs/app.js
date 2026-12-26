@@ -83,11 +83,12 @@ const style = {
     { id: 'roofs3d', type: 'fill-extrusion', source: 'core', 'source-layer': 'buildings', minzoom: 13.5, filter: solid,
       paint: { 'fill-extrusion-color': ['interpolate', ['linear'], H, 5, '#c69a84', 14, '#bd8d78', 22, '#c2ae9d', 40, '#cbbfb0'], 'fill-extrusion-height': ['+', H, 0.7], 'fill-extrusion-base': H } },
     { id: 'landmarks', type: 'fill-extrusion', source: 'landmarks', minzoom: 13, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'], 'fill-extrusion-vertical-gradient': false } },
+    { id: 'house-no', type: 'symbol', source: 'core', 'source-layer': 'buildings', minzoom: 16.8, filter: ['all', ['==', ['get', 'kind'], 'address'], ['has', 'addr_housenumber']], layout: { 'text-field': ['get', 'addr_housenumber'], 'text-font': ['Noto Sans Medium'], 'text-size': 13, 'text-padding': 1 }, paint: { 'text-color': '#4a3527', 'text-halo-color': '#fffdf8', 'text-halo-width': 1.6 } },
     ...labels,
     { id: 'route-end', type: 'circle', source: 'route', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 10, 'circle-color': ['match', ['get', 'k'], 'from', '#ffffff', '#1a56d6'], 'circle-stroke-width': 4, 'circle-stroke-color': ['match', ['get', 'k'], 'from', '#1a56d6', '#ffffff'], 'circle-pitch-alignment': 'viewport' } },
     dots('dot-near', 15.7, 4.5), dots('dot-more', 14.6, 5.5), dots('place-dot', 9, ['interpolate', ['linear'], ['zoom'], 9, 4, 14, ['case', ['==', ['get', 'near'], 1], 6, 8]]),
     names('name-near', 17.2, 12), names('name-more', 16.6, 12.5), names('place-name', 12.5, 14),
-    { id: 'fav', type: 'symbol', source: 'favs', layout: { 'icon-image': 'star', 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 11, ['get', 'name']], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-max-width': 9, 'text-optional': true }, paint: { 'text-color': '#7a4f00', 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } }
+    { id: 'fav', type: 'symbol', source: 'favs', layout: { 'icon-image': ['match', ['get', 'h'], 1, 'home', 'star'], 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 11, ['get', 'name']], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-anchor': 'bottom', 'text-offset': [0, -1], 'text-max-width': 9, 'text-optional': true }, paint: { 'text-color': '#7a4f00', 'text-halo-color': '#fffdf8', 'text-halo-width': 2 } }
   ],
   sky: { 'sky-color': '#7fb3d0', 'horizon-color': '#f3efe2', 'fog-color': '#e6ebe4', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.7 }
 };
@@ -114,7 +115,7 @@ const onTile = e => { if (e.sourceId === 'core' && e.tile) ready1(); };
 map.on('sourcedata', onTile); map.once('load', () => { $('#loading').hidden = true; });
 
 const EXAG = 1.3;
-map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); drawFavs(); });
+map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); map.addImage('home', house(), { pixelRatio: 2 }); drawFavs(); });
 map.on('error', e => { if (!/no tile/.test(e.error?.message)) console.warn('map', e.error?.message); });
 
 let is3d = true;
@@ -200,30 +201,75 @@ const brief = p => p.r === 'x' ? p.zh : p.zh.replace(new RegExp(`（${REG[p.r]}[
 let favs = []; try { favs = tidy(JSON.parse(localStorage.getItem('fav') || '[]')); } catch {}
 const favOf = p => favs.find(f => idOf(f) === (p.pin ? idOf({ x: p.lon, y: p.lat }) : p.zh));
 const titleOf = f => f.n || f.z || '我的點';
-const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x };
+const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t };
+// 住處：有設就用設的；以前只取名「宿舍」的也認得
+const homeOf = () => favs.find(f => f.h) || favs.find(f => /宿舍/.test(f.n) || /學生宿舍/.test(f.z || ''));
+const isHome = p => { const f = favOf(p); return !!f && f === homeOf(); };
 function star() {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 60; g.beginPath();
   for (let i = 0; i < 10; i++) { const a = Math.PI * (i / 5 - .5), r = i % 2 ? 11 : 25; g.lineTo(30 + r * Math.cos(a), 32 + r * Math.sin(a)); }
   g.closePath(); g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#7a4f00'; g.stroke(); g.fillStyle = '#f2b01e'; g.fill();
   return g.getImageData(0, 0, 60, 60);
 }
+function house() {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 68; g.lineJoin = 'round'; g.beginPath();
+  for (const [x, y] of [[34, 8], [61, 33], [53, 33], [53, 59], [15, 59], [15, 33], [7, 33]]) g.lineTo(x, y);
+  g.closePath(); g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#17465c'; g.fill(); g.fillStyle = '#ffd36b'; g.fillRect(28, 40, 12, 19);
+  return g.getImageData(0, 0, 68, 68);
+}
 // 地圖字型沒有表情符號，標籤上先拿掉，清單裡照樣顯示
 const label = s => s.replace(/[^\u0020-\u024f\u1e00-\u1eff\u2010-\u2026\u3001-\u30ff\u3400-\u9fff\uff01-\uff5e]/g, '').trim();
-function drawFavs() { map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { name: f.z && !f.n ? '' : label(titleOf(f)) } })) }); }
+function drawFavs() { const H = homeOf(); map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { h: f === H ? 1 : 0, name: f.z && !f.n ? '' : label(titleOf(f)) } })) }); }
 function saveFavs() { try { localStorage.setItem('fav', JSON.stringify(favs)); } catch { toast('這個瀏覽器不能存收藏，關掉就會不見'); } drawFavs(); }
-const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:#946200"><span><b>${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span></button>`;
+const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:#946200"><span><b>${f === homeOf() ? '🏠 ' : ''}${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span></button>`;
+let sorting = false;
 function renderFav() {
-  $('#body').innerHTML = (favs.length ? favs.map((f, i) => favRow(f, `data-fav="${i}"`)).join('') : '<p class="sub">還沒有收藏。打開地點卡片按「收藏」，或長按地圖加自己的點。</p><p class="sub">建議先把宿舍存起來。</p><div class="acts"><button class="btn main" type="button" data-home>找宿舍</button></div>')
+  const H = homeOf(), rest = favs.filter(f => f !== H); if (rest.length < 2) sorting = false;
+  const top = H ? favRow(H, `data-fav="${favs.indexOf(H)}"`) + '<div class="acts"><button class="btn main" type="button" data-gohome="walk">走回住處</button><button class="btn" type="button" data-gohome="bike">騎回住處</button></div>'
+    : favs.length ? '<p class="sub">還沒設住處。打開你住的地方，按「設為我住的地方」。</p><div class="acts"><button class="btn" type="button" data-home>找宿舍</button></div>' : '';
+  const list = rest.map((f, k) => !sorting ? favRow(f, `data-fav="${favs.indexOf(f)}"`) : `<div class="row sort" style="--c:#946200"><span><b>${esc(titleOf(f))}</b></span><button class="btn" type="button" data-up="${k}" aria-label="往上移"${k ? '' : ' disabled'}>↑</button><button class="btn" type="button" data-down="${k}" aria-label="往下移"${k < rest.length - 1 ? '' : ' disabled'}>↓</button></div>`).join('');
+  $('#body').innerHTML = (favs.length ? top + list + (rest.length > 1 ? `<div class="acts"><button class="btn" type="button" data-sort>${sorting ? '排好了' : '調整順序'}</button></div>` : '') : '<p class="sub">還沒有收藏。打開地點卡片按「收藏」，或長按地圖加自己的點。</p><p class="sub">先設好你住的地方，迷路時按一下就能算路回去。</p><div class="acts"><button class="btn main" type="button" data-home>找宿舍</button></div>')
     + `<h3>備份</h3><p class="sub">收藏只存在這支手機，刪掉主畫面圖示就會不見。把備份文字存到 LINE 或備忘錄，之後可以貼回來。</p><div class="acts">${favs.length || ticks.size ? '<button class="btn" type="button" data-bak>複製備份文字</button>' : ''}<button class="btn" type="button" data-res>貼上還原</button></div>`;
 }
-const favBox = p => { const f = favOf(p); return f ? `<div class="note fav"><b>★ ${esc(f.n || '已收藏')}</b>${f.m ? `<p>${esc(f.m).replace(/\n/g, '<br>')}</p>` : ''}<button class="btn" type="button" data-edit>改名字和筆記</button></div>` : ''; };
+const favBox = p => { const f = favOf(p); return f ? `<div class="note fav"><b>${isHome(p) ? '🏠 我住的地方' + (f.n && f.n !== '我住的地方' ? '：' + esc(f.n) : '') : '★ ' + esc(f.n || '已收藏')}</b>${f.m ? `<p>${esc(f.m).replace(/\n/g, '<br>')}</p>` : ''}<button class="btn" type="button" data-edit>${p.pin ? '修改內容' : '改名字和筆記'}</button></div>` : ''; };
 const form = $('#form'), shut = () => { form.hidden = true; document.activeElement?.blur(); };
+const newFav = p => { const f = p.pin ? { x: p.lon, y: p.lat, n: p.street || '', m: '' } : { z: p.zh, x: p.lon, y: p.lat, n: '', m: '' }; favs.push(f); return f; };
+// 住處只有一個：換之前先問，舊的留在收藏
+function setHome(p) {
+  const old = homeOf(), f0 = favOf(p); if (old && old === f0) return;
+  const done = () => { const f = f0 || newFav(p); if (!f0 && p.pin) f.n = '我住的地方'; for (const x of favs) delete x.h; f.h = 1; saveFavs(); show(p.pin ? asPlace(f) : p); toast('已設為住處，算路時可以從這裡出發'); };
+  if (!old) return done();
+  form.innerHTML = `<div class="bar"><h2>換住處</h2><button type="button" data-ok>取消</button></div><div class="in"><p>現在的住處是「${esc(titleOf(old))}」。</p><p>要改成「${esc(p.zh)}」嗎？舊的會留在收藏裡。</p><div class="acts"><button class="btn main" type="button" data-swap>改成這裡</button></div></div>`;
+  form.hidden = false; form.oninput = null; form.onclick = e => { if (e.target.closest('[data-ok]')) shut(); else if (e.target.closest('[data-swap]')) { shut(); done(); } };
+}
+function goHome(mode) { const f = homeOf(); if (!f) return; from = null; current = null; go(mode, { p: [f.x, f.y], name: titleOf(f) }); }
+// 自己加的點可以重選位置
+function moveFav(f) {
+  shut(); endTrip(); openSheet(false); level(); map.jumpTo({ center: [f.x, f.y], zoom: Math.max(map.getZoom(), 17.3) });
+  panel(`${X}<b>點一下「${esc(titleOf(f))}」正確的位置</b><p>可以先移動地圖再點，放大看得到門牌號碼。</p>`);
+  picking = ([x, y]) => {
+    const o = [f.x, f.y], put = c => { [f.x, f.y] = c; saveFavs(); show(asPlace(f)); };
+    panel(''); put([+x.toFixed(6), +y.toFixed(6)]); peek(current); openSheet(true); toast('已移動，點這裡復原', () => { put(o); peek(current); toast('已復原'); });
+  };
+}
+// 住處附近最近的公車站、超市、藥局；直線距離，斷網也算得出來
+let nearData = null, nearHits = []; const loadNear = () => nearData ??= fetch('near.json').then(r => r.json()).catch(() => { nearData = null; return null; });
+async function nearHome(p) {
+  const N = await loadNear(), at = $('#near'); if (!at || current !== p) return; if (!N) { at.innerHTML = ''; return; }
+  const m = (x, y) => Math.hypot((x - p.lon) * .674, y - p.lat) * 111.2;
+  nearHits = [['b', '公車站', q => q.cat === 'move' && /公車站/.test(q.zh)], ['s', '超市', q => q.s === '超市食品'], ['p', '藥局', q => q.s === '藥局']].map(([k, n, same]) => {
+    const [d, s] = N[k].map(s => [m(s[1], s[2]), s]).sort((a, b) => a[0] - b[0])[0], c = places.find(q => same(q) && Math.hypot((q.lon - s[1]) * .674, q.lat - s[2]) * 111.2 < .07);
+    return { d, n, p: c || { pin: 1, plain: 1, zh: k === 'b' ? `${s[0]} 公車站` : s[0], de: `${n}・OpenStreetMap 的資料，沒有另外查證`, lat: s[2], lon: s[1] } };
+  });
+  at.innerHTML = `<h3>離住處最近的</h3>${nearHits.map((h, i) => `<button class="row" type="button" data-near="${i}" style="--c:#17465c"><span><b>${esc(h.p.zh)}</b><small>${h.n}</small></span><span class="d">${km(h.d)}</span></button>`).join('')}<p class="src">直線距離，實際走路會比較遠。有沒有開、公車班次，出門前先查。</p>`;
+}
+const homeBtn = p => p.off || p.plain || isHome(p) || !(p.pin || favOf(p) || /宿舍|旅館/.test(p.zh)) ? '' : '<button class="btn" type="button" data-home1>設為我住的地方</button>';
 function editFav(p) {
-  let f = favOf(p); if (!f) { f = p.pin ? { x: p.lon, y: p.lat, n: p.street || '', m: '' } : { z: p.zh, x: p.lon, y: p.lat, n: '', m: '' }; favs.push(f); saveFavs(); }
-  form.innerHTML = `<div class="bar"><h2>收藏</h2><button type="button" data-ok>完成</button></div><div class="in"><p class="sub">${esc(p.pin ? p.de : p.zh)}</p><label>名字<input id="fn" maxlength="30" placeholder="例如：宿舍" autocomplete="off" value="${esc(f.n)}"></label><label>筆記<textarea id="fm" maxlength="500" rows="5" placeholder="例如：洗衣房在地下室">${esc(f.m)}</textarea></label><p class="src">邊打邊存，只存在這支手機。不要寫密碼。</p><button class="btn" type="button" data-del>移除收藏</button></div>`;
+  let f = favOf(p); if (!f) { f = newFav(p); saveFavs(); }
+  form.innerHTML = `<div class="bar"><h2>收藏</h2><button type="button" data-ok>完成</button></div><div class="in"><p class="sub">${esc(p.pin ? p.de : p.zh)}</p><label>名字<input id="fn" maxlength="30" placeholder="例如：宿舍" autocomplete="off" value="${esc(f.n)}"></label>${f.z ? '' : `<label>地址<input id="fa" maxlength="120" placeholder="例如：Saumweg 8, 88214 Ravensburg" autocomplete="off" value="${esc(f.a || '')}"></label><label>電話<input id="ft1" type="tel" maxlength="30" autocomplete="off" value="${esc(f.t || '')}"></label>`}<label>筆記<textarea id="fm" maxlength="500" rows="5" placeholder="例如：洗衣房在地下室">${esc(f.m)}</textarea></label><p class="src">邊打邊存，只存在這支手機。不要寫密碼。</p><div class="acts">${f.z ? '' : '<button class="btn" type="button" data-move>移動位置</button>'}<button class="btn" type="button" data-del>移除收藏</button></div></div>`;
   form.hidden = false; $('#fn').focus();
-  form.oninput = () => { f.n = $('#fn').value.trim(); f.m = $('#fm').value.trim(); saveFavs(); };
-  form.onclick = e => { if (e.target.closest('[data-del]')) { favs = favs.filter(x => x !== f); saveFavs(); shut(); current = null; if (cat === 'fav') render(); else show(p); toast('已移除，點這裡復原', () => { favs.push(f); saveFavs(); if (cat === 'fav' && !current) render(); else if (current) show(current); toast('已復原'); }); } else if (e.target.closest('[data-ok]')) { shut(); show(p.pin ? asPlace(f) : p); } };
+  form.oninput = () => { f.n = $('#fn').value.trim(); f.m = $('#fm').value.trim(); if (!f.z) for (const [k, i] of [['a', '#fa'], ['t', '#ft1']]) { const v = $(i).value.trim(); if (v) f[k] = v; else delete f[k]; } saveFavs(); };
+  form.onclick = e => { if (e.target.closest('[data-move]')) moveFav(f); else if (e.target.closest('[data-del]')) { favs = favs.filter(x => x !== f); saveFavs(); shut(); current = null; if (cat === 'fav') render(); else show(p); toast('已移除，點這裡復原', () => { favs.push(f); saveFavs(); if (cat === 'fav' && !current) render(); else if (current) show(current); toast('已復原'); }); } else if (e.target.closest('[data-ok]')) { shut(); show(p.pin ? asPlace(f) : p); } };
 }
 function restore() {
   form.innerHTML = '<div class="bar"><h2>貼上還原</h2><button type="button" data-ok>取消</button></div><div class="in"><label>把整段備份文字貼在這裡<textarea id="ft" rows="7"></textarea></label><p id="fe" class="tip" role="alert"></p><button class="btn main" type="button" data-go2>還原</button><p class="src">會跟現在的收藏合併，不會刪掉原本的。</p></div>';
@@ -275,9 +321,9 @@ const stale = p => p.ok && Date.now() - new Date(p.d || checked) > 92 * 864e5;
 function show(p) {
   current = p;
   if (p.pin) {
-    const d = km(dist(p)), f = favOf(p); if (f) p.zh = titleOf(f);
-    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}<div class="acts"><button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${f ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}</div>`;
-    $('#body').scrollTop = 0; return;
+    const d = km(dist(p)), f = favOf(p); if (f) Object.assign(p, { zh: titleOf(f), addr: f.a, tel: f.t }); const num = (p.tel || '').replace(/(?!^\+)\D/g, '');
+    $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}${p.addr || p.tel ? `<dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd>${num ? `<a href="tel:${num}">${esc(p.tel)}</a>` : esc(p.tel)}</dd>` : ''}</dl>` : ''}<div class="acts">${p.street && !f ? `<button class="btn main" type="button" data-num>放大找${p.no ? ` ${esc(p.no)} 號` : '門牌'}</button>` : ''}<button class="btn${p.street && !f ? '' : ' main'}" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${homeBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}${f ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}</div>${isHome(p) ? '<div id="near"></div>' : ''}`;
+    $('#body').scrollTop = 0; if (isHome(p)) nearHome(p); return;
   }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
@@ -285,9 +331,9 @@ function show(p) {
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours || p.nh ? `<dt>時間</dt><dd>${p.nh ? '沒查到可靠來源，去之前先確認' : esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
+    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
     ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
-  $('#body').scrollTop = 0;
+  $('#body').scrollTop = 0; if (isHome(p)) nearHome(p);
 }
 function fly(p) {
   openSheet(false);
@@ -306,6 +352,15 @@ $('#body').onclick = async e => {
     if (back && cat === 'todo') { for (const id of back.open) $(`[data-todo=${id}]`).open = true; $('#body').scrollTop = back.y; } back = null;
   }
   else if (e.target.closest('[data-fav]')) { show(asPlace(favs[e.target.closest('[data-fav]').dataset.fav])); peek(current); }
+  else if (e.target.closest('[data-near]')) { show(nearHits[e.target.closest('[data-near]').dataset.near].p); peek(current); }
+  else if (e.target.closest('[data-home1]')) setHome(current);
+  else if (e.target.closest('[data-gohome]')) goHome(e.target.closest('[data-gohome]').dataset.gohome);
+  else if (e.target.closest('[data-num]')) { const p = current; openSheet(false); level(); map.jumpTo({ center: [p.lon, p.lat], zoom: 17.3 }); toast(`沿著街找${p.no ? ` ${p.no} 號` : '門牌'}，長按那一棟`, null, 9000); }
+  else if (e.target.closest('[data-sort]')) { sorting = !sorting; const y = $('#body').scrollTop; renderFav(); $('#body').scrollTop = y; }
+  else if (e.target.closest('[data-up],[data-down]')) {
+    const b = e.target.closest('[data-up],[data-down]'), H = homeOf(), rest = favs.filter(f => f !== H), i = +(b.dataset.up ?? b.dataset.down), j = b.dataset.up != null ? i - 1 : i + 1, y = $('#body').scrollTop;
+    if (rest[j]) { [rest[i], rest[j]] = [rest[j], rest[i]]; favs = H ? [H, ...rest] : rest; saveFavs(); renderFav(); $('#body').scrollTop = y; }
+  }
   else if (e.target.closest('[data-edit]')) editFav(current);
   else if (e.target.closest('[data-bak]')) backup();
   else if (e.target.closest('[data-res]')) restore();
@@ -329,19 +384,27 @@ const same = SAME.map(([w, r]) => [w.split(' ').map(norm), r]);
 const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, p.s, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || (typeof r === 'function' ? r(p) : r.test?.(p.zh))).flatMap(s => s[0]) }));
 let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, far: Math.hypot((x - HOME.center[0]) * .67, y - HOME.center[1]), k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
 const score = (h, t) => h.zh.startsWith(t) || h.de.startsWith(t) || h.words.some(w => w === t) ? 0 : h.zh.includes(t) || h.de.includes(t) ? 2 : h.words.some(w => w.startsWith(t) || (t.length > 1 && t.includes(w) && w.length > 1)) ? 3 : h.all.includes(t) ? 4 : 99;
+// 整段德國地址貼進來也要找得到街道：拿掉郵遞區號和門牌，城市名換成清單裡的中文
+const TOWN = { ravensburg: '拉芬斯堡', weingarten: '魏恩加滕', friedrichshafen: '腓特烈港', meckenbeuren: '梅肯博伊倫' };
+function readAddr(q) {
+  const all = q.replace(/[,，]/g, ' ').trim().split(/\s+/).filter(w => !/^(D-)?\d{5}$/.test(w)), isNo = w => /^\d{1,4}[a-z]?([+\-–/]\d+[a-z]?)*$/i.test(w);
+  let W = all.filter(w => !isNo(w)); const no = W.length ? all.find(isNo) || '' : ''; if (!W.length) W = all;
+  const C = W.filter(w => TOWN[norm(w)]), rest = W.filter(w => !TOWN[norm(w)]);
+  return { no, words: (rest.length ? rest : W).map(norm).filter(Boolean), towns: rest.length ? C.map(w => norm(TOWN[norm(w)])) : [] };
+}
 async function search(q) {
   const T = q.trim().split(/\s+/).map(norm).filter(Boolean); if (!T.length) return null;
   const P = hay.map((h, i) => [Math.max(...T.map(t => score(h, t))), me ? dist(h.p) : i, h.p]).filter(r => r[0] < 99).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 60).map(r => r[2]);
-  const one = norm(q), S = one.length < 2 ? [] : (await loadStreets()).map(s => [s.k.startsWith(one) ? 0 : T.every(t => s.all.includes(t)) && T.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].k === one) - (a[1].k === one) || a[1].far - b[1].far).slice(0, 25).map(r => r[1]);
-  const F = favs.filter(f => T.every(t => norm([f.n, f.z || '', f.m].join('|')).includes(t)));
-  return { F, P: P.filter(p => !F.some(f => f.z === p.zh)), S };
+  const A = readAddr(q), one = A.words.join(''), S = one.length < 2 ? [] : (await loadStreets()).map(s => [!A.towns.every(c => s.all.includes(c)) ? 9 : s.k.startsWith(one) ? 0 : A.words.every(t => s.all.includes(t)) && A.words.some(t => s.k.includes(t)) ? 1 : 9, s]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0] || (b[1].k === one) - (a[1].k === one) || a[1].far - b[1].far).slice(0, 25).map(r => r[1]);
+  const F = favs.filter(f => T.every(t => norm([f.n, f.z || '', f.m, f.a || '', f === homeOf() ? '宿舍住處' : ''].join('|')).includes(t)));
+  return { F, P: P.filter(p => !F.some(f => f.z === p.zh)), S, no: A.no };
 }
 let hits = { F: [], P: [], S: [] }, turn = 0;
 async function drawHits() {
   const q = $('#q').value, n = ++turn, r = await search(q); if (n !== turn) return; hits = r || { F: [], P: [], S: [] };
   $('#hits').innerHTML = !r ? `<p class="sub">可以打中文、德文，或直接說要做什麼。</p><div class="acts">${['看醫生', '提款', '超市', '宿舍', '火車', '買藥'].map(w => `<button class="btn" type="button" data-w="${w}">${w}</button>`).join('')}</div>`
     : !r.F.length && !r.P.length && !r.S.length ? '<p class="sub">找不到。換個說法，或只打前幾個字母試試。街道只收可以離線算路的範圍。</p>'
-    : r.F.map((f, i) => favRow(f, `data-f="${i}"`)).join('') + r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('');
+    : r.F.map((f, i) => favRow(f, `data-f="${i}"`)).join('') + r.P.map((p, i) => `<button class="row" type="button" data-p="${i}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(p.zh)}</b><small>${esc(p.de)}</small></span><span class="d">${km(dist(p))}</span></button>`).join('') + (r.S.length ? '<h3>街道</h3>' : '') + r.S.map((s, i) => `<button class="row" type="button" data-s="${i}" style="--c:#7b8b90"><span><b lang="de">${esc(s.n)}</b><small>${esc(s.t)}</small></span></button>`).join('') + (/宿舍|住處|wohnheim|dorm/i.test(q) ? '<h3>都不是你的宿舍？</h3><div class="acts"><button class="btn main" type="button" data-addr>用地址找</button></div>' : '');
   $('#hits').scrollTop = 0;
 }
 const closeFind = () => { $('#search').hidden = true; $('#q').blur(); };
@@ -351,7 +414,8 @@ $('#q').onkeydown = e => { if (e.key === 'Escape') closeFind(); else if (e.key =
 $('#hits').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.w) { $('#q').value = b.dataset.w; drawHits(); return; }
-  const s = hits.S[b.dataset.s], p = b.dataset.f ? asPlace(hits.F[b.dataset.f]) : b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, street: s.n, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
+  if ('addr' in b.dataset) { turn++; $('#q').value = ''; $('#q').focus(); $('#hits').innerHTML = '<h3>用地址找住的地方</h3><ol class="how"><li>在上面貼地址或打街名，例如 Saumweg 8。</li><li>點那條街，再按「放大找門牌」。</li><li>長按那一棟房子。</li><li>按「設為我住的地方」。</li></ol>'; return; }
+  const s = hits.S[b.dataset.s], p = b.dataset.f ? asPlace(hits.F[b.dataset.f]) : b.dataset.p ? hits.P[b.dataset.p] : { pin: 1, street: s.n, no: hits.no, zh: s.n, de: `${s.t}・這是街道中段，不是門牌位置`, lat: s.y, lon: s.x };
   closeFind(); show(p); peek(p); openSheet(true);
 };
 
@@ -366,10 +430,10 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
 function endTrip() { trip = path = null; picking = null; draw(null); panel(''); }
-// 常用出發點：收藏裡的宿舍（名字或原地點有「宿舍」）和校區；目的地就是那裡時不列
+// 常用出發點：住處和校區；目的地就是那裡時不列
 function starts() {
-  const f = favs.find(f => /宿舍/.test(f.n) || /學生宿舍/.test(f.z || '')), c = byName['DHBW 拉芬斯堡校區（商學）'];
-  return [f && ['宿舍', [f.x, f.y]], ['校區', [c.lon, c.lat]]].filter(s => s && inArea(s[1]) && Math.hypot((s[1][0] - trip.p[0]) * .67, s[1][1] - trip.p[1]) * 111200 > 60);
+  const f = homeOf(), c = byName['DHBW 拉芬斯堡校區（商學）'];
+  return [f && ['住處', [f.x, f.y]], ['校區', [c.lon, c.lat]]].filter(s => s && inArea(s[1]) && Math.hypot((s[1][0] - trip.p[0]) * .67, s[1][1] - trip.p[1]) * 111200 > 60);
 }
 const quick = () => starts().map(([n], i) => `<button class="btn" type="button" data-start="${i}">從${n}出發</button>`).join('');
 function ask(why) { // 沒有可用的出發點
@@ -451,6 +515,7 @@ let cardFile = null;
 fetch('card.pdf').then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
 function openSos(to) {
   sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">迷路</button><button type="button" data-to="sos2">護照</button><button type="button" data-to="sos3">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
+  if (homeOf()) $('#sos [data-find]').insertAdjacentHTML('afterend', '<button class="btn at" type="button" data-gohome="walk">走回住處</button>');
   sos.hidden = false; if (me) here(me, null); if (to) $('#' + to).scrollIntoView();
 }
 // 報位置用：最近的卡片地點加座標，沒有網路也算得出來
@@ -462,6 +527,7 @@ $('#sosBtn').onclick = () => openSos();
 sos.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if ('x' in b.dataset) sos.hidden = true;
+  else if (b.dataset.gohome) { sos.hidden = true; goHome(b.dataset.gohome); }
   else if (b.dataset.to) $('#' + b.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   else if (b.dataset.say) { const [de, how, zh] = SAY[b.dataset.say]; sos.insertAdjacentHTML('beforeend', `<div id="big"><p lang="de">${de}</p><small>${how}</small><span>${zh}</span><button class="btn main" type="button" data-small>關閉</button></div>`); $('#big button').focus(); }
   else if ('small' in b.dataset) $('#big').remove();
@@ -528,9 +594,10 @@ $('#help').onclick = () => {
   $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
-    <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能找街道，但找不到門牌。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
+    <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能貼地址找街道，再放大地圖看門牌號碼。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
-    <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖加自己的點，可以取名和寫筆記，地圖上會出現星星。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來。</dd>
+    <dt>住的地方</dt><dd>打開宿舍卡片，或長按地圖上的那一棟，按「設為我住的地方」。之後在「收藏」或緊急頁按「走回住處」就能算路，卡片上也會列出最近的公車站、超市和藥局。</dd>
+    <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖加自己的點，可以取名和寫筆記，地圖上會出現星星。自己加的點還能填地址、電話和移動位置。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來。</dd>
     <dt>待辦</dt><dd>剛到時要辦的事，做完可以打勾。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>
     <dt>冬天走法</dt><dd>走路路線可以按「❄ 冬天走法」，會盡量避開階梯、陡坡和沒鋪面的小路，並列出沿路能進去取暖的地方。地圖沒有鏟雪資料，這只代表比較不容易滑，不代表路面沒有冰。</dd>
