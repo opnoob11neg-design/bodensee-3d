@@ -21,6 +21,15 @@ export function holiday({ y, m, d }) {
   const off = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, (s / 31 | 0) - 1, s % 31 + 1)) / 864e5);
   return [-2, 0, 1, 39, 49, 50, 60].includes(off);
 }
+// 今天確定休息：平常那天就休息，或國定假日寫明休息。看不懂、沒資料、12/24 和 12/31 可能提早關的都不算
+export function closed(hours, now) {
+  const L = (hours || '').replace(/(\d\d:\d\d)[、，]\s*(?=週|國定)/g, '$1\n').split('\n').map(s => s.trim()), t = berlin(now);
+  if (!holiday(t)) return today(hours, now) === '今天休息';
+  const M = L.map(s => s.match(LINE)), sure = !(t.m === 12 && (t.d === 24 || t.d === 31)), ph = M.filter(m => m && m[1].includes('國定假日'));
+  if (sure && ph.length) return ph.every(m => m[2] === '休息');
+  if (M.some(m => !m)) return false;
+  const hit = M.filter(m => covers(m[1], t.w)); return !hit.length || hit.every(m => m[2] === '休息');
+}
 export function today(hours, now) {
   if (!hours) return null;
   if (hours.trim() === '全天') return '全天';
@@ -28,7 +37,7 @@ export function today(hours, now) {
   // 第一行沒寫星期、後面另外寫了週日休息：第一行就是其他日子的時間
   const bare = new RegExp(`^${T}([、，]\\s*${T})*$`).test(S[0]) && S.slice(1).some(s => /^週日.*休息$/.test(s)) ? S.shift() : null;
   const L = S.map(s => s.match(LINE)); if (L.some(m => !m)) return '看時間';
-  const t = berlin(now); if (holiday(t)) return '假日，先查';
+  const t = berlin(now); if (holiday(t)) return '假日';
   const hit = [...new Set(L.filter(m => covers(m[1], t.w)).map(m => m[2]))]; if (!hit.length && bare) hit.push(bare);
   if (!hit.length || hit.join() === '休息') return '今天休息';
   // 同一天分兩行寫（上午、下午）就接起來；時間重疊或一行說休息就不猜
