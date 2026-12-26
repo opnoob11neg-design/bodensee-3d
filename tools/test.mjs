@@ -205,7 +205,9 @@ try {
   await at('5_ravensburg', { center: [9.6140, 47.7815], zoom: 15.8, pitch: 60, bearing: 20 });
   await js(`document.querySelector('.maplibregl-ctrl-geolocate').click()`); check('GPS 藍點', await until(`document.querySelector('.maplibregl-user-location-dot')`)); await wait(3500); await until('__map.areTilesLoaded()'); await shot('6_gps');
   await js(`document.querySelector('[data-cat=shop]').click()`); await wait(500); await shot('7_list');
-  check('清單依距離排序', (await js(`return document.querySelector('.row b').textContent`)).startsWith('REWE City'), await js(`return document.querySelector('.row').innerText.replace(/\\n/g,' ')`));
+  const ds = await js(`return [...document.querySelectorAll('.row')].map(r=>{const t=r.querySelector('.d').textContent;return [parseFloat(t.replace(/[^0-9.]/g,''))*(/km|公里/.test(t)?1000:1),r.querySelector('b').textContent]})`);
+  const gap = p => Math.hypot((p.lon - 9.4731) * Math.cos(47.6546 * Math.PI / 180), p.lat - 47.6546), near = JSON.parse(fs.readFileSync(new URL('../docs/places.json', import.meta.url), 'utf8')).places.filter(p => p.cat === 'shop' && p.r === 'fn').sort((a, b) => gap(a) - gap(b))[0];
+  check('清單依距離排序', ds.length > 20 && ds.every((d, i) => d[0] >= 0 && (!i || d[0] >= ds[i - 1][0])) && ds[0][0] < ds.at(-1)[0] && near.de && ds[0][1].startsWith(near.zh.split('（')[0]), ds.slice(0, 5));
   await js(`document.querySelector('[data-cat=office]').click();__row('腓特烈港市政廳').click()`); await wait(400); await shot('8_card');
   const over = await js(`return document.documentElement.scrollWidth-innerWidth`); check('沒有橫向溢出', over <= 0, over);
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
