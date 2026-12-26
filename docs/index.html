@@ -21,11 +21,14 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>/* 地圖引擎的背景程式檔搶先下載，晚到會整片空白；版本要跟 vendor 一樣 */fetch("vendor/maplibre-gl-worker.mjs?v=6.23.1").then(r=>r.arrayBuffer()).catch(()=>{})</script>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="map" aria-label="波登湖 3D 地圖"></div>
+<div id="loading" role="status"><b>地圖載入中…</b><span id="loadingMsg">第一次打開要等一下</span></div>
+<script>setTimeout(()=>{document.getElementById("loadingMsg").textContent="網路比較慢，還在載入。一直沒出現的話，檢查網路再重新打開"},20000)</script>
 <header id="top">
   <button id="offline" class="pill" type="button"><span class="dot"></span><span id="offlineText">檢查中</span></button>
   <button id="view3d" class="pill" type="button" aria-pressed="true">3D</button>

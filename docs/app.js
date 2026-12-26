@@ -108,6 +108,11 @@ map.addControl(geo, 'top-right'); $('#ctl').append(geo._container);
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
+// 街道畫出來就收掉載入提示；地形比較慢，不必等
+const ready1 = () => { if (!map.isSourceLoaded('core')) return; map.off('sourcedata', onTile); map.once('render', () => { $('#loading').hidden = true; }); map.triggerRepaint(); };
+const onTile = e => { if (e.sourceId === 'core' && e.tile) ready1(); };
+map.on('sourcedata', onTile); map.once('load', () => { $('#loading').hidden = true; });
+
 const EXAG = 1.3;
 map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); drawFavs(); });
 map.on('error', e => { if (!/no tile/.test(e.error?.message)) console.warn('map', e.error?.message); });

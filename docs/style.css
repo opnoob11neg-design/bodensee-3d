@@ -15,6 +15,7 @@ button{cursor:pointer}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}
 .ready .dot{background:var(--ok)}
 .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:calc(148px + var(--sb))}
+#loading{position:fixed;z-index:2;left:50%;top:36%;transform:translateX(-50%);width:max-content;max-width:min(260px,60vw);padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;pointer-events:none;animation:loadin .2s .4s both}#loading span{display:block;margin-top:4px;font-size:.9em;line-height:1.5}#loading[hidden]{display:none}@keyframes loadin{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(22,48,59,.16);height:min(66dvh,600px);transform:translateY(calc(100% - 142px - var(--sb)));transition:transform .28s ease;display:flex;flex-direction:column}
 #sheet.open{transform:none}
 #grip{border:0;background:none;height:32px;width:100%;flex:none;display:grid;place-items:center}

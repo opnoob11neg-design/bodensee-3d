@@ -24,7 +24,14 @@ try {
   // 清單分城市，找卡片時三區都翻
   await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__row=t=>{const f=()=>[...document.querySelectorAll('#body .row')].find(r=>typeof t==='string'?r.innerText.includes(t):t(r));let r=f();for(const k of ['rv','fn','x']){if(r)break;document.querySelector('[data-reg='+k+']')?.click();r=f()}return r}` });
   await cdp('Page.navigate', { url: URL_ });
-  check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
+  const hint = `(e=>e&&!e.hidden&&getComputedStyle(e).visibility==='visible'&&e.innerText.includes('地圖載入中'))(document.querySelector('#loading'))`;
+  check('地圖出現前有載入提示', await until(hint + `&&!window.__map?.loaded()`, 5)); await shot('0_loading');
+  check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); check('地圖出現後提示收起', await until(`document.querySelector('#loading')?.hidden`, 10));
+  { // 背景程式檔要搶先下載，網址得跟地圖引擎自己要的一樣，否則會白抓一次
+    const v = fs.readFileSync(path.join(here, '../docs/vendor/maplibre-gl.mjs'), 'utf8').match(/maplibre-gl-js\/blob\/v([\d.]+)\//)[1], r = await js(`return performance.getEntriesByType('resource').map(e=>({n:e.name.split('/').pop(),i:e.initiatorType,a:e.startTime,b:e.responseEnd}))`);
+    const w = r.find(e => e.n === 'maplibre-gl-worker.mjs?v=' + v && e.i === 'fetch'), m = r.find(e => e.n === 'maplibre-gl.mjs'); check('背景程式檔提早下載', !!w && w.a < m.b, JSON.stringify({ v, w, m }));
+  }
+  await until('__map.areTilesLoaded()', 15); await wait(600); await shot('1_home');
   const h = await js(`const p=__map.project([9.61366,47.77975]);return {x:p.x/innerWidth,y:p.y,top:document.querySelector('#grip').getBoundingClientRect().top,label:__map.queryRenderedFeatures({layers:['place-name']}).some(f=>f.properties.name.includes('拉芬斯堡校區（商學）'))}`);
   check('開場對準拉芬斯堡校區', h.x > .25 && h.x < .75 && h.y > 90 && h.y < h.top - 40 && h.label, JSON.stringify(h));
   if (!process.env.ONLY || process.env.ONLY === 'ctl') {
