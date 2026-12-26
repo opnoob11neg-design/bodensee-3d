@@ -51,9 +51,6 @@
   "拉芬斯堡車站": [
    "https://www.bahnhof.de/ravensburg"
   ],
-  "電動腳踏車租借（拉芬斯堡車站西側）": [
-   "https://mobil.tws.de"
-  ],
   "白瑟瑙車站（拉芬斯堡南邊）": [
    "https://www.bob-fn.de/de/fahrplan/fahrstrecke/fahrstrecke.php?city=weissenau"
   ],
@@ -203,7 +200,7 @@
    "https://www.ravensburg.dhbw.de/service-einrichtungen/bibliothek"
   ],
   "腓特烈港工程學院 13 號樓": [
-   "https://www.ravensburg.dhbw.de/"
+   "https://www.ravensburg.dhbw.de/fileadmin/Ravensburg/Dokumente_Bilder_Contentbereich/Allgemeine_Broschueren_Dokumente_Flyer/DHBW_RV_FN_Gebaeudeplan.pdf"
   ],
   "齊柏林大學（隔壁學校）": [
    "https://www.zu.de/universitaet/standorte/zf-campus.php"
@@ -295,7 +292,7 @@
    "https://www.mixmarkt.eu/de/germany/maerkte/167/"
   ],
   "Nar 超市（腓特烈港）": [
-   "https://www.narsupermarkt.de/"
+   "https://www.narsupermarkt.de/anfahrt/"
   ],
   "腓特烈港醫院": [
    "https://www.medizin-campus-bodensee.de/"
@@ -378,10 +375,10 @@
    "https://maybach.org/schaudepot/"
   ],
   "學校博物館": [
-   "https://www.schulmuseum-fn.de/"
+   "https://www.echt-bodensee.de/attraktion/schulmuseum-friedrichshafen-c4e23c37b9"
   ],
   "齊柏林村展示屋": [
-   "https://www.zeppelin-museum.de/besuch/faq"
+   "https://www.echt-bodensee.de/attraktion/schauhaus-im-zeppelindorf-91cf82829a"
   ],
   "齊柏林飛船機庫": [
    "https://zeppelinflug.de"
@@ -533,9 +530,6 @@
   ],
   "Zahnärzte am Mehlsack 牙醫（拉芬斯堡）": [
    "https://zahnaerzte-am-mehlsack.de"
-  ],
-  "African Queen 非洲餐廳（拉芬斯堡）": [
-   "http://africanqueenravensburg.de"
   ],
   "Subway 三明治（拉芬斯堡）": [
    "https://restaurants.subway.com/de/deutschland/bw/ravensburg"
@@ -848,7 +842,8 @@
    "https://www.visitravensburg.de/attraktion/secontique-a336c2905a"
   ],
   "Thommel 五金和廚具（拉芬斯堡）": [
-   "https://www.visitravensburg.de/attraktion/august-thommel-am-holzmarkt-f89475b1f7"
+   "https://www.visitravensburg.de/attraktion/august-thommel-am-holzmarkt-f89475b1f7",
+   "https://www.schwaebische.de/regional/oberschwaben/ravensburg/welle-von-schliessungen-in-der-innenstadt-naechstes-traditionsgeschaeft-gibt-standort-auf-4940827"
   ],
   "Snipes 球鞋（拉芬斯堡）": [
    "https://www.visitravensburg.de/attraktion/snipes-4761b6e099"
@@ -936,6 +931,51 @@
   ],
   "拉芬斯堡車站火車票櫃檯": [
    "https://www.stadtbus-rv-wgt.de/bus-bahnhof/haltestellenuebersicht/"
+  ],
+  "Praxis Groh Rick 診所（拉芬斯堡）": [
+   "https://www.allgemeinarztpraxis-rick.de/"
+  ],
+  "Kletterturm 戶外攀岩塔（拉芬斯堡）": [
+   "https://www.dav-ravensburg.info/einrichtungen/kletterturm.html"
+  ],
+  "港口車站計程車（腓特烈港）": [
+   "https://www.bahnhof.de/friedrichshafen-hafen",
+   "https://www.bodensee-airport.eu/passagiere-besucher/anreise-parken-uebernachten/taxi-und-transfer/"
+  ],
+  "湖濱步道（腓特烈港）": [
+   "https://www.echt-bodensee.de/attraktion/uferpromenade-friedrichshafen-166874dbef"
+  ],
+  "林道港口": [
+   "https://www.lindau.de/en/adresses/lindaus-harbour-entrance/"
+  ],
+  "Naturbäckerei Zeh 麵包店（拉芬斯堡）": [
+   "https://baeckerei-zeh.de/standorte"
+  ],
+  "Eyes+More 眼鏡行（拉芬斯堡）": [
+   "https://www.eyesandmore.de/optiker/ravensburg/bachstr-46/"
+  ],
+  "New Yorker 服飾（拉芬斯堡）": [
+   "https://www.visitravensburg.de/attraktion/new-yorker-827a6d5dca"
+  ],
+  "Akropolis 希臘餐廳（拉芬斯堡）": [
+   "https://www.akropolis-ravensburg.de/"
+  ],
+  "Day&Night 深夜小店（拉芬斯堡）": [
+   "https://www.visitravensburg.de/attraktion/daynnight-spaeti-90e37933b8"
+  ]
+ },
+ "刪掉的卡片": {
+  "African Queen 非洲餐廳（拉芬斯堡）": [
+   "https://www.schwaebische.de/regional/oberschwaben/ravensburg/welle-von-schliessungen-in-der-innenstadt-naechstes-traditionsgeschaeft-gibt-standort-auf-4940827"
+  ],
+  "Tchibo 咖啡和生活用品（拉芬斯堡 老城）": [
+   "https://www.schwaebische.de/regional/oberschwaben/ravensburg/zwei-laeden-schliessen-einer-vergroessert-aktuell-4813018"
+  ],
+  "Foto Joos 照相館（拉芬斯堡）": [
+   "https://www.foto-joos.de/impressum/"
+  ],
+  "電動腳踏車租借（拉芬斯堡車站西側）": [
+   "https://www.ravensburg.de/rv/aktuelles/2025/twsRad-Betrieb-wird-beendet.php"
   ]
  }
 }

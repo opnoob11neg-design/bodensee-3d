@@ -995,20 +995,6 @@
 },
 {
 "cat": "eat",
-"s": "餐廳",
-"zh": "African Queen 非洲餐廳（拉芬斯堡）",
-"de": "African Queen",
-"lat": 47.78191,
-"lon": 9.61591,
-"addr": "Herrenstraße 28, 88212 Ravensburg",
-"hours": "週一到週五 10:00–18:00\n週六 10:00–16:00",
-"tel": "+497513544360",
-"note": "非洲菜，中午 11:30–14:30 有午餐。",
-"ok": "店家官網",
-"url": "http://africanqueenravensburg.de"
-},
-{
-"cat": "eat",
 "s": "酒吧",
 "zh": "Flippers Bar 酒吧（拉芬斯堡）",
 "de": "Flippers Bar",
@@ -1174,20 +1160,6 @@
 "note": "",
 "ok": "店家官網",
 "url": "https://www.optik-steinert.de/"
-},
-{
-"cat": "shop",
-"s": "修理和服務",
-"zh": "Foto Joos 照相館（拉芬斯堡）",
-"de": "Foto Joos",
-"lat": 47.78007,
-"lon": 9.61621,
-"addr": "Marktstraße 57, 88212 Ravensburg",
-"hours": "週一到週五 09:00–13:00、14:00–18:30\n週六 09:00–14:00\n國定假日 休息",
-"tel": "+4975122826",
-"note": "照相館，要拍居留用的證件照可以先問這裡。",
-"ok": "",
-"url": ""
 },
 {
 "cat": "eat",
@@ -2250,20 +2222,6 @@
 "hours": "",
 "tel": "+497513527834",
 "note": "",
-"ok": "",
-"url": ""
-},
-{
-"cat": "eat",
-"s": "咖啡甜點",
-"zh": "Tchibo 咖啡和生活用品（拉芬斯堡 老城）",
-"de": "Tchibo",
-"lat": 47.78224,
-"lon": 9.61309,
-"addr": "",
-"hours": "週一到週五 09:00–18:00\n週六 09:00–16:00",
-"tel": "",
-"note": "賣咖啡豆，也賣每週更換的生活用品和衣服。",
 "ok": "",
 "url": ""
 },

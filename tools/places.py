@@ -67,7 +67,6 @@ own('move', '主廣場公車站（拉芬斯堡）', 'Ravensburg, Marienplatz', 4
 own('move', 'Frauentor 公車站（拉芬斯堡）', 'Ravensburg, Frauentor', 47.78443, 9.61596, '老城北端，往魏恩加滕方向的公車會停。')
 own('move', '車站計程車（拉芬斯堡）', 'Taxi, Bahnhof', 47.78393, 9.60628, '行李多或太晚沒有公車時用。')
 own('move', '主廣場計程車（拉芬斯堡）', 'Taxi, Marienplatz', 47.78245, 9.61338)
-osmp('move', '電動腳踏車租借（拉芬斯堡車站西側）', 'tws.mobil E-Bike-Station Im Wiesental', 47.78599, 9.60298, '要先註冊才能借，冬天路滑要小心。')
 own('move', '魏恩加滕公車總站', 'Weingarten, Charlottenplatz', 47.80896, 9.63749, '魏恩加滕市中心，拉芬斯堡過來的公車會停這裡。')
 osmp('move', '魏恩加滕車站', 'Weingarten/Berg', 47.8168, 9.6169, '離魏恩加滕市中心約 2 公里，去市區搭公車比較方便。')
 osmp('move', '白瑟瑙車站（拉芬斯堡南邊）', 'Weißenau', 47.7659, 9.59435, '往腓特烈港方向的小站，不是每班火車都停。')
