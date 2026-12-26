@@ -253,7 +253,7 @@ $('#body').addEventListener('change', e => {
 });
 const KINDS = ['餐廳', '快餐', '咖啡甜點', '麵包', '酒吧', '超市食品', '商場', '藥妝', '衣鞋', '書和生活用品', '手機電器', '理髮', '修理和服務', '醫院和報警', '藥局', '診所', '牙醫', '市府和居留', '銀行', '郵局', '電信', '健保', '其他', '景點', '博物館', '電影和表演', '運動', '溫泉'];
 // 清單右邊的今天時間；店家、餐飲、醫療、辦事沒有資料才註明
-function open(p) { const t = today(p.hours) || (['shop', 'eat', 'health', 'office'].includes(p.cat) ? '時間未查到' : ''); return t ? `<small>${t.split('、').join('<br>')}</small>` : ''; }
+function open(p) { const t = today(p.hours) || (p.nh || ['shop', 'eat', 'health', 'office'].includes(p.cat) ? '時間未查到' : ''); return t ? `<small>${t.split('、').join('<br>')}</small>` : ''; }
 function render() {
   if (cat === 'todo' || cat === 'fav') { cat === 'todo' ? renderTodo() : renderFav(); $('#body').scrollTop = 0; return; }
   const all = places.filter(p => !cat || p.cat === cat), num = k => all.filter(p => p.r === k).length, r = num(reg) ? reg : 'rv', here = all.filter(p => p.r === r), subs = cat ? [...new Set(here.map(p => p.s).filter(Boolean))].sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b)) : [];
@@ -278,7 +278,7 @@ function show(p) {
   const d = km(dist(p));
   $('#body').innerHTML = `<button class="back" type="button">← 回清單</button><p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
-    <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
+    <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours || p.nh ? `<dt>時間</dt><dd>${p.nh ? '沒查到可靠來源，去之前先確認' : esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
     <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>
     ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
@@ -531,7 +531,7 @@ $('#help').onclick = () => {
     <dt>冬天走法</dt><dd>走路路線可以按「❄ 冬天走法」，會盡量避開階梯、陡坡和沒鋪面的小路，並列出沿路能進去取暖的地方。地圖沒有鏟雪資料，這只代表比較不容易滑，不代表路面沒有冰。</dd>
     <dt>騎車路線</dt><dd>會避開大路、階梯、禁騎和逆向。藍色虛線是行人區或禁騎的短路段，要下來牽車。路線可能有錯，一律照現場標誌。</dd>
     <dt>沒網路</dt><dd>左上角是綠燈就能離線用。查火車班次，或用 Google、Apple 地圖導航，還是要網路。</dd>
-    <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。</dd></dl>
+    <dt>卡片上的標示</dt><dd>「已查證」是在寫的那天對過官方網站。「未能查證」是找不到官方資料，去之前先確認。營業時間沒有可靠來源時不會列出來。</dd></dl>
     <h2>壞了怎麼辦</h2>
     <dl class="how"><dt>打不開</dt><dd>連上網路，從主畫面圖示再開一次。</dd>
     <dt>不是綠燈</dt><dd>連 Wi-Fi，按左上角繼續下載，已經存好的不會重抓。</dd>

@@ -10,7 +10,7 @@
 5. 列出新舊對照表，等使用者回「可以」。
 
 ## 使用者同意後
-1. 改 `tools/verified.json`（以卡片中文名為 key，可放 hours、tel、note、ok）；沒有的欄位在 `tools/places.py` 裡改。學校附近的 240 家店在 `tools/shops.json`（店倒了就刪掉那一筆；查到官網就填 `ok` 和 `url`）。`docs/places.json` 是產生的，不直接改。緊急電話要同時改 `docs/sos.js`、`tools/card.html`、`tools/test-sos.mjs`，再跑 `node tools/card.mjs` 重做紙卡。
+1. 改 `tools/verified.json`（以卡片中文名為 key，可放 hours、tel、note、ok）；沒有的欄位在 `tools/places.py` 裡改。學校附近的 240 家店在 `tools/shops.json`（店倒了就刪掉那一筆；查到官網就填 `ok` 和 `url`）。沒有 `ok` 的卡，營業時間會自動藏起來。要放非官方的時間，備註必須寫明出處，再在 `verified.json` 加 `"t": 1`；卡片查證過但時間不是官方的，加 `"t": 0`。`docs/places.json` 是產生的，不直接改。緊急電話要同時改 `docs/sos.js`、`tools/card.html`、`tools/test-sos.mjs`，再跑 `node tools/card.mjs` 重做紙卡。
 2. 卡片的中文名稱（zh）不改，收藏、待辦和緊急頁都靠它對應。
 3. 時間寫法照現有卡片，例如「週一到週五 09:00–18:00、週六 09:00–14:00」；寫法不同，清單就認不出今天的時間。
 4. 每月檢查：把 `tools/check/confirmed.json` 裡的卡片名稱，加上這次人工確認過的，連同日期（YYYY-MM-DD）寫進 `tools/dates.json`。

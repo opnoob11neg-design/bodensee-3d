@@ -293,7 +293,9 @@ V = json.loads((here / 'verified.json').read_text(encoding='utf-8'))
 D = json.loads((here / 'dates.json').read_text(encoding='utf-8'))  # 重新確認過的卡片：名稱→日期；沒列的用 CHECKED
 assert not (bad := set(V) - {p['zh'] for p in P}), bad
 for p in P:
-    v = dict(V.get(p['zh'], {})); p['ok'] = v.pop('ok', p.get('ok', '')); p.update(v)
+    v = dict(V.get(p['zh'], {})); p['ok'] = v.pop('ok', p.get('ok', '')); t = v.pop('t', None); p.update(v)
+    # 沒查證的卡不放鐘點，只標「沒查到可靠來源」。t：1 是備註寫了時間出處、可以放；0 是卡片查證過但時間不是官方的，要藏
+    if re.search(r'\d:\d\d', p['hours']) and not (p['ok'] if t is None else t): p['hours'], p['nh'] = '', 1
 assert not (bad := set(GO) - {p['zh'] for p in P}), bad
 for p in P:
     if p['zh'] in GO: p['go'], p['ok'] = GO[p['zh']][1], '、'.join(filter(None, [p['ok'], GO[p['zh']][0]]))
