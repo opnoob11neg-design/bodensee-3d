@@ -3806,5 +3806,47 @@
 "note": "自助洗衣和烘衣。最後一次啟動洗衣機是 23:15。",
 "ok": "店家官網",
 "url": "https://www.waschbar-shop.de/"
+},
+{
+"cat": "eat",
+"s": "餐廳",
+"zh": "Mythos 希臘餐廳（腓特烈港校區附近）",
+"de": "Mythos Greek Restaurant",
+"lat": 47.65905,
+"lon": 9.46301,
+"addr": "",
+"hours": "週一休息\n週二到週日 17:30–20:45",
+"tel": "",
+"note": "希臘菜，離校區約 1.4 公里。",
+"ok": "",
+"url": ""
+},
+{
+"cat": "eat",
+"s": "快餐",
+"zh": "Khelo 披薩和旋轉烤肉（腓特烈港校區附近）",
+"de": "Khelo Pizza Kebap",
+"lat": 47.66027,
+"lon": 9.46355,
+"addr": "",
+"hours": "每天 11:00–22:00",
+"tel": "",
+"note": "披薩、旋轉烤肉、漢堡和沙拉，離校區約 1.4 公里。",
+"ok": "",
+"url": ""
+},
+{
+"cat": "eat",
+"s": "餐廳",
+"zh": "Asia & Sushi-Bar 亞洲菜和壽司（腓特烈港校區附近）",
+"de": "Asia & Sushi-Bar",
+"lat": 47.65779,
+"lon": 9.46365,
+"addr": "Hochstraße 31, 88045 Friedrichshafen",
+"hours": "每天 11:00–15:00、17:30–23:30",
+"tel": "",
+"note": "亞洲菜和壽司，離校區約 1.5 公里。有名錄把同一個地址寫成 Nagano，可能改過名。",
+"ok": "",
+"url": ""
 }
 ]
