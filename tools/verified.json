@@ -1324,5 +1324,17 @@
  },
  "學生宿舍 Fallenbrunnen（腓特烈港）": {
   "ok": "Seezeit 官網"
+ },
+ "福音市教堂（拉芬斯堡）": {
+  "ok": "福音教會拉芬斯堡官網",
+  "addr": "Marienplatz 5, 88212 Ravensburg"
+ },
+ "Kornhaus 老穀倉（拉芬斯堡）": {
+  "ok": "拉芬斯堡市政府官網",
+  "addr": "Marienplatz 12, 88212 Ravensburg"
+ },
+ "林道燈塔": {
+  "ok": "林道觀光局官網",
+  "addr": "Hafenplatz 1, 88131 Lindau"
  }
 }

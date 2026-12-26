@@ -405,7 +405,10 @@ $('#body').onclick = async e => {
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
   const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near'].filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
-  if (hit?.layer.id === 'fav') { show(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { show(places[hit.id]); openSheet(true); } else openSheet(false);
+  if (hit?.layer.id === 'fav') { show(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { show(places[hit.id]); openSheet(true); }
+  else { // 沒點到圓點，但點在立體模型上，就開它的卡片
+    const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p]; if (p) show(p); openSheet(!!p);
+  }
 });
 
 /* ---------- 搜尋 ---------- */
