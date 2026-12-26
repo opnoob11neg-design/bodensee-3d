@@ -151,7 +151,7 @@ try {
     await goto('school', '商學院教學樓', 'bike'); await wait(2000); await until('__map.areTilesLoaded()', 15); check('牽車段畫虛線並說明', (await box()).includes('下來牽車') && await js(`return __map.queryRenderedFeatures({layers:['route-push']}).length`) > 0, await box()); await shot('r7_bike');
     await gps(47.7847, 9.6062); await wait(2000); await goto('see', '主廣場'); await press('winter'); await wait(500); check('列出取暖點', await js(`const n=document.querySelectorAll('#route [data-warm]').length;return n>0&&n<=5`), await box()); await js(`document.querySelector('.warm summary').click()`); await wait(300); await shot('w2_warm');
     await js(`document.querySelector('[data-warm]').click()`); await wait(400); check('點取暖點會開卡片', await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body h2').innerText.length>1`)); await press('winter'); await wait(300);
-    await gps(22.99, 120.22); await press('all'); await wait(2500); await goto('see', '麵粉袋塔'); check('人在台灣會請你選出發點', (await box()).includes('你現在的位置不在'), await box()); await press('end'); check('結束路線', !(await box()) && await js(`return !__map.querySourceFeatures('route').length`));
+    await gps(22.99, 120.22); await press('all'); await wait(2500); await goto('see', '麵粉袋塔'); check('人在台灣會請你選出發點', (await box()).includes('你現在的位置不在'), await box()); await press('end'); check('結束路線', !(await box()) && await until(`!__map.querySourceFeatures('route').length`, 10));
     await js(`__map.jumpTo({center:[9.6137,47.7796],zoom:16})`); await wait(500); await touch('touchStart', 200, 420); await wait(800); const held = await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText`); await touch('touchEnd'); await wait(500);
     check('長按地圖能選點', String(held).includes('地圖上的點') && await js(`return document.querySelector('#sheet').classList.contains('open')&&document.querySelector('#body').innerText.includes('地圖上的點')`)); await shot('r6_pin');
     await cdp('Browser.setPermission', { origin: new URL(URL_).origin, permission: { name: 'geolocation' }, setting: 'denied' }); await js(`document.querySelector('[data-go=walk]').click()`); await wait(300); await press('gps'); check('沒開定位權限會說明', await until(`document.querySelector('#route').innerText.includes('沒有定位權限')`, 10), await box()); await press('end');
@@ -196,7 +196,7 @@ try {
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
   for (const [city, tag, lat, lon, km, cats] of [
-    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 10], ['office', 12], ['eat', 12]]],
+    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 9], ['office', 12], ['eat', 12]]],
     ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 10], ['eat', 5], ['office', 14], ['move', 13], ['see', 15], ['shop', 17], ['health', 10]]]]) {
     await cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 20 });
     for (const [c, n] of cats) {

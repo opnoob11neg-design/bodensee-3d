@@ -1,19 +1,5 @@
 [
 {
-"cat": "see",
-"s": "運動",
-"zh": "SportFabrik 運動中心（拉芬斯堡）",
-"de": "SportFabrik",
-"lat": 47.77743,
-"lon": 9.61891,
-"addr": "",
-"hours": "",
-"tel": "",
-"note": "",
-"ok": "",
-"url": ""
-},
-{
 "cat": "eat",
 "s": "餐廳",
 "zh": "Pizzeria Walfisch 義大利餐廳（拉芬斯堡）",
@@ -2312,7 +2298,7 @@
 {
 "cat": "shop",
 "s": "理髮",
-"zh": "Frisurenwelt Tina 理髮（拉芬斯堡）",
+"zh": "Frisurwelt Tina 理髮（拉芬斯堡）",
 "de": "Frisurenwelt Tina",
 "lat": 47.77457,
 "lon": 9.61098,
@@ -2704,7 +2690,7 @@
 {
 "cat": "shop",
 "s": "理髮",
-"zh": "Frisuren Elke Schmidt 理髮（拉芬斯堡）",
+"zh": "Elke Schmid 理髮（拉芬斯堡）",
 "de": "Frisuren Elke Schmidt",
 "lat": 47.78173,
 "lon": 9.6149,
@@ -2746,7 +2732,7 @@
 {
 "cat": "shop",
 "s": "理髮",
-"zh": "RyanStyle 理髮（拉芬斯堡）",
+"zh": "Rayanstyle 理髮（拉芬斯堡）",
 "de": "RyanStyle",
 "lat": 47.78266,
 "lon": 9.61131,
@@ -3026,7 +3012,7 @@
 {
 "cat": "shop",
 "s": "理髮",
-"zh": "Lihousen Men's Club 理髮（拉芬斯堡）",
+"zh": "Lithausen Men's Club 理髮（拉芬斯堡）",
 "de": "Lihousen Men's Club",
 "lat": 47.78316,
 "lon": 9.61288,

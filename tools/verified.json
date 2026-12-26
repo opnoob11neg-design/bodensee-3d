@@ -1098,5 +1098,191 @@
   "tel": "+497513524555",
   "hours": "週一到週五 11:45–22:00\n週六 12:00–22:00\n週日 休息",
   "note": "2025 年 9 月換老闆，改名 Zum goldenen Ochsen。時間和電話來自餐廳指南 Schlemmer Atlas，不是店家官網。"
+ },
+ "Pizzeria Kastanie 披薩（拉芬斯堡）": {
+  "ok": "店家官網",
+  "de": "Trattoria Kastanie",
+  "hours": "週二到週六 11:30–14:00、17:30–22:00\n週日、週一 休息"
+ },
+ "Bellazzo Café 咖啡館（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Bachstraße 52, 88212 Ravensburg",
+  "tel": "+4975136147255",
+  "hours": "週一到週五 09:00–18:30\n週六 09:00–18:00\n週日、國定假日 休息"
+ },
+ "Decker 麵包店（拉芬斯堡）": {
+  "ok": "店家官網",
+  "de": "Bio-Bäckerei Decker",
+  "note": "有機麵包店。地址是官網寫的，官網沒列時間，時間是 OpenStreetMap 的資料。"
+ },
+ "CHILI & CHAI 咖啡和輕食（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Bachstraße 18, 88214 Ravensburg",
+  "tel": "+4917629981977",
+  "hours": "週二到週日 10:00–21:00\n週一 休息",
+  "note": "印度口味的三明治和輕食，可以外帶。"
+ },
+ "Asia Golden Dragon 亞洲餐廳（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Grüner-Turm-Straße 11, 88212 Ravensburg",
+  "tel": "+4975188879526",
+  "hours": "週二到週日 11:00–21:00\n週一 休息"
+ },
+ "Pommesfreunde 薯條和漢堡（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Untere Breite Straße 8, 88212 Ravensburg",
+  "tel": "+4977311695163"
+ },
+ "Nähatelier 修改衣服（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Weinbergstraße 5, 88214 Ravensburg",
+  "hours": "週二、週三、週五、週六 08:30–12:30\n週四 08:30–12:30、14:00–18:00\n週日、週一 休息"
+ },
+ "Wagnerstraße 修改衣服（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Obere Breite Straße 10, 88212 Ravensburg",
+  "hours": "週二到週五 12:00–18:00\n週六 10:00–14:00\n週日、週一 休息",
+  "note": "刺繡和縫紉店，主要做衣物刺繡。已搬到 Obere Breite Straße 10，有些網站還寫舊地址 27 號。"
+ },
+ "Schwarzberg 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Eisenbahnstraße 8, 88212 Ravensburg",
+  "tel": "+4915737740323",
+  "hours": "週二到週五 09:00–19:00\n週六 09:00–14:00\n週日、週一 休息"
+ },
+ "Elke Schmid 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "de": "Elke Schmid Frisuren",
+  "addr": "Marktstraße 11, 88212 Ravensburg",
+  "hours": "週三到週五 08:00–13:00、14:00–18:00\n週六 08:00–13:00\n週日到週二 休息",
+  "note": "要先打電話預約。"
+ },
+ "Fade and Blade Barbershop 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Adlerstraße 29, 88212 Ravensburg",
+  "tel": "+4975127379718",
+  "hours": "週一到週四 10:00–18:00\n週五、週六 10:00–19:00\n週日 休息",
+  "note": "男士理髮，不用預約，直接去。"
+ },
+ "Pepe Hairconcept 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Untere Breite Straße 22–24, 88212 Ravensburg",
+  "tel": "+4975195896734",
+  "hours": "週二到週五 09:00–18:30\n週六 08:00–15:00\n週日、週一 休息"
+ },
+ "Schöngeist 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Roßbachstraße 16, 88212 Ravensburg",
+  "hours": "週三 09:00–14:00\n週四、週五 09:00–18:00\n週六 10:00–16:00\n週日到週二 休息",
+  "note": "要先預約。"
+ },
+ "Haarkultur 理髮（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Obere Breite Straße 15, 88212 Ravensburg",
+  "tel": "+497513526125",
+  "hours": "週三到週五 08:00–18:00\n週六 08:00–13:00\n週日、週一 休息",
+  "note": "要先預約。週二只接事先約好的客人。"
+ },
+ "8 Black Fitness 健身房（拉芬斯堡）": {
+  "ok": "店家官網",
+  "addr": "Ziegelstraße 6, 88214 Ravensburg"
+ },
+ "Die Fahrradprofis 腳踏車行（拉芬斯堡）": {
+  "ok": "店家官網"
+ },
+ "車站旁的公共 自助修車站（拉芬斯堡）": {
+  "ok": "拉芬斯堡市政府",
+  "note": "車站旁的公共修車站，24 小時免費，有打氣筒、撬胎棒、扳手和螺絲起子。主廣場南邊、DHBW 對面也有一座。"
+ },
+ "宮殿教堂": {
+  "ok": "教堂開放網站 kirche-geoeffnet.de",
+  "note": "兩座洋蔥頂塔樓，是腓特烈港的地標。每年從耶穌受難日（2027 年是 3 月 26 日）到 10 月白天開放，冬天裡面不開，外面隨時能看。開放的鐘點是 OpenStreetMap 的資料。"
+ },
+ "腓特烈港城堡": {
+  "ok": "旅遊網站 Bodensee ABC",
+  "note": "在宮殿教堂旁邊。城堡是私人住所，裡面不能參觀，花園平常也不開放，只能從外面看。"
+ },
+ "市區公園（腓特烈港）": {
+  "ok": "旅遊網站 Bodensee ABC"
+ },
+ "Moda Café 咖啡館（拉芬斯堡）": {
+  "hours": "週一、週三、週四 09:30–18:00\n週五、週六 09:00–18:00\n週日 09:00–17:00\n週二 休息",
+  "note": "有素食。時間是搜尋引擎收錄的官網內容，官網本身這次連不上。"
+ },
+ "Fliegender Teppich 中東捲餅（拉芬斯堡）": {
+  "note": "有素食。地方報紙 2026 年 3 月報導它要從 Eisenbahnstraße 27 搬到主廣場，很多網站還寫舊地址。"
+ },
+ "Gasthof Obertor 餐廳（拉芬斯堡）": {
+  "de": "Zum Obertor",
+  "hours": "週一到週五 17:00–22:00\n週六 11:00–22:00\n週日 休息",
+  "note": "飯店裡的餐廳和葡萄酒館，停業十年後在 2025 年 8 月重開。時間來自重開時的公告。"
+ },
+ "CLWD All-Day-Brunch 咖啡館（拉芬斯堡）": {
+  "hours": "週二到週日 09:00–18:00\n週一 休息",
+  "note": "2026 年 11 月 21 日才開的早午餐店，時間來自開幕公告。"
+ },
+ "Ravensmarkt 小超市（拉芬斯堡）": {
+  "note": "週日有沒有開說法不一：地圖資料寫有，店家的預約頁寫週日休息、平日 08:00–18:00。別指望週日一定買得到東西。"
+ },
+ "Due Fratelli 義大利餐廳（拉芬斯堡）": {
+  "note": "官網只寫平日午餐 12:00–15:00，沒列完整時間，這裡的時間是 OpenStreetMap 的資料。"
+ },
+ "NAR 超市（拉芬斯堡南邊）": {
+  "addr": "Schubertstraße 36, 88214 Ravensburg",
+  "note": "土耳其和中東食材超市，也有一些亞洲商品。離主廣場約 1.5 公里。官網沒列時間。"
+ },
+ "Baba Kebap 81 旋轉烤肉（拉芬斯堡）": {
+  "addr": "Möttelinstraße 4, 88212 Ravensburg"
+ },
+ "Bistro Ziel 酒吧（拉芬斯堡）": {
+  "addr": "Kornhausgasse 1, 88212 Ravensburg"
+ },
+ "Wilder Mann 酒吧（拉芬斯堡）": {
+  "addr": "Eisenbahnstraße 22, 88212 Ravensburg"
+ },
+ "Hardy Frisuren 理髮（拉芬斯堡）": {
+  "addr": "Eisenbahnstraße 31, 88212 Ravensburg"
+ },
+ "Annisa Friseure 理髮（拉芬斯堡）": {
+  "addr": "Roßbachstraße 9, 88212 Ravensburg"
+ },
+ "Asia-Imbiss TD 泰式快餐（拉芬斯堡）": {
+  "addr": "Goldgasse 68, 88212 Ravensburg"
+ },
+ "Damaskus Restaurant 餐廳（拉芬斯堡）": {
+  "addr": "Grüner-Turm-Straße 5, 88212 Ravensburg"
+ },
+ "Elem's Mealtime 餐廳（拉芬斯堡）": {
+  "addr": "Obere Breite Straße 18, 88212 Ravensburg"
+ },
+ "Steve's Salatbar 沙拉吧（拉芬斯堡）": {
+  "addr": "Untere Breite Straße 35/37, 88212 Ravensburg"
+ },
+ "Salon Huonker 理髮（拉芬斯堡）": {
+  "addr": "Gespinstmarkt 31, 88212 Ravensburg"
+ },
+ "Friseur Expert 理髮（拉芬斯堡）": {
+  "addr": "Adlerstraße 35, 88212 Ravensburg"
+ },
+ "Rayanstyle 理髮（拉芬斯堡）": {
+  "addr": "Obere Breite Straße 13, 88212 Ravensburg",
+  "de": "Rayanstyle"
+ },
+ "Do Kan 理髮（拉芬斯堡）": {
+  "addr": "Charlottenstraße 11, 88212 Ravensburg",
+  "de": "DOKAN Professional Hair Salon",
+  "tel": "+4975197713662"
+ },
+ "Lithausen Men's Club 理髮（拉芬斯堡）": {
+  "addr": "Roßstraße 5, 88212 Ravensburg",
+  "de": "Lithausen Men's Club",
+  "tel": "+4975197770091"
+ },
+ "Frisurwelt Tina 理髮（拉芬斯堡）": {
+  "addr": "Federburgstraße 44/1, 88214 Ravensburg",
+  "de": "Frisurwelt Tina"
+ },
+ "腓特烈港文具店": {
+  "addr": "Ailinger Straße 49, 88046 Friedrichshafen"
  }
 }
