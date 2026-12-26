@@ -33,7 +33,6 @@ osmp('school', '拉芬斯堡商學院教學樓', 'DHBW Bank,Industrie,Internatio
 osmp('school', '拉芬斯堡影印店', 'Copy Shop', 47.78012, 9.61614, '印報告、印辦居留要的文件。')
 osmp('school', '拉芬斯堡文具店', 'Schaal', 47.78173, 9.61323)
 osmp('school', '拉芬斯堡社區大學', 'Volkshochschule Ravensburg', 47.7822, 9.61789, '通常會開德文課，課表和費用要上網查。')
-osmp('school', '拉芬斯堡青年諮詢站', 'aha - Tipps & Infos für junge Leute', 47.78092, 9.61398, '給年輕人問生活、打工、活動資訊的地方。')
 osmp('eat', '魏恩加滕學生餐廳', 'Mensa Weingarten - Seezeit', 47.81175, 9.64951, '另一所大學旁的學生餐廳，跟拉芬斯堡的餐廳是同一個單位經營。寒假休到 2027 年 1 月 6 日，1 月 7 日重新開放。', hours='週一到週五')
 osmp('eat', '腓特烈港校區學生餐廳', 'Mensa DHBW Fallenbrunnen', 47.66491, 9.44761, '校區旁的學生餐廳。寒假休到 2027 年 1 月 8 日，1 月 11 日重新開放。', hours='週一到週五 08:00–14:00', src='Seezeit 官網')
 osmp('school', '腓特烈港校區圖書館', 'DHBW Bibliothek', 47.665, 9.44793, '寒假休到 2027 年 1 月 10 日。下面是有館員的時間，其他時候只要大樓開著，刷學生證就能進去。', addr='Fallenbrunnen 2, 88045 Friedrichshafen', hours='週一、週三 09:00–14:00\n週二、週四 09:00–17:00\n週五 09:00–12:00\n（到 2027 年 1 月 27 日為止）', src=DH)

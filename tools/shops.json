@@ -1304,20 +1304,6 @@
 {
 "cat": "shop",
 "s": "理髮",
-"zh": "Frisör Coco 理髮（拉芬斯堡）",
-"de": "Frisör Coco",
-"lat": 47.78296,
-"lon": 9.61107,
-"addr": "",
-"hours": "週一到週五 09:00–18:00",
-"tel": "+497513593294",
-"note": "",
-"ok": "",
-"url": ""
-},
-{
-"cat": "shop",
-"s": "理髮",
 "zh": "Hardy Frisuren 理髮（拉芬斯堡）",
 "de": "Hardy Frisuren",
 "lat": 47.78315,
@@ -1899,20 +1885,6 @@
 "addr": "",
 "hours": "週一到週六 10:00–18:00\n週日、國定假日 休息",
 "tel": "",
-"note": "",
-"ok": "",
-"url": ""
-},
-{
-"cat": "eat",
-"s": "麵包",
-"zh": "Bäckerei Schwendinger 麵包店（拉芬斯堡）",
-"de": "Bäckerei Schwendinger",
-"lat": 47.77434,
-"lon": 9.60726,
-"addr": "Goethestraße 9, 88214 Ravensburg",
-"hours": "週一到週五 07:00–12:30、 14:30–18:00\n週三 休息\n週六 07:00–12:30\n週日 休息",
-"tel": "+4975124131",
 "note": "",
 "ok": "",
 "url": ""
