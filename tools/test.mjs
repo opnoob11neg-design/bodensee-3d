@@ -73,6 +73,7 @@ try {
   if (process.env.ONLY === 'ctl') { check('操作沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
   if (process.env.ONLY === 'sos') { await (await import('./test-sos.mjs')).default({ js, check, cdp, wait, until, shot }); check('緊急頁沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
   if (!process.env.ONLY || process.env.ONLY === 'home') { await (await import('./test-home.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('住處沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
+  if (!process.env.ONLY || process.env.ONLY === 'mine') { await (await import('./test-mine.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('自訂沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'find') {
     const type = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await wait(350); return js(`return [...document.querySelectorAll('#hits .row')].map(r=>r.innerText.replace(/\\n+/g,'｜'))`); };
     check('放大鏡會打開並可直接打字', await js(`document.querySelector('#find').click();return document.activeElement.id==='q'&&!document.querySelector('#search').hidden`)); await wait(300); await shot('f1_empty');

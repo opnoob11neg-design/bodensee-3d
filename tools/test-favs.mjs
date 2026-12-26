@@ -1,6 +1,6 @@
 // 收藏備份的檢查，不開瀏覽器。用法: node tools/test-favs.mjs
 import assert from 'node:assert'; import { pathToFileURL, fileURLToPath } from 'node:url'; import path from 'node:path';
-const { pack, unpack, merge, tidy, idOf } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/favs.js')));
+const { pack, unpack, merge, tidy, idOf, tidyTodo } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/favs.js')));
 const F = [{ x: 9.60752, y: 47.7648, n: '宿舍 🏠', m: '門禁碼問管理員\nTettnanger Straße "3" <b>' }, { z: '麵粉袋塔', x: 9.61555, y: 47.7795, n: '', m: '' }], T = ['anmeld', 'key'], s = pack(F, T);
 assert.deepEqual(unpack(s), { f: F, t: T }); console.log('PASS 備份再還原一模一樣');
 assert.deepEqual(unpack('朋友說：\n' + s.replace(/(.{40})/g, '$1\n') + '\n謝謝').f, F); console.log('PASS 聊天軟體斷行、前後有字也能還原');
@@ -11,3 +11,6 @@ const big = tidy(Array.from({ length: 300 }, (_, i) => ({ x: 9 + i / 1000, y: 47
 // 住處、地址、電話
 const H = [{ x: 9.6, y: 47.7, n: '窩', m: '', a: 'Saumweg 8', t: '0751 1', h: 1 }, { x: 9.61, y: 47.7, n: '舊', m: '', h: 1 }]; assert.equal(tidy(H).filter(f => f.h).length, 1); assert.deepEqual(unpack(pack([H[0]], [])).f, [H[0]]); console.log('PASS 住處只有一個，地址電話會備份');
 const K = merge([{ x: 9.5, y: 47.7, n: '現在住', m: '', h: 1 }], [H[0]]); assert.equal(K.length, 2); assert.equal(K.find(f => f.h).n, '現在住'); assert.equal(merge([{ ...H[0] }], [{ x: 9.6, y: 47.7, n: '備份', m: '' }]).find(f => f.h).n, '備份'); assert.equal(merge([], [H[0]])[0].h, 1); console.log('PASS 還原不會換掉現在的住處');
+// 類別、我的待辦
+assert.equal(tidy([{ x: 9.6, y: 47.7, n: '', m: '', c: 'eat' }])[0].c, 'eat'); assert.equal('c' in tidy([{ x: 9.6, y: 47.7, n: '', m: '', c: 'evil' }])[0], false);
+const W = [{ i: 'a1', s: '買雪靴', d: 1 }, { i: 'b2', s: '寄信' }]; assert.deepEqual(unpack(pack([], [], W)).w, W); assert.deepEqual(tidyTodo([null, { i: '<', s: 'x' }, { i: 'a', s: '  ' }, { i: 'a', s: 'x'.repeat(500) }, { i: 'a', s: '重複' }]), [{ i: 'a', s: 'x'.repeat(100) }]); console.log('PASS 類別和我的待辦會備份，怪資料會濾掉');

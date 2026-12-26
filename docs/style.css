@@ -73,6 +73,10 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 #route b{display:block;padding-right:40px}
 #route p{margin:2px 0;color:var(--mute);font-size:15px}
 #route .sum strong{color:var(--ink);font-size:20px}
+.my,.add{display:flex;align-items:center;gap:6px;min-height:50px;border-bottom:1px solid var(--line)}.my label{flex:1;min-width:0;display:flex;align-items:center;min-height:50px;font-weight:600}.my label span{min-width:0;overflow-wrap:anywhere}.my.done span{color:var(--mute);text-decoration:line-through}
+.my input[type=checkbox]{width:24px;height:24px;margin:10px 12px 10px 0;accent-color:var(--ok);flex:none}.my div,.my>button:not(.btn){flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--lake);font-weight:600}
+.my input[type=text],.add input{flex:1;min-width:0;min-height:46px;padding:0 12px;border:1px solid var(--lake);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}.add{border:0;margin:8px 0 18px}
+.lab{margin:0 0 6px;font-weight:600}.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.pick button{min-height:46px;padding:0 14px;border:2px solid var(--c);border-radius:23px;background:#fff;color:var(--c);font-weight:600}.pick button[aria-pressed=true]{background:var(--c);color:#fff}
 .row.sort{align-items:center}.sort .btn{min-width:48px;padding:0}.sort .btn:disabled{opacity:.3}.how{padding-left:22px;line-height:1.9}#near{margin-top:22px}
 #route .acts{margin:8px 0 0;gap:6px}
 #route .btn{min-height:44px;padding:0 13px;font-size:15px}
