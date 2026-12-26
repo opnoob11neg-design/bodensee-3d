@@ -15,6 +15,6 @@ for (const [d, v] of [['2027-03-26', true], ['2027-03-29', true], ['2027-05-06',
 const P = JSON.parse(fs.readFileSync(new URL('../docs/places.json', import.meta.url), 'utf8')).places, H = P.filter(p => p.hours), read = H.filter(p => today(p.hours, at('2027-01-11')) !== '看時間');
 // 沒查到可靠來源的時間不能放出去；備註寫明時間出處的例外（verified.json 的 t）
 const loose = P.filter(p => /\d:\d\d/.test(p.hours) && (!p.ok || /OpenStreetMap/.test(p.note)) && !/時間.*(來自|收錄)|只列週六的時間/.test(p.note)), osm = P.filter(p => p.hours && /時間.*OpenStreetMap|OpenStreetMap.*時間|週四到週六來自 OpenStreetMap|鐘點是 OpenStreetMap/.test(p.note));
-eq('沒查證的卡不放鐘點', [...loose, ...osm].map(p => p.zh).slice(0, 5).join('、'), ''); eq('藏時間的卡有標記', P.some(p => p.nh) && P.every(p => !p.nh || !p.hours), true);
+eq('沒查證的卡不放鐘點', [...loose, ...osm].map(p => p.zh).slice(0, 5).join('、'), ''); eq('內部備註不會顯示', P.filter(p => JSON.stringify(p).includes('未對過官網')).length, 0); eq('藏時間的卡有標記', P.some(p => p.nh) && P.every(p => !p.nh || !p.hours), true);
 console.log(`${H.length} 張有時間，${read.length} 張看得懂`); if (process.argv[2]) for (const p of H) console.log(read.includes(p) ? 'O' : 'X', p.zh, '|', p.hours.replace(/\n/g, ' / '), '=>', today(p.hours, at('2027-01-11')));
 console.log(bad ? `${bad} 項失敗` : '全部通過'); process.exitCode = bad ? 1 : 0;
