@@ -21,7 +21,25 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script>/* 地圖引擎的背景程式檔搶先下載，晚到會整片空白；版本要跟 vendor 一樣 */fetch("vendor/maplibre-gl-worker.mjs?v=6.23.1").then(r=>r.arrayBuffer()).catch(()=>{})</script>
+<script>/* 地圖引擎的背景程式檔搶先下載，晚到會整片空白；版本要跟 vendor 一樣 */fetch("vendor/maplibre-gl-worker.mjs?v=6.23.1").then(r=>r.arrayBuffer()).catch(()=>{});
+/* 第一次打開（還沒有離線程式）才抓開場包 */if(!navigator.serviceWorker?.controller)window.__start=fetch("data/start.bin",{signal:AbortSignal.timeout?.(45000)}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)</script>
+<link rel="modulepreload" href="vendor/maplibre-gl.mjs">
+<link rel="modulepreload" href="store.js">
+<link rel="modulepreload" href="route.js">
+<link rel="modulepreload" href="todo.js">
+<link rel="modulepreload" href="favs.js">
+<link rel="modulepreload" href="hours.js">
+<link rel="modulepreload" href="sos.js">
+<link rel="preload" as="fetch" crossorigin href="data/manifest.json">
+<link rel="preload" as="fetch" crossorigin href="places.json">
+<link rel="preload" as="fetch" crossorigin href="landmarks.json">
+<link rel="preload" as="fetch" crossorigin href="sprites/light@2x.json">
+<link rel="preload" as="fetch" crossorigin href="sprites/light@2x.png">
+<link rel="preload" as="fetch" crossorigin href="fonts/Noto%20Sans%20Regular/0-255.pbf">
+<link rel="preload" as="fetch" crossorigin href="fonts/Noto%20Sans%20Italic/0-255.pbf">
+<link rel="preload" as="fetch" crossorigin href="fonts/Noto%20Sans%20Medium/0-255.pbf">
+<link rel="preload" as="fetch" crossorigin href="fonts/Noto%20Sans%20Medium/7680-7935.pbf">
+<link rel="preload" as="fetch" crossorigin href="fonts/Noto%20Sans%20Medium/8192-8447.pbf">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>

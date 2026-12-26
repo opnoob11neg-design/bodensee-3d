@@ -16,6 +16,13 @@ async function tx(mode, fn) {
     t.onabort = t.onerror = () => no(t.error || new Error('儲存失敗'));
   });
 }
+// 開場包：第一次打開需要的小塊都在 start.bin（tools/start.mjs 產生），index.html 先開始抓；沒抓到或圖資換過就照舊一段一段讀
+const start = Promise.resolve(globalThis.__start).then(b => {
+  if (!b) return null;
+  const n = new DataView(b).getUint32(0, true), { sha, r } = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at = new Map(); let p = 4 + n;
+  for (const [name, o, l] of r) { at.set(`${name}/${o}`, [p, l]); p += l; }
+  return p === b.byteLength ? { sha, get: (name, o, l) => { const x = at.get(`${name}/${o}`); return x && x[1] >= l ? b.slice(x[0], x[0] + l) : null; } } : null;
+}).catch(() => null);
 const key = (sha, i) => `${sha}/${i}`;
 const count = size => Math.ceil(size / CHUNK);
 const partsOf = m => Object.values(m.files).flatMap(f => f.parts);
@@ -93,10 +100,13 @@ function chunk(sha, i, size) {
 
 // 給 pmtiles 用的資料來源
 export class ChunkSource {
-  constructor(name, m) { this.name = name; this.f = m.files[name]; this.part = m.partSize; }
+  constructor(name, m) { this.name = name; this.f = m.files[name]; this.part = m.partSize; this.sha = this.f.parts.map(p => p.sha).join(); }
   getKey() { return this.name; }
   async getBytes(offset, length) {
-    const end = Math.min(offset + length, this.f.size), out = new Uint8Array(Math.max(0, end - offset));
+    globalThis.__got?.(this.name, offset, length);
+    const end = Math.min(offset + length, this.f.size), s = await start, hit = s?.sha[this.name] === this.sha && s.get(this.name, offset, end - offset);
+    if (hit) return { data: hit };
+    const out = new Uint8Array(Math.max(0, end - offset));
     const jobs = [];
     for (let pos = offset; pos < end;) {
       const pi = Math.floor(pos / this.part), inPart = pos - pi * this.part, ci = Math.floor(inPart / CHUNK), inChunk = inPart - ci * CHUNK;

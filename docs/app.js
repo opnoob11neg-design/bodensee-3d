@@ -109,10 +109,12 @@ map.addControl(geo, 'top-right'); $('#ctl').append(geo._container);
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
-// 街道畫出來就收掉載入提示；地形比較慢，不必等
-const ready1 = () => { if (!map.isSourceLoaded('core')) return; map.off('sourcedata', onTile); map.once('render', () => { $('#loading').hidden = true; }); map.triggerRepaint(); };
+// 街道畫出來就收掉載入提示；地形比較慢，不必等。第一次打開時，離線程式和紙卡也等這時才下載，不跟地圖搶網路
+let shown; const visible = new Promise(r => { shown = () => { if ($('#loading').hidden) return; $('#loading').hidden = true; performance.mark('shown'); r(); }; });
+const calmNet = navigator.serviceWorker?.controller ? Promise.resolve() : Promise.race([visible, new Promise(r => setTimeout(r, 20000))]);
+const ready1 = () => { if (!map.isSourceLoaded('core')) return; map.off('sourcedata', onTile); map.once('render', shown); map.triggerRepaint(); };
 const onTile = e => { if (e.sourceId === 'core' && e.tile) ready1(); };
-map.on('sourcedata', onTile); map.once('load', () => { $('#loading').hidden = true; });
+map.on('sourcedata', onTile); map.once('load', shown);
 
 const EXAG = 1.3;
 map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); map.addImage('home', house(), { pixelRatio: 2 }); for (const k in MINE) map.addImage('c-' + k, badge(MINE[k]), { pixelRatio: 2 }); drawFavs(); });
@@ -541,7 +543,7 @@ map.on('contextmenu', e => { e.preventDefault(); if (e.originalEvent.pointerType
 const sos = $('#sos');
 // 從主畫面打開時，直接點 PDF 連結會回不來，所以走系統的分享選單，裡面就有列印
 let cardFile = null;
-fetch('card.pdf').then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
+calmNet.then(() => fetch('card.pdf')).then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
 function openSos(to) {
   sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">迷路</button><button type="button" data-to="sos2">護照</button><button type="button" data-to="sos3">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
   if (homeOf()) $('#sos [data-find]').insertAdjacentHTML('afterend', '<button class="btn at" type="button" data-gohome="walk">走回住處</button>');
@@ -649,7 +651,7 @@ let tt;
 function toast(s, fn, ms = 4000) { const t = $('#toast'); t.textContent = s; t.onclick = fn || null; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), fn ? 15000 : ms); }
 if ('serviceWorker' in navigator) {
   const had = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(r => {
+  calmNet.then(() => navigator.serviceWorker.register('sw.js')).then(r => {
     waitShell().then(() => { if (!ctl) status(); });
     const tell = w => toast('有新版本，點這裡更新', () => w.postMessage('update'));
     if (r.waiting && had) tell(r.waiting);

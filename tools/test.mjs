@@ -27,6 +27,11 @@ try {
   const hint = `(e=>e&&!e.hidden&&getComputedStyle(e).visibility==='visible'&&e.innerText.includes('地圖載入中'))(document.querySelector('#loading'))`;
   check('地圖出現前有載入提示', await until(hint + `&&!window.__map?.loaded()`, 5)); await shot('0_loading');
   check('地圖載入', await until('window.__map?.loaded()', LIVE ? 60 : 30)); check('地圖出現後提示收起', await until(`document.querySelector('#loading')?.hidden`, 10));
+  { // 第一次打開只抓開場包，其他下載等街道出現再開始
+    const L = await js(`const at=performance.getEntriesByName('shown')[0]?.startTime??0;return performance.getEntriesByType('resource').map(e=>({n:decodeURI(e.name).split('/').pop(),a:e.startTime,b:e.responseEnd,k:e.encodedBodySize,early:e.startTime<at}))`), bin = L.filter(x => x.n.endsWith('.bin') && x.n !== 'start.bin'), one = L.filter(x => x.n === 'start.bin');
+    check('開場只抓一個小包', one.length === 1 && one[0].k > 1e5 && one[0].k < 2.5e6 && !bin.filter(x => x.early).length, `${one[0]?.k} 另抓 ${bin.map(x => x.n + (x.early ? '（開場前）' : '')).join()}`);
+    check('紙卡不跟地圖搶網路', !L.some(x => x.n === 'card.pdf' && x.early)); const twice = L.map(x => x.n).filter((n, i, A) => /\.(mjs|js|json|pbf|png)/.test(n) && n !== 'icon-192.png' && !n.startsWith('maplibre-gl-worker') && A.indexOf(n) !== i && !/pbf/.test(n)); check('提早下載的沒有重抓', !twice.length, twice.join());
+  }
   { // 背景程式檔要搶先下載，網址得跟地圖引擎自己要的一樣，否則會白抓一次
     const v = fs.readFileSync(path.join(here, '../docs/vendor/maplibre-gl.mjs'), 'utf8').match(/maplibre-gl-js\/blob\/v([\d.]+)\//)[1], r = await js(`return performance.getEntriesByType('resource').map(e=>({n:e.name.split('/').pop(),i:e.initiatorType,a:e.startTime,b:e.responseEnd}))`);
     const w = r.find(e => e.n === 'maplibre-gl-worker.mjs?v=' + v && e.i === 'fetch'), m = r.find(e => e.n === 'maplibre-gl.mjs'); check('背景程式檔提早下載', !!w && w.a < m.b, JSON.stringify({ v, w, m }));

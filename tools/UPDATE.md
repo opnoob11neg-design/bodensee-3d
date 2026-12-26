@@ -23,3 +23,7 @@
 ## 住處附近的公車站、超市、藥局
 
 `docs/near.json` 由 `tools/near.py` 從 OpenStreetMap 產生，查詢條件寫在檔案開頭。公車站改名或搬站時重抓一次，再跑 `tools/pack.py`。
+
+## 開場包
+
+`docs/data/start.bin` 是第一次打開時需要的圖資小塊，由 `node tools/start.mjs` 產生。圖資、開場位置或圖層改了就重跑，再跑 `tools/pack.py`；圖資換過卻沒重跑，`pack.py` 會擋下來。

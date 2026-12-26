@@ -12,10 +12,13 @@ if len(sys.argv) > 1:
             (data / f'{sha}.bin').write_bytes(c); parts.append({'sha': sha, 'size': len(c)})
         files[n] = {'size': len(b), 'parts': parts}
     for f in data.glob('*.bin'):
-        if f.name not in keep: f.unlink()
+        if f.name not in keep and f.name != 'start.bin': f.unlink()
     (data / 'manifest.json').write_text(json.dumps({'built': datetime.date.today().isoformat(), 'partSize': PART, 'files': files}), encoding='utf-8')
 shell = sorted(p.relative_to(web).as_posix() for p in web.rglob('*') if p.is_file() and p.suffix != '.bin' and p.name not in ('sw.js', 'share.jpg') and not p.name.startswith(('.', '_')))
 ver = hashlib.sha256(b''.join(s.encode() + (web / s).read_bytes() for s in shell)).hexdigest()[:10]
 t = (web / 'sw.js').read_text(encoding='utf-8')
 t = re.sub(r"const VER = .*", f"const VER = '{ver}';", t); t = re.sub(r"const SHELL = .*", f"const SHELL = {json.dumps(['./'] + shell)};", t)
-(web / 'sw.js').write_text(t, encoding='utf-8'); print('版本', ver, '外殼', len(shell), '檔')
+(web / 'sw.js').write_text(t, encoding='utf-8'); 
+man = json.loads((data / 'manifest.json').read_text(encoding='utf-8'))['files']; b = (data / 'start.bin').read_bytes(); head = json.loads(b[4:4 + int.from_bytes(b[:4], 'little')])
+if any(s != ','.join(p['sha'] for p in man[n]['parts']) for n, s in head['sha'].items()): sys.exit('圖資換過了，要重跑 node tools/start.mjs')
+print('版本', ver, '外殼', len(shell), '檔')
