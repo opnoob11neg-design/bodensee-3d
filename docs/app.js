@@ -766,5 +766,14 @@ if ('serviceWorker' in navigator) {
 }
 navigator.storage?.persist?.().catch(() => {});
 status();
+// 找畫面閃爍的原因用：網址加 ?check 才會出現，平常看不到
+if (new URLSearchParams(location.search).has('check')) {
+  const gl = $('#map canvas').getContext('webgl2'), x = gl?.getExtension('WEBGL_debug_renderer_info'), vis = L => on => { for (const l of L) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); };
+  const T = { 地形: on => map.setTerrain(on ? { source: 'dem', exaggeration: EXAG } : null), 建築: vis(['buildings3d', 'roofs3d', 'landmarks']), 陰影: vis(['hills', 'relief']), 高畫質: on => map.setPixelRatio(on ? Math.min(devicePixelRatio, 2) : 1) };
+  const d = document.createElement('div'); d.id = 'check';
+  d.innerHTML = `<p>${esc(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '讀不到顯示晶片')}</p>` + Object.keys(T).map(k => `<button class="btn" type="button" aria-pressed="true" data-k="${k}">${k} 開</button>`).join('');
+  d.onclick = e => { const b = e.target.closest('button'); if (!b || !map.getLayer('landmarks')) return; const on = b.getAttribute('aria-pressed') !== 'true'; T[b.dataset.k](on); b.setAttribute('aria-pressed', on); b.textContent = `${b.dataset.k} ${on ? '開' : '關'}`; };
+  document.body.append(d);
+}
 // 從聊天軟體打開、或 iPhone 還沒加到主畫面時，一打開就說該怎麼做
 if (inApp || (isIOS && !installed)) offlineDialog();
