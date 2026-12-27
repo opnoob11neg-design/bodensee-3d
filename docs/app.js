@@ -346,6 +346,8 @@ function wear() { const M = new Map(hrs.map(h => [h.z, h])); for (const p of pla
 wear();
 function saveHrs() { try { localStorage.setItem('hrs', JSON.stringify(hrs)); } catch { toast('這個瀏覽器不能存時間，關掉就會不見'); } wear(); applyFilter(); }
 const canHours = p => p.pin ? !!favOf(p) && !isHome(p) : !!p.hours || (p.cat !== 'move' && !/宿舍/.test(p.zh));
+// 官網要連網路；車站和公車站連到的是查班次的頁面
+const webBtn = p => p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener noreferrer" data-web>${/bahnhof\.de|bodo\.de/.test(p.web) ? '查班次' : '官方網站'}</a>` : '';
 const hoursBtn = p => canHours(p) ? `<button class="btn" type="button" data-hours>${p.hours ? '改' : '填'}營業時間</button>` : '';
 const hoursRow = p => p.hd ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}<small class="hd">你${p.pin || !p.h0 ? '填' : '改'}的（${esc(p.hd)}）</small><button class="undo" type="button" data-unhours>${p.pin || !p.h0 ? '清掉這個時間' : '還原成原本的時間'}</button></dd>`
   : p.hours || p.nh ? `<dt>時間</dt><dd>${p.nh ? '沒查到可靠來源，去之前先確認' : esc(p.hours).replace(/\n/g, '<br>')}</dd>` : '';
@@ -369,9 +371,9 @@ function editHours(p) {
   };
   form.innerHTML = `<div class="bar"><h2>營業時間</h2><button type="button" data-ok>取消</button><button type="button" data-keep>存好</button></div><div class="in"><p id="he" class="tip" role="alert"></p><p class="sub">${esc(p.zh)}</p>${p.hours && !known ? `<p class="sub">原本寫的是：<br>${esc(p.hours).replace(/\n/g, '<br>')}</p>` : ''}<div id="hrs"></div><p class="src">照門口貼的填。不知道的留「不確定」。開到半夜，關店選 00:00。只存在這支手機。</p><button class="btn main" type="button" data-keep>存好</button></div>`;
   draw(); form.hidden = false; $('#form .in').scrollTop = 0;
-  form.oninput = e => { const t = e.target.dataset.t?.split(','); if (t) W[t[0]][t[1]][t[2]] = e.target.value; };
+  form.oninput = e => { const t = e.target.dataset.t?.split(','); if (t) W[t[0]][t[1]][t[2]] = e.target.value; $('#he').textContent = ''; };
   form.onclick = e => {
-    const b = e.target.closest('button'); if (!b) return; const { d, v, more, less } = b.dataset;
+    const b = e.target.closest('button'); if (!b) return; const { d, v, more, less } = b.dataset; $('#he').textContent = '';
     if ('ok' in b.dataset) return shut();
     if (d) { if (v === 'open') { if (!W[d]?.length) W[d] = [['', '']]; } else W[d] = v ? [] : null; draw(); $(`#hrs [data-d="${d}"][data-v="${v}"]`).focus({ preventScroll: true }); }
     else if (more) { W[more].push(['', '']); draw(); } else if (less) { W[less].pop(); draw(); }
@@ -485,7 +487,7 @@ function show(p) {
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${hoursRow(p)}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button><a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
+    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button>${webBtn(p)}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
     ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}${p.hd ? '你改的時間不算在內。' : ''}</p>`;
   $('#body').scrollTop = 0; if (isHome(p)) nearHome(p);
 }
@@ -525,6 +527,7 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-fav]')) enter(asPlace(favs[e.target.closest('[data-fav]').dataset.fav]), peek);
   else if (e.target.closest('[data-near]')) enter(nearHits[e.target.closest('[data-near]').dataset.near].p, peek);
   else if (e.target.closest('[data-home1]')) setHome(current);
+  else if (e.target.closest('[data-web]')) { if (!navigator.onLine) { e.preventDefault(); toast('這個要連網路才能看'); } }
   else if (e.target.closest('[data-share]')) share(current);
   else if (e.target.closest('[data-gohome]')) goHome(e.target.closest('[data-gohome]').dataset.gohome);
   else if (e.target.closest('[data-num]')) { const p = current; openSheet(false); level(); map.jumpTo({ center: [p.lon, p.lat], zoom: 17.3 }); toast(`沿著街找${p.no ? ` ${p.no} 號` : '門牌'}，長按那一棟`, null, 9000); }
@@ -784,6 +787,7 @@ $('#help').onclick = () => {
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
     <dt>住的地方</dt><dd>打開宿舍卡片按「設為我住的地方」，或長按地圖上的那一棟，選「我住的地方」。設錯了，在收藏的「修改內容」換成別的類別就好。之後在「收藏」或緊急頁按「走回住處」就能算路，卡片上也會列出最近的公車站、超市和藥局。</dd>
     <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖選類別（朋友家、吃喝、採買等）加自己的點，可以取名和寫筆記。自己加的點還能換類別、填地址和電話、移動位置。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來，自己的待辦和改過的時間也會一起備份。</dd>
+    <dt>官方網站</dt><dd>有官網的卡片下面有「官方網站」，車站和公車站是「查班次」。都要連網路，內容大多是德文。</dd>
     <dt>營業時間</dt><dd>跟門口寫的不一樣，或卡片上沒有時間，按「改營業時間」或「填營業時間」自己填。填好後清單和「今天有開」都照你填的算，按「還原成原本的時間」可以改回來。</dd>
     <dt>待辦</dt><dd>最上面可以加自己的待辦，下面是剛到時要辦的事，每一段底下也能加自己的，做完可以打勾。整段做完可以收起來或刪除，刪掉的在最下面找得回來。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>

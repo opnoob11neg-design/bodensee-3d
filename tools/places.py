@@ -320,5 +320,9 @@ CHECKED = '2026-12-25'
 assert not set(D) - {p['zh'] for p in P}, '日期對不到卡片'
 for p in P:
     if p['zh'] in D: p['d'] = D[p['zh']]
+LINKS = json.loads((here / 'links.json').read_text(encoding='utf-8'))  # 重開過、確定打得開的官網
+assert not set(LINKS) - {p['zh'] for p in P}, '網址對不到卡片'
+for p in P:
+    if p['zh'] in LINKS: p['web'] = LINKS[p['zh']]
 (here.parent / 'docs' / 'places.json').write_text(json.dumps({'checked': CHECKED, 'places': P}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(len(P)); [print(p['zh'], '|', p['hours'].replace('\n', ' / '), '|', p['tel']) for p in P if p['hours']]
