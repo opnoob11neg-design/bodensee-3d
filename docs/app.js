@@ -503,11 +503,11 @@ $('#body').onclick = async e => {
 };
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
-  const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near'].filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
-  if (hit?.layer.id === 'fav') { // 圖示疊在一起的，先列出來選
-    const at = f => map.project([f.x, f.y]), o = at(favs[hit.id]), L = favs.filter(f => o.dist(at(f)) < 22);
-    enter(L.length > 1 ? { zh: '這裡有好幾個你加的點', lat: favs[hit.id].y, lon: favs[hit.id].x, own: L } : asPlace(favs[hit.id])); openSheet(true);
-  } else if (hit) { enter(places[hit.id]); openSheet(true); }
+  const r = 14, on = L => L.filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)); let hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: on(['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near']) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
+  // 只查手指附近偶爾會漏掉（引擎的問題，查整個畫面就有），所以圓點和收藏點再用座標算一次；疊在一起的收藏先列出來選
+  if (!hit) hit = map.queryRenderedFeatures({ layers: on(['place-dot', 'dot-more', 'dot-near']) }).map(f => [e.point.dist(map.project([places[f.id].lon, places[f.id].lat])), f]).filter(x => x[0] < 20).sort((a, b) => a[0] - b[0])[0]?.[1];
+  const at = f => map.project([f.x, f.y]), near = (o, r) => favs.filter(f => o.dist(at(f)) < r).sort((a, b) => o.dist(at(a)) - o.dist(at(b))), mark = near(e.point, 24)[0] || (hit?.layer.id === 'fav' && favs[hit.id]);
+  if (mark) { const L = near(at(mark), 22); enter(L.length > 1 ? { zh: '這裡有好幾個你加的點', lat: mark.y, lon: mark.x, own: L } : asPlace(mark)); openSheet(true); } else if (hit) { enter(places[hit.id]); openSheet(true); }
   else { // 沒點到圓點，但點在立體模型上，就開它的卡片
     const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p], more = p && landmarks.also?.[p.zh]; if (p) enter(more ? { zh: `這棟有 ${more.length + 1} 個地點`, lat: p.lat, lon: p.lon, inside: [p, ...more.map(z => byName[z])] } : p); openSheet(!!p);
   }

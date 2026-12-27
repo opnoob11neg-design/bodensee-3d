@@ -7,7 +7,7 @@ let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
 const br = spawn(exe, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
 let fails = 0; const t0 = Date.now(), check = (n, ok, x = '') => { console.log(ok ? 'PASS' : 'FAIL', `${Math.round((Date.now() - t0) / 1000)}s`, n, x); if (!ok) fails++; };
 try {
-  let tab; for (let i = 0; i < 80 && !tab; i++) { await wait(300); try { tab = (await (await fetch(`http://127.0.0.1:${DBG}/json`)).json()).find(t => t.type === 'page'); } catch {} }
+  let tab; for (let i = 0; i < 200 && !tab; i++) { await wait(300); try { tab = (await (await fetch(`http://127.0.0.1:${DBG}/json`)).json()).find(t => t.type === 'page'); } catch {} }
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const wait4 = {}, bad = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) wait4[m.id]?.(m); else if (m.method === 'Runtime.exceptionThrown') bad.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); else if (m.method === 'Runtime.consoleAPICalled' && /warning|error/.test(m.params.type)) bad.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
