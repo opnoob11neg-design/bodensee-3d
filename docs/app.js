@@ -171,11 +171,35 @@ const km = d => d == null ? '' : d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.
 
 /* ---------- 地點面板 ---------- */
 const sheet = $('#sheet'); let cat = null, kind = '', current = null; // kind 是清單裡的小分類，空的就是全部
-function openSheet(on) { sheet.classList.toggle('open', on); document.body.classList.toggle('sheet-open', on); $('#grip').setAttribute('aria-expanded', on); }
-$('#grip').onclick = () => { const on = !sheet.classList.contains('open'); if (on && !current) render(); openSheet(on); };
-let y0 = null;
-$('#grip').addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true });
-$('#grip').addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 24) { e.preventDefault(); if (d < 0 && !current) render(); openSheet(d < 0); } });
+// 三種高度：拉開、平常（露出分類）、縮到只剩橫槓。縮著時點地圖不會自己彈回來
+function openSheet(on) { sheet.classList.toggle('open', on); if (on) mini(false); document.body.classList.toggle('sheet-open', on); $('#grip').setAttribute('aria-expanded', on); }
+function mini(on) { sheet.classList.toggle('mini', on); document.body.classList.toggle('sheet-mini', on); }
+$('#grip').onclick = () => { if (sheet.classList.contains('mini')) return mini(false); const on = !sheet.classList.contains('open'); if (on && !current) render(); openSheet(on); };
+// 橫槓和分類按鈕都能上下滑，面板跟著手指走；輕撥一下到下一段，慢慢拖就停在最近的一段
+let sw = null;
+const stops = () => { const h = sheet.offsetHeight, sb = parseFloat(getComputedStyle($('#body')).paddingBottom) - 20; return [0, h - 142 - sb, h - 44 - sb]; };
+function settle(i) { sheet.classList.remove('drag'); sheet.style.transform = ''; openSheet(i === 0); mini(i === 2); }
+for (const el of [$('#grip'), $('#cats')]) {
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return; const t = e.touches[0];
+    sw = { x: t.clientX, y: t.clientY, top: new DOMMatrix(getComputedStyle(sheet).transform).m42, at: stops(), was: sheet.classList.contains('open') ? 0 : sheet.classList.contains('mini') ? 2 : 1, log: [[e.timeStamp, t.clientY]] };
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (!sw) return; const t = e.touches[0], d = t.clientY - sw.y;
+    if (!sw.on) { if (Math.abs(d) < 8 || Math.abs(d) < Math.abs(t.clientX - sw.x)) return; sw.on = true; sheet.classList.add('drag'); }
+    e.preventDefault(); sw.now = Math.min(sw.at[2], Math.max(0, sw.top + d)); sw.log.push([e.timeStamp, t.clientY]);
+    if (sw.now < sw.at[1] && sw.was && !sw.drawn) { sw.drawn = true; if (!current) render(); }
+    sheet.style.transform = `translateY(${sw.now}px)`;
+  }, { passive: false });
+  el.addEventListener('touchend', e => {
+    const s = sw; sw = null; if (!s?.on) return; e.preventDefault(); // 滑完不算按到按鈕
+    const [t1, y1] = s.log.at(-1), [t0, y2] = s.log.find(l => t1 - l[0] <= 100), v = e.timeStamp - t1 > 80 ? 0 : (y1 - y2) / Math.max(1, t1 - t0);
+    let i = [0, 1, 2].sort((a, b) => Math.abs(s.at[a] - s.now) - Math.abs(s.at[b] - s.now))[0];
+    if (v < -.3) i = s.now < s.at[1] ? 0 : 1; else if (v > .3) i = s.now > s.at[1] ? 2 : 1;
+    settle(i);
+  });
+  el.addEventListener('touchcancel', () => { const s = sw; sw = null; if (s?.on) settle(s.was); });
+}
 
 const TABS = { todo: ['待辦', '#8a4b08'], ...Object.fromEntries(['school', 'eat', 'shop', 'move'].map(k => [k, CATS[k]])), fav: ['收藏', '#946200'], ...Object.fromEntries(['health', 'office', 'see'].map(k => [k, CATS[k]])) };
 $('#cats').innerHTML = Object.entries(TABS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
@@ -688,6 +712,7 @@ $('#offline').onclick = offlineDialog;
 $('#help').onclick = () => {
   $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
+    <dt>下方面板</dt><dd>手指放在橫槓或分類按鈕上，上滑打開清單，下滑收起來。再往下滑一次只剩橫槓，地圖看得更多。</dd>
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能貼地址找街道，再放大地圖看門牌號碼。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。按「今天有開」會藏起今天休息的地方，查不到時間的排在後面。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
