@@ -117,6 +117,7 @@ try {
       for (const [w, t] of [['剪頭髮', '理髮'], ['牙痛', '牙醫'], ['配眼鏡', '眼鏡行'], ['補胎', '修車站'], ['披薩', '披薩'], ['kebab', '旋轉烤肉'], ['大頭照', '照相館'], ['超市', 'Kaufland'], ['Subway', 'Subway'], ['外套', 'C&A'], ['咖啡', 'Pano'], ['商場', 'Gänsbühl'], ['溫泉', '瓦爾德塞溫泉']]) { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value='${w}';i.dispatchEvent(new Event('input'))`); check('搜尋「' + w + '」', await until(`document.querySelector('#hits').innerText.includes('${t}')`, 5)); }
       await js(`document.querySelector('#qx').click()`);
     }
+    for (const q of ['See.Statt', 'seestatt', 'See Statt']) { const r = await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'));await new Promise(r=>setTimeout(r,600));const t=[...document.querySelectorAll('#hits [data-p]')].slice(0,5).map(b=>b.innerText).join();document.querySelector('#qx').click();return t`); check('大樓名字搜得到裡面三個地點 ' + q, ['inlingua', '郵局', 'DAK'].every(x => r.includes(x)), r); }
     if (process.env.ONLY) { check('搜尋和待辦沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; }
     await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }

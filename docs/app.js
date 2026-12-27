@@ -397,6 +397,7 @@ $('#body').addEventListener('click', e => {
 });
 const byName = Object.fromEntries(places.map(p => [p.zh, p]));
 function renderTodo(keep) {
+  const asked = hid.k.filter(k => sec(k).full); if (asked.length < hid.k.length) { hid.k = asked; saveHid(); } // 又有沒做的，下次整段做完要再問
   const [n, all] = progress(), S = SEC.map(sec), lost = hid.d.length + S.filter(s => s.gone).length;
   if (!keep) myEdit = null; $('#body').innerHTML = `<div id="mine"><h3>我的待辦</h3>${mineRows(mine.filter(x => !x.g))}${addBox('', '例如：買雪靴')}</div><h3>交換生待辦</h3>${all ? `<p class="prog"><span>做完 ${n} / ${all}</span><progress max="${all}" value="${n}"></progress></p>` : ''}${COLD}` + S.filter(s => !s.gone).map(({ k, t, sub, L, own, all, full, fold }) => fold ? `<button class="fold" type="button" data-unfold="${k}" aria-expanded="false"><b>${t}</b><span>${all} 項都做完了</span></button>` : `<h3 class="sec">${t}${full ? `<button type="button" data-tidy="${k}">收起來或刪除</button>` : ''}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}` + L.map(([id, what, why, bring, ok, at, day]) => `<details class="todo${ticks.has(id) ? ' done' : ''}" data-todo="${id}"><summary><input type="checkbox" aria-label="${what}，做完了"${ticks.has(id) ? ' checked' : ''}><span>${what}</span></summary><p>${why}</p>${bring ? `<p><b>要帶：</b>${bring}</p>` : ''}${at.map(z => `<button class="btn" type="button" data-id="${byName[z].id}">${esc(z)}</button>`).join('')}${id === 'card' ? '<button class="btn" type="button" data-opencard>打開紙卡</button>' : ''}${['offline', 'home', 'card'].includes(id) ? '' : `<p class="src"><b class="${ok ? 'yes' : 'no'}">${ok ? '已查證' : '未能查證'}</b>${ok ? `${day || checked} 對過${ok}` : '一般情況，去之前先確認'}</p>`}<button class="skip" type="button" data-skip="${id}">我不需要這項</button></details>`).join('') + mineRows(own) + addBox(k, `在「${t}」加一項`)).join('') + (lost ? `<div class="acts"><button class="btn" type="button" data-regain>找回刪掉的項目（${lost}）</button></div>` : '') + '<p class="src">規定可能改變，學校、居留和保險以國際處和官方通知為準。</p>';
 }
@@ -466,9 +467,9 @@ function goBack() {
   if (t?.p) show(t.p); else { current = null; render(); if (cat === 'todo') for (const id of t?.open || []) { const d = $(`[data-todo=${id}]`); if (d) d.open = true; } }
   $('#body').scrollTop = t?.y || 0;
 }
-// 按「在地圖上看」以後留一顆鈕，回到剛才的位置和那張卡
+// 按「在地圖上看」以後留一顆鈕，回到打開這張卡之前：前一張卡或清單，還有地圖原本的位置。要再看這張卡，把面板拉上來就是
 function perch(s) { perched = s; $('#undoFly').hidden = !s; }
-$('#undoFly').onclick = () => { const s = perched; perch(null); trail = s.trail; look(s.v); show(s.p); $('#body').scrollTop = s.y; openSheet(true); };
+$('#undoFly').onclick = () => { const s = perched; trail = s.trail; look(s.v); goBack(); openSheet(!!current || !!cat); };
 $('#body').onclick = async e => {
   const row = e.target.closest('[data-id]');
   const seg = e.target.closest('[data-reg]'); if (seg) { setReg(seg.dataset.reg); render(); return; }
@@ -493,7 +494,7 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-res]')) restore();
   else if (e.target.closest('[data-opencard]')) openSos('sosCard');
   else if (e.target.closest('[data-home]')) { $('#q').value = '宿舍'; $('#find').onclick(); }
-  else if (e.target.closest('[data-fly]')) { perch({ p: current, v: view(), y: $('#body').scrollTop, trail: [...trail] }); fly(current); }
+  else if (e.target.closest('[data-fly]')) { perch({ v: view(), trail: [...trail] }); fly(current); }
   else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh }, fromHomeList());
   else if (e.target.closest('[data-from]')) { startAt([current.lon, current.lat], isHome(current) ? '住處' : current.zh, !trip); openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }

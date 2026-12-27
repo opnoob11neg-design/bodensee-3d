@@ -11,7 +11,7 @@ for t in test-hours test-favs test-route; do node tools/$t.mjs > "$W/$t.txt" 2>&
 lane() { local n=$1 p; shift; mkdir -p "$W/s$n"; for p; do SLOT=$n ONLY=$p timeout 900 node tools/test.mjs "$W/s$n" > "$W/part-$p.txt" 2>&1; grep -q "^全部通過" "$W/part-$p.txt" || echo "FAIL 這一段沒有跑完或沒過 $p" >> "$W/part-$p.txt"; done; }
 A="tap mine back find ctl"; Z="home rest route fav swipe"; lane 1 $A & lane 2 $Z & wait
 for p in $A $Z; do cat "$W/part-$p.txt"; done > "$W/full.txt"; echo "通過 $(grep -c ^PASS "$W/full.txt")"
-grep "FAIL\|失敗\|Error" "$W/full.txt" | cut -c1-300 && { echo "明細 $W/full.txt"; echo FAILED; exit 1; }
+BAD=$(grep "FAIL\|失敗\|Error" "$W/full.txt" | cut -c1-300); [ "$BAD" ] && { echo "$BAD"; echo "明細 $W/full.txt"; echo FAILED; exit 1; }
 git push -q origin HEAD:main || { echo FAILED; exit 1; }
 V=$(grep -o "VER = '[^']*" docs/sw.js | cut -c8-); ok=; for i in $(seq 1 60); do curl -s -m 6 "$B/sw.js?$i$RANDOM" | grep -qF "$V" && ok=1 && echo "已上線 $V" && break; sleep 4; done
 [ "$ok" ] && node tools/test.mjs "$W" $B/ > "$W/live.txt" 2>&1; R=$?; echo "線上通過 $(grep -c ^PASS "$W/live.txt" 2>/dev/null)"; grep "FAIL\|失敗\|Error" "$W/live.txt" 2>/dev/null | cut -c1-300
