@@ -373,16 +373,20 @@ function editHours(p) {
   };
   form.innerHTML = `<div class="bar"><h2>營業時間</h2><button type="button" data-ok>取消</button><button type="button" data-keep>存好</button></div><div class="in"><p id="he" class="tip" role="alert"></p><p class="sub">${esc(p.zh)}</p>${p.hours && !known ? `<p class="sub">原本寫的是：<br>${esc(p.hours).replace(/\n/g, '<br>')}</p>` : ''}<div id="hrs"></div><p class="src">照門口貼的填。不知道的留「不確定」。開到半夜，關店選 00:00。只存在這支手機。</p><button class="btn main" type="button" data-keep>存好</button></div>`;
   draw(); form.hidden = false; $('#form .in').scrollTop = 0;
+  // 「都跟週一一樣」的復原：was 記每天原本的和蓋上去的；按完又自己改過的那天就不動。表單關了提示跟著收
+  const was = {}, box = $('#hrs'), eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const undo = () => { if (form.hidden || !box.isConnected) return; for (const i in was) { if (eq(W[i], was[i].put)) W[i] = was[i].old; delete was[i]; } draw(); $('#he').textContent = ''; toast('已復原'); };
+  const leave = () => { if ($('#toast').onclick === undo) { $('#toast').onclick = null; $('#toast').classList.remove('on'); } shut(); };
   form.oninput = e => { const t = e.target.dataset.t?.split(','); if (t) W[t[0]][t[1]][t[2]] = e.target.value; $('#he').textContent = ''; };
   form.onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const { d, v, more, less } = b.dataset; $('#he').textContent = '';
-    if ('ok' in b.dataset) return shut();
+    if ('ok' in b.dataset) return leave();
     if (d) { if (v === 'open') { if (!W[d]?.length) W[d] = [['', '']]; } else W[d] = v ? [] : null; draw(); $(`#hrs [data-d="${d}"][data-v="${v}"]`).focus({ preventScroll: true }); }
     else if (more) { W[more].push(['', '']); draw(); } else if (less) { W[less].pop(); draw(); }
-    else if ('same' in b.dataset) { for (let i = 1; i < 5; i++) W[i] = structuredClone(W[0]); draw(); toast('週二到週五已改成跟週一一樣'); }
+    else if ('same' in b.dataset) { for (let i = 1; i < 5; i++) { was[i] = { old: was[i] && eq(W[i], was[i].put) ? was[i].old : W[i], put: structuredClone(W[0]) }; W[i] = structuredClone(W[0]); } draw(); toast('週二到週五已改成跟週一一樣，點這裡復原', undo); }
     else if ('keep' in b.dataset) {
       const bad = problem(W) || (format(W) ? '' : '至少要填一天，或按「取消」'); if (bad) { $('#he').textContent = bad; $('#form .in').scrollTop = 0; return; }
-      shut(); const s = format(W); if (known && s === format(parse(p.hours))) return; setHours(p, !p.pin && p.h0 && s === format(parse(p.h0) || [null]) ? '' : s); toast('時間已存好');
+      leave(); const s = format(W); if (known && s === format(parse(p.hours))) return; setHours(p, !p.pin && p.h0 && s === format(parse(p.h0) || [null]) ? '' : s); toast('時間已存好');
     }
   };
 }
