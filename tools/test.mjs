@@ -177,7 +177,7 @@ try {
     await cdp('Browser.grantPermissions', { origin: new URL(URL_).origin, permissions: ['geolocation'] }); await gps(47.6546, 9.4731); await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30);
   }
   if (!process.env.ONLY || process.env.ONLY === 'rest') for (const [n, c] of [['巴特瓦爾德塞', [9.7520, 47.9210]], ['比伯拉赫', [9.7880, 48.0980]], ['旺根', [9.8340, 47.6890]], ['康士坦茲', [9.1760, 47.6630]], ['梅爾斯堡', [9.2712, 47.6945]]]) {
-    await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:16,pitch:40,bearing:0})`); await wait(700); await until('__map.areTilesLoaded()', 15); const n3 = await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`); check('斷網看得到街道建築 ' + n, n3 > 50, n3); if (n === '比伯拉赫') await shot('x_biberach');
+    await js(`__map.jumpTo({center:${JSON.stringify(c)},zoom:16,pitch:40,bearing:0})`); await wait(700); await until('__map.areTilesLoaded()', 15); await until(`__map.queryRenderedFeatures({layers:['buildings3d']}).length>50`, 10); const n3 = await js(`return __map.queryRenderedFeatures({layers:['buildings3d']}).length`); check('斷網看得到街道建築 ' + n, n3 > 50, n3); if (n === '比伯拉赫') await shot('x_biberach');
   }
   const at = async (n, o, w = 7000) => { await js(`__map.jumpTo(${JSON.stringify(o)})`); await wait(800); await until('__map.areTilesLoaded()', 15); await shot(n); };
   await at('2_campus', { center: [9.4478, 47.6655], zoom: 15.9, pitch: 60, bearing: 160 });

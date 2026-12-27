@@ -12,7 +12,7 @@ export const anyHid = h => Object.values(h).some(a => a.length);
 export const mergeHid = (a, b) => tidyHid(Object.fromEntries(['d', 'f', 'x', 'k'].map(k => [k, [...a[k], ...b[k]]])));
 export function clean(f) { // 還原的內容可能被改過，只留認得的欄位
   if (!f || typeof f !== 'object' || !Number.isFinite(f.x) || !Number.isFinite(f.y) || f.x < 8.3 || f.x > 10.7 || f.y < 46.8 || f.y > 48.4) return null;
-  const r = { x: f.x, y: f.y, n: cut(f.n, 30), m: cut(f.m, 500) }; const z = cut(f.z, 80); if (z) r.z = z; const a = cut(f.a, 120), t = cut(f.t, 30); if (a) r.a = a; if (t) r.t = t; if (f.h) r.h = 1; if (!z && Object.hasOwn(MINE, f.c)) r.c = f.c; return r;
+  const r = { x: f.x, y: f.y, n: cut(f.n, 30), m: cut(f.m, 500) }; const z = cut(f.z, 80); if (z) r.z = z; const a = cut(f.a, 120), t = cut(f.t, 30); if (a) r.a = a; if (t) r.t = t; if (f.h) r.h = 1; else if (f.o) r.o = 1; if (!z && Object.hasOwn(MINE, f.c)) r.c = f.c; return r;
 }
 export const tidy = a => { const s = new Set(); let home = false; return (Array.isArray(a) ? a : []).map(clean).filter(f => f && !s.has(idOf(f)) && s.add(idOf(f))).slice(0, 300).map(f => { if (f.h) { if (home) delete f.h; home = true; } return f; }); };
 const sum = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
