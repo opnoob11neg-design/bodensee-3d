@@ -1,6 +1,7 @@
 """立體地標：把簡單形狀一層層疊起來，輸出 docs/landmarks.json（每塊有底高 b、頂高 h、顏色 c；hide 是要藏掉的原方塊編號）。
 輪廓取自 OpenStreetMap；總高有登記的照登記，其餘和各層比例看照片估的，不是測繪資料。
-用法: python -X utf8 tools/landmarks.py         全部 13 個
+用法: python -X utf8 tools/landmarks.py         全部
+      python -X utf8 tools/landmarks.py --13    只留 2026-12-26 以前的 13 個
       python -X utf8 tools/landmarks.py --old   只留最早 5 個（手機太重時的退路），之後要再跑 pack.py
 """
 import json, math, pathlib, sys
@@ -204,6 +205,10 @@ if '--old' not in sys.argv:
         t.ring(4.4, 28.4, 42, F1, 8, T / 16); t.add([[sector(4, 4.25, T * i / 4, .24)] for i in range(4)], 34, 40, '#5a5a55'); t.add([[sector(4, 4.3, T * i / 4, .2)] for i in range(4)], 30, 32.2, '#c9a94e'); t.ring(4.8, 42, 42.9, '#b3a993', 8, T / 16)
         for z, r in ((42.9, 4.3), (44, 4), (45.1, 3.2), (46.2, 2.2)): t.ring(r, z, z + 1.2, G, 12)
         t.ring(1.3, 47.4, 50, F1, 8); t.ring(1.7, 50, 51, G, 8); t.ring(1, 51, 52, G, 8); t.ring(.14, 52, 55.5, '#a8975a', 6)
+
+# ---------- 其餘有卡片的建築（2026-12-27）：輪廓在 models.json，做法在 models.py ----------
+if not {'--old', '--13'} & set(sys.argv):
+    import models; models.build(sys.modules[__name__])
 
 _zh = {p['zh'] for p in json.loads((pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'places.json').read_text(encoding='utf-8'))['places']}
 assert not (bad := {f['properties']['p'] for f in F} - _zh), f'模型對不到卡片：{bad}'
