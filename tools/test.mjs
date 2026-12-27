@@ -215,8 +215,8 @@ try {
   await js(`document.querySelector('[data-fly]').click()`); await wait(3200); check('飛到地點', Math.abs((await js(`return __map.getCenter().lng`)) - 9.48) < .02);
   await js(`document.querySelector('#view3d').click()`); await wait(1000); check('切到平面', await js(`return __map.getPitch()`) < 1); await shot('9_flat');
   for (const [city, tag, lat, lon, km, cats] of [
-    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 12], ['health', 8], ['move', 7], ['see', 12], ['school', 9], ['office', 12], ['eat', 12]]],
-    ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 10], ['eat', 5], ['office', 14], ['move', 13], ['see', 15], ['shop', 17], ['health', 10]]]]) {
+    ['拉芬斯堡', 'rv', 47.7815, 9.6137, 2.2, [['shop', 14], ['health', 8], ['move', 7], ['see', 12], ['school', 7], ['office', 12], ['eat', 12]]],
+    ['腓特烈港', 'fn', 47.6546, 9.4731, 3.6, [['school', 9], ['eat', 5], ['office', 14], ['move', 13], ['see', 15], ['shop', 19], ['health', 10]]]]) {
     await cdp('Emulation.setGeolocationOverride', { latitude: lat, longitude: lon, accuracy: 20 });
     for (const [c, n] of cats) {
       await js(`document.querySelector('[data-cat=${c}]').click()`);
