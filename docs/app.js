@@ -117,16 +117,18 @@ const onTile = e => { if (e.sourceId === 'core' && e.tile) ready1(); };
 map.on('sourcedata', onTile); map.once('load', shown);
 
 const EXAG = 1.3;
-map.on('load', () => { map.setTerrain({ source: 'dem', exaggeration: EXAG }); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); map.addImage('home', house(), { pixelRatio: 2 }); for (const k in MINE) map.addImage('c-' + k, badge(MINE[k]), { pixelRatio: 2 }); drawFavs(); });
+map.on('load', () => { if (is3d) map.setTerrain({ source: 'dem', exaggeration: EXAG }); else set3d(false); applyFilter(); map.addImage('star', star(), { pixelRatio: 2 }); map.addImage('home', house(), { pixelRatio: 2 }); for (const k in MINE) map.addImage('c-' + k, badge(MINE[k]), { pixelRatio: 2 }); drawFavs(); });
 map.on('error', e => { if (!/no tile/.test(e.error?.message)) console.warn('map', e.error?.message); });
 
 let is3d = true;
 function set3d(on, pitch) {
   is3d = on;
   $('#view3d').setAttribute('aria-pressed', is3d); $('#view3d').textContent = is3d ? '3D' : '平面';
-  map.setTerrain(is3d ? { source: 'dem', exaggeration: EXAG } : null);
-  for (const l of ['buildings3d', 'roofs3d', 'landmarks']) map.setLayoutProperty(l, 'visibility', is3d ? 'visible' : 'none');
-  map.setLayoutProperty('buildings2d', 'visibility', is3d ? 'none' : 'visible');
+  if (map.getLayer('landmarks')) { // 還沒載入就按的，載完再套用
+    map.setTerrain(is3d ? { source: 'dem', exaggeration: EXAG } : null);
+    for (const l of ['buildings3d', 'roofs3d', 'landmarks']) map.setLayoutProperty(l, 'visibility', is3d ? 'visible' : 'none');
+    map.setLayoutProperty('buildings2d', 'visibility', is3d ? 'none' : 'visible');
+  }
   if (pitch != null) map.easeTo({ pitch, bearing: is3d ? map.getBearing() : 0, duration: calm ? 0 : 600 });
 }
 $('#view3d').onclick = () => set3d(!is3d, is3d ? 0 : tilt < 10 ? TILT : tilt);
@@ -157,8 +159,8 @@ bar.onpointermove = e => { if (bar.hasPointerCapture(e.pointerId)) drag(e); };
 bar.onkeydown = e => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); setTilt(map.getPitch() + d); } };
 
 /* ---------- 定位 ---------- */
-let me = null, away = false; // away：人在地圖範圍外（例如還在台灣），舊位置不能再用
-function setMe(c) { const [w, s, e, n] = map.getMaxBounds().toArray().flat(); away = c.longitude < w || c.longitude > e || c.latitude < s || c.latitude > n; me = away ? null : [c.longitude, c.latitude]; if (me) { const r = regOf(me[1], me[0]); if (r !== hereReg) setReg(hereReg = r); } }
+let me = null, meAt = 0, away = false; // away：人在地圖範圍外（例如還在台灣），舊位置不能再用
+function setMe(c) { const [w, s, e, n] = map.getMaxBounds().toArray().flat(); away = c.longitude < w || c.longitude > e || c.latitude < s || c.latitude > n; me = away ? null : [c.longitude, c.latitude]; meAt = Date.now(); if (me) { const r = regOf(me[1], me[0]); if (r !== hereReg) setReg(hereReg = r); } }
 geo.on('geolocate', e => { setMe(e.coords); if (sheet.classList.contains('open') && !current && cat !== 'todo' && cat !== 'fav') render(); onMove(e.coords.accuracy); });
 geo.on('outofmaxbounds', e => { setMe(e.coords); toast('你現在不在地圖範圍內，到了波登湖附近再按'); });
 geo.on('error', e => toast(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置' : '暫時收不到 GPS，到戶外再試一次'));
@@ -231,9 +233,9 @@ const far = p => { const [x, y] = p.r === 'fn' ? [9.4737, 47.6532] : HOME.center
 const brief = p => p.r === 'x' ? p.zh : p.zh.replace(new RegExp(`（${REG[p.r]}[ 的]?`), '（').replace('（）', ''); // 清單已經選了城市，不用再寫一次
 /* ---------- 收藏 ---------- */
 let favs = []; try { favs = tidy(JSON.parse(localStorage.getItem('fav') || '[]')); } catch {}
-const favOf = p => favs.find(f => idOf(f) === (p.pin ? idOf({ x: p.lon, y: p.lat }) : p.zh));
+const favOf = p => favs.find(f => idOf(f) === (p.pin ? p.z || idOf({ x: p.lon, y: p.lat }) : p.zh));
 const titleOf = f => f.n || f.z || MINE[f.c]?.[0] || '我的點';
-const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t, hours: f.s, hd: f.d };
+const asPlace = f => byName[f.z] || { pin: 1, z: f.z, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t, hours: f.s, hd: f.d };
 // 住處：有設就用設的；以前只取名「宿舍」的也認得
 const homeOf = () => favs.find(f => f.h) || favs.find(f => !f.c && !f.o && (/宿舍/.test(f.n) || /學生宿舍/.test(f.z || ''))); // 選過類別或說過不是住處（o）的，名字有宿舍也不算
 const isHome = p => { const f = favOf(p); return !!f && f === homeOf(); };
@@ -256,7 +258,7 @@ function badge([, color, word]) {
 }
 // 地圖字型沒有表情符號，標籤上先拿掉，清單裡照樣顯示
 const label = s => s.replace(/[^\u0020-\u024f\u1e00-\u1eff\u2010-\u2026\u3001-\u30ff\u3400-\u9fff\uff01-\uff5e]/g, '').trim();
-function drawFavs() { const H = homeOf(); map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { h: f === H ? 1 : 0, k: f === H ? 'home' : f.c ? 'c-' + f.c : 'star', name: f.z && !f.n ? '' : label(titleOf(f)) } })) }); }
+function drawFavs() { const H = homeOf(); map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { h: f === H ? 1 : 0, k: f === H ? 'home' : f.c ? 'c-' + f.c : 'star', name: byName[f.z] && !f.n ? '' : label(titleOf(f)) } })) }); }
 function saveFavs() { try { localStorage.setItem('fav', JSON.stringify(favs)); } catch { toast('這個瀏覽器不能存收藏，關掉就會不見'); } drawFavs(); }
 const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:${MINE[f.c]?.[1] || '#946200'}"><span><b>${f === homeOf() ? '🏠 ' : ''}${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="end"><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span>${f.s ? open({ hours: f.s }) : ''}</span></button>`;
 let sorting = false;
@@ -312,7 +314,7 @@ const homeBtn = p => p.off || p.plain || isHome(p) || !(p.pin || favOf(p) || /�
 function notHome(f, c) {
   const o = { ...f }, was = f === homeOf(); if (c) f.c = c; else delete f.c;
   if (was) { delete f.h; f.o = 1; if (f.n === '我住的地方') f.n = ''; } saveFavs(); if (!was) return;
-  toast(`${c ? `已改成${MINE[c][0]}，` : ''}不再是你住的地方，點這裡復原`, () => { for (const x of favs) delete x.h; for (const k in f) delete f[k]; Object.assign(f, o); saveFavs(); shut(); if (current) show(f.z ? byName[f.z] : asPlace(f)); else render(); });
+  toast(`${c ? `已改成${MINE[c][0]}，` : ''}不再是你住的地方，點這裡復原`, () => { for (const x of favs) delete x.h; for (const k in f) delete f[k]; Object.assign(f, o); saveFavs(); shut(); if (current) show(asPlace(f)); else render(); });
 }
 function editFav(p, c) {
   let f = favOf(p); if (!f) { f = newFav(p); if (c) f.c = c; saveFavs(); }
@@ -345,7 +347,7 @@ let hrs = []; try { hrs = tidyHrs(JSON.parse(localStorage.getItem('hrs') || '[]'
 function wear() { const M = new Map(hrs.map(h => [h.z, h])); for (const p of places) { const h = M.get(p.zh); if (!h && !('h0' in p)) continue; p.h0 ??= p.hours || ''; p.hours = h ? h.s : p.h0; p.hd = h ? h.d || '之前' : ''; } }
 wear();
 function saveHrs() { try { localStorage.setItem('hrs', JSON.stringify(hrs)); } catch { toast('這個瀏覽器不能存時間，關掉就會不見'); } wear(); applyFilter(); }
-const canHours = p => p.pin ? !!favOf(p) && !isHome(p) : !!p.hours || (p.cat !== 'move' && !/宿舍/.test(p.zh));
+const canHours = p => p.pin ? !p.z && !!favOf(p) && !isHome(p) : !!p.hours || (p.cat !== 'move' && !/宿舍/.test(p.zh));
 // 官網要連網路；車站和公車站連到的是查班次的頁面
 const webBtn = p => p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener noreferrer" data-web>${/bahnhof\.de|bodo\.de/.test(p.web) ? '查班次' : '官方網站'}</a>` : '';
 const hoursBtn = p => canHours(p) ? `<button class="btn" type="button" data-hours>${p.hours ? '改' : '填'}營業時間</button>` : '';
@@ -549,6 +551,10 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-from]')) { startAt([current.lon, current.lat], isHome(current) ? '住處' : current.zh, !trip); openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }
 };
+// 手指常偏幾個像素：先看正下方，沒有再往外找一圈，最遠 10 px，不然小建築很容易點不到
+function model({ x, y }) {
+  for (const r of [0, 5, 10]) for (let i = 0; i < (r ? 8 : 1); i++) { const a = i * Math.PI / 4, b = map.queryRenderedFeatures([x + r * Math.cos(a), y + r * Math.sin(a)], { layers: ['landmarks'] })[0]; if (b) return b.properties.p; }
+}
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
   const r = 14, on = L => L.filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)); let hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: on(['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near']) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
@@ -557,7 +563,7 @@ map.on('click', e => {
   const at = f => map.project([f.x, f.y]), near = (o, r) => favs.filter(f => o.dist(at(f)) < r).sort((a, b) => o.dist(at(a)) - o.dist(at(b))), mark = near(e.point, 24)[0] || (hit?.layer.id === 'fav' && favs[hit.id]);
   if (mark) { const L = near(at(mark), 22); enter(L.length > 1 ? { zh: '這裡有好幾個你加的點', lat: mark.y, lon: mark.x, own: L } : asPlace(mark)); openSheet(true); } else if (hit) { enter(places[hit.id]); openSheet(true); }
   else { // 沒點到圓點，但點在立體模型上，就開它的卡片
-    const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p], more = p && landmarks.also?.[p.zh]; if (p) enter(more ? { zh: `這棟有 ${more.length + 1} 個地點`, lat: p.lat, lon: p.lon, inside: [p, ...more.map(z => byName[z])] } : p); openSheet(!!p);
+    const p = is3d && byName[model(e.point)], more = p && landmarks.also?.[p.zh]; if (p) enter(more ? { zh: `這棟有 ${more.length + 1} 個地點`, lat: p.lat, lon: p.lon, inside: [p, ...more.map(z => byName[z])] } : p); openSheet(!!p);
   }
 });
 
@@ -651,6 +657,7 @@ async function compute(keep) {
   const t = trip, a = from || me; picking = null;
   if (!inArea(t.p)) { endTrip(); return toast('那裡不在離線算路的範圍。能算的是拉芬斯堡騎車一小時左右的範圍，還有腓特烈港、林道、梅爾斯堡和旺根，其他地方請用卡片上的地圖導航', null, 8000); }
   if (!a) return ask(away ? OUT : '還不知道你從哪裡出發。');
+  if (!from && Date.now() - meAt > 6e4 && !document.querySelector('.maplibregl-user-location-dot')) return locate(); // 定位已經關掉，舊位置可能差很遠
   if (!inArea(a)) return ask(from ? '那個出發點不在可以算路線的範圍。' : OUT);
   panel(`${X}<b>計算中</b>`);
   try {
@@ -824,7 +831,9 @@ status();
 // 找畫面閃爍的原因用：網址加 ?check 才會出現，平常看不到
 if (new URLSearchParams(location.search).has('check')) {
   const gl = $('#map canvas').getContext('webgl2'), x = gl?.getExtension('WEBGL_debug_renderer_info'), vis = L => on => { for (const l of L) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); };
-  const T = { 地形: on => map.setTerrain(on ? { source: 'dem', exaggeration: EXAG } : null), 建築: vis(['buildings3d', 'roofs3d', 'landmarks']), 陰影: vis(['hills', 'relief']), 高畫質: on => map.setPixelRatio(on ? Math.min(devicePixelRatio, 2) : 1) };
+  const T = { 地形: on => map.setTerrain(on ? { source: 'dem', exaggeration: EXAG } : null), 建築: vis(['buildings3d', 'roofs3d', 'landmarks']), 陰影: vis(['hills', 'relief']), 高畫質: on => map.setPixelRatio(on ? Math.min(devicePixelRatio, 2) : 1),
+    // 引擎每次移動都會先畫一張看不見的深度圖，底是白的、內容是黑綠條紋；關掉還閃就不是它
+    深度: on => { const p = map.painter; if (on) delete p.maybeDrawDepth; else p.maybeDrawDepth = () => {}; map.triggerRepaint(); } };
   const d = document.createElement('div'); d.id = 'check';
   d.innerHTML = `<p>${esc(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '讀不到顯示晶片')}</p>` + Object.keys(T).map(k => `<button class="btn" type="button" aria-pressed="true" data-k="${k}">${k} 開</button>`).join('');
   d.onclick = e => { const b = e.target.closest('button'); if (!b || !map.getLayer('landmarks')) return; const on = b.getAttribute('aria-pressed') !== 'true'; T[b.dataset.k](on); b.setAttribute('aria-pressed', on); b.textContent = `${b.dataset.k} ${on ? '開' : '關'}`; };

@@ -18,4 +18,13 @@ export default async ({ js, cdp, check, wait, until, shot }) => {
     check('點建築打開 ' + n, t === n, p ? t : '找不到可點的位置'); if (n.startsWith('福音')) await shot('p1_church');
     await js(`document.querySelector('.back')?.click()`); await wait(150);
   }
+  // 手指常偏幾個像素：點在建築邊緣外面一點也要打開，離遠了就不能亂開
+  for (const [n, c] of [['麵粉袋塔', [9.61555, 47.77935]], ['林道燈塔', [9.68359, 47.54292]], ['綠塔（拉芬斯堡）', [9.61463, 47.78385]]]) {
+    await js(`document.querySelector('.back')?.click();const g=document.querySelector('#grip');if(document.querySelector('#sheet').classList.contains('open'))g.click();__map.jumpTo({center:${JSON.stringify(c)},zoom:17.4,pitch:40,bearing:20,padding:{top:0,bottom:0,left:0,right:0}})`); await wait(500); await until('__map.loaded()', 15); await wait(500);
+    const spot = (lo, hi) => `(()=>{const at=(x,y)=>__map.queryRenderedFeatures([x,y],{layers:['landmarks']})[0]?.properties.p,ring=(x,y,r)=>[...Array(16)].map((_,a)=>at(x+r*Math.cos(a*Math.PI/8),y+r*Math.sin(a*Math.PI/8))),D=['fav','place-dot','place-name','dot-more','name-more','dot-near','name-near'],o=__map.project(${JSON.stringify(c)});for(let r=4;r<=260;r+=4)for(let a=0;a<16;a++){const x=Math.round(o.x+r*Math.cos(a*Math.PI/8)),y=Math.round(o.y+r*Math.sin(a*Math.PI/8));if(x<30||x>330||y<130||y>690||at(x,y))continue;if([4,7].slice(0,${lo ? 2 : 1}).some(d=>ring(x,y,d).some(Boolean)))continue;const R=[${hi}].flatMap(d=>ring(x,y,d));if(${lo ? '!R.some(Boolean)' : `R.some(h=>h===${JSON.stringify(n)})&&R.every(h=>!h||h===${JSON.stringify(n)})`}&&!__map.queryRenderedFeatures([[x-24,y-24],[x+24,y+24]],{layers:D}).length&&document.elementFromPoint(x,y)?.classList.contains('maplibregl-canvas'))return {x,y}}return null})()`;
+    const hit = async p => { for (const type of ['touchStart', 'touchEnd']) await cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [p] }); await wait(500); return js(`return document.querySelector('.back')&&document.querySelector('#sheet').classList.contains('open')?document.querySelector('#body h2').innerText:''`); };
+    const a = await js('return ' + spot(0, 7)), t = a && await hit(a); check('點在建築外緣約 7 px 也會打開 ' + n, t === n, a ? t : '找不到可點的位置');
+    await js(`document.querySelector('.back')?.click();if(document.querySelector('#sheet').classList.contains('open'))document.querySelector('#grip').click()`); await wait(500);
+    const b = await js('return ' + spot(1, '10,13,16,20,24')), u = b && await hit(b); check('離建築夠遠就不開 ' + n, !!b && u === '', b ? u : '找不到可點的位置');
+  }
 };

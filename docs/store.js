@@ -5,16 +5,23 @@ let dbp;
 const db = () => dbp ??= new Promise((ok, no) => {
   const r = indexedDB.open('bodensee3d', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('chunks');
-  r.onsuccess = () => ok(r.result);
+  r.onsuccess = () => { const d = r.result; d.onclose = () => drop(d); d.me = dbp; ok(d); };
   r.onerror = () => { dbp = null; no(r.error); };
 });
-async function tx(mode, fn) {
+// iPhone 從背景回來時，系統可能已經切斷連線：丟掉舊的，重連再試一次，不然斷網時整張地圖會讀不到
+const drop = d => { if (dbp === d.me) dbp = null; };
+async function tx(mode, fn, again = true) {
   const d = await db();
-  return new Promise((ok, no) => {
-    const t = d.transaction('chunks', mode), req = fn(t.objectStore('chunks'));
-    t.oncomplete = () => ok(req?.result);
-    t.onabort = t.onerror = () => no(t.error || new Error('儲存失敗'));
-  });
+  try {
+    return await new Promise((ok, no) => {
+      const t = d.transaction('chunks', mode), req = fn(t.objectStore('chunks'));
+      t.oncomplete = () => ok(req?.result);
+      t.onabort = t.onerror = e => no(t.error || e.target?.error || new Error('儲存失敗'));
+    });
+  } catch (e) {
+    if (!again || /quota/i.test(e.name)) throw e;
+    drop(d); return tx(mode, fn, false);
+  }
 }
 // 開場包：第一次打開需要的小塊都在 start.bin（tools/start.mjs 產生），index.html 先開始抓；沒抓到或圖資換過就照舊一段一段讀
 const start = Promise.resolve(globalThis.__start).then(b => {
