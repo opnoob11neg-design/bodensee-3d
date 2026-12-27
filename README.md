@@ -9,3 +9,12 @@
 - `tools/test.mjs <截圖資料夾>`：用 Chrome 測下載、斷網重開、GPS
 
 圖資：© OpenStreetMap contributors（ODbL）、Protomaps、Mapterhorn（https://mapterhorn.com/attribution）。程式庫：MapLibre GL JS、PMTiles、Protomaps Basemaps。
+
+## 授權
+
+自己寫的程式用 MIT（見 `LICENSE`）。下面這些不在內，照各自原本的授權：
+
+- 圖資和由圖資產生的檔案（`docs/data/`、`docs/places.json`、`docs/near.json`、`docs/streets.json`）：© OpenStreetMap contributors，ODbL；地形來源見 Mapterhorn 的標示頁
+- `docs/vendor/`：MapLibre GL JS、PMTiles、Protomaps Basemaps
+- `docs/fonts/`：Noto Sans
+- `docs/sprites/`：Protomaps Basemaps
