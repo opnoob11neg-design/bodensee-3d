@@ -186,13 +186,14 @@ for (const el of [$('#grip'), $('#cats')]) {
   }, { passive: true });
   el.addEventListener('touchmove', e => {
     if (!sw) return; const t = e.touches[0], d = t.clientY - sw.y;
-    if (!sw.on) { if (Math.abs(d) < 8 || Math.abs(d) < Math.abs(t.clientX - sw.x)) return; sw.on = true; sheet.classList.add('drag'); }
+    if (sw.side) return e.preventDefault(); // 橫滑不動面板，但要攔下來，不然瀏覽器會吃掉接著的那一下點擊
+    if (!sw.on) { const w = Math.abs(t.clientX - sw.x); if (Math.max(Math.abs(d), w) < 10) return; if (w > Math.abs(d)) { sw.side = true; return e.preventDefault(); } sw.on = true; sheet.classList.add('drag'); }
     e.preventDefault(); sw.now = Math.min(sw.at[2], Math.max(0, sw.top + d)); sw.log.push([e.timeStamp, t.clientY]);
     if (sw.now < sw.at[1] && sw.was && !sw.drawn) { sw.drawn = true; if (!current) render(); }
     sheet.style.transform = `translateY(${sw.now}px)`;
   }, { passive: false });
   el.addEventListener('touchend', e => {
-    const s = sw; sw = null; if (!s?.on) return; e.preventDefault(); // 滑完不算按到按鈕
+    const s = sw; sw = null; if (s?.side) return e.preventDefault(); if (!s?.on) return; e.preventDefault(); // 滑完不算按到按鈕
     const [t1, y1] = s.log.at(-1), [t0, y2] = s.log.find(l => t1 - l[0] <= 100), v = e.timeStamp - t1 > 80 ? 0 : (y1 - y2) / Math.max(1, t1 - t0);
     let i = [0, 1, 2].sort((a, b) => Math.abs(s.at[a] - s.now) - Math.abs(s.at[b] - s.now))[0];
     if (v < -.3) i = s.now < s.at[1] ? 0 : 1; else if (v > .3) i = s.now > s.at[1] ? 2 : 1;
