@@ -279,7 +279,7 @@ function setHome(p) {
   form.innerHTML = `<div class="bar"><h2>換住處</h2><button type="button" data-ok>取消</button></div><div class="in"><p>現在的住處是「${esc(titleOf(old))}」。</p><p>要改成「${esc(p.zh)}」嗎？舊的會留在收藏裡。</p><div class="acts"><button class="btn main" type="button" data-swap>改成這裡</button></div></div>`;
   form.hidden = false; form.oninput = null; form.onclick = e => { if (e.target.closest('[data-ok]')) shut(); else if (e.target.closest('[data-swap]')) { shut(); done(); } };
 }
-function goHome(mode) { const f = homeOf(); if (!f) return; from = null; current = null; go(mode, { p: [f.x, f.y], name: titleOf(f) }); }
+function goHome(mode) { const f = homeOf(); if (!f) return; from = null; keepFrom = false; current = null; go(mode, { p: [f.x, f.y], name: titleOf(f) }); }
 // 自己加的點可以重選位置
 function moveFav(f) {
   shut(); endTrip(); trail = []; perch(null); openSheet(false); level(); map.jumpTo({ center: [f.x, f.y], zoom: Math.max(map.getZoom(), 17.3) });
@@ -447,6 +447,7 @@ let trail = [], perched = null;
 const opened = () => [...document.querySelectorAll('.todo[open]')].map(d => d.dataset.todo);
 const view = () => ({ center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch(), padding: map.getPadding(), d3: is3d });
 const look = ({ d3, ...v }) => map.jumpTo(d3 === is3d ? v : { ...v, pitch: map.getPitch() }); // 中途切過 3D 或平面，就保持現在的
+const fromHomeList = () => { const t = trail.at(-1)?.p, f = homeOf(); return f && t && isHome(t) && nearHits.some(h => h.p === current) ? [f.x, f.y] : null; }; // 這張卡是從住處的「離住處最近的」點進來的
 const sameAs = p => current && current.zh === p.zh && current.lat === p.lat && current.lon === p.lon;
 function enter(p, move) {
   const on = sheet.classList.contains('open') || perched; if (!on) trail = []; // 面板收著時點地圖，算重新開始
@@ -485,8 +486,8 @@ $('#body').onclick = async e => {
   else if (e.target.closest('[data-opencard]')) openSos('sosCard');
   else if (e.target.closest('[data-home]')) { $('#q').value = '宿舍'; $('#find').onclick(); }
   else if (e.target.closest('[data-fly]')) { perch({ p: current, v: view(), y: $('#body').scrollTop, trail: [...trail] }); fly(current); }
-  else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh });
-  else if (e.target.closest('[data-from]')) { from = [current.lon, current.lat]; openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
+  else if (e.target.closest('[data-go]')) go(e.target.closest('[data-go]').dataset.go, current.pin ? { p: [current.lon, current.lat], name: current.zh } : { p: [current.lon, current.lat], name: current.zh }, fromHomeList());
+  else if (e.target.closest('[data-from]')) { startAt([current.lon, current.lat], isHome(current) ? '住處' : current.zh, !trip); openSheet(false); if (trip) compute(); else toast('出發點記住了，再選要去哪裡'); }
   else if (e.target.closest('[data-copy]')) { try { await navigator.clipboard.writeText(current.addr); toast('地址已複製'); } catch { toast('複製失敗，請長按地址'); } }
 };
 map.on('click', e => {
@@ -542,7 +543,7 @@ $('#hits').onclick = e => {
 
 /* ---------- 離線算路 ---------- */
 const VERB = { walk: '走到', bike: '騎到' }, box = $('#route');
-let router = null, trip = null, from = null, picking = null, held = false, path = null; // from：手動指定的出發點；沒有就用定位
+let router = null, trip = null, from = null, fromName = '', keepFrom = false, picking = null, held = false, path = null; // from：手動指定的出發點；沒有就用定位。只管這一趟，換目的地就不沿用；按過「從這裡出發」（keepFrom）才留給下一趟
 const loadRouter = () => router ??= new ChunkSource('graph', manifest).getBytes(0, manifest.files.graph.size).then(r => new Router(r.data)).catch(e => { router = null; throw e; });
 const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', features: !r ? [] : [
   ...r.parts.map(p => ({ type: 'Feature', properties: { k: p.push ? 'push' : 'go' }, geometry: { type: 'LineString', coordinates: p.line } })),
@@ -550,7 +551,8 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
   ...[['from', r.a], ['to', r.b]].map(([k, c]) => ({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: c } }))] });
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
-function endTrip() { trip = path = null; picking = null; draw(null); panel(''); }
+const startAt = (p, name, keep = false) => { from = p; fromName = name; keepFrom = keep; };
+function endTrip() { trip = path = null; from = null; keepFrom = false; picking = null; draw(null); panel(''); }
 // 常用出發點：住處和校區；目的地就是那裡時不列
 function starts() {
   const f = homeOf(), c = byName['DHBW 拉芬斯堡校區（商學）'];
@@ -562,10 +564,13 @@ function ask(why) { // 沒有可用的出發點
   panel(`${X}<b>${VERB[trip.mode]}${esc(trip.name)}</b><p>${why}</p><div class="acts">${quick()}<button class="btn" type="button" data-r="gps">用我的位置</button><button class="btn" type="button" data-r="pick">在地圖上點出發點</button></div>`);
 }
 const level = () => map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // 清掉看卡片時留的空白，不然目的地會被路線框蓋住、看全程時也會多算
-function go(mode, to) { perch(null); trip = { mode, ...to }; openSheet(false); level(); compute(); }
+function go(mode, to, start) {
+  const same = trip && trip.p[0] === to.p[0] && trip.p[1] === to.p[1]; if (!same && !keepFrom) from = null; keepFrom = false;
+  if (!from && start && !inArea(me || [0, 0])) startAt(start, '住處'); // 從「離住處最近的」點進來，人又不在當地
+  perch(null); trip = { mode, ...to }; openSheet(false); level(); compute(); }
 function pick() {
   panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p><div class="acts">${quick()}</div>`);
-  picking = p => { from = p; compute(); };
+  picking = p => { startAt(p, '你選的地點'); compute(); };
 }
 const OUT = '你現在的位置不在可以算路線的範圍，先在地圖上選一個出發點。';
 let winter = false; try { winter = localStorage.getItem('winter') === '1'; } catch {}
@@ -593,7 +598,7 @@ async function compute(keep) {
     Object.assign(r, { a, b: t.p, own: !from }); path = r; draw(r);
     const tip = t.mode === 'walk' && r.m > 5000 ? '<p class="tip">這段路很長，建議搭火車或公車。</p>' : '';
     const walk = r.pushM >= 20 ? `<p><i class="dash"></i>虛線要下來牽車，共 ${km(r.pushM / 1000)}</p>` : '';
-    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}${cold ? coldBox(r, base, all) : ''}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button>${t.mode === 'walk' ? `<button class="btn" type="button" data-r="winter" aria-pressed="${winter}">❄ 冬天走法</button>` : ''}<button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
+    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="start">從${esc(from ? fromName : '你現在的位置')}出發</p><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}${cold ? coldBox(r, base, all) : ''}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button>${t.mode === 'walk' ? `<button class="btn" type="button" data-r="winter" aria-pressed="${winter}">❄ 冬天走法</button>` : ''}<button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
     if (!keep) overview();
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
@@ -611,7 +616,7 @@ function locate() {
 }
 box.onclick = e => {
   const w = e.target.closest('[data-warm]'); if (w) { enter(places[w.dataset.warm]); openSheet(true); return; }
-  const s = e.target.closest('[data-start]'); if (s) { from = starts()[s.dataset.start][1]; compute(); return; }
+  const s = e.target.closest('[data-start]'); if (s) { const [n, p] = starts()[s.dataset.start]; startAt(p, n); compute(); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
   if (k === 'end') endTrip(); else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
   else if (k === 'winter') { winter = !winter; try { localStorage.setItem('winter', winter ? '1' : '0'); } catch {} compute(); }
