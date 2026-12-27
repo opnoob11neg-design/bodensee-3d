@@ -410,16 +410,17 @@ function render() {
   const list = here.filter(p => (!kind || p.s === kind) && ok(p)), chip = (k, n, c) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${n} ${c}</button>`;
   list.sort(me ? (a, b) => dist(a) - dist(b) : (a, b) => b.key - a.key || far(a) - far(b));
   if (S) { const known = p => /^(\d|全天)/.test(today(p.hours) || '') ? 0 : 1; list.sort((a, b) => known(a) - known(b)); } // 確定有開的排前面
-  const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(brief(p))}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="end"><span class="d">${km(dist(p))}</span>${open(p)}</span></button>`).join('');
   $('#body').innerHTML = `<div class="seg" role="group" aria-label="城市">${Object.entries(REG).filter(([k]) => num(k)).map(([k, n]) => `<button type="button" data-reg="${k}" aria-pressed="${k === r}">${n} ${num(k)}</button>`).join('')}</div>${subs.length > 1 || canOpen() ? `<div class="kinds" role="group" aria-label="篩選">${canOpen() ? `<button type="button" data-open aria-pressed="${openNow}">今天有開</button>` : ''}${subs.length > 1 ? chip('', '全部', n(here)) + subs.map(k => chip(k, k, n(here.filter(p => p.s === k)))).join('') : ''}</div>` : ''}${S && holiday(berlin()) ? '<p class="sub">今天是假日，留下來的也可能沒開。</p>' : ''}` + (list.length ? rows(list) : '<p class="sub">這裡今天都休息。關掉「今天有開」就會全部列出來。</p>');
   if (kind) $('[data-kind][aria-pressed=true]').scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#body').scrollTop = 0;
 }
 // 超過三個月沒重新確認的資料要講明
 const stale = p => p.ok && Date.now() - new Date(p.d || checked) > 92 * 864e5;
+const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}" style="--c:${CATS[p.cat][1]}"><span><b>${esc(brief(p))}</b>${p.zh.startsWith(p.de) ? '' : `<small>${esc(p.de)}</small>`}</span><span class="end"><span class="d">${km(dist(p))}</span>${open(p)}</span></button>`).join('');
 const backBtn = () => `<button class="back" type="button">${trail.at(-1)?.p ? '← 上一頁' : '← 回清單'}</button>`;
 function show(p) {
   current = p;
+  if (p.inside) { $('#body').innerHTML = `${backBtn()}<h2>${esc(p.zh)}</h2><p>點一個打開。</p>${rows(p.inside)}`; $('#body').scrollTop = 0; return; } // 一棟裡有好幾張卡
   if (p.pin) {
     const d = km(dist(p)), f = favOf(p); if (f) Object.assign(p, { zh: titleOf(f), addr: f.a, tel: f.t }); const num = (p.tel || '').replace(/(?!^\+)\D/g, '');
     $('#body').innerHTML = `${backBtn()}${f?.c ? `<p class="tag" style="--c:${MINE[f.c][1]}">${MINE[f.c][0]}</p>` : ''}<h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}${p.addr || p.tel ? `<dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd>${num ? `<a href="tel:${num}">${esc(p.tel)}</a>` : esc(p.tel)}</dd>` : ''}</dl>` : ''}<div class="acts">${p.street && !f ? `<button class="btn main" type="button" data-num>放大找${p.no ? ` ${esc(p.no)} 號` : '門牌'}</button>` : ''}<button class="btn${p.street && !f ? '' : ' main'}" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${homeBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}${f ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}<button class="btn" type="button" data-share>分享</button></div>${isHome(p) ? '<div id="near"></div>' : ''}`;
@@ -493,7 +494,7 @@ map.on('click', e => {
   const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near'].filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
   if (hit?.layer.id === 'fav') { enter(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { enter(places[hit.id]); openSheet(true); }
   else { // 沒點到圓點，但點在立體模型上，就開它的卡片
-    const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p]; if (p) enter(p); openSheet(!!p);
+    const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p], more = p && landmarks.also?.[p.zh]; if (p) enter(more ? { zh: `這棟有 ${more.length + 1} 個地點`, lat: p.lat, lon: p.lon, inside: [p, ...more.map(z => byName[z])] } : p); openSheet(!!p);
   }
 });
 

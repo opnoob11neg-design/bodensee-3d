@@ -1,6 +1,6 @@
 """有卡片的建築模型，由 landmarks.py 呼叫。輪廓取自 OpenStreetMap（models.json，鍵是 w＋編號或 r＋編號；hide 是疊在裡面、要一起藏掉的圖資部件）；
 樓層數圖資有登記的照登記，沒登記的和屋頂、顏色是看照片或照一般樓高估的，不是測繪資料。"""
-import json, math, pathlib
+import json, math, pathlib, sys
 from shapely.geometry import Polygon, MultiPolygon, Point
 from shapely.affinity import rotate
 _J = json.loads((pathlib.Path(__file__).with_name('models.json')).read_text(encoding='utf-8'))
@@ -54,6 +54,7 @@ def build(L):
         return s
     ns = dict(Site=Site, axis=axis, gable=gable, hip=hip, house=house, canopy=canopy, L=L, T=math.tau)
     simple(**ns); special(**ns)
+    if '--noffice' not in sys.argv: office(**ns)
 
 def simple(house, canopy, **_):
     # 學校和宿舍
@@ -92,6 +93,29 @@ def simple(house, canopy, **_):
     house('康士坦茲湖邊溫泉', 'w117688979', 2, 'flat', fh=4, top=GRAY, band=.65); house('比伯拉赫博物館', 'w99014010', 3, 'gable', wall=CREAM)
     house('啤酒花博物館（泰特南）', 'w93782087 w93782078', 2, 'gable', fh=3.5); house('沃爾夫埃格汽車博物館', 'w91382749', 1, 'gable', fh=5, wall='#efe8d8', half=.8, win=None)
     house('屈恩巴赫農村博物館', 'w89127566 w89127644 w89127628 w89127604 w89127573 w262855740', 1, 'gable', fh=3.6, wall='#a8825c', top='#8a6b4c', win=None)
+
+def office(house, L, **_):
+    # 辦事（2026-12-27）：政府機關和服務處照外形做；銀行、門市只有輪廓、樓層和屋頂，顏色接近一般房子，地標才顯眼
+    house('拉芬斯堡外國人事務處：辦居留', 'w500540688', 4, 'flat', fh=3.4, wall='#dcd8cf', top=GRAY)
+    house('郡政府移民處：住在拉芬斯堡市區以外的人', 'w121022777', 3, 'flat', fh=3.4, wall='#ddd6c8', top=GRAY)
+    house('魏恩加滕市府辦公樓：登記地址', 'w147378993', 3, rh=6, wall='#dedce0')
+    house('拉芬斯堡海關', 'w205460597', 2, 'flat', fh=3.6, top=GRAY)
+    house('健保 AOK 服務處（拉芬斯堡）', 'w263896145', 3, 'flat', fh=3.5, top=GRAY)
+    house('腓特烈港市政廳：登記地址、辦居留', 'w93778909', 5, 'flat', fh=3.3, wall='#dccfae', top=GRAY)
+    house('郡政府外國人事務處：住在腓特烈港以外的人', 'w9371981', 6, 'flat', fh=3.4, wall='#d9d9d4', top=GRAY)
+    house('健保 TK 服務處（腓特烈港）', 'w1451310275', 4, rh=3.5)
+    house('健保 AOK 服務處（腓特烈港）', 'w191407076', 3, 'flat', fh=3.4, top=GRAY)
+    def shop(card, ids, floors=3, roof='hip', **k):
+        house(card, ids, floors, roof, **{'wall': '#e6dccb', 'win': '#c5c9c4', 'band': .4, 'top': '#a9a49b' if roof == 'flat' else '#c08670', **k})
+    shop('儲蓄銀行 Sparkasse（拉芬斯堡主廣場）', 'w143095645', 2, 'gable', fh=4.5, rh=9); shop('人民銀行 Volksbank（拉芬斯堡主廣場）', 'w266536762')
+    shop('郵局 DHL（拉芬斯堡 Feneberg 同棟）', 'w132128885', 3, 'flat', fh=3.8); shop('Postbank 銀行（拉芬斯堡）', 'w150996102', 4, 'flat')
+    shop('電信 O2 門市（拉芬斯堡）', 'w266884412'); shop('電信 Vodafone 門市（拉芬斯堡）', 'w266884397')
+    shop('Sparda-Bank Baden-Württemberg 銀行（拉芬斯堡）', 'w267216127'); shop('BW-Bank 銀行（拉芬斯堡）', 'w256816936')
+    shop('Deutsche Bank 銀行（拉芬斯堡）', 'w266887544', 4); shop('Commerzbank 銀行（拉芬斯堡）', 'w202030651')
+    shop('GLS Paketshop 包裹站（拉芬斯堡）', 'w266863294'); shop('Targobank 銀行（拉芬斯堡）', 'w267059040')
+    shop('腓特烈港遊客中心（車站旁）', 'w97318051', 4, 'flat'); shop('儲蓄銀行 Sparkasse（腓特烈港總行）', 'r4648943', 5, 'flat')
+    shop('儲蓄銀行 Sparkasse（腓特烈港校區附近）', 'w892441819', 4, 'gable'); shop('人民銀行 Volksbank（腓特烈港）', 'w131992549', 4, 'flat')
+    shop('電信 Telekom 門市（腓特烈港市區）', 'w209000797'); shop('電信 Vodafone 門市（腓特烈港市區）', 'w93784348', 6, 'flat', fh=3); shop('電信 O2 門市（腓特烈港）', 'w207053208')
 
 def special(Site, axis, gable, hip, house, canopy, L, T):
     P = lambda *a: Polygon(a)

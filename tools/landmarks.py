@@ -1,6 +1,7 @@
 """立體地標：把簡單形狀一層層疊起來，輸出 docs/landmarks.json（每塊有底高 b、頂高 h、顏色 c；hide 是要藏掉的原方塊編號）。
 輪廓取自 OpenStreetMap；總高有登記的照登記，其餘和各層比例看照片估的，不是測繪資料。
 用法: python -X utf8 tools/landmarks.py         全部
+      python -X utf8 tools/landmarks.py --noffice 不要辦事類那 29 張卡
       python -X utf8 tools/landmarks.py --13    只留 2026-12-26 以前的 13 個
       python -X utf8 tools/landmarks.py --old   只留最早 5 個（手機太重時的退路），之後要再跑 pack.py
 """
@@ -210,7 +211,14 @@ if '--old' not in sys.argv:
 if not {'--old', '--13'} & set(sys.argv):
     import models; models.build(sys.modules[__name__])
 
-_zh = {p['zh'] for p in json.loads((pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'places.json').read_text(encoding='utf-8'))['places']}
+_P = json.loads((pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'places.json').read_text(encoding='utf-8'))['places']; _zh = {p['zh'] for p in _P}
 assert not (bad := {f['properties']['p'] for f in F} - _zh), f'模型對不到卡片：{bad}'
+# 一棟裡有好幾張卡：點建築時先列出來選。看圓點有沒有落在貼地那層的輪廓裡
+from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
+_G = {}
+for f in F:
+    if f['properties']['b'] < 1: _G.setdefault(f['properties']['p'], []).extend(Polygon(p[0], p[1:]).buffer(0) for p in f['geometry']['coordinates'])
+ALSO = {k: o for k, g in _G.items() if (u := unary_union(g).buffer(1e-5)) and (o := [p['zh'] for p in _P if p['zh'] != k and u.contains(Point(p['lon'], p['lat']))])}
 out = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'landmarks.json'
-out.write_text(json.dumps({'type': 'FeatureCollection', 'hide': HIDE, 'features': F}, separators=(',', ':')), encoding='utf-8'); print(len(F), '塊', out.stat().st_size // 1024, 'KB')
+out.write_text(json.dumps({'type': 'FeatureCollection', 'hide': HIDE, 'also': ALSO, 'features': F}, separators=(',', ':')), encoding='utf-8'); print(len(F), '塊', out.stat().st_size // 1024, 'KB')
