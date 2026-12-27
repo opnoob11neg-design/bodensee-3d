@@ -286,7 +286,8 @@ function moveFav(f) {
   panel(`${X}<b>點一下「${esc(titleOf(f))}」正確的位置</b><p>可以先移動地圖再點，放大看得到門牌號碼。</p>`);
   picking = ([x, y]) => {
     const o = [f.x, f.y], put = c => { [f.x, f.y] = c; saveFavs(); show(asPlace(f)); };
-    panel(''); put([+x.toFixed(6), +y.toFixed(6)]); peek(current); openSheet(true); toast('已移動，點這裡復原', () => { put(o); peek(current); toast('已復原'); });
+    let nx = +x.toFixed(6); const ny = +y.toFixed(6); while (!f.z && favs.some(g => g !== f && idOf(g) === idOf({ x: nx, y: ny }))) nx = +(nx + .00001).toFixed(6); // 收藏靠座標認，完全重疊會被當成同一個，錯開約 1 公尺
+    panel(''); put([nx, ny]); peek(current); openSheet(true); toast('已移動，點這裡復原', () => { put(o); peek(current); toast('已復原'); });
   };
 }
 // 住處附近最近的公車站、超市、藥局；直線距離，斷網也算得出來
@@ -428,6 +429,7 @@ const rows = L => L.map(p => `<button class="row" type="button" data-id="${p.id}
 const backBtn = () => `<button class="back" type="button">${trail.at(-1)?.p ? '← 上一頁' : '← 回清單'}</button>`;
 function show(p) {
   current = p;
+  if (p.own) { const L = p.own.filter(f => favs.includes(f)); $('#body').innerHTML = `${backBtn()}<h2>這裡有 ${L.length} 個你加的點</h2><p>點一個打開。</p>${L.map(f => favRow(f, `data-fav="${favs.indexOf(f)}"`)).join('')}`; $('#body').scrollTop = 0; return; } // 圖示疊在一起的收藏
   if (p.inside) { $('#body').innerHTML = `${backBtn()}<h2>${esc(p.zh)}</h2><p>點一個打開。</p>${rows(p.inside)}`; $('#body').scrollTop = 0; return; } // 一棟裡有好幾張卡
   if (p.pin) {
     const d = km(dist(p)), f = favOf(p); if (f) Object.assign(p, { zh: titleOf(f), addr: f.a, tel: f.t }); const num = (p.tel || '').replace(/(?!^\+)\D/g, '');
@@ -502,7 +504,10 @@ $('#body').onclick = async e => {
 map.on('click', e => {
   if (picking) { const f = picking; picking = null; f([e.lngLat.lng, e.lngLat.lat]); return; }
   const r = 14, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['fav', 'place-dot', 'place-name', 'dot-more', 'name-more', 'dot-near', 'name-near'].filter(l => map.getZoom() >= (map.getLayer(l).minzoom || 0)) }).sort((a, b) => (b.layer.id === 'fav') - (a.layer.id === 'fav'))[0];
-  if (hit?.layer.id === 'fav') { enter(asPlace(favs[hit.id])); openSheet(true); } else if (hit) { enter(places[hit.id]); openSheet(true); }
+  if (hit?.layer.id === 'fav') { // 圖示疊在一起的，先列出來選
+    const at = f => map.project([f.x, f.y]), o = at(favs[hit.id]), L = favs.filter(f => o.dist(at(f)) < 22);
+    enter(L.length > 1 ? { zh: '這裡有好幾個你加的點', lat: favs[hit.id].y, lon: favs[hit.id].x, own: L } : asPlace(favs[hit.id])); openSheet(true);
+  } else if (hit) { enter(places[hit.id]); openSheet(true); }
   else { // 沒點到圓點，但點在立體模型上，就開它的卡片
     const b = is3d && map.queryRenderedFeatures(e.point, { layers: ['landmarks'] })[0], p = b && byName[b.properties.p], more = p && landmarks.also?.[p.zh]; if (p) enter(more ? { zh: `這棟有 ${more.length + 1} 個地點`, lat: p.lat, lon: p.lon, inside: [p, ...more.map(z => byName[z])] } : p); openSheet(!!p);
   }
