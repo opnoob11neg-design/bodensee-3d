@@ -30,7 +30,8 @@ try {
   { // 第一次打開只抓開場包，其他下載等街道出現再開始
     const L = await js(`const at=performance.getEntriesByName('shown')[0]?.startTime??0;return performance.getEntriesByType('resource').map(e=>({n:decodeURI(e.name).split('/').pop(),a:e.startTime,b:e.responseEnd,k:e.encodedBodySize,early:e.startTime<at}))`), bin = L.filter(x => x.n.endsWith('.bin') && x.n !== 'start.bin'), one = L.filter(x => x.n === 'start.bin');
     check('開場只抓一個小包', one.length === 1 && one[0].k > 1e5 && one[0].k < 2.5e6 && !bin.filter(x => x.early).length, `${one[0]?.k} 另抓 ${bin.map(x => x.n + (x.early ? '（開場前）' : '')).join()}`);
-    check('紙卡不跟地圖搶網路', !L.some(x => x.n === 'card.pdf' && x.early)); const twice = L.map(x => x.n).filter((n, i, A) => /\.(mjs|js|json|pbf|png)/.test(n) && n !== 'icon-192.png' && !n.startsWith('maplibre-gl-worker') && A.indexOf(n) !== i && !/pbf/.test(n)); check('提早下載的沒有重抓', !twice.length, twice.join());
+    // 地圖 20 秒還沒出現就會照樣開始下載（app.js 的 calmNet），那之後才抓的不算搶
+    check('紙卡不跟地圖搶網路', !L.some(x => x.n === 'card.pdf' && x.early && x.a < 19500), Math.round(L.find(x => x.n === 'card.pdf')?.a)); const twice = L.map(x => x.n).filter((n, i, A) => /\.(mjs|js|json|pbf|png)/.test(n) && n !== 'icon-192.png' && !n.startsWith('maplibre-gl-worker') && A.indexOf(n) !== i && !/pbf/.test(n)); check('提早下載的沒有重抓', !twice.length, twice.join());
   }
   { // 背景程式檔要搶先下載，網址得跟地圖引擎自己要的一樣，否則會白抓一次
     const v = fs.readFileSync(path.join(here, '../docs/vendor/maplibre-gl.mjs'), 'utf8').match(/maplibre-gl-js\/blob\/v([\d.]+)\//)[1], r = await js(`return performance.getEntriesByType('resource').map(e=>({n:e.name.split('/').pop(),i:e.initiatorType,a:e.startTime,b:e.responseEnd}))`);
@@ -80,6 +81,7 @@ try {
   if (!process.env.ONLY || process.env.ONLY === 'home') { await (await import('./test-home.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('住處沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'tap') { await (await import('./test-tap.mjs')).default({ js, cdp, check, wait, until, shot }); if (process.env.ONLY) { check('點建築沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'mine') { await (await import('./test-mine.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('自訂沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
+  if (!process.env.ONLY || process.env.ONLY === 'hrs') { await (await import('./test-hrs.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('改時間沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'back') { await (await import('./test-back.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('返回和篩選沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'swipe') { await (await import('./test-swipe.mjs')).default({ js, cdp, check, wait, until, shot, URL_ }); if (process.env.ONLY) { check('面板滑動沒有錯誤訊息', !bad.length, [...new Set(bad)].slice(0, 5).join(' || ')); await cdp('Browser.close'); throw 'done'; } }
   if (!process.env.ONLY || process.env.ONLY === 'find') {

@@ -1,6 +1,6 @@
 // 收藏備份的檢查，不開瀏覽器。用法: node tools/test-favs.mjs
 import assert from 'node:assert'; import { pathToFileURL, fileURLToPath } from 'node:url'; import path from 'node:path';
-const { pack, unpack, merge, tidy, idOf, tidyTodo, tidyHid, mergeHid } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/favs.js')));
+const { pack, unpack, merge, tidy, idOf, tidyTodo, tidyHid, mergeHid, tidyHrs, mergeHrs } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/favs.js')));
 const F = [{ x: 9.60752, y: 47.7648, n: '宿舍 🏠', m: '門禁碼問管理員\nTettnanger Straße "3" <b>' }, { z: '麵粉袋塔', x: 9.61555, y: 47.7795, n: '', m: '' }], T = ['anmeld', 'key'], s = pack(F, T);
 assert.deepEqual(unpack(s), { f: F, t: T }); console.log('PASS 備份再還原一模一樣');
 assert.deepEqual(unpack('朋友說：\n' + s.replace(/(.{40})/g, '$1\n') + '\n謝謝').f, F); console.log('PASS 聊天軟體斷行、前後有字也能還原');
@@ -16,3 +16,8 @@ assert.equal(tidy([{ x: 9.6, y: 47.7, n: '', m: '', c: 'eat' }])[0].c, 'eat'); a
 const W = [{ i: 'a1', s: '買雪靴', d: 1 }, { i: 'b2', s: '寄信' }]; assert.deepEqual(unpack(pack([], [], W)).w, W); assert.deepEqual(tidyTodo([null, { i: '<', s: 'x' }, { i: 'a', s: '  ' }, { i: 'a', s: 'x'.repeat(500) }, { i: 'a', s: '重複' }]), [{ i: 'a', s: 'x'.repeat(100) }]); console.log('PASS 類別和我的待辦會備份，怪資料會濾掉');
 // 分段、收起來和刪掉的
 const G = [{ i: 'a1', s: '轉接頭', g: 'before' }], Z = { d: ['key'], f: ['week'], x: ['before'], k: ['before', 'week'] }; assert.deepEqual(unpack(pack([], [], G, Z)), { f: [], t: [], w: G, h: Z }); assert.equal('g' in tidyTodo([{ i: 'a', s: 'x', g: 'evil' }])[0], false); assert.deepEqual(tidyHid({ d: ['<', 'ok', 'ok', 5], f: 'x', x: ['evil', 'leave'] }), { d: ['ok'], f: [], x: ['leave'], k: [] }); assert.deepEqual(mergeHid(tidyHid({ x: ['week'] }), Z).x, ['week', 'before']); assert.equal('h' in unpack(pack([], [], [], tidyHid())), false); console.log('PASS 分段、收起來和刪掉的會備份，舊備份照樣能讀');
+// 改過的營業時間
+const R = [{ z: 'Lidl（魏恩加滕）', s: '週一到週六 07:00–21:00', d: '2027-01-10' }]; assert.deepEqual(unpack(pack([], [], [], undefined, R)), { f: [], t: [], s: R }); assert.equal('s' in unpack(pack(F, T)), false); console.log('PASS 改過的時間會備份，舊備份照樣能讀');
+assert.deepEqual(tidyHrs([null, { z: 'a', s: '<b>亂寫' }, { s: '每天 09:00–18:00' }, { z: 'a', s: '每天 09:00–18:00', d: 'evil', q: 1 }, { z: 'a', s: '每天 休息' }]), [{ z: 'a', s: '每天 09:00–18:00', d: '' }]); console.log('PASS 看不懂的時間會濾掉');
+const old = [{ ...R[0], s: '每天 休息', d: '2027-01-01' }]; assert.deepEqual(mergeHrs(R, old), R); assert.deepEqual(mergeHrs(old, R), R); console.log('PASS 還原時留比較新的時間');
+const Q = { x: 9.6, y: 47.7, n: '攤子', m: '', s: '週六 08:00–13:00', d: '2027-01-10' }; assert.deepEqual(unpack(pack([Q], [])).f, [Q]); assert.equal('s' in tidy([{ ...Q, s: '亂寫' }])[0], false); assert.equal(merge([Q], [{ x: 9.6, y: 47.7, n: '攤子', m: '' }])[0].s, Q.s); console.log('PASS 自己加的點也能記時間，還原舊備份不會弄丟');

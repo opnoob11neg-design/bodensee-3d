@@ -2,8 +2,8 @@ import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { ChunkSource, savedBytes, download } from './store.js';
 import { Router, inArea, offLine } from './route.js';
 import { TODO, SAME, WARM, COLD } from './todo.js';
-import { idOf, tidy, pack, unpack, merge, MINE, tidyTodo, SEC, tidyHid, anyHid, mergeHid } from './favs.js';
-import { today, closed, holiday, berlin } from './hours.js';
+import { idOf, tidy, pack, unpack, merge, MINE, tidyTodo, SEC, tidyHid, anyHid, mergeHid, tidyHrs, mergeHrs } from './favs.js';
+import { today, closed, holiday, berlin, parse, format, problem, DAYS } from './hours.js';
 import { sosHtml, cardHtml, sayHtml, SAY } from './sos.js';
 
 const $ = s => document.querySelector(s);
@@ -233,7 +233,7 @@ const brief = p => p.r === 'x' ? p.zh : p.zh.replace(new RegExp(`（${REG[p.r]}[
 let favs = []; try { favs = tidy(JSON.parse(localStorage.getItem('fav') || '[]')); } catch {}
 const favOf = p => favs.find(f => idOf(f) === (p.pin ? idOf({ x: p.lon, y: p.lat }) : p.zh));
 const titleOf = f => f.n || f.z || MINE[f.c]?.[0] || '我的點';
-const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t };
+const asPlace = f => byName[f.z] || { pin: 1, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t, hours: f.s, hd: f.d };
 // 住處：有設就用設的；以前只取名「宿舍」的也認得
 const homeOf = () => favs.find(f => f.h) || favs.find(f => !f.c && !f.o && (/宿舍/.test(f.n) || /學生宿舍/.test(f.z || ''))); // 選過類別或說過不是住處（o）的，名字有宿舍也不算
 const isHome = p => { const f = favOf(p); return !!f && f === homeOf(); };
@@ -258,7 +258,7 @@ function badge([, color, word]) {
 const label = s => s.replace(/[^\u0020-\u024f\u1e00-\u1eff\u2010-\u2026\u3001-\u30ff\u3400-\u9fff\uff01-\uff5e]/g, '').trim();
 function drawFavs() { const H = homeOf(); map.getSource('favs')?.setData({ type: 'FeatureCollection', features: favs.map((f, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [f.x, f.y] }, properties: { h: f === H ? 1 : 0, k: f === H ? 'home' : f.c ? 'c-' + f.c : 'star', name: f.z && !f.n ? '' : label(titleOf(f)) } })) }); }
 function saveFavs() { try { localStorage.setItem('fav', JSON.stringify(favs)); } catch { toast('這個瀏覽器不能存收藏，關掉就會不見'); } drawFavs(); }
-const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:${MINE[f.c]?.[1] || '#946200'}"><span><b>${f === homeOf() ? '🏠 ' : ''}${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span></button>`;
+const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:${MINE[f.c]?.[1] || '#946200'}"><span><b>${f === homeOf() ? '🏠 ' : ''}${esc(titleOf(f))}</b>${f.m || (f.n && f.z) ? `<small>${esc(f.m.split('\n')[0] || f.z)}</small>` : ''}</span><span class="end"><span class="d">${km(dist({ lat: f.y, lon: f.x }))}</span>${f.s ? open({ hours: f.s }) : ''}</span></button>`;
 let sorting = false;
 function renderFav() {
   const H = homeOf(), rest = favs.filter(f => f !== H); if (rest.length < 2) sorting = false;
@@ -266,7 +266,7 @@ function renderFav() {
     : favs.length ? '<p class="sub">還沒設住處。打開你住的地方，按「設為我住的地方」。</p><div class="acts"><button class="btn" type="button" data-home>找宿舍</button></div>' : '';
   const list = rest.map((f, k) => !sorting ? favRow(f, `data-fav="${favs.indexOf(f)}"`) : `<div class="row sort" style="--c:#946200"><span><b>${esc(titleOf(f))}</b></span><button class="btn" type="button" data-up="${k}" aria-label="往上移"${k ? '' : ' disabled'}>↑</button><button class="btn" type="button" data-down="${k}" aria-label="往下移"${k < rest.length - 1 ? '' : ' disabled'}>↓</button></div>`).join('');
   $('#body').innerHTML = (favs.length ? top + list + (rest.length > 1 ? `<div class="acts"><button class="btn" type="button" data-sort>${sorting ? '排好了' : '調整順序'}</button></div>` : '') : '<p class="sub">還沒有收藏。打開地點卡片按「收藏」，或長按地圖加自己的點。</p><p class="sub">先設好你住的地方，迷路時按一下就能算路回去。</p><div class="acts"><button class="btn main" type="button" data-home>找宿舍</button></div>')
-    + `<h3>備份</h3><p class="sub">收藏和待辦只存在這支手機，刪掉主畫面圖示就會不見。把備份文字存到 LINE 或備忘錄，之後可以貼回來。</p><div class="acts">${favs.length || ticks.size || mine.length || anyHid(hid) ? '<button class="btn" type="button" data-bak>複製備份文字</button>' : ''}<button class="btn" type="button" data-res>貼上還原</button></div>`;
+    + `<h3>備份</h3><p class="sub">收藏、待辦和你改的時間只存在這支手機，刪掉主畫面圖示就會不見。把備份文字存到 LINE 或備忘錄，之後可以貼回來。</p><div class="acts">${favs.length || ticks.size || mine.length || hrs.length || anyHid(hid) ? '<button class="btn" type="button" data-bak>複製備份文字</button>' : ''}<button class="btn" type="button" data-res>貼上還原</button></div>`;
 }
 const favBox = p => { const f = favOf(p); return f ? `<div class="note fav"><b>${isHome(p) ? '🏠 我住的地方' + (f.n && f.n !== '我住的地方' ? '：' + esc(f.n) : '') : '★ ' + esc(f.n || '已收藏')}</b>${f.m ? `<p>${esc(f.m).replace(/\n/g, '<br>')}</p>` : ''}<button class="btn" type="button" data-edit>${p.pin ? '修改內容' : '改名字和筆記'}</button></div>` : ''; };
 const form = $('#form'), shut = () => { form.hidden = true; document.activeElement?.blur(); };
@@ -328,16 +328,59 @@ function restore() {
   form.onclick = e => {
     if (e.target.closest('[data-ok]')) return shut(); if (!e.target.closest('[data-go2]')) return;
     try {
-      const { f, t, w = [], h } = unpack($('#ft').value), ids = new Set(TODO.flatMap(s => s[2].map(i => i[0])));
+      const { f, t, w = [], h, s = [] } = unpack($('#ft').value), ids = new Set(TODO.flatMap(s => s[2].map(i => i[0])));
       favs = merge(favs, f); saveFavs(); for (const x of t) if (ids.has(x)) ticks.add(x); try { localStorage.setItem('todo', JSON.stringify([...ticks])); } catch {}
-      mine = tidyTodo([...w, ...mine]); saveMine(); if (h) { hid = mergeHid(hid, h); saveHid(); } shut(); render(); toast(`還原了 ${f.length} 個收藏${w.length ? `、${w.length} 個待辦` : ''}`);
+      mine = tidyTodo([...w, ...mine]); saveMine(); if (h) { hid = mergeHid(hid, h); saveHid(); } if (s.length) { hrs = mergeHrs(hrs, s); saveHrs(); } shut(); render(); toast(`還原了 ${f.length} 個收藏${w.length ? `、${w.length} 個待辦` : ''}${s.length ? `、${s.length} 個改過的時間` : ''}`);
     } catch (err) { $('#fe').textContent = err.message === 'broken' ? '這段文字被改過或少了一截，回去整段重新複製。' : '找不到備份內容，要從「波登湖地圖備份」開始整段貼上。'; }
   };
 }
 async function backup() {
-  const s = pack(favs, [...ticks], mine, hid);
+  const s = pack(favs, [...ticks], mine, hid, hrs);
   try { await navigator.clipboard.writeText(s); toast('備份文字已複製，貼到 LINE 或備忘錄存好'); }
   catch { form.innerHTML = `<div class="bar"><h2>備份文字</h2><button type="button" data-ok>完成</button></div><div class="in"><label>長按全選再複製<textarea rows="9" readonly>${s}</textarea></label></div>`; form.hidden = false; form.oninput = null; form.onclick = e => { if (e.target.closest('[data-ok]')) shut(); }; $('#form textarea').select(); }
+}
+
+/* 自己改營業時間：直接換掉卡片的時間，清單和「今天有開」就跟著變；原本的留在 h0 */
+let hrs = []; try { hrs = tidyHrs(JSON.parse(localStorage.getItem('hrs') || '[]')); } catch {}
+function wear() { const M = new Map(hrs.map(h => [h.z, h])); for (const p of places) { const h = M.get(p.zh); if (!h && !('h0' in p)) continue; p.h0 ??= p.hours || ''; p.hours = h ? h.s : p.h0; p.hd = h ? h.d || '之前' : ''; } }
+wear();
+function saveHrs() { try { localStorage.setItem('hrs', JSON.stringify(hrs)); } catch { toast('這個瀏覽器不能存時間，關掉就會不見'); } wear(); applyFilter(); }
+const canHours = p => p.pin ? !!favOf(p) && !isHome(p) : !!p.hours || (p.cat !== 'move' && !/宿舍/.test(p.zh));
+const hoursBtn = p => canHours(p) ? `<button class="btn" type="button" data-hours>${p.hours ? '改' : '填'}營業時間</button>` : '';
+const hoursRow = p => p.hd ? `<dt>時間</dt><dd>${esc(p.hours).replace(/\n/g, '<br>')}<small class="hd">你${p.pin || !p.h0 ? '填' : '改'}的（${esc(p.hd)}）</small><button class="undo" type="button" data-unhours>${p.pin || !p.h0 ? '清掉這個時間' : '還原成原本的時間'}</button></dd>`
+  : p.hours || p.nh ? `<dt>時間</dt><dd>${p.nh ? '沒查到可靠來源，去之前先確認' : esc(p.hours).replace(/\n/g, '<br>')}</dd>` : '';
+// s 空的就是拿掉自己改的
+function setHours(p, s) {
+  const t = berlin(), d = `${t.y}-${String(t.m).padStart(2, 0)}-${String(t.d).padStart(2, 0)}`;
+  if (p.pin) { const f = favOf(p); if (!f) return; if (s) { f.s = s; f.d = d; } else { delete f.s; delete f.d; } saveFavs(); }
+  else { hrs = hrs.filter(h => h.z !== p.zh); if (s && s !== p.h0) hrs.push({ z: p.zh, s, d }); saveHrs(); }
+  if (current) show(current);
+}
+function clearHours(p) {
+  const f = p.pin && favOf(p), o = p.pin ? { s: f.s, d: f.d } : hrs.find(h => h.z === p.zh); setHours(p, '');
+  toast(p.pin || !p.h0 ? '已清掉，點這裡復原' : '已還原，點這裡復原', () => { if (p.pin) { Object.assign(f, o); saveFavs(); } else { hrs = hrs.filter(h => h.z !== p.zh); hrs.push(o); saveHrs(); } if (current) show(current); toast('已復原'); });
+}
+function editHours(p) {
+  const known = parse(p.hours), W = structuredClone(known || Array(8).fill(null)); for (const x of W) for (const r of x || []) if (r[1] === '24:00') r[1] = '00:00'; // 時間選單沒有 24:00
+  const time = (i, k, e) => `<input type="time" data-t="${i},${k},${e}" value="${W[i][k][e]}" aria-label="${DAYS[i]}${W[i].length > 1 ? `第 ${k + 1} 段` : ''}${e ? '關店' : '開店'}">`;
+  const draw = () => {
+    const box = $('#form .in'), y = box?.scrollTop || 0;
+    $('#hrs').innerHTML = W.map((x, i) => `<div class="hr"><div><b>${DAYS[i]}</b><span class="seg" role="group" aria-label="${DAYS[i]}">${[['open', '有開'], ['shut', '休息'], ['', '不確定']].map(([v, n]) => `<button type="button" data-d="${i}" data-v="${v}" aria-pressed="${v === (x ? x.length ? 'open' : 'shut' : '')}">${n}</button>`).join('')}</span></div>${(x || []).map((r, k) => `<div class="ts">${time(i, k, 0)}<span>到</span>${time(i, k, 1)}${k ? `<button type="button" data-less="${i}" aria-label="拿掉${DAYS[i]}第 2 段">✕</button>` : ''}</div>`).join('')}${x?.length === 1 ? `<button class="undo" type="button" data-more="${i}">＋ 中午有休息，加第二段</button>` : ''}${i ? '' : '<button class="undo" type="button" data-same>週二到週五都跟週一一樣</button>'}</div>`).join(''); if (box) box.scrollTop = y;
+  };
+  form.innerHTML = `<div class="bar"><h2>營業時間</h2><button type="button" data-ok>取消</button><button type="button" data-keep>存好</button></div><div class="in"><p id="he" class="tip" role="alert"></p><p class="sub">${esc(p.zh)}</p>${p.hours && !known ? `<p class="sub">原本寫的是：<br>${esc(p.hours).replace(/\n/g, '<br>')}</p>` : ''}<div id="hrs"></div><p class="src">照門口貼的填。不知道的留「不確定」。開到半夜，關店選 00:00。只存在這支手機。</p><button class="btn main" type="button" data-keep>存好</button></div>`;
+  draw(); form.hidden = false; $('#form .in').scrollTop = 0;
+  form.oninput = e => { const t = e.target.dataset.t?.split(','); if (t) W[t[0]][t[1]][t[2]] = e.target.value; };
+  form.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const { d, v, more, less } = b.dataset;
+    if ('ok' in b.dataset) return shut();
+    if (d) { if (v === 'open') { if (!W[d]?.length) W[d] = [['', '']]; } else W[d] = v ? [] : null; draw(); $(`#hrs [data-d="${d}"][data-v="${v}"]`).focus({ preventScroll: true }); }
+    else if (more) { W[more].push(['', '']); draw(); } else if (less) { W[less].pop(); draw(); }
+    else if ('same' in b.dataset) { for (let i = 1; i < 5; i++) W[i] = structuredClone(W[0]); draw(); toast('週二到週五已改成跟週一一樣'); }
+    else if ('keep' in b.dataset) {
+      const bad = problem(W) || (format(W) ? '' : '至少要填一天，或按「取消」'); if (bad) { $('#he').textContent = bad; $('#form .in').scrollTop = 0; return; }
+      shut(); const s = format(W); if (known && s === format(parse(p.hours))) return; setHours(p, !p.pin && p.h0 && s === format(parse(p.h0) || [null]) ? '' : s); toast('時間已存好');
+    }
+  };
 }
 
 /* 待辦：勾選只存在這支手機 */
@@ -432,18 +475,18 @@ function show(p) {
   if (p.own) { const L = p.own.filter(f => favs.includes(f)); $('#body').innerHTML = `${backBtn()}<h2>這裡有 ${L.length} 個你加的點</h2><p>點一個打開。</p>${L.map(f => favRow(f, `data-fav="${favs.indexOf(f)}"`)).join('')}`; $('#body').scrollTop = 0; return; } // 圖示疊在一起的收藏
   if (p.inside) { $('#body').innerHTML = `${backBtn()}<h2>${esc(p.zh)}</h2><p>點一個打開。</p>${rows(p.inside)}`; $('#body').scrollTop = 0; return; } // 一棟裡有好幾張卡
   if (p.pin) {
-    const d = km(dist(p)), f = favOf(p); if (f) Object.assign(p, { zh: titleOf(f), addr: f.a, tel: f.t }); const num = (p.tel || '').replace(/(?!^\+)\D/g, '');
-    $('#body').innerHTML = `${backBtn()}${f?.c && !isHome(p) ? `<p class="tag" style="--c:${MINE[f.c][1]}">${MINE[f.c][0]}</p>` : ''}<h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}${f || p.street ? '' : `<p class="lab" id="sl">這是什麼地方？選一個就會收藏</p><div class="pick" role="group" aria-labelledby="sl"><button type="button" data-home1 style="--c:#946200">我住的地方</button>${Object.entries(MINE).map(([k, [n, c]]) => `<button type="button" data-save="${k}" style="--c:${c}">${n}</button>`).join('')}<button type="button" data-edit style="--c:#946200">其他</button></div>`}${p.addr || p.tel ? `<dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd>${num ? `<a href="tel:${num}">${esc(p.tel)}</a>` : esc(p.tel)}</dd>` : ''}</dl>` : ''}<div class="acts">${p.street && !f ? `<button class="btn main" type="button" data-num>放大找${p.no ? ` ${esc(p.no)} 號` : '門牌'}</button>` : ''}<button class="btn${p.street && !f ? '' : ' main'}" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${f || p.street ? homeBtn(p) : ''}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}${f || !p.street ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}<button class="btn" type="button" data-share>分享</button></div>${isHome(p) ? '<div id="near"></div>' : ''}`;
+    const d = km(dist(p)), f = favOf(p); if (f) Object.assign(p, { zh: titleOf(f), addr: f.a, tel: f.t, hours: f.s, hd: f.s && (f.d || '之前') }); const num = (p.tel || '').replace(/(?!^\+)\D/g, '');
+    $('#body').innerHTML = `${backBtn()}${f?.c && !isHome(p) ? `<p class="tag" style="--c:${MINE[f.c][1]}">${MINE[f.c][0]}</p>` : ''}<h2>${esc(p.zh)}</h2><p>${p.de}${d ? `・離你 ${d}` : ''}</p>${favBox(p)}${f || p.street ? '' : `<p class="lab" id="sl">這是什麼地方？選一個就會收藏</p><div class="pick" role="group" aria-labelledby="sl"><button type="button" data-home1 style="--c:#946200">我住的地方</button>${Object.entries(MINE).map(([k, [n, c]]) => `<button type="button" data-save="${k}" style="--c:${c}">${n}</button>`).join('')}<button type="button" data-edit style="--c:#946200">其他</button></div>`}${p.addr || p.tel || p.hours ? `<dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${hoursRow(p)}${p.tel ? `<dt>電話</dt><dd>${num ? `<a href="tel:${num}">${esc(p.tel)}</a>` : esc(p.tel)}</dd>` : ''}</dl>` : ''}<div class="acts">${p.street && !f ? `<button class="btn main" type="button" data-num>放大找${p.no ? ` ${esc(p.no)} 號` : '門牌'}</button>` : ''}<button class="btn${p.street && !f ? '' : ' main'}" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-from>從這裡出發</button>${f || p.street ? homeBtn(p) : ''}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}${f || !p.street ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}<button class="btn" type="button" data-share>分享</button></div>${isHome(p) ? '<div id="near"></div>' : ''}`;
     $('#body').scrollTop = 0; if (isHome(p)) nearHome(p); return;
   }
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
   $('#body').innerHTML = `${backBtn()}<p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
-    <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${p.hours || p.nh ? `<dt>時間</dt><dd>${p.nh ? '沒查到可靠來源，去之前先確認' : esc(p.hours).replace(/\n/g, '<br>')}</dd>` : ''}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
+    <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${hoursRow(p)}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button><a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
-    ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}</p>`;
+    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button><a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
+    ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}${p.hd ? '你改的時間不算在內。' : ''}</p>`;
   $('#body').scrollTop = 0; if (isHome(p)) nearHome(p);
 }
 function fly(p) {
@@ -491,6 +534,8 @@ $('#body').onclick = async e => {
     if (rest[j]) { [rest[i], rest[j]] = [rest[j], rest[i]]; favs = H ? [H, ...rest] : rest; saveFavs(); renderFav(); $('#body').scrollTop = y; }
   }
   else if (e.target.closest('[data-save]')) editFav(current, e.target.closest('[data-save]').dataset.save);
+  else if (e.target.closest('[data-hours]')) editHours(current);
+  else if (e.target.closest('[data-unhours]')) clearHours(current);
   else if (e.target.closest('[data-edit]')) editFav(current);
   else if (e.target.closest('[data-bak]')) backup();
   else if (e.target.closest('[data-res]')) restore();
@@ -738,7 +783,8 @@ $('#help').onclick = () => {
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能貼地址找街道，再放大地圖看門牌號碼。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。按「今天有開」會藏起今天休息的地方，查不到時間的排在後面。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
     <dt>住的地方</dt><dd>打開宿舍卡片按「設為我住的地方」，或長按地圖上的那一棟，選「我住的地方」。設錯了，在收藏的「修改內容」換成別的類別就好。之後在「收藏」或緊急頁按「走回住處」就能算路，卡片上也會列出最近的公車站、超市和藥局。</dd>
-    <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖選類別（朋友家、吃喝、採買等）加自己的點，可以取名和寫筆記。自己加的點還能換類別、填地址和電話、移動位置。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來，自己的待辦也會一起備份。</dd>
+    <dt>收藏</dt><dd>打開地點卡片按「收藏」，或長按地圖選類別（朋友家、吃喝、採買等）加自己的點，可以取名和寫筆記。自己加的點還能換類別、填地址和電話、移動位置。收藏只存在這支手機，記得到「收藏」最下面複製備份文字存起來，自己的待辦和改過的時間也會一起備份。</dd>
+    <dt>營業時間</dt><dd>跟門口寫的不一樣，或卡片上沒有時間，按「改營業時間」或「填營業時間」自己填。填好後清單和「今天有開」都照你填的算，按「還原成原本的時間」可以改回來。</dd>
     <dt>待辦</dt><dd>最上面可以加自己的待辦，下面是剛到時要辦的事，每一段底下也能加自己的，做完可以打勾。整段做完可以收起來或刪除，刪掉的在最下面找得回來。勾選只存在這支手機。</dd>
     <dt>路線</dt><dd>打開地點卡片按「走過去」或「騎過去」，或長按地圖任一點，不用網路。走偏時會出現「重新算路線」。能算的範圍是拉芬斯堡騎車一小時左右，還有腓特烈港、林道、梅爾斯堡和旺根；螢幕關掉時定位會停，打開就會繼續。</dd>
     <dt>冬天走法</dt><dd>走路路線可以按「❄ 冬天走法」，會盡量避開階梯、陡坡和沒鋪面的小路，並列出沿路能進去取暖的地方。地圖沒有鏟雪資料，這只代表比較不容易滑，不代表路面沒有冰。</dd>

@@ -154,3 +154,9 @@ h3.sec{display:flex;align-items:center;justify-content:space-between;gap:10px}.s
 #sheet.mini{transform:translateY(calc(100% - 44px - var(--sb)))}#sheet.mini #grip{height:44px}#sheet.mini:not(.drag) #cats{visibility:hidden}
 .sheet-mini #ctl{bottom:calc(56px + var(--sb))}.sheet-mini .maplibregl-ctrl-bottom-left,.sheet-mini .maplibregl-ctrl-bottom-right{bottom:calc(50px + var(--sb))}
 #check{position:fixed;left:10px;top:calc(120px + var(--st));z-index:3;width:120px;display:grid;gap:6px}#check p{margin:0;padding:6px;border-radius:8px;background:var(--paper);font-size:11px;overflow-wrap:anywhere}#check .btn{padding:0 8px;justify-content:center}#check .btn[aria-pressed=false]{background:var(--lake);color:#fff}
+
+/* 自己改營業時間 */
+.undo{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--lake);font-weight:600;font-size:15px;text-align:left}.hd{display:block;margin-top:2px;color:var(--mute);font-size:14px}
+.hr{padding:10px 0;border-bottom:1px solid var(--line)}.hr>div:first-child{display:flex;align-items:center;gap:10px}.hr b{flex:0 0 4.2em}.hr .seg{position:static;flex:1;margin:0;box-shadow:none}
+.ts{display:flex;align-items:center;gap:8px;margin-top:8px}#form .ts input{flex:1 1 0;width:auto;min-width:0;min-height:48px;margin:0;padding:0 8px;text-align:center;-webkit-appearance:none;appearance:none}.ts button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:18px}
+#form .hr+.src,#hrs+.src{margin-top:14px}
