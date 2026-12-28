@@ -110,6 +110,8 @@ h3{font-size:18px;margin:20px 0 2px}.sub{margin:4px 0 8px;color:var(--mute)}
 #form label{display:block;margin:0 0 14px;font-weight:600}
 #form input,#form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--lake);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:400;resize:none}
 #form .src{margin:0 0 16px}.tip{color:var(--warn);font-weight:600}
+/* 自己打的名字和筆記可能是沒空格的長網址：放不下才從中間斷，一般文字排版不變 */
+.fav,.row,h2,#form p,#route b,#route p,#toast{overflow-wrap:break-word}
 .fav b{display:block;color:#7a4f00}.fav p{margin:4px 0 0}.fav .btn{margin-top:10px;min-height:44px}
 #route .btn[aria-pressed=true]{background:var(--lake);color:#fff}
 .warm summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--lake)}
