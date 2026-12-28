@@ -3,7 +3,7 @@ on: { push: { branches: [ios-test] } }
 permissions: { contents: read }
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15, ios: 26 }, { os: macos-15, ios: 18 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15, ios: 26 }, { os: macos-26, ios: 26 }, { os: macos-14, ios: 18 }, { os: macos-15-intel, ios: 18 } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -17,7 +17,7 @@ jobs:
           d=json.load(sys.stdin)['devices']; c=[]
           for r,l in d.items():
               m=re.search(r'iOS-(\d+)-(\d+)',r)
-              if m and m[1]=='${{ matrix.ios }}': c+=[((int(m[1]),int(m[2])),bool(re.fullmatch(r'iPhone 1\d',x['name'])),x['name'],x['udid'],r) for x in l if x['name'].startswith('iPhone')]
+              if m: c+=[((int(m[1])==${{ matrix.ios }},int(m[1]),int(m[2])),bool(re.fullmatch(r'iPhone 1\d',x['name'])),x['name'],x['udid'],r) for x in l if x['name'].startswith('iPhone')]
           c.sort(); print(c[-1],file=sys.stderr); print(c[-1][3])")
           echo "UDID=$U" >> $GITHUB_ENV
           xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1
@@ -30,4 +30,4 @@ jobs:
         run: node diag.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'diag-${{ matrix.ios }}', path: out }
+        with: { name: 'diag-${{ matrix.os }}', path: out }
