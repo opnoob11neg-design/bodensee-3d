@@ -760,7 +760,7 @@ async function status() {
     $('#offline').classList.toggle('ready', ready);
     $('#offlineText').textContent = ready ? '可離線使用' : ctl ? `下載中 ${Math.floor(s.done / s.total * 100)}%` : data ? '程式未存好' : s.done ? '下載未完成' : '下載離線地圖';
     return { ...s, data, ready };
-  } catch { $('#offlineText').textContent = '無法離線儲存'; return null; }
+  } catch { $('#offline').classList.remove('ready'); $('#offlineText').textContent = '無法離線儲存'; return null; }
 }
 const close = '<button class="btn" type="button" data-close>先看地圖</button>';
 async function offlineDialog() {
@@ -796,7 +796,7 @@ $('#offline').onclick = offlineDialog;
 $('#help').onclick = () => {
   $('#dlgBody').innerHTML = `<h2>怎麼用</h2>
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
-    <dt>下方面板</dt><dd>手指放在橫槓或分類按鈕上，上滑打開清單，下滑收起來。再往下滑一次只剩橫槓，地圖看得更多。</dd>
+    <dt>下方面板</dt><dd>手指放在橫槓或分類按鈕上，上滑打開清單，下滑收起來。再往下滑一次只剩橫槓，周圍的圖示也會藏起來，地圖看得更多。橫槓往上滑或點一下就回來。</dd>
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能貼地址找街道，再放大地圖看門牌號碼。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。按「今天有開」會藏起今天休息的地方，查不到時間的排在後面。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>

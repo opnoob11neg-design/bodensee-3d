@@ -152,6 +152,10 @@ h3.sec{display:flex;align-items:center;justify-content:space-between;gap:10px}.s
 /* 面板上下滑 */
 #grip,#cats{touch-action:none}#sheet.drag{transition:none}#sheet.drag #body{visibility:visible}
 #sheet.mini{transform:translateY(calc(100% - 44px - var(--sb)))}#sheet.mini #grip{height:44px}#sheet.mini:not(.drag) #cats{visibility:hidden}
+/* 只剩橫槓時只留緊急、定位、離線狀態和來源標示；外框也藏，空出來的地方才摸得到地圖 */
+.sheet-mini #top,.sheet-mini #ctl{visibility:hidden}.sheet-mini #sosBtn,.sheet-mini #offline,.sheet-mini #ctl .maplibregl-ctrl{visibility:visible}
+/* 存好了才縮成一點，字留給讀螢幕 */
+.sheet-mini #top #offline.ready{width:44px;padding:0;justify-content:center;flex:none}.sheet-mini #offline.ready #offlineText{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
 .sheet-mini #ctl{bottom:calc(56px + var(--sb))}.sheet-mini .maplibregl-ctrl-bottom-left,.sheet-mini .maplibregl-ctrl-bottom-right{bottom:calc(50px + var(--sb))}
 #check{position:fixed;left:10px;top:calc(120px + var(--st));z-index:3;width:120px;display:grid;gap:6px}#check p{margin:0;padding:6px;border-radius:8px;background:var(--paper);font-size:11px;overflow-wrap:anywhere}#check .btn{padding:0 8px;justify-content:center}#check .btn[aria-pressed=false]{background:var(--lake);color:#fff}
 
