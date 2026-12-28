@@ -22,14 +22,14 @@ try {
   // 分享：iOS 26 先收在「⋯」裡
   let sh1 = await tap("name == 'ShareButton'", 6);
   if (!sh1) { await tap("name IN {'MoreMenuButton','更多'} AND type == 'XCUIElementTypeButton'", 6); await wait(1500); await shot('more'); sh1 = await tap("name == 'ShareButton' OR label BEGINSWITH '分享'", 6); }
-  must('按分享', sh1); await wait(2500); await shot('share');
+  must('按分享', sh1); await wait(7000); await shot('share');
   let add = false;
   for (let i = 0; i < 5 && !add; i++) { add = await tap(L('加入主畫面'), 3); if (!add) { await mob('swipe', { direction: 'up' }).catch(e => log('swipe', e.message)); await wait(1000); if (i === 1) { await shot('share_more'); await tap("label IN {'顯示更多','更多','檢視更多'} AND visible == 1", 1); } } }
-  must('選加入主畫面', add); await wait(2500); await shot('addhome');
-  must('按新增', await tap("label IN {'新增','加入'} AND type == 'XCUIElementTypeButton'", 8)); await wait(4000);
+  must('選加入主畫面', add); await until("label IN {'新增','加入'} AND type == 'XCUIElementTypeButton' AND enabled == 1 AND visible == 1", 60); await wait(2000); await shot('addhome');
+  must('按新增', await tap("label IN {'新增','加入'} AND type == 'XCUIElementTypeButton' AND enabled == 1 AND visible == 1", 8)); await wait(4000);
   await mob('pressButton', { name: 'home' }); await wait(2500); await shot('home');
-  const icon = "label BEGINSWITH '波登湖' AND type == 'XCUIElementTypeIcon'";
-  async function open() { for (let i = 0; i < 4; i++) { if (await tap(icon, 4)) return true; await mob('swipe', { direction: 'left' }).catch(() => {}); await wait(1000); } return false; }
+  const icon = "label BEGINSWITH '波登湖' AND type == 'XCUIElementTypeIcon' AND visible == 1";
+  async function open() { for (let i = 0; i < 4; i++) { if ((await until(icon, 5)).length) { await shot('icon'); if (await tap(icon, 4)) return true; } if (false) return true; await mob('swipe', { direction: 'left' }).catch(() => {}); await wait(1000); } return false; }
   must('主畫面有圖示', await open()); must('從主畫面打開', (await until(L('緊急'), 180)).length); await wait(10000); await shot('app');
   log('前景程式', JSON.stringify(await mob('activeAppInfo').catch(e => e.message)));
   must('按左上角下載', await tap(L('下載離線地圖'), 20)); await wait(1500); await shot('dl_dialog');
