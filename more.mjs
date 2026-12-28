@@ -41,14 +41,17 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
   await part('鍵盤', async () => {
     await mob('touchAndHold', { x: 170, y: 330, duration: 1.3 }); await wait(2000); await shot('K_pin');
     ok('長按跳出類別', await press(B('朋友家'))); await shot('K_form'); await safe('收藏表單');
-    const [n] = await find(FIELD); if (n) { await s('POST', `/element/${n}/value`, { text: 'Testhaus', value: [...'Testhaus'] }); await wait(1500); }
+    const [n] = await find(FIELD); if (n) { await s('POST', `/element/${n}/value`, { text: 'Testhaus', value: [...'Testhaus'] }).catch(e => log('打名字', e.message)); await wait(4000);
+      const val = async () => { const [x] = await find(FIELD); return x ? String((await s('GET', `/element/${x}/attribute/value`)) ?? '') : '(沒有欄位)'; };
+      let v = await val(); ok('表單一打開就打字，名字有進去', v.includes('Testhaus'), v); await shot('K_name1');
+      if (!v.includes('Testhaus')) { const q = await rect(n); await mob('tap', { x: Math.round(q.x + 150), y: Math.round(q.y + 25) }); await wait(3000); const [n2] = await find(FIELD); await s('POST', `/element/${n2}/value`, { text: 'Testhaus', value: [...'Testhaus'] }).catch(e => log(e.message)); await wait(4000); v = await val(); ok('點一下欄位再打字，名字有進去', v.includes('Testhaus'), v); await shot('K_name2'); } }
     await fields('K_form'); const ta = await find("type == 'XCUIElementTypeTextView'"); if (ta[0]) await s('POST', `/element/${ta[0]}/value`, { text: 'Memo 1', value: [...'Memo 1'] }).catch(e => log(e.message)); await wait(1000); await shot('K_typed');
     const top = (await find(B('完成'))).length; log('鍵盤開著時看得到的「完成」', top); ok('收鍵盤後按完成會關表單', await closeForm()); await shot('K_saved'); ok('卡片有名字', (await find(any('Testhaus'))).length);
   });
   await part('備份', async () => {
     await press(B('收藏')); await wait(1500); await shot('B_fav'); ok('收藏裡有剛加的點', (await find(any('Testhaus'))).length);
     const b = await reveal(B('複製備份文字')); ok('看得到複製備份', b); if (b) { await s('POST', `/element/${b}/click`, {}); await wait(1500); await shot('B_copy'); }
-    const t = sh(`xcrun simctl pbpaste ${U}`).toString(); ok('備份文字已複製', t.length > 20, `${t.length} 字`);
+    let t = ''; for (let i = 0; i < 4 && !t; i++) { try { t = sh(`xcrun simctl pbpaste ${U}`).toString(); } catch { await wait(5000); } } ok('備份文字已複製', t.length > 20, `${t.length} 字`);
     for (let i = 0; i < 6 && !(await find("label CONTAINS 'Testhaus' AND visible == 1")).length; i++) { await drag(500, 760); await wait(800); }
     ok('打開那個點', await press("label CONTAINS 'Testhaus' AND visible == 1")); const m = await reveal(B('修改內容')); if (m) { await s('POST', `/element/${m}/click`, {}); await wait(1500); await hideKb(); }
     const d = await reveal(B('移除收藏')); ok('移除收藏', d); if (d) { await s('POST', `/element/${d}/click`, {}); await wait(2000); } await shot('B_removed'); await wait(6000);
@@ -60,7 +63,7 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     await mob('touchAndHold', { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + 40), duration: 1.2 }); await wait(1500); await shot('B_menu');
     const menu = await tap("label IN {'貼上','Paste'} AND visible == 1", 5); log('用系統選單貼上', menu); if (!menu) await s('POST', `/element/${f}/value`, { text: t, value: [...t] }); await wait(1500);
     await tap("label IN {'允許貼上','Allow Paste'}", 2); await shot('B_pasted'); let g = (await find(B('還原')))[0]; if (!g) { await drag(300, 150); await wait(800); g = (await find(B('還原')))[0]; } ok('鍵盤開著也按得到還原', g); if (g) { await s('POST', `/element/${g}/click`, {}); await wait(2500); } await shot('B_restored');
-    await press(B('收藏'), 3); await wait(1000); ok('還原後點回來了', (await until(any('Testhaus'), 5)).length); await shot('B_back');
+    if (!(await find(any('Testhaus'))).length) await press(B('收藏'), 3); await wait(1000); ok('還原後點回來了', (await until(any('Testhaus'), 5)).length); await shot('B_back');
   });
   if ((await find(FIELD)).length) { log('表單還開著，先關'); await closeForm(); }
   await part('定位', async () => {

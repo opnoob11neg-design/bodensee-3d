@@ -3,7 +3,7 @@ on: { push: { branches: [ios-test] } }
 permissions: { contents: read }
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, ios: 26 }, { os: macos-15, ios: 26 }, { os: macos-15-intel, ios: 26 }, { os: macos-15-intel, ios: 18 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15-intel, ios: 18, n: a }, { os: macos-15-intel, ios: 18, n: b } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 80
     steps:
@@ -35,4 +35,4 @@ jobs:
           node test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'out-${{ matrix.os }}-${{ matrix.ios }}', path: out }
+        with: { name: 'out-${{ matrix.ios }}-${{ matrix.n }}', path: out }
