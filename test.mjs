@@ -17,7 +17,7 @@ const caps = { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:autom
 let v; for (let i = 0; i < 4 && !v; i++) { try { v = await rq('POST', '/session', caps); } catch (e) { log('開測試連線失敗，再試', e.message); await wait(8000); } } if (!v) { log('測試工具連不上模擬器'); process.exit(2); }
 sid = v.sessionId; log('session', v.capabilities.platformVersion, v.capabilities.deviceName);
 try {
-  sh(`xcrun simctl openurl ${U} "${URL_}"`); await wait(12000); await tap("label IN {'繼續','Continue'} AND type == 'XCUIElementTypeButton'", 2); await shot('safari_first');
+  for (let i = 0; ; i++) { try { sh(`xcrun simctl openurl ${U} "${URL_}"`, { timeout: 150000 }); break; } catch (e) { log("Safari 叫不開，再試"); if (i > 4) throw e; await wait(15000); } } await wait(12000); await tap("label IN {'繼續','Continue'} AND type == 'XCUIElementTypeButton'", 2); await shot('safari_first');
   must('Safari 打開地圖，跳出安裝說明', (await until("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 180)).length); await shot('safari_dialog');
   for (let i = 0; i < 4 && (await find("label == '先看地圖' AND type == 'XCUIElementTypeButton'")).length; i++) { await tap("name == 'xmark.circle.fill'", 2); await wait(1000); await tap("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 3); await wait(1500); } must('看得到緊急按鈕', (await until(L('緊急'), 30)).length); await wait(3000); await shot('safari');
   // 分享：iOS 26 先收在「⋯」裡
