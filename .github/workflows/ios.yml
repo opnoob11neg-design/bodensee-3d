@@ -3,9 +3,9 @@ on: { push: { branches: [ios-test] } }
 permissions: { contents: read }
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15, ios: 26 }, { os: macos-26, ios: 26 }, { os: macos-14, ios: 18 }, { os: macos-15-intel, ios: 18 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, ios: 26 }, { os: macos-15-intel, ios: 18 }, { os: macos-15, ios: 26 } ] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: boot
@@ -18,7 +18,8 @@ jobs:
           for r,l in d.items():
               m=re.search(r'iOS-(\d+)-(\d+)',r)
               if m: c+=[((int(m[1])==${{ matrix.ios }},int(m[1]),int(m[2])),bool(re.fullmatch(r'iPhone 1\d',x['name'])),x['name'],x['udid'],r) for x in l if x['name'].startswith('iPhone')]
-          c.sort(); print(c[-1],file=sys.stderr); print(c[-1][3])")
+          c.sort(); print(c[-1],file=sys.stderr); print(c[-1][4])")
+          U=$(xcrun simctl create friend com.apple.CoreSimulator.SimDeviceType.iPhone-14 $U)
           echo "UDID=$U" >> $GITHUB_ENV
           xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1
           xcrun simctl spawn $U defaults write -g AppleLanguages -array zh-Hant-TW
@@ -26,8 +27,12 @@ jobs:
           xcrun simctl shutdown $U; xcrun simctl boot $U; xcrun simctl bootstatus $U -b | tail -1
       - uses: actions/checkout@v4
         with: { ref: main, path: site }
-      - name: diag
-        run: node diag.mjs
+      - name: test
+        run: |
+          npm i -g appium@2 >/dev/null 2>&1 && appium driver install xcuitest@9 | tail -2
+          mkdir -p out; (appium --log out/appium.log --log-level info >/dev/null 2>&1 &)
+          for i in $(seq 40); do curl -sf localhost:4723/status >/dev/null && break; sleep 1; done
+          node test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'diag-${{ matrix.os }}', path: out }
+        with: { name: 'out-${{ matrix.os }}', path: out }
