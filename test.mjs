@@ -42,6 +42,7 @@ try {
   must('按開始下載', await tap(L('開始下載'), 8)); await wait(12000); await shot('dl_running');
   const t = Date.now(); must('下載完成', (await until("label CONTAINS '可以離線使用'", 600)).length, `${Math.round((Date.now() - t) / 1000) + 12} 秒`); await shot('ready');
   await tap("label == '好' AND type == 'XCUIElementTypeButton'", 5);
+  await wait(1500); await (await import('./more.mjs')).default({ U, s, mob, find, until, tap, shot, ok, log, wait });
   // 斷網：Mac 上把網站擋掉，再整個關掉重開
   const app = (await mob('activeAppInfo').catch(() => ({}))).bundleId; await mob('pressButton', { name: 'home' });
   if (app && app !== 'com.apple.springboard') log('關掉', app, JSON.stringify(await mob('terminateApp', { bundleId: app }).catch(e => e.message)));

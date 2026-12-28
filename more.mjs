@@ -1,0 +1,76 @@
+// 裝好、下載完之後：版面、鍵盤、定位、備份、紙卡。各項分開，一項出錯不影響其他項
+import { execSync as sh } from 'node:child_process';
+export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
+  const B = t => `label == '${t}' AND type == 'XCUIElementTypeButton' AND visible == 1`, rect = e => s('GET', `/element/${e}/rect`), any = t => `label CONTAINS '${t}' AND visible == 1`;
+  const FIELD = "type IN {'XCUIElementTypeTextField','XCUIElementTypeTextView','XCUIElementTypeSearchField'} AND visible == 1";
+  const drag = (y1, y2) => mob('dragFromToForDuration', { fromX: 195, fromY: y1, toX: 195, toY: y2, duration: 0.3 }).catch(e => log('drag', e.message));
+  async function reveal(q, n = 9) { for (let i = 0; i < n; i++) { const r = await find(q); if (r.length) { const b = await rect(r[0]); if (b.y > 60 && b.y + b.height < 800) return r[0]; } await drag(720, 420); await wait(900); } return null; }
+  const press = async (q, sec = 10) => { const r = await tap(q, sec); await wait(1500); return r; };
+  // 畫面上的按鈕有沒有伸進瀏海、底部橫條或螢幕外
+  async function safe(name) {
+    const x = await s('GET', '/source'), bad = [];
+    for (const m of x.matchAll(/<XCUIElementType(Button|TextField|TextView|Switch|Link)[^>]*label="([^"]*)"[^>]*visible="true"[^>]*x="(-?\d+)" y="(-?\d+)" width="(\d+)" height="(\d+)"/g)) { const [, , l, X, Y, W, H] = m, [a, b, w, h] = [X, Y, W, H].map(Number); if (b < 47 || b + h > 844 - 20 || a < 0 || a + w > 390) bad.push(`${l.slice(0, 20)}@${a},${b},${w}x${h}`); }
+    log('   邊界外', name, bad.length ? bad.slice(0, 12).join(' | ') : '無');
+  }
+  // 每個欄位點下去，欄位要整格露在鍵盤上面
+  async function fields(name) {
+    const n = (await find(FIELD)).length; log(name, '欄位', n);
+    for (let i = 0; i < Math.max(n, 1) + 2; i++) {
+      const list = await find(FIELD); if (!list[i]) break; const e = list[i], a = await s('GET', `/element/${e}/attribute/label`).catch(() => '');
+      try { await s('POST', `/element/${e}/click`, {}); } catch (x) { log('   點不到', a, x.message.slice(0, 100)); continue; } await wait(2500);
+      const [k] = await find("type == 'XCUIElementTypeKeyboard'"), f = await rect(e).catch(() => null); if (!k) { log('   沒有鍵盤', a); await shot(`${name}_${i}`); continue; }
+      const kb = await rect(k), [bar] = await find("type == 'XCUIElementTypeToolbar' AND visible == 1"), top = Math.min(kb.y, bar ? (await rect(bar)).y : 999);
+      ok(`鍵盤不擋「${a || name}」`, f && f.y >= 40 && f.y + Math.min(f.height, 60) <= top + 2, `欄位 ${f?.y}–${f && f.y + f.height}，鍵盤從 ${top}`); await shot(`${name}_${i}`);
+    }
+  }
+  const part = async (n, f) => { log('=====', n); try { await f(); } catch (e) { ok(n + ' 沒有跑完', false, e.message.slice(0, 200)); await shot('err_' + n); } };
+
+  await part('版面', async () => {
+    await shot('L_home'); await safe('首頁');
+    await press(B('吃喝')); await wait(1500); await shot('L_list'); await safe('清單');
+    ok('打開店家卡片', await press("label BEGINSWITH 'Da Giuseppe' AND visible == 1")); await shot('L_card'); await safe('卡片'); await drag(700, 400); await wait(800); await shot('L_card2');
+    ok('打開說明', await (async () => { await drag(330, 800); await wait(1500); return press(B('使用說明')); })()); await shot('L_help'); await press("label IN {'好','關閉','知道了'} AND type == 'XCUIElementTypeButton' AND visible == 1", 4);
+    ok('打開搜尋', await press(B('搜尋地點和街道'))); await fields('K_search'); await s('POST', '/keys', { value: ['R'] }).catch(() => {}); await wait(2000); await shot('L_search'); await safe('搜尋'); await press(B('取消'), 4);
+    await drag(690, 835); await wait(1500); await shot('L_mini'); await safe('縮到橫槓'); ok('縮小後緊急和定位還在', (await find(B('緊急'))).length && !(await find(B('放大'))).length);
+    await mob('tap', { x: 195, y: 800 }); await wait(1500); ok('點橫槓會回來', (await until(B('放大'), 6)).length); await shot('L_back');
+  });
+  await part('鍵盤', async () => {
+    await mob('touchAndHold', { x: 170, y: 330, duration: 1.3 }); await wait(2000); await shot('K_pin');
+    ok('長按跳出類別', await press(B('朋友家'))); await shot('K_form'); await safe('收藏表單');
+    const [n] = await find(FIELD); if (n) { await s('POST', `/element/${n}/value`, { text: 'Testhaus', value: [...'Testhaus'] }); await wait(1500); }
+    await fields('K_form'); const ta = await find("type == 'XCUIElementTypeTextView' AND visible == 1"); if (ta[0]) await s('POST', `/element/${ta[0]}/value`, { text: 'Memo 1', value: [...'Memo 1'] }).catch(e => log(e.message)); await wait(1000); await shot('K_typed');
+    ok('按完成', await press(B('完成'))); await wait(1500); await shot('K_saved'); ok('卡片有名字', (await find(any('Testhaus'))).length);
+  });
+  await part('備份', async () => {
+    await press(B('收藏')); await wait(1500); await shot('B_fav'); ok('收藏裡有剛加的點', (await find(any('Testhaus'))).length);
+    const b = await reveal(B('複製備份文字')); ok('看得到複製備份', b); if (b) { await s('POST', `/element/${b}/click`, {}); await wait(1500); await shot('B_copy'); }
+    const t = sh(`xcrun simctl pbpaste ${U}`).toString(); ok('備份文字已複製', t.length > 20, `${t.length} 字`);
+    for (let i = 0; i < 6 && !(await find("label CONTAINS 'Testhaus' AND visible == 1")).length; i++) { await drag(500, 760); await wait(800); }
+    ok('打開那個點', await press("label CONTAINS 'Testhaus' AND visible == 1")); const m = await reveal(B('修改內容')); if (m) { await s('POST', `/element/${m}/click`, {}); await wait(1500); }
+    const d = await reveal(B('移除收藏')); ok('移除收藏', d); if (d) { await s('POST', `/element/${d}/click`, {}); await wait(2000); } await shot('B_removed'); await wait(6000);
+    await press(B('收藏')); await wait(1000); if (!(await find(B('貼上還原'))).length) { await press(B('收藏')); }
+    ok('點真的不見了', !(await find("label BEGINSWITH 'Testhaus' AND visible == 1")).length);
+    const r = await reveal(B('貼上還原')); ok('看得到貼上還原', r); if (r) { await s('POST', `/element/${r}/click`, {}); await wait(1500); }
+    const [f] = await until("type == 'XCUIElementTypeTextView' AND visible == 1", 5), q = await rect(f); await s('POST', `/element/${f}/click`, {}); await wait(2000); await shot('B_paste_kb'); await fields('B_paste');
+    sh(`printf %s "$T" | xcrun simctl pbcopy ${U}`, { env: { ...process.env, T: t } });
+    await mob('touchAndHold', { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + 40), duration: 1.2 }); await wait(1500); await shot('B_menu');
+    const menu = await tap("label IN {'貼上','Paste'} AND visible == 1", 5); log('用系統選單貼上', menu); if (!menu) await s('POST', `/element/${f}/value`, { text: t, value: [...t] }); await wait(1500);
+    await tap("label IN {'允許貼上','Allow Paste'}", 2); await shot('B_pasted'); let g = (await find(B('還原')))[0]; if (!g) { await drag(300, 150); await wait(800); g = (await find(B('還原')))[0]; } ok('鍵盤開著也按得到還原', g); if (g) { await s('POST', `/element/${g}/click`, {}); await wait(2500); } await shot('B_restored');
+    await press(B('收藏'), 3); await wait(1000); ok('還原後點回來了', (await until(any('Testhaus'), 5)).length); await shot('B_back');
+  });
+  await part('定位', async () => {
+    sh(`xcrun simctl location ${U} set 47.7810,9.6130`); await wait(1000); await press(B('緊急')); await shot('S_sos'); await safe('緊急'); await press(B('迷路')); await wait(1200);
+    ok('按找出我在哪裡', await press("label BEGINSWITH '找出我在哪裡' AND visible == 1")); await shot('G_ask');
+    for (let i = 0; i < 4; i++) { if (!await tap("label IN {'使用 App 期間允許','允許一次','允許','使用App期間允許','Allow While Using App'} AND type == 'XCUIElementTypeButton'", 4)) break; await wait(1500); await shot('G_ask' + (i + 2)); }
+    ok('算出位置', (await until("label CONTAINS '47.78' AND visible == 1", 20)).length); await shot('G_here'); await press(B('關閉')); await wait(800);
+    const loc = (await find("type == 'XCUIElementTypeButton' AND visible == 1 AND (label CONTAINS '我的位置' OR label CONTAINS '定位')"))[0]; ok('看得到定位按鈕', loc); if (loc) await s('POST', `/element/${loc}/click`, {});
+    await wait(3000); await tap("label IN {'使用 App 期間允許','允許一次','允許'} AND type == 'XCUIElementTypeButton'", 2); await wait(5000); await shot('G_dot');
+    sh(`xcrun simctl location ${U} set 25.0330,121.5654`); await wait(9000); await shot('G_taiwan'); sh(`xcrun simctl location ${U} set 47.7810,9.6130`);
+  });
+  await part('紙卡', async () => {
+    await press(B('緊急')); await press(B('紙卡')); await wait(1500); await shot('C_card'); await safe('紙卡');
+    ok('按列印或傳送', await press(B('列印或傳送'))); await wait(6000); await shot('C_share');
+    ok('分享選單是那份 PDF', (await find("label CONTAINS '緊急紙卡'")).length); let save = false; for (let i = 0; i < 4 && !save; i++) { save = await tap("label CONTAINS '儲存到「檔案」' OR label CONTAINS '儲存到檔案' AND visible == 1", 3); if (!save) { await shot('C_more'); await tap("label == '檢視較多' AND visible == 1", 1); await mob('swipe', { direction: 'up' }).catch(() => {}); await wait(1500); } }
+    ok('選儲存到檔案', save); await wait(5000); await shot('C_files'); ok('按儲存', await tap("label IN {'儲存','Save'} AND type == 'XCUIElementTypeButton'", 10)); await wait(4000); await shot('C_done'); await press(B('關閉'), 4);
+  });
+};
