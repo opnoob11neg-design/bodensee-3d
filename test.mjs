@@ -13,7 +13,8 @@ async function until(q, sec) { for (const e = Date.now() + sec * 1000; Date.now(
 async function tap(q, sec = 10) { const [e] = await until(q, sec); if (!e) return false; try { await s('POST', `/element/${e}/click`, {}); return true; } catch (x) { log('tap', q, x.message); return false; } }
 const L = t => `label CONTAINS '${t}' AND visible == 1`;
 
-const v = await rq('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': U, 'appium:noReset': true, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 900000, 'appium:wdaStartupRetries': 3, 'appium:simulatorStartupTimeout': 300000, 'appium:autoAcceptAlerts': false } } });
+const caps = { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': U, 'appium:noReset': true, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 480000, 'appium:wdaStartupRetries': 1, 'appium:simulatorStartupTimeout': 300000, 'appium:autoAcceptAlerts': false } } };
+let v; for (let i = 0; i < 4 && !v; i++) { try { v = await rq('POST', '/session', caps); } catch (e) { log('開測試連線失敗，再試', e.message); await wait(8000); } } if (!v) { log('測試工具連不上模擬器'); process.exit(2); }
 sid = v.sessionId; log('session', v.capabilities.platformVersion, v.capabilities.deviceName);
 try {
   sh(`xcrun simctl openurl ${U} "${URL_}"`); await wait(12000); await tap("label IN {'繼續','Continue'} AND type == 'XCUIElementTypeButton'", 2); await shot('safari_first');
