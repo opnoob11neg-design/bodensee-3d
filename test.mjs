@@ -24,7 +24,11 @@ try {
   if (!sh1) { await tap("name IN {'MoreMenuButton','更多'} AND type == 'XCUIElementTypeButton'", 6); await wait(1500); await shot('more'); sh1 = await tap("name == 'ShareButton' OR label BEGINSWITH '分享'", 6); }
   must('按分享', sh1); await wait(7000); await shot('share');
   let add = false;
-  for (let i = 0; i < 5 && !add; i++) { add = await tap(L('加入主畫面'), 3); if (!add) { await mob('swipe', { direction: 'up' }).catch(e => log('swipe', e.message)); await wait(1000); if (i === 1) { await shot('share_more'); await tap("label IN {'顯示更多','更多','檢視更多'} AND visible == 1", 1); } } }
+  for (let i = 0; i < 6 && !add; i++) {
+    add = await tap(L('加入主畫面'), i ? 8 : 3); if (add) break;
+    if (i === 0 && await tap("label IN {'檢視較多','顯示更多'} AND visible == 1", 2)) { await wait(2500); continue; }
+    await mob('swipe', { direction: 'up' }).catch(e => log('swipe', e.message)); await wait(2500); await shot('share_more');
+  }
   must('選加入主畫面', add); await until("label IN {'新增','加入'} AND type == 'XCUIElementTypeButton' AND enabled == 1 AND visible == 1", 60); await wait(2000); await shot('addhome');
   must('按新增', await tap("label IN {'新增','加入'} AND type == 'XCUIElementTypeButton' AND enabled == 1 AND visible == 1", 8)); await wait(4000);
   await mob('pressButton', { name: 'home' }); await wait(2500); await shot('home');

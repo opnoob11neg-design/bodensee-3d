@@ -3,7 +3,7 @@ on: { push: { branches: [ios-test] } }
 permissions: { contents: read }
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, ios: 26 }, { os: macos-15, ios: 26 } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, ios: 26 }, { os: macos-15, ios: 26 }, { os: macos-15-intel, ios: 26 } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
