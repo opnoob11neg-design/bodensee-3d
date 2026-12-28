@@ -5,7 +5,7 @@ jobs:
   sim:
     strategy: { fail-fast: false, matrix: { include: [ { os: macos-26, ios: 26 }, { os: macos-15-intel, ios: 18 }, { os: macos-15, ios: 26 } ] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: boot

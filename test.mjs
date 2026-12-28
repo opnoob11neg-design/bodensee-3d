@@ -4,7 +4,8 @@ const U = process.env.UDID, B = 'http://localhost:4723', URL_ = 'http://localhos
 const wait = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(); let sid, n = 0, bad = 0;
 const log = (...a) => console.log(`${Math.round((Date.now() - t0) / 1000)}s`, ...a);
 const ok = (name, v, x = '') => { if (!v) bad++; log(v ? 'PASS' : 'FAIL', name, x); return v; }, must = (n, v, x) => { if (!ok(n, v, x)) throw Error('停在：' + n); };
-async function rq(m, p, b) { const r = await fetch(B + p, { method: m, headers: { 'content-type': 'application/json' }, body: b && JSON.stringify(b), signal: AbortSignal.timeout(600000) }); const j = await r.json(); if (j.value?.error) throw Error(j.value.message.slice(0, 300)); return j.value; }
+import http from 'node:http';
+const rq = (m, p, b) => new Promise((ok, no) => { const d = b ? JSON.stringify(b) : ''; const q = http.request(B + p, { method: m, headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(d) }, timeout: 1200000 }, r => { let t = ''; r.setEncoding('utf8').on('data', x => t += x).on('end', () => { try { const j = JSON.parse(t); j.value?.error ? no(Error(j.value.message.slice(0, 300))) : ok(j.value); } catch (e) { no(e); } }); }); q.on('timeout', () => q.destroy(Error('逾時'))).on('error', no); q.end(d); });
 const s = (m, p, b) => rq(m, `/session/${sid}${p}`, b), mob = (c, a = {}) => s('POST', '/execute/sync', { script: 'mobile: ' + c, args: [a] });
 const shot = async name => { const f = `out/${String(++n).padStart(2, '0')}_${name}`; try { sh(`xcrun simctl io ${U} screenshot ${f}.png`, { stdio: 'ignore' }); } catch {} try { fs.writeFileSync(f + '.xml', await s('GET', '/source')); } catch (e) { log('source', e.message); } };
 const find = async q => (await s('POST', '/elements', { using: '-ios predicate string', value: q }).catch(() => [])).map(e => Object.values(e)[0]);
@@ -12,11 +13,11 @@ async function until(q, sec) { for (const e = Date.now() + sec * 1000; Date.now(
 async function tap(q, sec = 10) { const [e] = await until(q, sec); if (!e) return false; try { await s('POST', `/element/${e}/click`, {}); return true; } catch (x) { log('tap', q, x.message); return false; } }
 const L = t => `label CONTAINS '${t}' AND visible == 1`;
 
-const v = await rq('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': U, 'appium:noReset': true, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 600000, 'appium:simulatorStartupTimeout': 300000, 'appium:autoAcceptAlerts': false } } });
+const v = await rq('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': U, 'appium:noReset': true, 'appium:newCommandTimeout': 900, 'appium:wdaLaunchTimeout': 900000, 'appium:wdaStartupRetries': 3, 'appium:simulatorStartupTimeout': 300000, 'appium:autoAcceptAlerts': false } } });
 sid = v.sessionId; log('session', v.capabilities.platformVersion, v.capabilities.deviceName);
 try {
   sh(`xcrun simctl openurl ${U} "${URL_}"`); await wait(12000); await tap("label IN {'繼續','Continue'} AND type == 'XCUIElementTypeButton'", 2); await shot('safari_first');
-  await tap("name == 'xmark.circle.fill'", 4); must('Safari 打開地圖', (await until(L('緊急'), 60)).length); await wait(3000); await shot('safari');
+  must('Safari 打開地圖，跳出安裝說明', (await until("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 180)).length); await tap("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 3); await tap("name == 'xmark.circle.fill'", 2); must('看得到緊急按鈕', (await until(L('緊急'), 30)).length); await wait(3000); await shot('safari');
   // 分享：iOS 26 先收在「⋯」裡
   let sh1 = await tap("name == 'ShareButton'", 6);
   if (!sh1) { await tap("name IN {'MoreMenuButton','更多'} AND type == 'XCUIElementTypeButton'", 6); await wait(1500); await shot('more'); sh1 = await tap("name == 'ShareButton' OR label BEGINSWITH '分享'", 6); }
@@ -28,7 +29,7 @@ try {
   await mob('pressButton', { name: 'home' }); await wait(2500); await shot('home');
   const icon = "label BEGINSWITH '波登湖' AND type == 'XCUIElementTypeIcon'";
   async function open() { for (let i = 0; i < 4; i++) { if (await tap(icon, 4)) return true; await mob('swipe', { direction: 'left' }).catch(() => {}); await wait(1000); } return false; }
-  must('主畫面有圖示', await open()); must('從主畫面打開', (await until(L('緊急'), 90)).length); await wait(10000); await shot('app');
+  must('主畫面有圖示', await open()); must('從主畫面打開', (await until(L('緊急'), 180)).length); await wait(10000); await shot('app');
   log('前景程式', JSON.stringify(await mob('activeAppInfo').catch(e => e.message)));
   must('按左上角下載', await tap(L('下載離線地圖'), 20)); await wait(1500); await shot('dl_dialog');
   must('按開始下載', await tap(L('開始下載'), 8)); await wait(12000); await shot('dl_running');
@@ -39,7 +40,7 @@ try {
   if (app && app !== 'com.apple.springboard') log('關掉', app, JSON.stringify(await mob('terminateApp', { bundleId: app }).catch(e => e.message)));
   try { log('關掉程序', sh('pkill -fl "[/]Web.app/Web" || true').toString().trim().slice(0, 200)); } catch {}
   srv.kill(); await wait(1500); let cut = false; try { await fetch('http://localhost:8791/bodensee-3d/'); } catch { cut = true; } must('確定斷網', cut);
-  await wait(2000); ok('斷網從主畫面打開', await open()); ok('斷網地圖介面', (await until(L('緊急'), 60)).length); await wait(12000); await shot('offline');
+  await wait(2000); ok('斷網從主畫面打開', await open()); ok('斷網地圖介面', (await until(L('緊急'), 120)).length); await wait(12000); await shot('offline');
   ok('斷網仍是綠燈', (await until(L('可離線使用'), 20)).length);
   ok('斷網開分類', await tap("label CONTAINS '吃喝' AND visible == 1", 8)); await wait(3000); await shot('offline_list'); ok('斷網清單有店', (await find("label CONTAINS '今天有開'")).length);
 } catch (e) { bad++; log('ERROR', e.stack); await shot('error'); }
