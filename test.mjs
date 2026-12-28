@@ -32,7 +32,9 @@ try {
   async function open() { for (let i = 0; i < 4; i++) { if ((await until(icon, 5)).length) { await shot('icon'); if (await tap(icon, 4)) return true; } if (false) return true; await mob('swipe', { direction: 'left' }).catch(() => {}); await wait(1000); } return false; }
   must('主畫面有圖示', await open()); must('從主畫面打開', (await until(L('緊急'), 180)).length); await wait(10000); await shot('app');
   log('前景程式', JSON.stringify(await mob('activeAppInfo').catch(e => e.message)));
-  must('按左上角下載', await tap(L('下載離線地圖'), 20)); await wait(1500); await shot('dl_dialog');
+  must('看得到下載按鈕', (await until(L('下載離線地圖'), 30)).length); let how = '';
+  for (const [n, f] of [['點按鈕', () => tap(L('下載離線地圖'), 5)], ['點座標', () => mob('tap', { x: 76, y: 79 })], ['再點按鈕', () => tap(L('下載離線地圖'), 5)], ['按久一點', () => mob('touchAndHold', { x: 76, y: 79, duration: 0.15 })]]) { log(n); await f().catch?.(e => log(e.message)); if ((await until(L('開始下載'), 8)).length) { how = n; break; } }
+  await shot('dl_dialog'); must('跳出下載視窗', how, how);
   must('按開始下載', await tap(L('開始下載'), 8)); await wait(12000); await shot('dl_running');
   const t = Date.now(); must('下載完成', (await until("label CONTAINS '可以離線使用'", 600)).length, `${Math.round((Date.now() - t) / 1000) + 12} 秒`); await shot('ready');
   await tap("label == '好' AND type == 'XCUIElementTypeButton'", 5);
