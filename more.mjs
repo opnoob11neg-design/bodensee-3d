@@ -50,7 +50,7 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     const b = await reveal(B('複製備份文字')); ok('看得到複製備份', b); if (b) { await s('POST', `/element/${b}/click`, {}); await wait(1500); await shot('B_copy'); }
     const t = sh(`xcrun simctl pbpaste ${U}`).toString(); ok('備份文字已複製', t.length > 20, `${t.length} 字`);
     for (let i = 0; i < 6 && !(await find("label CONTAINS 'Testhaus' AND visible == 1")).length; i++) { await drag(500, 760); await wait(800); }
-    ok('打開那個點', await press("label CONTAINS 'Testhaus' AND visible == 1")); const m = await reveal(B('修改內容')); if (m) { await s('POST', `/element/${m}/click`, {}); await wait(1500); }
+    ok('打開那個點', await press("label CONTAINS 'Testhaus' AND visible == 1")); const m = await reveal(B('修改內容')); if (m) { await s('POST', `/element/${m}/click`, {}); await wait(1500); await hideKb(); }
     const d = await reveal(B('移除收藏')); ok('移除收藏', d); if (d) { await s('POST', `/element/${d}/click`, {}); await wait(2000); } await shot('B_removed'); await wait(6000);
     await press(B('收藏')); await wait(1000); if (!(await find(B('貼上還原'))).length) { await press(B('收藏')); }
     ok('點真的不見了', !(await find("label BEGINSWITH 'Testhaus' AND visible == 1")).length);
@@ -68,7 +68,7 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     ok('按找出我在哪裡', await press("label BEGINSWITH '找出我在哪裡' AND visible == 1")); await shot('G_ask');
     for (let i = 0; i < 4; i++) { if (!await tap("label IN {'使用 App 期間允許','允許一次','允許','使用App期間允許','Allow While Using App'} AND type == 'XCUIElementTypeButton'", 4)) break; await wait(1500); await shot('G_ask' + (i + 2)); }
     ok('算出位置', (await until("label CONTAINS '47.78' AND visible == 1", 20)).length); await shot('G_here'); await press(B('關閉')); await wait(800);
-    const loc = (await find("label == '我的位置' AND visible == 1"))[0]; ok('看得到定位按鈕', loc); if (loc) await s('POST', `/element/${loc}/click`, {});
+    if (!(await find("label == '我的位置' AND visible == 1")).length) { await drag(332, 640); await wait(1500); } await shot('G_btn'); const loc = (await find("label == '我的位置' AND visible == 1"))[0]; ok('看得到定位按鈕', loc); if (loc) await s('POST', `/element/${loc}/click`, {});
     await wait(3000); await tap("label IN {'使用 App 期間允許','允許一次','允許'} AND type == 'XCUIElementTypeButton'", 2); await wait(5000); await shot('G_dot');
     sh(`xcrun simctl location ${U} set 25.0330,121.5654`); await wait(9000); await shot('G_taiwan'); sh(`xcrun simctl location ${U} set 47.7810,9.6130`);
   });
