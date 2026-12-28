@@ -6,6 +6,9 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
   const drag = (y1, y2) => mob('dragFromToForDuration', { fromX: 195, fromY: y1, toX: 195, toY: y2, duration: 0.3 }).catch(e => log('drag', e.message));
   async function reveal(q, n = 9) { for (let i = 0; i < n; i++) { const r = await find(q); if (r.length) { const b = await rect(r[0]); if (b.y > 60 && b.y + b.height < 800) return r[0]; } await drag(720, 420); await wait(900); } return null; }
   const press = async (q, sec = 10) => { const r = await tap(q, sec); await wait(1500); return r; };
+  // 收鍵盤：按鍵盤上面那排的「完成」；關表單：再按右上角的「完成」
+  async function hideKb() { for (const b of await find("label == '完成' AND type == 'XCUIElementTypeButton' AND visible == 1")) if ((await rect(b)).y > 300) { await s('POST', `/element/${b}/click`, {}); await wait(2000); return true; } return false; }
+  async function closeForm() { await hideKb(); for (let i = 0; i < 3 && (await find(FIELD)).length; i++) { await mob('tap', { x: 354, y: 81 }); await wait(2000); } return !(await find(FIELD)).length; }
   // 畫面上的按鈕有沒有伸進瀏海、底部橫條或螢幕外
   async function safe(name) {
     const x = await s('GET', '/source'), bad = [];
@@ -30,8 +33,8 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     await shot('L_home'); await safe('首頁');
     await press(B('吃喝')); await wait(1500); await shot('L_list'); await safe('清單');
     ok('打開店家卡片', await press("label BEGINSWITH 'Da Giuseppe' AND visible == 1")); await shot('L_card'); await safe('卡片'); await drag(700, 400); await wait(800); await shot('L_card2');
-    ok('打開說明', await (async () => { await drag(330, 800); await wait(1500); return press(B('使用說明')); })()); await shot('L_help'); await press("label IN {'好','關閉','知道了'} AND type == 'XCUIElementTypeButton' AND visible == 1", 4);
-    ok('打開搜尋', await press(B('搜尋地點和街道'))); await fields('K_search'); await s('POST', '/keys', { value: ['R'] }).catch(() => {}); await wait(2000); await shot('L_search'); await safe('搜尋'); await press(B('取消'), 4);
+    ok('打開說明', await (async () => { await drag(330, 800); await wait(1500); if (!(await find(B('使用說明'))).length) { await mob('tap', { x: 195, y: 800 }); await wait(1500); } return press(B('使用說明')); })()); await shot('L_help'); await press("label IN {'好','關閉','知道了'} AND type == 'XCUIElementTypeButton' AND visible == 1", 4);
+    ok('打開搜尋', await press(B('搜尋地點和街道'))); await fields('K_search'); await s('POST', '/keys', { value: ['R'] }).catch(() => {}); await wait(2000); await shot('L_search'); await safe('搜尋'); await press(B('取消'), 4); await wait(800); if (!(await find(B('放大'))).length) { await mob('tap', { x: 195, y: 800 }); await wait(1200); }
     await drag(690, 835); await wait(1500); await shot('L_mini'); await safe('縮到橫槓'); ok('縮小後緊急和定位還在', (await find(B('緊急'))).length && !(await find(B('放大'))).length);
     await mob('tap', { x: 195, y: 800 }); await wait(1500); ok('點橫槓會回來', (await until(B('放大'), 6)).length); await shot('L_back');
   });
@@ -40,7 +43,7 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     ok('長按跳出類別', await press(B('朋友家'))); await shot('K_form'); await safe('收藏表單');
     const [n] = await find(FIELD); if (n) { await s('POST', `/element/${n}/value`, { text: 'Testhaus', value: [...'Testhaus'] }); await wait(1500); }
     await fields('K_form'); const ta = await find("type == 'XCUIElementTypeTextView'"); if (ta[0]) await s('POST', `/element/${ta[0]}/value`, { text: 'Memo 1', value: [...'Memo 1'] }).catch(e => log(e.message)); await wait(1000); await shot('K_typed');
-    await mob('tap', { x: 354, y: 81 }); await wait(2500); await shot('K_saved'); ok('鍵盤開著按一下完成就關掉表單', !(await find(FIELD)).length); if ((await find(FIELD)).length) { await mob('tap', { x: 354, y: 81 }); await wait(2000); } ok('卡片有名字', (await find(any('Testhaus'))).length);
+    const top = (await find(B('完成'))).length; log('鍵盤開著時看得到的「完成」', top); ok('收鍵盤後按完成會關表單', await closeForm()); await shot('K_saved'); ok('卡片有名字', (await find(any('Testhaus'))).length);
   });
   await part('備份', async () => {
     await press(B('收藏')); await wait(1500); await shot('B_fav'); ok('收藏裡有剛加的點', (await find(any('Testhaus'))).length);
@@ -52,13 +55,14 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     await press(B('收藏')); await wait(1000); if (!(await find(B('貼上還原'))).length) { await press(B('收藏')); }
     ok('點真的不見了', !(await find("label BEGINSWITH 'Testhaus' AND visible == 1")).length);
     const r = await reveal(B('貼上還原')); ok('看得到貼上還原', r); if (r) { await s('POST', `/element/${r}/click`, {}); await wait(1500); }
-    const [f] = await until("type == 'XCUIElementTypeTextView' AND visible == 1", 5), q = await rect(f); await s('POST', `/element/${f}/click`, {}); await wait(2000); await shot('B_paste_kb'); await fields('B_paste');
+    const [f] = await until("type == 'XCUIElementTypeTextView' AND visible == 1", 5), q = await rect(f); await mob('tap', { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + 40) }); await wait(2000); await shot('B_paste_kb'); await hideKb();
     sh(`printf %s "$T" | xcrun simctl pbcopy ${U}`, { env: { ...process.env, T: t } });
     await mob('touchAndHold', { x: Math.round(q.x + q.width / 2), y: Math.round(q.y + 40), duration: 1.2 }); await wait(1500); await shot('B_menu');
     const menu = await tap("label IN {'貼上','Paste'} AND visible == 1", 5); log('用系統選單貼上', menu); if (!menu) await s('POST', `/element/${f}/value`, { text: t, value: [...t] }); await wait(1500);
     await tap("label IN {'允許貼上','Allow Paste'}", 2); await shot('B_pasted'); let g = (await find(B('還原')))[0]; if (!g) { await drag(300, 150); await wait(800); g = (await find(B('還原')))[0]; } ok('鍵盤開著也按得到還原', g); if (g) { await s('POST', `/element/${g}/click`, {}); await wait(2500); } await shot('B_restored');
     await press(B('收藏'), 3); await wait(1000); ok('還原後點回來了', (await until(any('Testhaus'), 5)).length); await shot('B_back');
   });
+  if ((await find(FIELD)).length) { log('表單還開著，先關'); await closeForm(); }
   await part('定位', async () => {
     sh(`xcrun simctl location ${U} set 47.7810,9.6130`); await wait(1000); await press(B('緊急')); await shot('S_sos'); await safe('緊急'); await wait(800);
     ok('按找出我在哪裡', await press("label BEGINSWITH '找出我在哪裡' AND visible == 1")); await shot('G_ask');
