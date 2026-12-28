@@ -17,7 +17,8 @@ const v = await rq('POST', '/session', { capabilities: { alwaysMatch: { platform
 sid = v.sessionId; log('session', v.capabilities.platformVersion, v.capabilities.deviceName);
 try {
   sh(`xcrun simctl openurl ${U} "${URL_}"`); await wait(12000); await tap("label IN {'繼續','Continue'} AND type == 'XCUIElementTypeButton'", 2); await shot('safari_first');
-  must('Safari 打開地圖，跳出安裝說明', (await until("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 180)).length); await tap("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 3); await tap("name == 'xmark.circle.fill'", 2); must('看得到緊急按鈕', (await until(L('緊急'), 30)).length); await wait(3000); await shot('safari');
+  must('Safari 打開地圖，跳出安裝說明', (await until("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 180)).length); await shot('safari_dialog');
+  for (let i = 0; i < 4 && (await find("label == '先看地圖' AND type == 'XCUIElementTypeButton'")).length; i++) { await tap("name == 'xmark.circle.fill'", 2); await wait(1000); await tap("label == '先看地圖' AND type == 'XCUIElementTypeButton'", 3); await wait(1500); } must('看得到緊急按鈕', (await until(L('緊急'), 30)).length); await wait(3000); await shot('safari');
   // 分享：iOS 26 先收在「⋯」裡
   let sh1 = await tap("name == 'ShareButton'", 6);
   if (!sh1) { await tap("name IN {'MoreMenuButton','更多'} AND type == 'XCUIElementTypeButton'", 6); await wait(1500); await shot('more'); sh1 = await tap("name == 'ShareButton' OR label BEGINSWITH '分享'", 6); }
