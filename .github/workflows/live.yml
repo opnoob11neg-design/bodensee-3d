@@ -1,0 +1,13 @@
+name: live
+on: { push: { branches: [ios-test] } }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node live.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: live, path: 'live*.png' }

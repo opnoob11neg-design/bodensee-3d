@@ -1,5 +1,5 @@
 name: iphone-simulator
-on: { push: { branches: [ios-test] } }
+on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   sim:
