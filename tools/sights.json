@@ -1,0 +1,1091 @@
+{
+ "慕尼黑": [
+  [
+   "瑪利亞廣場和新市政廳",
+   "Marienplatz",
+   "市中心，整點附近有人偶報時",
+   "https://www.munich.travel/en/pois/arts-culture/glockenspiel",
+   2
+  ],
+  [
+   "寧芬堡宮",
+   "Schloss Nymphenburg",
+   "夏宮和大花園",
+   "https://www.schloss-nymphenburg.de/englisch/",
+   1
+  ],
+  [
+   "德意志博物館",
+   "Deutsches Museum",
+   "理工科的人可以待一整天",
+   "https://www.deutsches-museum.de/en",
+   1
+  ],
+  [
+   "BMW 博物館",
+   "BMW Museum",
+   "在奧林匹克公園旁邊",
+   "https://www.bmw-welt.com/en/locations/museum.html",
+   1
+  ]
+ ],
+ "斯圖加特": [
+  [
+   "賓士博物館",
+   "Mercedes-Benz Museum",
+   "從第一輛汽車開始看",
+   "https://www.mercedes-benz.com/en/art-and-culture/museum/",
+   1
+  ],
+  [
+   "保時捷博物館",
+   "Porsche Museum",
+   "就在工廠旁邊",
+   "https://www.porsche.com/international/aboutporsche/porschemuseum/",
+   2
+  ],
+  [
+   "市立圖書館",
+   "Stadtbibliothek",
+   "全白的樓梯中庭，免費參觀",
+   "https://stadtbibliothek-stuttgart.de/",
+   1
+  ],
+  [
+   "國立美術館",
+   "Staatsgalerie",
+   "現代藝術收藏很完整",
+   "https://www.staatsgalerie.de/en",
+   2
+  ]
+ ],
+ "法蘭克福": [
+  [
+   "羅馬廣場",
+   "Römerberg",
+   "重建的木造老房子廣場",
+   "https://www.frankfurt-tourismus.de/en",
+   1
+  ],
+  [
+   "施泰德美術館",
+   "Städel Museum",
+   "從中世紀看到現代",
+   "https://www.staedelmuseum.de/en",
+   1
+  ],
+  [
+   "美因塔觀景台",
+   "Main Tower",
+   "看整個天際線",
+   "https://www.maintower.de/en/",
+   1
+  ]
+ ],
+ "柏林": [
+  [
+   "國會大廈圓頂",
+   "Reichstagskuppel",
+   "免費，要先在官網登記",
+   "https://www.bundestag.de/en/visittheBundestag",
+   1
+  ],
+  [
+   "柏林圍牆紀念館",
+   "Gedenkstätte Berliner Mauer",
+   "看得到保留下來的圍牆和死亡地帶",
+   "https://www.stiftung-berliner-mauer.de/en",
+   1
+  ],
+  [
+   "博物館島",
+   "Museumsinsel",
+   "五座博物館在同一個島上，佩加蒙博物館在整修",
+   "https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/home/",
+   1
+  ],
+  [
+   "猶太人大屠殺紀念碑",
+   "Denkmal für die ermordeten Juden Europas",
+   "走進石碑群裡面才有感覺",
+   "https://www.stiftung-denkmal.de/en/",
+   1
+  ]
+ ],
+ "漢堡": [
+  [
+   "易北愛樂廳",
+   "Elbphilharmonie",
+   "觀景平台可以看港口",
+   "https://www.elbphilharmonie.de/en/",
+   1
+  ],
+  [
+   "微縮景觀世界",
+   "Miniatur Wunderland",
+   "很大的模型鐵路，熱門時段要先訂票",
+   "https://www.miniatur-wunderland.com/",
+   1
+  ],
+  [
+   "倉庫城",
+   "Speicherstadt",
+   "運河邊的紅磚倉庫，是世界遺產",
+   "https://www.hamburg-travel.com/see-explore/maritime-hamburg/speicherstadt/",
+   1
+  ]
+ ],
+ "科隆": [
+  [
+   "科隆大教堂",
+   "Kölner Dom",
+   "一出車站就看到，可以爬塔",
+   "https://www.koelner-dom.de/en",
+   1
+  ],
+  [
+   "路德維希美術館",
+   "Museum Ludwig",
+   "普普藝術和畢卡索",
+   "https://www.museum-ludwig.de/de/",
+   1
+  ],
+  [
+   "巧克力博物館",
+   "Schokoladenmuseum",
+   "在萊茵河邊",
+   "https://www.schokoladenmuseum.de/en/",
+   1
+  ]
+ ],
+ "弗萊堡": [
+  [
+   "弗萊堡大教堂",
+   "Freiburger Münster",
+   "塔可以爬，廣場上午有市集",
+   "https://www.freiburgermuenster.info/",
+   1
+  ],
+  [
+   "城堡山",
+   "Schlossberg",
+   "走上去看老城和黑森林",
+   "https://visit.freiburg.de/en",
+   1
+  ],
+  [
+   "紹因斯蘭纜車",
+   "Schauinslandbahn",
+   "坐纜車上黑森林的山",
+   "https://www.schauinslandbahn.de/",
+   1
+  ]
+ ],
+ "蘇黎世（瑞士）": [
+  [
+   "瑞士國家博物館",
+   "Landesmuseum Zürich",
+   "就在車站後面",
+   "",
+   0
+  ],
+  [
+   "蘇黎世美術館",
+   "Kunsthaus Zürich",
+   "有莫內和孟克",
+   "https://www.kunsthaus.ch/en/",
+   1
+  ],
+  [
+   "大教堂",
+   "Grossmünster",
+   "雙塔可以爬上去看湖",
+   "https://www.grossmuenster.ch/",
+   1
+  ]
+ ],
+ "聖加侖（瑞士）": [
+  [
+   "修道院圖書館",
+   "Stiftsbibliothek",
+   "木造的巴洛克大廳，進去要換拖鞋",
+   "https://stiftsbezirk.ch/de/",
+   1
+  ],
+  [
+   "Drei Weieren 水池",
+   "Drei Weieren",
+   "走上山看整個城市",
+   "https://st.gallen-bodensee.ch/en/",
+   1
+  ],
+  [
+   "織品博物館",
+   "Textilmuseum",
+   "這裡以前靠刺繡致富",
+   "https://www.textilmuseum.ch/en/",
+   2
+  ]
+ ],
+ "史特拉斯堡（法國）": [
+  [
+   "史特拉斯堡大教堂",
+   "Cathédrale Notre-Dame",
+   "裡面有天文鐘",
+   "https://www.cathedrale-strasbourg.fr/",
+   1
+  ],
+  [
+   "小法國",
+   "Petite France",
+   "運河邊的木造老房子",
+   "https://www.visitstrasbourg.fr/en/",
+   2
+  ],
+  [
+   "歐洲議會",
+   "Parlement européen",
+   "可以參觀，先看官網的預約規定和證件",
+   "https://visiting.europarl.europa.eu/en",
+   1
+  ]
+ ],
+ "科爾馬（法國，小威尼斯）": [
+  [
+   "小威尼斯",
+   "La Petite Venise",
+   "運河邊的彩色房子",
+   "https://www.tourisme-colmar.com/en/",
+   1
+  ],
+  [
+   "恩特林登美術館",
+   "Musée Unterlinden",
+   "有名的伊森海姆祭壇畫",
+   "https://www.musee-unterlinden.com/en/",
+   1
+  ],
+  [
+   "巴托爾迪博物館",
+   "Musée Bartholdi",
+   "設計自由女神像的人在這裡出生",
+   "https://musee-bartholdi.fr/",
+   1
+  ]
+ ],
+ "巴黎（法國）": [
+  [
+   "艾菲爾鐵塔",
+   "Tour Eiffel",
+   "上塔建議先在官網訂票",
+   "https://www.toureiffel.paris/en",
+   2
+  ],
+  [
+   "羅浮宮",
+   "Musée du Louvre",
+   "要先在官網訂時段",
+   "https://www.louvre.fr/en",
+   1
+  ],
+  [
+   "奧賽美術館",
+   "Musée d'Orsay",
+   "印象派最多的地方，以前是火車站",
+   "https://www.musee-orsay.fr/en",
+   2
+  ],
+  [
+   "聖母院",
+   "Notre-Dame de Paris",
+   "火災後重新開放",
+   "https://www.notredamedeparis.fr/en/",
+   2
+  ]
+ ],
+ "布雷根茨（奧地利）": [
+  [
+   "普芬德纜車",
+   "Pfänderbahn",
+   "上山看整個波登湖，每年會停駛檢修",
+   "https://www.pfaenderbahn.at/en/",
+   1
+  ],
+  [
+   "湖上舞台",
+   "Seebühne",
+   "夏天音樂節的舞台，平常也可以走近看",
+   "https://bregenzerfestspiele.com/en",
+   1
+  ],
+  [
+   "布雷根茨美術館",
+   "Kunsthaus Bregenz",
+   "玻璃方盒子的當代美術館",
+   "https://www.kunsthaus-bregenz.at/",
+   1
+  ]
+ ],
+ "因斯布魯克（奧地利）": [
+  [
+   "黃金屋頂",
+   "Goldenes Dachl",
+   "老城的地標",
+   "https://www.innsbruck.info/en/",
+   2
+  ],
+  [
+   "北山纜車",
+   "Nordkette",
+   "從市區直接上高山",
+   "https://www.nordkette.com/en/",
+   1
+  ],
+  [
+   "施華洛世奇水晶世界",
+   "Swarovski Kristallwelten",
+   "在郊區，有接駁車",
+   "https://kristallwelten.swarovski.com/",
+   1
+  ]
+ ],
+ "布拉格（捷克）": [
+  [
+   "布拉格城堡",
+   "Pražský hrad",
+   "很大，留半天",
+   "https://www.hrad.cz/en",
+   2
+  ],
+  [
+   "查理大橋",
+   "Karlův most",
+   "早上人比較少",
+   "https://www.prague.eu/en",
+   1
+  ],
+  [
+   "猶太區",
+   "Židovské Muzeum",
+   "老猶太墓園，週六和猶太節日不開",
+   "https://www.jewishmuseum.cz/en/info/visit/",
+   1
+  ]
+ ],
+ "華沙（波蘭）": [
+  [
+   "華沙起義博物館",
+   "Muzeum Powstania Warszawskiego",
+   "看懂這座城市為什麼重建",
+   "https://www.1944.pl/en",
+   1
+  ],
+  [
+   "王宮",
+   "Zamek Królewski",
+   "戰後照原樣重建",
+   "",
+   0
+  ],
+  [
+   "瓦津基公園",
+   "Łazienki Królewskie",
+   "水上宮殿和蕭邦雕像",
+   "https://www.lazienki-krolewskie.pl/en",
+   1
+  ],
+  [
+   "POLIN 猶太歷史博物館",
+   "Muzeum POLIN",
+   "波蘭猶太人一千年的歷史",
+   "https://polin.pl/en",
+   2
+  ]
+ ],
+ "克拉科夫（波蘭）": [
+  [
+   "瓦維爾城堡",
+   "Wawel",
+   "以前國王住的地方",
+   "https://wawel.krakow.pl/en",
+   1
+  ],
+  [
+   "奧斯威辛集中營紀念館",
+   "Auschwitz-Birkenau",
+   "在城外約 70 公里，一定要先在官網預約",
+   "https://www.auschwitz.org/en/",
+   1
+  ],
+  [
+   "維利奇卡鹽礦",
+   "Kopalnia Soli Wieliczka",
+   "地下的鹽雕教堂，跟導覽走",
+   "https://www.wieliczka-saltmine.com/",
+   1
+  ],
+  [
+   "紡織會館地下博物館",
+   "Podziemia Rynku",
+   "在中央廣場下面",
+   "https://muzeumkrakowa.pl/en",
+   1
+  ]
+ ],
+ "弗羅茨瓦夫（波蘭）": [
+  [
+   "拉茨瓦維採全景畫",
+   "Panorama Racławicka",
+   "一整圈的戰爭大畫，要訂時段",
+   "https://mnwr.pl/en/",
+   1
+  ],
+  [
+   "百年廳",
+   "Hala Stulecia",
+   "早期的大混凝土圓頂，是世界遺產",
+   "",
+   0
+  ],
+  [
+   "街上的小矮人",
+   "Krasnale",
+   "散在老城各處，邊走邊找",
+   "https://krasnale.pl/en/",
+   1
+  ]
+ ],
+ "梅明根": [
+  [
+   "老城和城牆",
+   "Altstadt",
+   "有彩繪的稅務大樓和七重頂屋",
+   "https://www.memmingen.de/",
+   1
+  ],
+  [
+   "MEWO 美術館",
+   "MEWO Kunsthalle",
+   "就在車站旁邊",
+   "https://www.mewo-kunsthalle.de/",
+   1
+  ],
+  [
+   "奧托博伊倫修道院",
+   "Abtei Ottobeuren",
+   "在附近的小鎮，很大的巴洛克教堂",
+   "https://www.abtei-ottobeuren.de/",
+   1
+  ]
+ ],
+ "肯普滕": [
+  [
+   "康博杜農考古公園",
+   "Archäologischer Park Cambodunum",
+   "羅馬時代的城市遺跡",
+   "https://www.apc-kempten.de/",
+   1
+  ],
+  [
+   "王侯修道院宮殿",
+   "Residenz Kempten",
+   "華麗的廳堂，跟導覽看",
+   "https://www.schloesser.bayern.de/englisch/palace/objects/kempten.htm",
+   1
+  ],
+  [
+   "肯普滕博物館",
+   "Kempten-Museum im Zumsteinhaus",
+   "看這座城市的歷史",
+   "https://www.kempten-museum.de/",
+   1
+  ]
+ ],
+ "圖賓根": [
+  [
+   "荷爾德林塔",
+   "Hölderlinturm",
+   "河邊的黃色塔，詩人住過",
+   "https://hoelderlinturm.de/",
+   1
+  ],
+  [
+   "霍亨圖賓根城堡",
+   "Schloss Hohentübingen",
+   "有冰河時期的小象牙雕刻",
+   "",
+   0
+  ],
+  [
+   "老城和平底船",
+   "Stocherkahn",
+   "夏天可以坐船",
+   "https://www.tuebingen-info.de/en",
+   1
+  ]
+ ],
+ "烏伯林根": [
+  [
+   "烏伯林根溫泉",
+   "Bodensee-Therme",
+   "看得到湖的溫泉",
+   "https://www.bodensee-therme.de/",
+   1
+  ],
+  [
+   "聖尼可勞斯教堂",
+   "Münster St. Nikolaus",
+   "木雕的大祭壇",
+   "https://www.ueberlingen-bodensee.de/",
+   1
+  ],
+  [
+   "薩勒姆修道院和宮殿",
+   "Kloster und Schloss Salem",
+   "在附近的 Salem，冬天只開部分時間",
+   "https://www.salem.de/en",
+   1
+  ]
+ ],
+ "錫格馬林根": [
+  [
+   "錫格馬林根城堡",
+   "Schloss Sigmaringen",
+   "霍亨索倫家族的城堡，跟導覽看",
+   "https://www.hohenzollern-schloss.de/en/",
+   1
+  ],
+  [
+   "上多瑙自然公園",
+   "Naturpark Obere Donau",
+   "峽谷健行和騎車",
+   "https://www.naturpark-obere-donau.de/",
+   1
+  ],
+  [
+   "加利修道院工地",
+   "Campus Galli",
+   "在附近的 Meßkirch，用中世紀工法蓋修道院，冬天先看有沒有開",
+   "https://www.campus-galli.de/",
+   1
+  ]
+ ],
+ "溫特圖爾（瑞士）": [
+  [
+   "Technorama 科學館",
+   "Swiss Science Center Technorama",
+   "幾百個動手做的實驗",
+   "https://www.technorama.ch/en/home",
+   1
+  ],
+  [
+   "攝影博物館",
+   "Fotomuseum Winterthur",
+   "瑞士最重要的攝影館",
+   "https://www.fotomuseum.ch/en/",
+   2
+  ],
+  [
+   "溫特圖爾美術館",
+   "Kunst Museum Winterthur",
+   "梵谷和印象派",
+   "https://www.kmw.ch/en/",
+   1
+  ]
+ ],
+ "阿彭策爾（瑞士）": [
+  [
+   "主街的彩繪木屋",
+   "Hauptgasse",
+   "走一圈很快，適合拍照",
+   "https://www.appenzell.ch/en/",
+   1
+  ],
+  [
+   "起司工廠",
+   "Appenzeller Schaukäserei",
+   "看起司怎麼做，在附近的 Stein",
+   "https://www.schaukaeserei.ch/en/",
+   1
+  ],
+  [
+   "Ebenalp 纜車",
+   "Ebenalp",
+   "走到懸崖上的 Aescher 餐廳，冬天先看纜車停駛時間",
+   "https://www.ebenalp.ch/en/",
+   1
+  ]
+ ],
+ "多恩比恩（奧地利）": [
+  [
+   "inatura 自然館",
+   "inatura",
+   "動手做的自然和科學館",
+   "https://www.inatura.at/en/",
+   1
+  ],
+  [
+   "拉彭洛赫峽谷",
+   "Rappenlochschlucht",
+   "木棧道走在峽谷裡，冬天常封閉",
+   "https://www.dornbirn.info/de",
+   1
+  ],
+  [
+   "卡倫山纜車",
+   "Karrenseilbahn",
+   "上面有伸出懸崖的觀景台",
+   "https://www.karren.at/",
+   1
+  ]
+ ],
+ "費爾德基希（奧地利）": [
+  [
+   "夏滕堡城堡",
+   "Schattenburg",
+   "保存很好的城堡，餐廳的炸肉排很大",
+   "https://www.schattenburg.at/",
+   1
+  ],
+  [
+   "老城和市集街",
+   "Altstadt Feldkirch",
+   "拱廊老街",
+   "https://feldkirch-leben.at/",
+   1
+  ],
+  [
+   "野生動物公園",
+   "Wildpark Feldkirch",
+   "森林裡看高山動物",
+   "https://www.wildpark-feldkirch.at/",
+   1
+  ]
+ ],
+ "瓦都茲（列支敦斯登）": [
+  [
+   "列支敦斯登美術館",
+   "Kunstmuseum Liechtenstein",
+   "黑色方盒子的現代美術館",
+   "https://www.kunstmuseum.li/",
+   1
+  ],
+  [
+   "國家博物館和郵票館",
+   "Landesmuseum, Postmuseum",
+   "看這個小國的歷史",
+   "https://www.landesmuseum.li/en",
+   1
+  ],
+  [
+   "王宮外觀",
+   "Schloss Vaduz",
+   "走山路上去看外面，旅客中心也可以蓋紀念章",
+   "https://tourismus.li/en/",
+   2
+  ]
+ ],
+ "薩爾斯堡（奧地利）": [
+  [
+   "莫札特出生地",
+   "Mozarts Geburtshaus",
+   "老城糧食街的黃房子",
+   "https://mozarteum.at/en/museums/mozarts-birthplace",
+   1
+  ],
+  [
+   "高地薩爾斯堡城堡",
+   "Festung Hohensalzburg",
+   "坐纜車或走路上去",
+   "https://www.festung-hohensalzburg.at/en",
+   1
+  ],
+  [
+   "米拉貝爾花園",
+   "Mirabellgarten",
+   "《真善美》唱 Do-Re-Mi 的地方",
+   "https://www.salzburg.info/en",
+   1
+  ],
+  [
+   "海爾布倫宮",
+   "Schloss Hellbrunn",
+   "會噴水整人的花園，冬天噴泉不開",
+   "https://www.hellbrunn.at/en/",
+   1
+  ]
+ ],
+ "琉森（瑞士）": [
+  [
+   "卡貝爾橋",
+   "Kapellbrücke",
+   "有頂的木橋",
+   "https://www.luzern.com/en/",
+   1
+  ],
+  [
+   "皮拉圖斯山",
+   "Pilatus",
+   "很陡的齒軌火車冬天停駛，改坐纜車",
+   "https://www.pilatus.ch/en",
+   1
+  ],
+  [
+   "瑞士交通博物館",
+   "Verkehrshaus",
+   "火車、飛機都能看",
+   "https://www.verkehrshaus.ch/en/",
+   1
+  ]
+ ],
+ "福森和新天鵝堡": [
+  [
+   "新天鵝堡",
+   "Schloss Neuschwanstein",
+   "要先在官網訂時段，只能跟導覽進去",
+   "https://www.neuschwanstein.de/englisch/tourist/",
+   1
+  ],
+  [
+   "舊天鵝堡",
+   "Schloss Hohenschwangau",
+   "國王小時候住的黃色城堡",
+   "https://www.hohenschwangau.de/en/",
+   1
+  ],
+  [
+   "福森老城",
+   "Altstadt Füssen",
+   "彩色房子和高城堡",
+   "https://www.fuessen.de/en/",
+   1
+  ]
+ ],
+ "海德堡": [
+  [
+   "海德堡城堡",
+   "Schloss Heidelberg",
+   "半廢墟的紅色城堡，有大酒桶",
+   "https://www.schloss-heidelberg.de/en",
+   1
+  ],
+  [
+   "老橋和哲學家之道",
+   "Alte Brücke, Philosophenweg",
+   "走到對岸山坡看城堡",
+   "https://www.heidelberg-marketing.com/en/",
+   1
+  ],
+  [
+   "學生監獄",
+   "Studentenkarzer",
+   "以前大學關學生的地方，牆上都是塗鴉",
+   "",
+   0
+  ]
+ ],
+ "德勒斯登": [
+  [
+   "聖母教堂",
+   "Frauenkirche",
+   "戰後用舊石頭重建",
+   "https://www.frauenkirche-dresden.de/home",
+   1
+  ],
+  [
+   "茨溫格宮",
+   "Zwinger",
+   "有拉斐爾的《西斯汀聖母》",
+   "https://www.der-dresdner-zwinger.de/en/home/",
+   1
+  ],
+  [
+   "森柏歌劇院",
+   "Semperoper",
+   "可以跟導覽進去看",
+   "https://www.semperoper.de/en/",
+   1
+  ]
+ ],
+ "維也納（奧地利）": [
+  [
+   "美泉宮",
+   "Schloss Schönbrunn",
+   "先在官網訂時段",
+   "https://www.schoenbrunn.at/en/",
+   1
+  ],
+  [
+   "藝術史博物館",
+   "Kunsthistorisches Museum",
+   "布勒哲爾的收藏很有名",
+   "https://www.khm.at/en/",
+   1
+  ],
+  [
+   "美景宮",
+   "Belvedere",
+   "克林姆的《吻》在這裡",
+   "https://www.belvedere.at/en",
+   2
+  ],
+  [
+   "聖史蒂芬大教堂",
+   "Stephansdom",
+   "市中心的大教堂，可以上塔",
+   "https://stephansdom-wien.at/",
+   1
+  ]
+ ],
+ "布達佩斯（匈牙利）": [
+  [
+   "國會大廈",
+   "Országház",
+   "要先訂導覽",
+   "https://www.parlament.hu/en/web/house-of-the-national-assembly",
+   2
+  ],
+  [
+   "塞切尼溫泉",
+   "Széchenyi fürdő",
+   "黃色宮殿裡的戶外溫泉",
+   "https://www.szechenyibath.hu/",
+   1
+  ],
+  [
+   "漁人堡",
+   "Halászbástya",
+   "看國會大廈最好的位置",
+   "https://www.budacastlebudapest.com/",
+   2
+  ]
+ ],
+ "布拉提斯拉瓦（斯洛伐克）": [
+  [
+   "布拉提斯拉瓦城堡",
+   "Bratislavský hrad",
+   "山上的白色城堡",
+   "https://www.snm.sk/en",
+   1
+  ],
+  [
+   "老城和怪人銅像",
+   "Čumil",
+   "從人孔蓋探頭的銅像",
+   "https://www.visitbratislava.com/",
+   1
+  ],
+  [
+   "德文城堡",
+   "Hrad Devín",
+   "兩條河交會的懸崖廢墟，冬天先看開放時間",
+   "",
+   0
+  ]
+ ],
+ "米蘭（義大利）": [
+  [
+   "米蘭大教堂",
+   "Duomo di Milano",
+   "可以走上屋頂",
+   "https://www.duomomilano.it/en/",
+   1
+  ],
+  [
+   "最後的晚餐",
+   "Cenacolo Vinciano",
+   "很早就訂滿，一定要先預約",
+   "https://cenacolovinciano.org/en/",
+   1
+  ],
+  [
+   "布雷拉美術館",
+   "Pinacoteca di Brera",
+   "義大利文藝復興",
+   "https://pinacotecabrera.org/en/",
+   1
+  ]
+ ],
+ "威尼斯（義大利）": [
+  [
+   "聖馬可教堂",
+   "Basilica di San Marco",
+   "金色馬賽克",
+   "https://www.basilicasanmarco.it/en/",
+   1
+  ],
+  [
+   "總督宮",
+   "Palazzo Ducale",
+   "會走過嘆息橋",
+   "https://palazzoducale.visitmuve.it/en/home/",
+   1
+  ],
+  [
+   "水上巴士",
+   "Vaporetto",
+   "一張票看遍大運河",
+   "https://actv.avmspa.it/en",
+   1
+  ]
+ ],
+ "羅馬（義大利）": [
+  [
+   "競技場",
+   "Colosseo",
+   "要先在官網訂時段",
+   "https://ticketing.colosseo.it/en/",
+   2
+  ],
+  [
+   "梵蒂岡博物館",
+   "Musei Vaticani",
+   "西斯汀禮拜堂在裡面，先訂票",
+   "https://www.museivaticani.va/content/museivaticani/en.html",
+   1
+  ],
+  [
+   "萬神殿",
+   "Pantheon",
+   "兩千年的圓頂",
+   "",
+   0
+  ],
+  [
+   "波格賽美術館",
+   "Galleria Borghese",
+   "貝尼尼的雕像，要先預約",
+   "",
+   0
+  ]
+ ],
+ "佛羅倫斯（義大利）": [
+  [
+   "聖母百花大教堂",
+   "Duomo di Firenze",
+   "爬圓頂要先訂時段",
+   "https://duomo.firenze.it/en/home",
+   2
+  ],
+  [
+   "烏菲茲美術館",
+   "Galleria degli Uffizi",
+   "《維納斯的誕生》在這裡",
+   "https://www.uffizi.it/en",
+   1
+  ],
+  [
+   "學院美術館",
+   "Galleria dell'Accademia",
+   "米開朗基羅的大衛像",
+   "https://www.galleriaaccademiafirenze.it/en/",
+   1
+  ]
+ ],
+ "阿姆斯特丹（荷蘭）": [
+  [
+   "梵谷美術館",
+   "Van Gogh Museum",
+   "只能在官網訂時段",
+   "https://www.vangoghmuseum.nl/en",
+   1
+  ],
+  [
+   "國家博物館",
+   "Rijksmuseum",
+   "林布蘭的《夜巡》",
+   "https://www.rijksmuseum.nl/en",
+   1
+  ],
+  [
+   "安妮之家",
+   "Anne Frank Huis",
+   "只在官網賣票，很快就賣完",
+   "https://www.annefrank.org/en/museum/",
+   1
+  ]
+ ],
+ "布魯塞爾（比利時）": [
+  [
+   "大廣場",
+   "Grand-Place",
+   "晚上打燈很漂亮",
+   "https://www.visit.brussels/en/visitors",
+   2
+  ],
+  [
+   "原子塔",
+   "Atomium",
+   "放大的鐵晶體，可以進去",
+   "https://atomium.be/",
+   1
+  ],
+  [
+   "馬格利特美術館",
+   "Musée Magritte",
+   "超現實畫家",
+   "https://musee-magritte-museum.be/en",
+   1
+  ]
+ ],
+ "倫敦（英國）": [
+  [
+   "大英博物館",
+   "British Museum",
+   "免費，熱門時段先訂",
+   "https://www.britishmuseum.org/",
+   2
+  ],
+  [
+   "倫敦塔",
+   "Tower of London",
+   "看王冠和烏鴉",
+   "https://www.hrp.org.uk/tower-of-london/",
+   2
+  ],
+  [
+   "國家美術館",
+   "National Gallery",
+   "免費，梵谷《向日葵》",
+   "https://www.nationalgallery.org.uk/",
+   1
+  ],
+  [
+   "西敏寺",
+   "Westminster Abbey",
+   "國王加冕的教堂",
+   "https://www.westminster-abbey.org/",
+   2
+  ]
+ ],
+ "巴塞隆納（西班牙）": [
+  [
+   "聖家堂",
+   "Sagrada Família",
+   "要先在官網訂時段",
+   "https://sagradafamilia.org/en/",
+   1
+  ],
+  [
+   "奎爾公園",
+   "Park Güell",
+   "要先訂時段",
+   "https://parkguell.barcelona/en",
+   1
+  ],
+  [
+   "巴特羅之家",
+   "Casa Batlló",
+   "高第設計的房子",
+   "https://www.casabatllo.es/en/",
+   1
+  ],
+  [
+   "畢卡索美術館",
+   "Museu Picasso",
+   "他年輕時的作品最多",
+   "https://museupicassobcn.cat/en",
+   1
+  ]
+ ]
+}

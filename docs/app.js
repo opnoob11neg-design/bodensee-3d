@@ -464,7 +464,7 @@ $('#body').addEventListener('change', e => {
   if (!k) return; const [n, all] = progress(); $('.prog span').textContent = `做完 ${n} / ${all}`; $('.prog progress').value = n;
   if (sec(k).full !== was) { redraw(); if (on) offer(k); }
 });
-const KINDS = ['鄰國', '德國大城市', '餐廳', '快餐', '咖啡甜點', '麵包', '酒吧', '超市食品', '商場', '藥妝', '衣鞋', '書和生活用品', '手機電器', '理髮', '修理和服務', '醫院和報警', '藥局', '診所', '牙醫', '市府和居留', '銀行', '郵局', '電信', '健保', '其他', '景點', '博物館', '電影和表演', '運動', '溫泉'];
+const KINDS = ['當天來回', '鄰國', '德國其他城市', '更遠的城市', '轉車和機場', '餐廳', '快餐', '咖啡甜點', '麵包', '酒吧', '超市食品', '商場', '藥妝', '衣鞋', '書和生活用品', '手機電器', '理髮', '修理和服務', '醫院和報警', '藥局', '診所', '牙醫', '市府和居留', '銀行', '郵局', '電信', '健保', '其他', '景點', '博物館', '電影和表演', '運動', '溫泉'];
 // 清單右邊的今天時間；沒查到就留白，點開卡片才說明
 function open(p) { const t = today(p.hours); return t ? `<small>${t.split('、').join('<br>')}</small>` : ''; }
 function render() {
@@ -497,7 +497,7 @@ function show(p) {
     ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}${p.way ? '<div id="way"></div>' : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${hoursRow(p)}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    ${(p.sec || []).map(([t, L]) => `<h3>${esc(t)}</h3><ul class="go">${L.map(x => `<li>${phone(esc(x))}</li>`).join('')}</ul>`).join('')}${p.see ? `<h3>相關卡片</h3>${rows(p.see.map(z => byName[z]))}` : ''}
+    ${(p.sec || []).map(([t, L]) => `<h3>${esc(t)}</h3><ul class="go">${L.map(x => Array.isArray(x) ? `<li>${esc(x[0])} <a class="lk" href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[2])}</a></li>` : `<li>${phone(esc(x))}</li>`).join('')}</ul>`).join('')}${p.see ? `<h3>相關卡片</h3>${rows(p.see.map(z => byName[z]))}` : ''}
     <div class="acts">${p.off || p.way ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.way ? '' : homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button>${webBtn(p)}${p.way ? '' : `<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a>`}</div>${isHome(p) ? '<div id="near"></div>' : ''}
     ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}${p.hd ? '你改的時間不算在內。' : ''}</p>`;
   if (p.way) drawWay(p);
