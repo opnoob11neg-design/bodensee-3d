@@ -208,7 +208,7 @@ const TABS = { todo: ['待辦', '#8a4b08'], ...Object.fromEntries(['school', 'ea
 $('#cats').innerHTML = Object.entries(TABS).map(([k, [n, c]]) => `<button type="button" data-cat="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join('');
 $('#cats').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const was = cat; cat = cat === b.dataset.cat && !current ? null : b.dataset.cat; if (cat !== was) kind = ''; current = null; trail = [];
+  showAll = false; const was = cat; cat = cat === b.dataset.cat && !current ? null : b.dataset.cat; if (cat !== was) kind = ''; current = null; trail = [];
   for (const x of $('#cats').children) x.setAttribute('aria-pressed', x.dataset.cat === cat);
   applyFilter(); render(); openSheet(!!cat);
 };
@@ -217,12 +217,19 @@ let openNow = false, openDay = 0;
 const canOpen = () => ['eat', 'shop', 'health', 'office', 'see'].includes(cat), sieve = () => openNow && canOpen();
 const onDay = () => { const t = berlin(); return t.m * 100 + t.d; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && sieve() && onDay() !== openDay) { applyFilter(); if (!current) render(); } });
+// 全部地點：不分類別，整張地圖的點都畫出來；再按一次或選分類就恢復
+let showAll = false;
+const DOT = ['interpolate', ['linear'], ['zoom'], 9, 4, 14, ['case', ['==', ['get', 'near'], 1], 6, 8]], DOT_ALL = ['interpolate', ['linear'], ['zoom'], 9, 3, 13, 5, 16, 8];
+$('#allBtn').onclick = () => {
+  showAll = !showAll; if (showAll) { cat = current = null; kind = ''; trail = []; for (const x of $('#cats').children) x.setAttribute('aria-pressed', false); render(); openSheet(false); }
+  applyFilter(); toast(showAll ? `地圖上顯示全部 ${places.filter(p => !p.off && !p.way).length} 個地點，放大才看得到店名` : '恢復成只標重點地點');
+};
 // 沒選分類時只突出重點地點；選了分類就全部列出
 function applyFilter() {
-  openDay = onDay(); if (!map.getLayer('place-dot')) return;
+  openDay = onDay(); $('#allBtn').setAttribute('aria-pressed', showAll); if (!map.getLayer('place-dot')) return;
   const key = ['==', ['get', 'key'], 1], one = ['all', ['==', ['get', 'cat'], cat], kind ? ['==', ['get', 's'], kind] : true, sieve() ? ['!', ['in', ['id'], ['literal', places.filter(p => p.cat === cat && closed(p.hours)).map(p => p.id)]]] : true], near = ['==', ['get', 'near'], 1], on = cat in CATS;
-  for (const l of ['place-dot', 'place-name']) map.setFilter(l, on ? one : key);
-  for (const l of ['dot-more', 'name-more', 'dot-near', 'name-near']) { map.setFilter(l, l.endsWith('near') ? near : ['all', ['!', key], ['!', near]]); map.setLayoutProperty(l, 'visibility', on ? 'none' : 'visible'); }
+  for (const l of ['place-dot', 'place-name']) map.setFilter(l, showAll ? null : on ? one : key); map.setPaintProperty('place-dot', 'circle-radius', showAll ? DOT_ALL : DOT);
+  for (const l of ['dot-more', 'name-more', 'dot-near', 'name-near']) { map.setFilter(l, l.endsWith('near') ? near : ['all', ['!', key], ['!', near]]); map.setLayoutProperty(l, 'visibility', on || showAll ? 'none' : 'visible'); }
 }
 // 城市切換：記住上次選的；定位到另一個城市時跟著換
 const REG = { rv: '拉芬斯堡', fn: '腓特烈港', x: '其他地方' };
@@ -645,6 +652,9 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
   ...[['from', r.a], ['to', r.b]].map(([k, c]) => ({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: c } }))] });
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
+// 路線說明收成一行，只留目的地和距離；走偏時警告和重新算路線仍會出現
+let small = false;
+const mn = () => `<button class="mn" type="button" data-r="mini" aria-expanded="${!small}">${small ? '展開' : '收起'}</button>`;
 const startAt = (p, name, keep = false) => { from = p; fromName = name; keepFrom = keep; };
 function endTrip() { if (trip || !keepFrom) { from = null; keepFrom = false; } trip = path = null; // 看固定路線時按的「從這裡出發」要留給下一趟
   picking = null; draw(null); panel(''); }
@@ -663,7 +673,7 @@ const level = () => map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); //
 function go(mode, to, start) {
   const same = trip && trip.p[0] === to.p[0] && trip.p[1] === to.p[1]; if (!same && !keepFrom) from = null; keepFrom = false;
   if (!from && start && !inArea(me || [0, 0])) startAt(start, '住處'); // 從「離住處最近的」點進來，人又不在當地
-  perch(null); trip = { mode, ...to }; openSheet(false); level(); compute(); }
+  perch(null); small = false; trip = { mode, ...to }; openSheet(false); level(); compute(); }
 function pick() {
   panel(`${X}<b>點一下地圖，選出發的地方</b><p>可以先移動或縮放地圖再點。</p><div class="acts">${quick()}</div>`);
   picking = p => { startAt(p, '你選的地點'); compute(); };
@@ -695,14 +705,14 @@ async function compute(keep) {
     Object.assign(r, { a, b: t.p, own: !from }); path = r; draw(r);
     const tip = t.mode === 'walk' && r.m > 5000 ? '<p class="tip">這段路很長，建議搭火車或公車。</p>' : '';
     const walk = r.pushM >= 20 ? `<p><i class="dash"></i>虛線要下來牽車，共 ${km(r.pushM / 1000)}</p>` : '';
-    panel(`${X}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="start">從${esc(from ? fromName : '你現在的位置')}出發</p><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}${cold ? coldBox(r, base, all) : ''}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button>${t.mode === 'walk' ? `<button class="btn" type="button" data-r="winter" aria-pressed="${winter}">❄ 冬天走法</button>` : ''}<button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`);
+    panel(`${X}${mn()}<b>${VERB[t.mode]}${esc(t.name)}</b><p class="start">從${esc(from ? fromName : '你現在的位置')}出發</p><p class="sum"><strong>${km(r.m / 1000)}</strong>・約 ${hm(r.min)}・${r.up >= 5 ? `上坡約 ${Math.round(r.up / 5) * 5} m` : '幾乎沒有上坡'}</p>${tip}${walk}${cold ? coldBox(r, base, all) : ''}<p class="off">你離開路線了</p><div class="acts"><button class="btn main" type="button" data-r="again">重新算路線</button><button class="btn" type="button" data-r="all">看全程</button>${t.mode === 'walk' ? `<button class="btn" type="button" data-r="winter" aria-pressed="${winter}">❄ 冬天走法</button>` : ''}<button class="btn" type="button" data-r="pick">換出發點</button>${from ? '<button class="btn" type="button" data-r="gps">從我這裡</button>' : ''}</div><p class="src">以現場標誌為準。</p>`, small ? 'mini' : '');
     if (!keep) overview();
   } catch (e) { console.warn('route', e); if (trip === t) { endTrip(); toast('路線資料還沒存好，連上網路再試一次'); } }
 }
 function overview() {
   level();
   const b = new maplibregl.LngLatBounds(path.a, path.a); for (const c of [...path.line, path.b]) b.extend(c);
-  map.fitBounds(b, { padding: { top: box.offsetHeight + 90, bottom: 190, left: 40, right: 100 }, maxZoom: 17, bearing: map.getBearing(), pitch: Math.min(map.getPitch(), 40), duration: calm ? 0 : 900 });
+  map.fitBounds(b, { padding: { top: box.offsetHeight + 90, bottom: Math.max(190, Math.min(275, innerHeight * .32)), left: 40, right: 100 }, maxZoom: 17, bearing: map.getBearing(), pitch: Math.min(map.getPitch(), 40), duration: calm ? 0 : 900 });
 }
 // 走偏約 40 公尺才提醒；GPS 不準時放寬，免得站著不動也跳
 function onMove(acc = 0) { if (me && path?.own) box.classList.toggle('lost', offLine(me, [path.a, ...path.line, path.b]) > Math.max(40, Math.min(acc, 150))); }
@@ -716,7 +726,7 @@ box.onclick = e => {
   const w = e.target.closest('[data-warm]'); if (w) { enter(places[w.dataset.warm]); openSheet(true); return; }
   const s = e.target.closest('[data-start]'); if (s) { const [n, p] = starts()[s.dataset.start]; startAt(p, n); compute(); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
-  if (k === 'end') endTrip(); else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
+  if (k === 'end') endTrip(); else if (k === 'mini') { small = !small; box.classList.toggle('mini', small); const m = box.querySelector('.mn'); m.textContent = small ? '展開' : '收起'; m.setAttribute('aria-expanded', !small); } else if (k === 'pick') pick(); else if (k === 'gps') locate(); else if (k === 'all') overview(); else if (k === 'again') compute(true);
   else if (k === 'winter') { winter = !winter; try { localStorage.setItem('winter', winter ? '1' : '0'); } catch {} compute(); }
 };
 // 長按地圖選一個點
@@ -738,7 +748,7 @@ const sos = $('#sos');
 let cardFile = null;
 calmNet.then(() => fetch('card.pdf')).then(r => r.ok ? r.blob() : null).then(b => { const f = b && new File([b], '緊急紙卡.pdf', { type: 'application/pdf' }); if (f && navigator.canShare?.({ files: [f] })) cardFile = f; }).catch(() => {});
 function openSos(to) {
-  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">迷路</button><button type="button" data-to="sos2">護照</button><button type="button" data-to="sos3">看病</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
+  sos.innerHTML = `<div class="bar"><h2>緊急</h2><button type="button" data-x>關閉</button></div><nav><button type="button" data-to="sos0">救命</button><button type="button" data-to="sos1">迷路</button><button type="button" data-to="sos2">護照</button><button type="button" data-to="sos3">看病</button><button type="button" data-to="sos4">歧視</button><button type="button" data-to="sosSay">德文</button><button type="button" data-to="sosCard">紙卡</button></nav><div class="in">${sosHtml(byName)}${sayHtml()}${cardHtml(!!cardFile)}</div>`;
   if (homeOf()) $('#sos [data-find]').insertAdjacentHTML('afterend', '<button class="btn at" type="button" data-gohome="walk">走回住處</button>');
   sos.hidden = false; if (me) here(me, null); if (to) $('#' + to).scrollIntoView();
 }
@@ -819,6 +829,8 @@ $('#help').onclick = () => {
     <dl class="how"><dt>看地圖</dt><dd>一指移動，兩指縮放或旋轉。單手拿時，點兩下、第二下不放開，上下滑就能縮放。</dd>
     <dt>下方面板</dt><dd>手指放在橫槓或分類按鈕上，上滑打開清單，下滑收起來。再往下滑一次只剩橫槓，周圍的圖示也會藏起來，地圖看得更多。橫槓往上滑或點一下就回來。</dd>
     <dt>右下按鈕</dt><dd>放大、縮小、左右轉。「傾斜」按開後，上下拉滑桿調角度，下次打開會記得。地圖轉歪時會出現指北針，按一下轉回北方。</dd>
+    <dt>全部地點</dt><dd>左下角的按鈕。按下去，學校、吃喝、採買、交通、看病、辦事、景點的點會一起出現，顏色跟分類一樣。再按一次或選一個分類就恢復。</dd>
+    <dt>路線說明</dt><dd>算好路線後，按「收起」只留目的地和距離，按「展開」叫回來。按 × 才會結束路線。</dd>
     <dt>找地點</dt><dd>按上面的放大鏡，打中文、德文或「看醫生」「提款」都可以，德文字母不用打對；也能貼地址找街道，再放大地圖看門牌號碼。或點下面的分類，再點清單。不選分類時，地圖上只標重點地點的名字。按「今天有開」會藏起今天休息的地方，查不到時間的排在後面。</dd>
     <dt>找自己</dt><dd>按右下最底下的圓圈圖示，清單會改成由近到遠。沒網路也能定位。</dd>
     <dt>住的地方</dt><dd>打開宿舍卡片按「設為我住的地方」，或長按地圖上的那一棟，選「我住的地方」。設錯了，在收藏的「修改內容」換成別的類別就好。之後在「收藏」或緊急頁按「走回住處」就能算路，卡片上也會列出最近的公車站、超市和藥局。</dd>

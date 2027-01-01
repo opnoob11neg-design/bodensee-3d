@@ -2,7 +2,7 @@
 export const CHECKED = '2026-12-25';
 // [顯示的號碼, 撥出的號碼, 誰, 什麼時候打, 出處, 對過的日期（沒寫就用 CHECKED）]
 const T = (show, dial, who, when, src, day) => ({ show, dial, who, when, src, day });
-const N = '2026-12-26';
+const N = '2026-12-26', D = '2027-01-01';
 export const SOS = [
   ['救命', '先打電話，再看別的', [
     T('112', '112', '救護車、火警', '昏倒、胸痛、喘不過氣、大量出血、失火。免費。', '德國聯邦網路局'),
@@ -58,6 +58,16 @@ export const SOS = [
     T('07531 9782 233', '+4975319782233', '學生心理諮商（Seezeit）', 'DHBW 學生免費，內容保密，可以說英文。電話預約時間是週一 14:30–15:30，也可以寫信到 pbs-dhbw@seezeit.com。地點在拉芬斯堡 Rudolfstraße 19，Klösterle 223 室。2027 年 1 月 5 日起恢復服務。', 'Seezeit 官網', N),
     T('0800 1110111', '08001110111', '傾聽專線（TelefonSeelsorge）', '全天有人接，免費，不用說名字。只說德文。', 'TelefonSeelsorge 官網', N),
     { p: '半夜想說中文，就打給家人或朋友，台灣比德國快 7 小時（3 月底到 10 月底快 6 小時）。' }
+  ]],
+  ['被歧視時', '被罵、被威脅、被拒絕服務', [
+    { p: '有人動手、威脅你，或一直跟著你，先走到店裡或有人的地方，馬上打 110。不用跟對方吵。' },
+    { to: 'sosSay', t: '看「請幫我報警」的德文' },
+    { h: '離開危險以後' },
+    { ol: ['記下時間、地點、對方說的話和長相。受傷就拍照，再去看醫生，請醫生開證明。', '請看到的人留下姓名和電話。', '報案：去警察局，或用<a href="https://portal.onlinewache.polizei.de/" target="_blank" rel="noopener">線上報案</a>（要網路）。說清楚你覺得對方是因為你的外表或國籍才這樣做。', '在學校或宿舍發生，也告訴國際處。'] },
+    { at: '拉芬斯堡警察局' }, { at: '腓特烈港警察局' },
+    { h: '找人問、找人幫忙' },
+    T('0711 123 3990', '+497111233990', '巴登-符騰堡邦反歧視局', '路上、學校、工作都可以問，會幫你找附近的諮詢處。諮詢可以不說名字，也能先約翻譯。也可以寫信到 beratung@lads-bw.de。', '邦社會部官網', D),
+    { p: '找工作、購物、上健身房時被差別對待，也可以填<a href="https://www.antidiskriminierungsstelle.gov.de/DE/wir-beraten-sie/jetzt-kontakt-aufnehmen/jetzt-kontakt-aufnehmen-node.html" target="_blank" rel="noopener">聯邦反歧視局的表單</a>（德文，要網路）。路上被罵、犯罪和大學的事他們不處理。' }
   ]]
 ];
 const row = t => `<div class="tel"><a href="tel:${t.dial.replace(/ /g, '')}"><b>${t.show}</b><span>${t.who}</span></a><p>${t.when}</p><small>${t.day || CHECKED} 對過${t.src}</small></div>`;

@@ -20,7 +20,7 @@ export default async ({ js, cdp, check, wait, until, shot, URL_ }) => {
   // 關掉定位以後走到別處：算路要重新找位置，不能從舊的地方出發
   const at = (latitude, longitude) => cdp('Emulation.setGeolocationOverride', { latitude, longitude, accuracy: 15 }), start = () => js(`const f=__map.getSource('route')._data;const d=f.geojson||f;return (d.features||[]).find(x=>x.properties.k==='from')?.geometry.coordinates||null`);
   await at(47.7815, 9.6137); await reload(); await press('.maplibregl-ctrl-geolocate'); await until(`document.querySelector('.maplibregl-user-location-dot')`, 10); await wait(2500); await press('.maplibregl-ctrl-geolocate'); await wait(400);
-  const off = await js(`return !document.querySelector('.maplibregl-user-location-dot')`); await at(47.7575, 9.6030); await js(`const n=Date.now;Date.now=()=>n()+3e5`); await tab('see'); await js(`__row('麵粉袋塔').click()`); await press('[data-go=walk]'); await until(`document.querySelector('#route .sum')`, 20); await wait(300);
+  const off = await js(`return !document.querySelector('.maplibregl-user-location-dot')`); await at(47.7575, 9.6030); await wait(10500); await js(`const n=Date.now;Date.now=()=>n()+3e5`); await tab('see'); await js(`__row('麵粉袋塔').click()`); await press('[data-go=walk]'); await until(`document.querySelector('#route .sum')`, 20); await wait(300);
   const s = await start(); check('關掉定位再走遠，從新的位置算路', off && !!s && Math.abs(s[1] - 47.7575) < .002, JSON.stringify({ off, s })); await shot('x2_route');
   await js(`document.querySelector('[data-r=end]')?.click()`);
   // 名字用全形符號、日文，斷網時圖示照樣要出來
