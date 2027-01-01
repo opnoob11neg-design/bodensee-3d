@@ -166,3 +166,4 @@ h3.sec{display:flex;align-items:center;justify-content:space-between;gap:10px}.s
 .hr{padding:10px 0;border-bottom:1px solid var(--line)}.hr>div:first-child{display:flex;align-items:center;gap:10px}.hr b{flex:0 0 4.2em}.hr .seg{position:static;flex:1;margin:0;box-shadow:none}
 .ts{display:flex;align-items:center;gap:8px;margin-top:8px}#form .ts input{flex:1 1 0;width:auto;min-width:0;min-height:48px;margin:0;padding:0 8px;text-align:center;-webkit-appearance:none;appearance:none}.ts button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:18px}
 #form .hr+.src,#hrs+.src{margin-top:14px}
+#way .seg{position:static;margin:10px 0 0;box-shadow:none}#way .sum{margin:14px 0 0}#way ol{padding-left:24px}

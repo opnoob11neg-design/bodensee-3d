@@ -1,0 +1,21 @@
+// 宿舍到商學院的固定路線、宿舍卡、改名的收藏，由 test.mjs 呼叫（SLOT=1 ONLY=way node tools/test.mjs <截圖資料夾>）
+export default async ({ js, cdp, check, wait, until, shot, URL_ }) => {
+  const reload = async () => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); };
+  const press = q => js(`document.querySelector(${JSON.stringify(q)}).click()`), body = () => js(`return document.querySelector('#body').innerText.replace(/\\n+/g,' ')`), box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`);
+  const open = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await until(`document.querySelector('#hits [data-p]')`, 10); await wait(200); await press('#hits [data-p]'); await wait(400); };
+  const WAY = '從 Weingartshof 宿舍去商學院', rt = `__map.getSource('route').serialize().data.features`;
+  await js(`localStorage.setItem('fav',JSON.stringify([{x:9.60568,y:47.76265,n:'',m:'常搭',z:'Weingartshof 公車站（宿舍旁）'},{x:9.60310,y:47.75750,n:'我的窩',m:'',h:1}]))`); await reload();
+  await js(`const b=document.querySelector('[data-cat=fav]');if(b.getAttribute('aria-pressed')!=='true')b.click()`); await wait(300); const f = await body();
+  check('改過名字的公車站，收藏和筆記還在', f.includes('Weingartshof 公車站（Tettnanger Straße 宿舍旁）') && f.includes('常搭'), f); check('住在宿舍附近，收藏頁有去商學院的路', f.includes(WAY)); await shot('w1_fav');
+  await js(`[...document.querySelectorAll('#body .row')].find(r=>r.innerText.includes('改')||r.innerText.includes('Weingartshof 公車站')).click()`); await wait(300); check('舊收藏打得開新卡片', (await body()).includes('Ravensburg, Weingartshof') && (await body()).includes('Weinberg'), await body());
+  await open('學生宿舍 Weingartshof'); const d = await body(); check('宿舍卡分段都在', ['第一天要買', '拿鑰匙', '房間和設備', '東西壞了', 'eduroam', 'AppWash', '相關卡片'].every(k => d.includes(k)), d.slice(0, 300)); check('緊急維修電話能撥', await js(`return !!document.querySelector('#body a[href="tel:+4975319782888"]')`)); await shot('w2_dorm');
+  await js(`[...document.querySelectorAll('#body .row')].find(r=>r.innerText.includes('去商學院')).click()`); await wait(400);
+  for (const [m, n] of [['bus', 'Hirschgraben'], ['walk', 'Hindenburgstraße'], ['bike', 'Goetheplatz']]) for (const k of ['to', 'back']) {
+    await press(`[data-way=${m}]`); await press(`[data-wayd=${k}]`); const t = await js(`return document.querySelector('#way').innerText`); check(`路線步驟 ${m} ${k}`, t.includes(n) && await js(`return document.querySelectorAll('#way ol li').length`) >= 4 && await js(`return document.querySelector('[data-way=${m}]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-wayd=${k}]').getAttribute('aria-pressed')==='true'`), t);
+    await press('[data-wayshow]'); await wait(300); const L = await js(`return ${rt}.find(x=>x.properties.k==='go')?.geometry.coordinates`), [a, b] = [L?.[0], L?.at(-1)], dorm = k === 'to' ? a : b; check(`地圖上有線 ${m} ${k}`, L?.length > 20 && Math.abs(dorm[1] - 47.758) < .002 && !await js(`return document.querySelector('#sheet').classList.contains('open')`) && (await box()).includes(k === 'to' ? '宿舍去商學院' : '商學院回宿舍'), JSON.stringify([a, b])); if (k === 'to') { await wait(1200); await shot('w3_' + m); }
+    await press('[data-wayback]'); await wait(300); check(`回到步驟 ${m} ${k}`, (await body()).includes(WAY) && await js(`return document.querySelector('#sheet').classList.contains('open')`));
+  }
+  await press('[data-way=night]'); const n = await body(); check('末班車後怎麼回', ['01:35', '03:35', '00:35', '計程車'].every(k => n.includes(k)) && await js(`return !document.querySelector('[data-wayd]')`), n); await shot('w4_night'); await press('[data-wayshow]'); await wait(300); check('末班車後的線是走路回宿舍', (await box()).includes('商學院回宿舍：走路'), await box());
+  await press('[data-r=end]'); check('按叉叉就收掉線', await js(`return ${rt}.length`) === 0 && await box() === '');
+  await js(`document.querySelector('#grip').click()`); await wait(300); check('頁面不會左右捲', await js(`return document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#body').scrollWidth<=document.querySelector('#body').clientWidth`)); await js(`localStorage.removeItem('fav')`); await reload();
+};

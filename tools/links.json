@@ -267,7 +267,7 @@
 "公廁（拉芬斯堡車站第 1 月台）": "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/einkaufen/toiletten.php",
 "公廁（主廣場地下停車場）": "https://www.ravensburg.de/rv/kultur-freizeit-einkaufen/einkaufen/toiletten.php",
 "Hirschgraben 公車站（離拉芬斯堡校區最近）": "https://bodo.de/fahren/fahrplanauskunft/",
-"Weingartshof 公車站（宿舍旁）": "https://bodo.de/fahren/fahrplanauskunft/",
+"Weingartshof 公車站（Tettnanger Straße 宿舍旁）": "https://bodo.de/fahren/fahrplanauskunft/",
 "DHBW 腓特烈港校區（工程）": "https://www.ravensburg.dhbw.de/",
 "腓特烈港校區學生餐廳": "https://seezeit.com/essen/speiseplaene/mensa-friedrichshafen/",
 "腓特烈港校區圖書館": "https://www.ravensburg.dhbw.de/service-einrichtungen/bibliothek",
@@ -493,5 +493,11 @@
 "巴特瓦爾德塞車站": "https://www.bahnhof.de/bad-waldsee/abfahrt",
 "旺根車站": "https://www.bahnhof.de/wangen-allgaeu/abfahrt",
 "烏爾姆中央車站": "https://www.bahnhof.de/ulm-hbf/abfahrt",
-"拉芬斯堡外國人事務處：辦居留": "https://www.ravensburg.de/rv/buergerservice-verwaltung/stadtverwaltung/aemter/sachgebiete/oa-auslaenderbehoerde.php"
+"拉芬斯堡外國人事務處：辦居留": "https://www.ravensburg.de/rv/buergerservice-verwaltung/stadtverwaltung/aemter/sachgebiete/oa-auslaenderbehoerde.php",
+"Bäckerei Schwendinger 麵包店（拉芬斯堡）": "https://www.schwendinger-brot.de/kontakt/",
+"Fugel’s 農家酒館（拉芬斯堡南邊）": "https://fugels-besenwirtschaft.de/",
+"Dr. Fischer & Dr. Keßler 家庭醫生（拉芬斯堡 Oberzell）": "https://www.praxis-fischer-kessler.de/",
+"儲蓄銀行 Sparkasse（拉芬斯堡白瑟瑙）": "https://www.sparkasse.de/standorte/filialen/kreissparkasse-ravensburg-filiale-weissenau-14522",
+"Weinberg 公車站（Weingartshof 宿舍旁）": "https://bodo.de/fahren/fahrplanauskunft/",
+"從 Weingartshof 宿舍去商學院": "https://bodo.de/fahren/fahrplanauskunft/"
 }

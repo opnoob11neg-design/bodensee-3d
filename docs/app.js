@@ -57,7 +57,7 @@ const style = {
     // 湖區以外只有 z9 的資料，放大時拿來墊底，遠方的山才不會是空的
     wide: { type: 'vector', tiles: ['bodensee://map/{z}/{x}/{y}'], maxzoom: 9, bounds: WIDE },
     dem, shade: { ...dem },
-    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.filter(p => !p.off).map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key, near: p.near || 0, s: p.s || '' } })) } },
+    places: { type: 'geojson', data: { type: 'FeatureCollection', features: places.filter(p => !p.off && !p.way).map(p => ({ type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { cat: p.cat, name: short(p.zh), key: p.key, near: p.near || 0, s: p.s || '' } })) } },
     landmarks: { type: 'geojson', data: landmarks, tolerance: 0, maxzoom: 16 },
     route: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     favs: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
@@ -264,7 +264,7 @@ const favRow = (f, at) => `<button class="row" type="button" ${at} style="--c:${
 let sorting = false;
 function renderFav() {
   const H = homeOf(), rest = favs.filter(f => f !== H); if (rest.length < 2) sorting = false;
-  const top = H ? favRow(H, `data-fav="${favs.indexOf(H)}"`) + '<div class="acts"><button class="btn main" type="button" data-gohome="walk">走回住處</button><button class="btn" type="button" data-gohome="bike">騎回住處</button></div>'
+  const top = H ? favRow(H, `data-fav="${favs.indexOf(H)}"`) + '<div class="acts"><button class="btn main" type="button" data-gohome="walk">走回住處</button><button class="btn" type="button" data-gohome="bike">騎回住處</button></div>' + (Math.hypot((H.x - 9.60304) * 74900, (H.y - 47.75745) * 111200) < 300 ? rows([byName['從 Weingartshof 宿舍去商學院']]) : '')
     : favs.length ? '<p class="sub">還沒設住處。打開你住的地方，按「設為我住的地方」。</p><div class="acts"><button class="btn" type="button" data-home>找宿舍</button></div>' : '';
   const list = rest.map((f, k) => !sorting ? favRow(f, `data-fav="${favs.indexOf(f)}"`) : `<div class="row sort" style="--c:#946200"><span><b>${esc(titleOf(f))}</b></span><button class="btn" type="button" data-up="${k}" aria-label="往上移"${k ? '' : ' disabled'}>↑</button><button class="btn" type="button" data-down="${k}" aria-label="往下移"${k < rest.length - 1 ? '' : ' disabled'}>↓</button></div>`).join('');
   $('#body').innerHTML = (favs.length ? top + list + (rest.length > 1 ? `<div class="acts"><button class="btn" type="button" data-sort>${sorting ? '排好了' : '調整順序'}</button></div>` : '') : '<p class="sub">還沒有收藏。打開地點卡片按「收藏」，或長按地圖加自己的點。</p><p class="sub">先設好你住的地方，迷路時按一下就能算路回去。</p><div class="acts"><button class="btn main" type="button" data-home>找宿舍</button></div>')
@@ -494,12 +494,28 @@ function show(p) {
   const maps = isIOS ? `https://maps.apple.com/?q=${encodeURIComponent(p.de)}&ll=${p.lat},${p.lon}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   const d = km(dist(p));
   $('#body').innerHTML = `${backBtn()}<p class="tag" style="--c:${CATS[p.cat][1]}">${CATS[p.cat][0]}</p><h2>${esc(p.zh)}</h2><p lang="de">${esc(p.de)}${d ? `・離你 ${d}` : ''}</p>
-    ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
+    ${favBox(p)}${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}${p.way ? '<div id="way"></div>' : ''}
     <dl>${p.addr ? `<dt>地址</dt><dd lang="de">${esc(p.addr)}</dd>` : ''}${hoursRow(p)}${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}</dl>
     ${p.go ? `<h3>往哪裡、多久一班</h3><ul class="go">${p.go.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="sub">班次不是即時的，出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。</p>` : ''}${p.off ? '<p class="sub">這裡在離線地圖的範圍外，到那邊要用線上地圖。</p>' : ''}
-    <div class="acts">${p.off ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button>${webBtn(p)}<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a></div>${isHome(p) ? '<div id="near"></div>' : ''}
+    ${(p.sec || []).map(([t, L]) => `<h3>${esc(t)}</h3><ul class="go">${L.map(x => `<li>${phone(esc(x))}</li>`).join('')}</ul>`).join('')}${p.see ? `<h3>相關卡片</h3>${rows(p.see.map(z => byName[z]))}` : ''}
+    <div class="acts">${p.off || p.way ? '' : '<button class="btn main" type="button" data-go="walk">走過去</button><button class="btn" type="button" data-go="bike">騎過去</button><button class="btn" type="button" data-fly>在地圖上看</button>'}${favOf(p) ? '' : '<button class="btn" type="button" data-edit>☆ 收藏</button>'}${p.way ? '' : homeBtn(p)}${hoursBtn(p)}${p.addr ? '<button class="btn" type="button" data-copy>複製地址</button>' : ''}<button class="btn" type="button" data-share>分享</button>${webBtn(p)}${p.way ? '' : `<a class="btn" href="${maps}" target="_blank" rel="noopener">用 ${isIOS ? 'Apple' : 'Google'} 地圖導航</a>`}</div>${isHome(p) ? '<div id="near"></div>' : ''}
     ${stale(p) ? '<p class="src old"><b class="no">太久沒確認</b>去之前先上網查。</p>' : ''}<p class="src"><b class="${p.ok ? 'yes' : 'no'}">${p.ok ? '已查證' : '未能查證'}</b>${p.ok ? `${p.d || checked} 對過${esc(p.ok)}。時間可能變動，去之前先確認。` : `${p.d || checked} 找不到官方資料可以對，內容來自${esc(p.src)}，去之前一定要再確認。`}${p.hd ? '你改的時間不算在內。' : ''}</p>`;
+  if (p.way) drawWay(p);
   $('#body').scrollTop = 0; if (isHome(p)) nearHome(p);
+}
+const phone = s => s.replace(/\+49[\d ]{8,}\d/, n => `<a href="tel:${n.replace(/ /g, '')}">${n}</a>`);
+// 固定路線卡（宿舍到商學院）：路線和步驟都寫在卡片裡，不用算路，斷網也能看
+const WAYS = { bus: '公車', walk: '走路', bike: '單車', night: '末班車後' }; let wayM = 'bus', wayD = 'to';
+const wayLeg = p => p.way[wayM][wayD] || p.way[wayM].back;
+function drawWay(p) {
+  const w = wayLeg(p), one = !p.way[wayM].to, tab = (k, n, on) => `<button type="button" data-${k}="${n[0]}" aria-pressed="${on}">${n[1]}</button>`;
+  $('#way').innerHTML = `<div class="seg" role="group" aria-label="怎麼去">${Object.entries(WAYS).map(n => tab('way', n, n[0] === wayM)).join('')}</div>${one ? '' : `<div class="seg" role="group" aria-label="方向">${[['to', '去學校'], ['back', '回宿舍']].map(n => tab('wayd', n, n[0] === wayD)).join('')}</div>`}<p class="sum"><b>${esc(w.sum)}</b></p><ol class="go">${w.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol><div class="acts"><button class="btn main" type="button" data-wayshow>在地圖上看這條路</button></div>${w.when ? `<h3>多久一班</h3><ul class="go">${w.when.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="sub">${wayM === 'bus' ? '班次是 2027 年 1 月查的，國定假日照週日開。出門前用 <a href="https://bodo.de/fahren/fahrplanauskunft/" target="_blank" rel="noopener">bodo 官網</a> 查當天時間（要網路）。' : '路燈和路況照開放地圖的資料寫，沒有實地走過。下雪結冰時建議搭公車。'}</p>`;
+}
+function showWay(p) {
+  const { line, sum } = wayLeg(p), a = line[0], b = line.at(-1), name = wayM === 'night' || wayD === 'back' ? '商學院回宿舍' : '宿舍去商學院';
+  endTrip(); perch(null); path = { a, b, line, own: false }; draw({ parts: [{ line }], a, b, from: a, to: b, gap: [0, 0] });
+  panel(`${X}<b>${name}：${WAYS[wayM === 'night' ? 'walk' : wayM]}</b><p>${esc(wayM === 'night' ? p.way.walk.back.sum : sum)}</p><div class="acts"><button class="btn main" type="button" data-wayback="${p.id}">看步驟</button><button class="btn" type="button" data-r="all">看全程</button></div><p class="src">白圈是起點，藍圈是終點。以現場標誌為準。</p>`);
+  openSheet(false); overview();
 }
 function fly(p) {
   openSheet(false);
@@ -532,6 +548,8 @@ $('#body').onclick = async e => {
   const seg = e.target.closest('[data-reg]'); if (seg) { setReg(seg.dataset.reg); render(); return; }
   const kd = e.target.closest('[data-kind]'); if (kd) { kind = kd.dataset.kind; applyFilter(); render(); return; }
   if (e.target.closest('[data-open]')) { openNow = !openNow; applyFilter(); render(); return; }
+  const wt = e.target.closest('[data-way],[data-wayd]'); if (wt) { if (wt.dataset.way) wayM = wt.dataset.way; else wayD = wt.dataset.wayd; drawWay(current); $(wt.dataset.way ? `[data-way=${wayM}]` : `[data-wayd=${wayD}]`).focus({ preventScroll: true }); return; }
+  if (e.target.closest('[data-wayshow]')) return showWay(current);
   if (row) enter(places[row.dataset.id], peek);
   else if (e.target.closest('.back')) goBack();
   else if (e.target.closest('[data-fav]')) enter(asPlace(favs[e.target.closest('[data-fav]').dataset.fav]), peek);
@@ -579,7 +597,7 @@ map.on('click', e => {
 // 德文不用打對：ä=a=ae、ß=ss、Straße=Str.=strasse
 const norm = s => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/str(a|as|ass|asse)?(?![a-z])/g, 'str').replace(/[^\p{L}\p{N}]+/gu, '');
 const same = SAME.map(([w, r]) => [w.split(' ').map(norm), r]);
-const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, p.s, CATS[p.cat][0]].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || (typeof r === 'function' ? r(p) : r.test?.(p.zh))).flatMap(s => s[0]) }));
+const hay = places.map(p => ({ p, zh: norm(p.zh), de: norm(p.de), all: norm([p.zh, p.de, p.addr, p.s, CATS[p.cat][0], p.way ? '上學路線|通學|末班車' : ''].join('|')), addr: norm(p.addr || ''), words: same.filter(([, r]) => r === p.cat || (typeof r === 'function' ? r(p) : r.test?.(p.zh))).flatMap(s => s[0]) }));
 let streets = null; const loadStreets = () => streets ??= fetch('streets.json').then(r => r.json()).then(j => j.s.map(([n, t, x, y]) => ({ n, t: j.towns[t], x, y, far: Math.hypot((x - HOME.center[0]) * .67, y - HOME.center[1]), k: norm(n), all: norm(n + j.towns[t]) }))).catch(() => { streets = null; return []; });
 const score = (h, t) => h.zh.startsWith(t) || h.de.startsWith(t) || h.words.some(w => w === t) ? 0 : h.zh.includes(t) || h.de.includes(t) ? 2 : h.words.some(w => w.startsWith(t) || (t.length > 1 && t.includes(w) && w.length > 1)) ? 3 : h.all.includes(t) ? 4 : 99;
 // 整段德國地址貼進來也要找得到街道：拿掉郵遞區號和門牌，城市名換成清單裡的中文
@@ -692,6 +710,7 @@ function locate() {
     e => { if (trip === t) ask(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置，或直接在地圖上選。' : '暫時收不到 GPS，可以到戶外再試，或直接在地圖上選。'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
 }
 box.onclick = e => {
+  const wb = e.target.closest('[data-wayback]'); if (wb) { if (current !== places[wb.dataset.wayback]) enter(places[wb.dataset.wayback]); openSheet(true); return; }
   const w = e.target.closest('[data-warm]'); if (w) { enter(places[w.dataset.warm]); openSheet(true); return; }
   const s = e.target.closest('[data-start]'); if (s) { const [n, p] = starts()[s.dataset.start]; startAt(p, n); compute(); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
@@ -832,6 +851,8 @@ if ('serviceWorker' in navigator) {
     if (r.waiting && had) tell(r.waiting);
     r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && had) tell(w); }); });
   }).catch(e => console.warn('sw', e.message));
+  // 更新後說一次多了什麼；第一次用的人不用看
+  try { if (localStorage.getItem('news') !== '2.0') { localStorage.setItem('news', '2.0'); if (had) toast('新增：宿舍附近和上學路線，點這裡看', () => { $('#toast').classList.remove('on'); enter(byName['從 Weingartshof 宿舍去商學院'], peek); openSheet(true); }); } } catch {}
   if (had) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
 }
 navigator.storage?.persist?.().catch(() => {});
