@@ -3,10 +3,12 @@
 查詢（out center）：nwr[highway=bus_stop]、nwr[shop=supermarket]、nwr[amenity=pharmacy]，範圍 47.53,9.24,47.95,9.87"""
 import sys, json, math, pathlib
 E = json.load(open(sys.argv[1], encoding='utf-8'))['elements']; out = {'b': [], 's': [], 'p': []}
+# 不是一般超市的不列；拉芬斯堡的 St. Georg Apotheke 在藥局名錄查不到（2027-01-01）
+SKIP = {'Italmarket', 'Lorenz Bahlsen Snack-World', 'Blumengärtnerei', 'Fondue-Stube', 'Weltladen', 'Finkbeiner Getränke-Fachmarkt', 'St. Georg Apotheke'}
 d = lambda a, b: math.hypot((a[1]-b[1]) * 74900, (a[2]-b[2]) * 111200)
 for e in sorted(E, key=lambda e: (e['type'], e['id'])):
     t = e.get('tags', {}); c = e if 'lat' in e else e.get('center'); n = t.get('name') or t.get('brand')
-    if not c or not n or t.get('disused') == 'yes' or t.get('access') == 'private': continue
+    if not c or not n or n.strip() in SKIP or t.get('disused') == 'yes' or t.get('access') == 'private': continue
     k = 'b' if t.get('highway') == 'bus_stop' else 's' if t.get('shop') == 'supermarket' else 'p' if t.get('amenity') == 'pharmacy' else None
     if not k or not (9.24 <= c['lon'] <= 9.87 and 47.53 <= c['lat'] <= 47.95): continue
     x = [n.strip(), round(c['lon'], 5), round(c['lat'], 5)]
