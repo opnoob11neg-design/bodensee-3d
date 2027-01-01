@@ -308,11 +308,14 @@ async function nearHome(p) {
   let R = null; if (inArea([p.lon, p.lat])) { at.innerHTML = '<h3>離住處最近的</h3><p class="sub">計算走路距離中…</p>'; R = await loadRouter().catch(() => null); }
   const hits = [];
   for (const [L, k, n, same] of [[N.b, 'b', '公車站', q => q.cat === 'move' && /公車站/.test(q.zh)], [N.s, 's', '超市', q => q.s === '超市食品'], [N.p, 'p', '藥局', q => q.s === '藥局'], [gp, 'g', '家醫科（要先預約）']]) {
-    const C = L.map(s => [m(s[1], s[2]), s]).sort((a, b) => a[0] - b[0]); let best = null;
-    // 走路不會比直線短，所以直線已經超過目前最短的走路距離就不用再算
-    if (R) for (const [d, s] of C) { if (best && d >= best.d || d > 12) break; await new Promise(r => setTimeout(r)); if (!at.isConnected) return; const w = R.find([p.lon, p.lat], [s[1], s[2]], 'walk'); if (!w.error && (!best || w.m / 1000 < best.d)) best = { d: w.m / 1000, min: w.min, s }; }
-    best ??= { d: C[0][0], s: C[0][1] }; const s = best.s, c = s[3] || places.find(q => same(q) && Math.hypot((q.lon - s[1]) * .674, q.lat - s[2]) * 111.2 < .07);
-    hits.push({ ...best, n, p: c || { pin: 1, plain: 1, zh: k === 'b' ? `${s[0]} 公車站` : s[0], de: `${n}・OpenStreetMap 的資料，沒有另外查證`, lat: s[2], lon: s[1] } });
+    const C = L.map(s => [m(s[1], s[2]), s]).sort((a, b) => a[0] - b[0]), want = k === 's' ? 4 : 1; let best = []; // 超市列四家，其他列一家
+    // 走路不會比直線短，所以直線已經超過目前最遠的那一家就不用再算
+    if (R) for (const [d, s] of C) { if (best.length === want && d >= best.at(-1).d || d > 12) break; await new Promise(r => setTimeout(r)); if (!at.isConnected) return; const w = R.find([p.lon, p.lat], [s[1], s[2]], 'walk'); if (!w.error) best = [...best, { d: w.m / 1000, min: w.min, s }].sort((a, b) => a.d - b.d).slice(0, want); }
+    if (!best.length) best = C.slice(0, want).map(([d, s]) => ({ d, s }));
+    for (const h of best) {
+      const s = h.s, c = s[3] || places.filter(same).map(q => [Math.hypot((q.lon - s[1]) * .674, q.lat - s[2]) * 111.2, q]).filter(x => x[0] < .07).sort((a, b) => a[0] - b[0])[0]?.[1];
+      hits.push({ ...h, n, p: c || { pin: 1, plain: 1, zh: k === 'b' ? `${s[0]} 公車站` : s[0], de: `${n}・OpenStreetMap 的資料，沒有另外查證`, lat: s[2], lon: s[1] } });
+    }
   }
   if (!at.isConnected || current !== p) return; nearHits = hits;
   at.innerHTML = `<h3>離住處最近的</h3>${hits.map((h, i) => `<button class="row" type="button" data-near="${i}" style="--c:#17465c"><span><b>${esc(h.p.zh)}</b><small>${h.n}${h.min == null ? '・直線距離' : `・走路約 ${hm(h.min)}`}</small></span><span class="d">${km(h.d)}</span></button>`).join('')}<p class="src">${hits.every(h => h.min != null) ? '照實際走路的距離排。' : '直線距離的那幾項，實際走路會比較遠。'}家醫科只從這張地圖收錄的診所裡找。有沒有開、公車班次，出門前先查。</p>`;

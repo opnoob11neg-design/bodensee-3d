@@ -7888,12 +7888,12 @@
 "de": "EDEKA Pfleghar",
 "lat": 47.73748,
 "lon": 9.60283,
-"addr": "Tettnanger Straße 360/1, 88214 Ravensburg",
-"hours": "",
+"addr": "Tettnanger Straße 360, 88214 Ravensburg",
+"hours": "週一到週六 07:00–20:00\n週日、國定假日 休息",
 "tel": "",
-"note": "在宿舍南邊的 Oberhofen，直線約 2.2 公里。",
-"ok": "",
-"url": ""
+"note": "在 Oberhofen，從 Weingartshof 宿舍往南走約 2.4 公里。",
+"ok": "業者官網",
+"url": "https://www.edeka.de/maerkte/034857/"
 },
 {
 "cat": "shop",
