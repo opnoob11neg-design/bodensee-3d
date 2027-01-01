@@ -648,10 +648,11 @@ const X = '<button class="x" type="button" data-r="end" aria-label="結束路線
 const startAt = (p, name, keep = false) => { from = p; fromName = name; keepFrom = keep; };
 function endTrip() { if (trip || !keepFrom) { from = null; keepFrom = false; } trip = path = null; // 看固定路線時按的「從這裡出發」要留給下一趟
   picking = null; draw(null); panel(''); }
-// 常用出發點：住處和校區；目的地就是那裡時不列
+// 常用出發點：住處、Weingartshof 宿舍、商學院；目的地就是那裡時不列，住處就在宿舍時只列住處
 function starts() {
-  const f = homeOf(), c = byName['DHBW 拉芬斯堡校區（商學）'];
-  return [f && ['住處', [f.x, f.y]], ['校區', [c.lon, c.lat]]].filter(s => s && inArea(s[1]) && Math.hypot((s[1][0] - trip.p[0]) * .67, s[1][1] - trip.p[1]) * 111200 > 60);
+  const at = z => [byName[z].lon, byName[z].lat], gap = (a, b) => Math.hypot((a[0] - b[0]) * .67, a[1] - b[1]) * 111200;
+  const f = homeOf(), h = f && [f.x, f.y], d = at('學生宿舍 Weingartshof（拉芬斯堡）');
+  return [h && ['住處', h], !(h && gap(h, d) < 150) && ['學生宿舍（Weingartshof）', d, 150], ['商學院', at('DHBW 拉芬斯堡校區（商學）')]].filter(s => s && inArea(s[1]) && gap(s[1], trip.p) > (s[2] || 60));
 }
 const quick = () => starts().map(([n], i) => `<button class="btn" type="button" data-start="${i}">從${n}出發</button>`).join('');
 function ask(why) { // 沒有可用的出發點
