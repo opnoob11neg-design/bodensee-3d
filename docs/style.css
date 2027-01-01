@@ -84,6 +84,7 @@ progress{width:100%;height:14px;accent-color:var(--lake)}
 #route .tip,#route .off{color:var(--warn);font-weight:600}
 #route .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}
 #route:not(.lost) .off,#route:not(.lost) [data-r=again]{display:none}
+body:not(.routing) #undoFly:not([hidden])~#toast{top:calc(122px + var(--st))}
 .routing #toast{top:calc(260px + var(--st))}
 @media(max-width:799px){.sheet-open #route{visibility:hidden}}
 #route .dash{display:inline-block;width:30px;margin-right:8px;border-top:4px dashed #1a56d6;vertical-align:middle}
