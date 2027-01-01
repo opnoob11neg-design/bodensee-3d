@@ -3,7 +3,8 @@
 # 最後一行是 SHIPPED 才算完成。FAILED 表示沒上線；LIVE-FAILED 表示已上線但線上檢查沒過。
 set -u; unset ONLY; B=https://opnoob11neg-design.github.io/bodensee-3d; HERE=$(cd "$(dirname "$0")/.." && pwd)
 [ -z "$(git -C "$HERE" status --porcelain --untracked-files=no)" ] || { echo 還有沒提交的修改; echo FAILED; exit 1; }
-W=$(mktemp -d); git clone -q "$HERE" "$W/c" && cd "$W/c" || { echo FAILED; exit 1; }
+[ "$(df -Pk "${TMPDIR:-/tmp}" | awk 'NR==2{print $4}')" -gt 3000000 ] || { echo 硬碟空間不到 3 GB，先清出空間; echo FAILED; exit 1; }
+W=$(mktemp -d); trap 'cd /; rm -rf "${W:?}/c"' EXIT; git clone -q "$HERE" "$W/c" && cd "$W/c" || { echo FAILED; exit 1; }
 git remote set-url origin "$(git -C "$HERE" remote get-url origin)"; git fetch -q origin || { echo 連不上 GitHub; echo FAILED; exit 1; }
 git merge-base --is-ancestor origin/main HEAD || { echo 線上有別的更新，要先合併; echo FAILED; exit 1; }
 for t in test-hours test-favs test-route test-download; do node tools/$t.mjs > "$W/$t.txt" 2>&1 || { tail -3 "$W/$t.txt"; echo FAILED; exit 1; }; done

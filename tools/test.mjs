@@ -2,6 +2,8 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), shots = process.argv[2], SLOT = +process.env.SLOT || 0, PORT = 8797 + SLOT * 10, DBG = (process.argv[3] ? 9338 : 9337) + SLOT * 10, LIVE = process.argv[3], URL_ = LIVE || `http://localhost:${PORT}/`;
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
+// 測試中斷時設定檔會留下來（每個約 200 MB），開始前先清掉三小時以前的
+for (const d of fs.readdirSync(os.tmpdir())) if (/^bodensee-test-\w{6}$/.test(d)) try { const f = path.join(os.tmpdir(), d); if (Date.now() - fs.statSync(f).birthtimeMs > 108e5) fs.rmSync(f, { recursive: true, force: true }); } catch {}
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bodensee-test-')), wait = ms => new Promise(r => setTimeout(r, ms));
 let srv = spawn(process.execPath, [path.join(here, 'serve.mjs'), PORT]);
 const br = spawn(exe, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--window-size=412,915', 'about:blank']);
