@@ -81,4 +81,27 @@ export default async ({ U, s, mob, find, until, tap, shot, ok, log, wait }) => {
     ok('分享選單是那份 PDF', (await find("label CONTAINS '緊急紙卡'")).length); let save = false; for (let i = 0; i < 4 && !save; i++) { save = await tap("label CONTAINS '儲存到「檔案」' OR label CONTAINS '儲存到檔案' AND visible == 1", 3); if (!save) { await shot('C_more'); await tap("label == '檢視較多' AND visible == 1", 1); await mob('swipe', { direction: 'up' }).catch(() => {}); await wait(1500); } }
     ok('選儲存到檔案', save); await wait(5000); await shot('C_files'); ok('按儲存', await tap("label IN {'儲存','Save'} AND type == 'XCUIElementTypeButton'", 10)); await wait(4000); await shot('C_done'); await press(B('關閉'), 4);
   });
+  // 這次新加的卡：搜尋、打開、內容、電話連結、版面
+  const look = async (q, name, want) => {
+    if (!(await find(B('搜尋地點和街道'))).length) { await press(B('關閉'), 2); await press(B('取消'), 2); }
+    ok('打開搜尋 ' + name, await press(B('搜尋地點和街道'))); const [f] = await until(FIELD, 8); await s('POST', `/element/${f}/clear`, {}).catch(() => {}); await s('POST', `/element/${f}/value`, { text: q, value: [...q] }); await wait(2500); await shot('N_s_' + name);
+    const hit = (await until(`label BEGINSWITH '${name}' AND visible == 1 AND NOT type IN {'XCUIElementTypeTextField','XCUIElementTypeSearchField'}`, 8))[0]; ok('搜得到 ' + name, hit); if (!hit) return;
+    await s('POST', `/element/${hit}/click`, {}); await wait(2500); await shot('N_' + name); await safe(name);
+    const x = await s('GET', '/source'); for (const w of want) ok(`「${name}」有「${w}」`, x.includes(w));
+  };
+  await part('新卡', async () => {
+    await look('安全提醒', '安全提醒', ['遇到種族歧視', '711 1233990', '假警察', '待在有燈']);
+    ok('安全提醒沒有多餘的導航按鈕', !(await s('GET', '/source')).includes('地圖導航')); for (let i = 0; i < 3; i++) { await drag(780, 420); await wait(900); await shot('N_安全提醒_捲' + i); }
+    await look('腓特烈港市區車站', '腓特烈港市區車站', ['安全提醒', 'Uferpark']); await look('烏爾姆中央車站', '烏爾姆中央車站', ['Lederhof']); await look('去巴塞爾', '去巴塞爾', ['Dreirosenanlage']);
+    await look('Carnet', 'Carnet Döner', ['Mariatal']); await look('Blöckle', 'Blöckle', ['抱石館']); await look('CHG Arena', 'CHG Arena', ['溜冰場']);
+  });
+  await part('新功能', async () => {
+    await look('Weingartshof', '學生宿舍 Weingartshof', ['Saumweg']); const h = await reveal(B('設為我住的地方')); ok('看得到設為住處', h); if (h) { await s('POST', `/element/${h}/click`, {}); await wait(3000); }
+    await until("label CONTAINS '照實際走路的距離排'", 30); const x = await s('GET', '/source'); for (const w of ['Kaufland', 'NAR', 'Edeka Pfleghar', 'Norma', 'Hausarztpraxis Weber', '走路約']) ok(`離住處最近的有「${w}」`, x.includes(w)); await reveal("label CONTAINS 'NAR 超市' AND visible == 1"); await shot('F_near');
+    await look('Kaufland', 'Kaufland（拉芬斯堡南邊）', ['07:00']); const g = await reveal(B('走過去')); if (g) await s('POST', `/element/${g}/click`, {}); ok('路線算出來，有收起', (await until(B('收起'), 60)).length); await shot('F_route'); await safe('路線');
+    if (!(await find(B('換出發點'))).length) { const st = (await find("label BEGINSWITH '從' AND label ENDSWITH '出發' AND type == 'XCUIElementTypeButton' AND visible == 1"))[0]; if (st) { await s('POST', `/element/${st}/click`, {}); await wait(3000); } }
+    await press(B('收起')); ok('收起後出發點不見了', !(await find(B('換出發點'))).length && (await find(B('展開'))).length); await shot('F_route_mini'); await press(B('展開')); ok('展開後又看得到', (await find(B('換出發點'))).length); await press(B('結束路線')); ok('路線框關掉了', !(await find(B('收起'))).length);
+    if (!(await find(B('全部地點'))).length) { await drag(330, 800); await wait(1200); } ok('按全部地點', await press(B('全部地點'), 6)); await shot('F_all'); await safe('全部地點'); ok('有顯示全部的提示', (await s('GET', '/source')).includes('顯示全部')); await press(B('全部地點'), 6);
+    await press(B('緊急')); ok('按歧視', await press(B('歧視'))); await wait(1500); await shot('F_bias'); await safe('被歧視時'); const y = await s('GET', '/source'); for (const w of ['被歧視時', '0711 123 3990', '線上報案']) ok(`緊急頁有「${w}」`, y.includes(w)); await press(B('關閉'));
+  });
 };

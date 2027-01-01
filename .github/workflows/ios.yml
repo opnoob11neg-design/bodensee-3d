@@ -1,9 +1,9 @@
 name: iphone-simulator
-on: { workflow_dispatch: {} }
+on: { push: { branches: [ios-test] } }
 permissions: { contents: read }
 jobs:
   sim:
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15-intel, ios: 18, n: a }, { os: macos-15-intel, ios: 18, n: b } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15-intel, ios: 18, n: a }, { os: macos-15-intel, ios: 18, n: b }, { os: macos-15-intel, ios: 26, n: c }, { os: macos-26, ios: 26, n: d } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 80
     steps:
