@@ -2,7 +2,7 @@
 export default async ({ js, cdp, check, wait, until, shot, URL_ }) => {
   const reload = async () => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: URL_ }); await until('window.__map?.loaded()', 30); };
   const press = q => js(`document.querySelector(${JSON.stringify(q)}).click()`), body = () => js(`return document.querySelector('#body').innerText.replace(/\\n+/g,' ')`), box = () => js(`const b=document.querySelector('#route');return b.hidden?'':b.innerText.replace(/\\n+/g,' ')`);
-  const open = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await until(`document.querySelector('#hits [data-p]')`, 10); await wait(200); await press('#hits [data-p]'); await wait(400); };
+  const open = async q => { await js(`document.querySelector('#find').click();const i=document.querySelector('#q');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))`); await until(`document.querySelector('#hits [data-p],#hits [data-f]')`, 10); await wait(200); await press('#hits [data-p],#hits [data-f]'); await wait(400); };
   const WAY = '從 Weingartshof 宿舍去商學院', rt = `__map.getSource('route').serialize().data.features`;
   await js(`localStorage.setItem('fav',JSON.stringify([{x:9.60568,y:47.76265,n:'',m:'常搭',z:'Weingartshof 公車站（宿舍旁）'},{x:9.60310,y:47.75750,n:'我的窩',m:'',h:1}]))`); await reload();
   await js(`const b=document.querySelector('[data-cat=fav]');if(b.getAttribute('aria-pressed')!=='true')b.click()`); await wait(300); const f = await body();
