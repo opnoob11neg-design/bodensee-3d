@@ -286,7 +286,7 @@ for zh, de, lat, lon, note, how, tick, web, s, ex in T['cities']:
     far = '（' in zh and '（轉車）' not in zh; src = {'bus': 'FlixBus 官網和', 'fmm': '梅明根機場官網和', 'uk': '英國政府官網和'}.get(web, '') + ('德國鐵路車站官網和' if ex and '德國鐵路車站官網' in ''.join(ex) else '') + '公開時刻表'
     add('move', '去' + zh, de, lat, lon, note, ok=src, d='2027-01-01', off=1, s=s, web=T['web'][web], see=[ABROAD] if far else [],
         sec=[['怎麼去', how + ['車程是 ' + T['how'] + '，假日和施工時會不一樣。出發前到官網查班次和票價']], ['車票', tick]] + ([['去看什麼', [sight(*x) for x in SEE[zh]] + ['要不要預約、哪天休館，去之前看官網']]] if zh in SEE else []) + ([['在這裡轉車', ex]] if ex else []))
-add('move', ABROAD, 'Reisen ins Ausland', 47.78495, 9.60672, '去其他國家之前看一次。', ok='柏林移民局、瑞士移民署、歐盟和 FlixBus 官網', d='2027-01-01', off=1, s='鄰國', web=T['web']['bus'], sec=[
+add('move', ABROAD, 'Reisen ins Ausland', 47.78495, 9.60672, '去其他國家之前看一次。', ok='柏林移民局、瑞士移民署、歐盟和 FlixBus 官網', d='2027-01-01', off=1, info=1, s='鄰國', web=T['web']['bus'], sec=[
  ['證件', ['帶護照正本和德國的長期簽證或居留卡正本，兩樣都要在有效期內。照片或影本不能代替', '拿德國長期簽證或居留卡，可以去其他申根國家，每 180 天最多 90 天。這張地圖寫到的國家除了英國都是申根國家', '英國不是申根國家，入境規定另外查，看「去倫敦」那張卡', '申根國家之間有時也會查證件，火車和巴士上都可能遇到']],
  ['上網', ['歐盟國家和列支敦斯登：德國門號通常可以照國內方案上網，出發前看一下自己方案的漫遊流量', '瑞士和英國不在歐盟的漫遊規定裡，流量可能很貴。先查自己的方案，沒有包含就關掉數據漫遊', '腓特烈港、康士坦茲這些靠湖的地方，手機可能會自己連到瑞士的訊號']],
  ['錢', ['用歐元：法國、奧地利、義大利、荷蘭、比利時、西班牙、斯洛伐克', '不用歐元：瑞士和列支敦斯登（瑞士法郎）、捷克（克朗）、波蘭（茲羅提）、匈牙利（福林）、英國（英鎊）', '刷卡時如果問要用歐元還是當地貨幣，選當地貨幣']],
@@ -389,8 +389,13 @@ for p in P:
 assert len({p['zh'] for p in P}) == len(P)
 assert not (bad := {z for p in P for z in p.get('see', [])} - {p['zh'] for p in P}), bad
 P.sort(key=lambda p: p['lat'] < 47.74 or p['lat'] > 47.85)  # 朋友在拉芬斯堡上課，拉芬斯堡和魏恩加滕排前面
+# 治安提醒（safety.json）：只寫警方、市府或聯邦資料點名過的地點，不用族裔或難民人數判斷
+SAFE, SF = '安全提醒（扒手、腳踏車、詐騙、歧視）', json.loads((here / 'safety.json').read_text(encoding='utf-8'))
+add('health', SAFE, 'Sicherheit', 47.7785, 9.6125, '出門前看一次。', ok='警方、市府和反歧視局官網', d='2027-01-01', off=1, info=1, r='rv', s='醫院和報警', sec=SF['all'])
+for z, L in SF['cards'].items(): p = next(p for p in P if p['zh'] == z); p['sec'] = p.get('sec', []) + [['安全提醒', L]]; p['see'] = p.get('see', []) + [SAFE]
+for z in ('拉芬斯堡警察局', '腓特烈港警察局'): next(p for p in P if p['zh'] == z)['see'] = [SAFE]
 # 城市切換用：rv 拉芬斯堡和魏恩加滕、fn 腓特烈港、x 其他
-for p in P: p['r'] = 'x' if p.get('off') else 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
+for p in P: p['r'] = p.get('r') or ('x' if p.get('off') else 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x')
 # 清單裡的小分類，照名稱分；新店家在 shops.json 已經分好
 KINDS = {'eat': [('餐廳', '學生餐廳|Bistro'), ('麵包', '麵包店$'), ('咖啡甜點', '')], 'health': [('藥局', '藥局'), ('牙醫', '牙醫|齒列矯正'), ('醫院和報警', '醫院|警察'), ('診所', '')],
   'shop': [('商場', '購物中心|Gänsbühl 商場$'), ('藥妝', '藥妝|dm'), ('衣鞋', 'H&M|C&A|鞋|運動用品|Intersport'), ('超市食品', '')],
