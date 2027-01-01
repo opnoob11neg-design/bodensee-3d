@@ -237,7 +237,7 @@ const favOf = p => favs.find(f => idOf(f) === (p.pin ? p.z || idOf({ x: p.lon, y
 const titleOf = f => f.n || f.z || MINE[f.c]?.[0] || '我的點';
 const asPlace = f => byName[f.z] || { pin: 1, z: f.z, zh: titleOf(f), de: `${f.y.toFixed(5)}, ${f.x.toFixed(5)}`, lat: f.y, lon: f.x, addr: f.a, tel: f.t, hours: f.s, hd: f.d };
 // 住處：有設就用設的；以前只取名「宿舍」的也認得
-const homeOf = () => favs.find(f => f.h) || favs.find(f => !f.c && !f.o && (/宿舍/.test(f.n) || /學生宿舍/.test(f.z || ''))); // 選過類別或說過不是住處（o）的，名字有宿舍也不算
+const homeOf = () => favs.find(f => f.h) || favs.find(f => !f.c && !f.o && !byName[f.z]?.way && (/宿舍/.test(f.n) || /學生宿舍/.test(f.z || ''))); // 選過類別或說過不是住處（o）的，名字有宿舍也不算
 const isHome = p => { const f = favOf(p); return !!f && f === homeOf(); };
 function star() {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 60; g.beginPath();
@@ -514,7 +514,7 @@ function drawWay(p) {
 function showWay(p) {
   const { line, sum } = wayLeg(p), a = line[0], b = line.at(-1), name = wayM === 'night' || wayD === 'back' ? '商學院回宿舍' : '宿舍去商學院';
   endTrip(); perch(null); path = { a, b, line, own: false }; draw({ parts: [{ line }], a, b, from: a, to: b, gap: [0, 0] });
-  panel(`${X}<b>${name}：${WAYS[wayM === 'night' ? 'walk' : wayM]}</b><p>${esc(wayM === 'night' ? p.way.walk.back.sum : sum)}</p><div class="acts"><button class="btn main" type="button" data-wayback="${p.id}">看步驟</button><button class="btn" type="button" data-r="all">看全程</button></div><p class="src">白圈是起點，藍圈是終點。以現場標誌為準。</p>`);
+  panel(`${X}<b>${name}：${WAYS[wayM === 'night' ? 'walk' : wayM]}</b><p>${esc(wayM === 'night' ? p.way.walk.back.sum : sum)}</p><div class="acts"><button class="btn main" type="button" data-wayback="${p.id}" data-m="${wayM}" data-d="${wayD}">看步驟</button><button class="btn" type="button" data-r="all">看全程</button></div><p class="src">白圈是起點，藍圈是終點。以現場標誌為準。</p>`);
   openSheet(false); overview();
 }
 function fly(p) {
@@ -646,7 +646,8 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
 const startAt = (p, name, keep = false) => { from = p; fromName = name; keepFrom = keep; };
-function endTrip() { trip = path = null; from = null; keepFrom = false; picking = null; draw(null); panel(''); }
+function endTrip() { if (trip || !keepFrom) { from = null; keepFrom = false; } trip = path = null; // 看固定路線時按的「從這裡出發」要留給下一趟
+  picking = null; draw(null); panel(''); }
 // 常用出發點：住處和校區；目的地就是那裡時不列
 function starts() {
   const f = homeOf(), c = byName['DHBW 拉芬斯堡校區（商學）'];
@@ -710,7 +711,7 @@ function locate() {
     e => { if (trip === t) ask(e.code === 1 ? '沒有定位權限，請到手機設定允許這個網頁使用位置，或直接在地圖上選。' : '暫時收不到 GPS，可以到戶外再試，或直接在地圖上選。'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
 }
 box.onclick = e => {
-  const wb = e.target.closest('[data-wayback]'); if (wb) { if (current !== places[wb.dataset.wayback]) enter(places[wb.dataset.wayback]); openSheet(true); return; }
+  const wb = e.target.closest('[data-wayback]'); if (wb) { const p = places[wb.dataset.wayback]; wayM = wb.dataset.m; wayD = wb.dataset.d; if (current === p) { drawWay(p); $('#body').scrollTop = 0; } else enter(p); openSheet(true); return; } // 清單裡可能又點了別種走法，回到地圖上畫的那一條
   const w = e.target.closest('[data-warm]'); if (w) { enter(places[w.dataset.warm]); openSheet(true); return; }
   const s = e.target.closest('[data-start]'); if (s) { const [n, p] = starts()[s.dataset.start]; startAt(p, n); compute(); return; }
   const k = e.target.closest('[data-r]')?.dataset.r;
