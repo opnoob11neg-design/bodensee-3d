@@ -305,19 +305,17 @@ way = {
    ['平日：早上 08:07 以前、中午 12:07–13:37、下午 15:37–18:07 大約每 15 分鐘一班，其他時候每 30 分鐘',
     '週六 08:07 到 20:07：每 15 分鐘一班', '週日、國定假日：每小時一班',
     '平日和週六晚上：20:28 到 22:28 每 30 分鐘，之後 23:28、00:35', NIGHT])},
- 'walk': {'to': leg('walk', 'to', '2.9 公里，約 40 分鐘，坡度小、沒有階梯', [
-   '沿 Saumweg 走到大路 Tettnanger Straße，左轉，走靠宿舍這一側的人行道，約 700 公尺。',
-   '過了 Weingartshof 公車站就是圓環。沿行人穿越處過到 Friedrichshafener Straße 的右側人行道，往北直走約 600 公尺。',
-   '到 Ebertstraße 路口，走有安全島的斑馬線，接 Hindenburgstraße。',
-   '沿 Hindenburgstraße 走到底，約 700 公尺。中間的小圓環走斑馬線過。',
-   '經過 Goetheplatz（有藥局），直走接 Seestraße，約 660 公尺，中間有一個紅綠燈。',
+ 'walk': {'to': leg('walk', 'to', '2.8 公里，約 40 分鐘，緩坡、沒有階梯', [
+   '沿 Saumweg 走到大路 Tettnanger Straße，左轉，走靠宿舍這一側的人行道，約 540 公尺。',
+   '大路開始往左彎的地方有斑馬線，過馬路，走進直走的小路。路名還是 Tettnanger Straße。',
+   '沿 Tettnanger Straße 直走約 1.4 公里。兩側都有人行道，車速限 30，中間都不用轉彎。',
+   '到 Goetheplatz（有藥局），直走接 Seestraße，約 640 公尺，中間有一個紅綠燈。',
    '右轉 Federburgstraße，校區就在前面。']),
-  'back': leg('walk', 'back', '2.9 公里，約 40 分鐘，坡度小、沒有階梯', [
-   '出校區走 Federburgstraße，到 Seestraße 左轉，直走約 660 公尺，中間有一個紅綠燈。',
-   '經過 Goetheplatz（有藥局），直走接 Hindenburgstraße，走約 700 公尺。中間的小圓環走斑馬線過。',
-   '到 Ebertstraße 路口，走有安全島的斑馬線，接 Friedrichshafener Straße 的人行道，往南直走約 600 公尺。',
-   '到圓環，沿行人穿越處過到 Tettnanger Straße 的右側人行道。',
-   '直走約 700 公尺，經過 Weingartshof 公車站，不要停，再走約 9 分鐘。',
+  'back': leg('walk', 'back', '2.8 公里，約 40 分鐘，緩坡、沒有階梯', [
+   '出校區走 Federburgstraße，到 Seestraße 左轉，直走約 640 公尺，中間有一個紅綠燈。',
+   '到 Goetheplatz（有藥局），走左邊的 Tettnanger Straße，不要走右邊的 Hindenburgstraße。',
+   '沿 Tettnanger Straße 直走約 1.4 公里，中間都不用轉彎。',
+   '接上大路的地方有斑馬線，過馬路後左轉，走右側的人行道，約 540 公尺。',
    '右轉 Saumweg 就到宿舍。'])},
  'bike': {'to': leg('bike', 'to', '2.8 公里，約 13 分鐘', [
    '沿 Saumweg 騎到大路 Tettnanger Straße，左轉。前 500 公尺跟汽車同一條路，速限 50。',
@@ -333,7 +331,7 @@ way = {
    NIGHT + '。從火車站上車再早 5 分鐘。',
    '錯過的話，早上第一班：平日 05:22，週六 06:37，週日和國定假日 07:34。',
    '叫計程車最省事，電話在下面的「車站計程車」。地址給司機看：Saumweg 8+10, 88214 Ravensburg。',
-   '用走的約 40 分鐘，照地圖上的線走。最後 700 公尺的 Tettnanger Straße 沒有登記路燈，開手機的手電筒。'])}}
+   '用走的約 40 分鐘，照地圖上的線走。最後 540 公尺（過了斑馬線以後）沒有登記路燈，開手機的手電筒。'])}}
 add('move', WAY, 'Wohnanlage Weingartshof – DHBW Ravensburg', 47.75745, 9.60304, '上學路線：公車、走路、單車三種，斷網也能看。', ok='bodo 2027 年時刻表、OpenStreetMap', way=way, see=[WB, 'Hirschgraben 公車站（離拉芬斯堡校區最近）', '車站計程車（拉芬斯堡）'])
 # 現有車站補上往哪裡、站牌、班距
 STOP = '以站牌和官網為準。'
