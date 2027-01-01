@@ -1,6 +1,6 @@
 // 開線上版：確認版本 → 真的下載 → 斷網重開
 import { chromium } from 'playwright';
-const U = 'https://opnoob11neg-design.github.io/bodensee-3d/', WANT = '206b32eec6', t0 = Date.now(); let bad = 0;
+const U = 'https://opnoob11neg-design.github.io/bodensee-3d/', WANT = '0d242d4c32', t0 = Date.now(); let bad = 0;
 const ok = (n, v, x = '') => { if (!v) bad++; console.log(`${Math.round((Date.now() - t0) / 1000)}s ${v ? 'PASS' : 'FAIL'} ${n} ${x}`); };
 const sw = await (await fetch(U + 'sw.js', { cache: 'no-store' })).text(); ok('線上是新版', sw.includes(WANT));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
