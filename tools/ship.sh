@@ -6,7 +6,7 @@ set -u; unset ONLY; B=https://opnoob11neg-design.github.io/bodensee-3d; HERE=$(c
 W=$(mktemp -d); git clone -q "$HERE" "$W/c" && cd "$W/c" || { echo FAILED; exit 1; }
 git remote set-url origin "$(git -C "$HERE" remote get-url origin)"; git fetch -q origin || { echo 連不上 GitHub; echo FAILED; exit 1; }
 git merge-base --is-ancestor origin/main HEAD || { echo 線上有別的更新，要先合併; echo FAILED; exit 1; }
-for t in test-hours test-favs test-route; do node tools/$t.mjs > "$W/$t.txt" 2>&1 || { tail -3 "$W/$t.txt"; echo FAILED; exit 1; }; done
+for t in test-hours test-favs test-route test-download; do node tools/$t.mjs > "$W/$t.txt" 2>&1 || { tail -3 "$W/$t.txt"; echo FAILED; exit 1; }; done
 # 十三段分兩條同時跑（再多這台電腦會撐不住），合起來就是完整測試；每段都要自己寫出「全部通過」才算
 lane() { local n=$1 p; shift; mkdir -p "$W/s$n"; for p; do SLOT=$n ONLY=$p timeout 900 node tools/test.mjs "$W/s$n" > "$W/part-$p.txt" 2>&1; grep -q "^全部通過" "$W/part-$p.txt" || echo "FAIL 這一段沒有跑完或沒過 $p" >> "$W/part-$p.txt"; done; }
 A="tap mine back find ctl hrs way"; Z="home rest route fav swipe safe"; lane 1 $A & lane 2 $Z & wait
