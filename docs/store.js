@@ -45,30 +45,35 @@ export async function savedBytes(m) {
   return { done, missing, total: partsOf(m).reduce((a, p) => a + p.size, 0) };
 }
 
-async function fetchPart(p, signal) {
+// 連線有時會卡住又不報錯：quiet 毫秒內完全沒收到資料就斷開重試；還有資料進來的，再慢也不切
+async function fetchPart(p, signal, quiet) {
   let err;
   for (let t = 0; t < 4; t++) {
+    const c = new AbortController(), stop = () => c.abort(); let timer;
+    const alive = () => { clearTimeout(timer); timer = setTimeout(stop, quiet); };
     try {
-      const r = await fetch(`data/${p.sha}.bin`, { signal, cache: 'no-store' });
+      signal.addEventListener('abort', stop); if (signal.aborted) stop(); alive();
+      const r = await fetch(`data/${p.sha}.bin`, { signal: c.signal, cache: 'no-store' });
       if (!r.ok) throw new Error(`伺服器回應 ${r.status}`);
-      const buf = await r.arrayBuffer();
+      const L = [], rd = r.body.getReader(); for (let x; !(x = await rd.read()).done;) { L.push(x.value); alive(); }
+      clearTimeout(timer); const buf = await new Blob(L).arrayBuffer();
       const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
       if (!h.startsWith(p.sha)) throw new Error('下載內容不完整');
       return buf;
     } catch (e) {
       if (signal.aborted) throw e;
-      err = e; await new Promise(r => setTimeout(r, 800 * 2 ** t));
-    }
+      err = e; stop(); await new Promise(r => setTimeout(r, 800 * 2 ** t));
+    } finally { clearTimeout(timer); signal.removeEventListener('abort', stop); }
   }
   throw err;
 }
 
-export async function download(m, onProgress, signal) {
+export async function download(m, onProgress, signal, quiet = 3e4) {
   const st = await savedBytes(m); let done = st.done; const queue = [...st.missing];
   onProgress(done, st.total);
   const worker = async () => {
     for (let p; (p = queue.shift());) {
-      const buf = await fetchPart(p, signal);
+      const buf = await fetchPart(p, signal, quiet);
       await tx('readwrite', s => { for (let i = 0; i < count(p.size); i++) s.put(buf.slice(i * CHUNK, (i + 1) * CHUNK), key(p.sha, i)); });
       onProgress(done += p.size, st.total);
     }
