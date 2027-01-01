@@ -276,6 +276,19 @@ add('move', '旺根車站', 'Wangen (Allgäu)', 47.68918, 9.83059, '', ok='bodo 
 add('move', '烏爾姆中央車站', 'Ulm Hauptbahnhof', 48.39942, 9.9826, '往慕尼黑、斯圖加特和法蘭克福的長途火車在這裡轉。', ok=DBT, off=1, go=['往拉芬斯堡：RE 3、RE 5 每小時約 2 班，約 55 分鐘', '往拉芬斯堡的末班：00:18，01:12 到（2027 年 1 月查到的）'])
 add('move', 'Hirschgraben 公車站（離拉芬斯堡校區最近）', 'Ravensburg, Hirschgraben', 47.77973, 9.61278, '走到商學院校區約 2 分鐘。', ok='bodo 2027 年時刻表', go=['3 號往車站：週一到週六約每 15 分鐘一班，約 5 分鐘；週日每小時一班', '3 號往宿舍：Weingartshof 站約 10 分鐘，再一站 Weinberg（Weingartshof 宿舍）約 11 分鐘。平日上下班和放學時間約每 15 分鐘一班，其他時候約每 30 分鐘；週六約每 15 分鐘；週日每小時一班'])
 add('move', 'Weingartshof 公車站（Tettnanger Straße 宿舍旁）', 'Ravensburg, Weingartshof', 47.76265, 9.60568, '離 Tettnanger Straße 宿舍最近的站。站名雖然叫 Weingartshof，住 Weingartshof 宿舍要在下一站 Weinberg 下車。', ok='bodo 2027 年時刻表', go=['3 號往校區 Hirschgraben 站，約 10 分鐘：平日上下班和放學時間約每 15 分鐘一班，其他時候約每 30 分鐘；週六約每 15 分鐘；週日每小時一班', '從車站回來的末班（3 號，6 號站牌）：週一到週四 01:30，週五、週六 03:30，週日 00:30。23:23 之後約每小時一班（2027 年 1 月查到的）', '晚上 8 點後班次變少'])
+# 2027-01-01 新增：去鄰國和德國大城市。車程是 Transitous 公開時刻資料查的單日班次，巴士和機場對過官網；不寫票價和鐘點
+ABROAD = '出國前先看（證件、上網、錢）'
+T = json.loads((here / 'trips.json').read_text(encoding='utf-8'))
+for zh, de, lat, lon, note, how, tick, web in T['cities']:
+    far = '（' in zh; zh = '去' + zh
+    add('move', zh, de, lat, lon, note, ok={'bus': 'FlixBus 官網和', 'fmm': '梅明根機場官網和'}.get(web, '') + '公開時刻表', off=1, s='鄰國' if far else '德國大城市', web=T['web'][web], see=[ABROAD] if far else [],
+        sec=[['怎麼去', how + ['車程是' + T['how'] + '，假日和施工時會不一樣。出發前到官網查班次和票價']], ['車票', tick]])
+add('move', ABROAD, 'Reisen ins Ausland', 47.78495, 9.60672, '去瑞士、法國、奧地利、捷克、波蘭之前看一次。', ok='柏林移民局、瑞士移民署、歐盟和 FlixBus 官網', off=1, s='鄰國', web=T['web']['bus'], sec=[
+ ['證件', ['帶護照正本和德國的長期簽證或居留卡正本，兩樣都要在有效期內。照片或影本不能代替', '拿德國長期簽證或居留卡，可以去其他申根國家，每 180 天最多 90 天。瑞士、法國、奧地利、捷克、波蘭都是申根國家', '申根國家之間有時也會查證件，火車和巴士上都可能遇到']],
+ ['上網', ['法國、奧地利、捷克、波蘭：德國門號通常可以照國內方案上網，出發前看一下自己方案的漫遊流量', '瑞士不在歐盟的漫遊規定裡，流量可能很貴。先查自己的方案，沒有包含就關掉數據漫遊', '腓特烈港、康士坦茲這些靠湖的地方，手機可能會自己連到瑞士的訊號']],
+ ['錢', ['用歐元：法國、奧地利', '不用歐元：瑞士（瑞士法郎）、捷克（克朗）、波蘭（茲羅提）', '刷卡時如果問要用歐元還是當地貨幣，選當地貨幣']],
+ ['看病', ['德國法定健保卡背面就是歐洲健保卡（EHIC），在歐盟國家和瑞士看急診用得到', '它不包含私人診所和送回國的費用，不能代替旅遊保險', '歐盟國家和瑞士的緊急電話都可以打 112']],
+ ['巴士', ['拉芬斯堡的 FlixBus 站牌在火車站西側的 Escher-Wyss-Straße（地址 Am alten Gaswerk），跟市區公車站不同邊。以車票上寫的為準', 'FlixBus 直達：蘇黎世、布拉格、弗萊堡、慕尼黑、梅明根機場', '半夜到站的班次，先想好怎麼回宿舍']]])
 # 2027-01-01 新增：給住 Weingartshof 宿舍的學生。班次照 bodo 3 號 2027 年時刻表（getLinePDF.php?line=bod:05003），路線線條在 way.json（OSM）
 WB, WAY = 'Weinberg 公車站（Weingartshof 宿舍旁）', '從 Weingartshof 宿舍去商學院'
 add('move', WB, 'Ravensburg, Weinberg', 47.75804, 9.60507, '離 Weingartshof 宿舍最近的站，走路約 3 分鐘。往市區在馬路對面（東側）等車，從市區回來在宿舍這一側（西側）下車。', ok='bodo 2027 年時刻表', see=[WAY], go=[
@@ -374,7 +387,7 @@ assert len({p['zh'] for p in P}) == len(P)
 assert not (bad := {z for p in P for z in p.get('see', [])} - {p['zh'] for p in P}), bad
 P.sort(key=lambda p: p['lat'] < 47.74 or p['lat'] > 47.85)  # 朋友在拉芬斯堡上課，拉芬斯堡和魏恩加滕排前面
 # 城市切換用：rv 拉芬斯堡和魏恩加滕、fn 腓特烈港、x 其他
-for p in P: p['r'] = 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
+for p in P: p['r'] = 'x' if p.get('off') else 'rv' if 47.74 <= p['lat'] <= 47.83 and 9.55 <= p['lon'] <= 9.68 else 'fn' if 47.63 <= p['lat'] <= 47.70 and 9.38 <= p['lon'] <= 9.55 else 'x'
 # 清單裡的小分類，照名稱分；新店家在 shops.json 已經分好
 KINDS = {'eat': [('餐廳', '學生餐廳|Bistro'), ('麵包', '麵包店$'), ('咖啡甜點', '')], 'health': [('藥局', '藥局'), ('牙醫', '牙醫|齒列矯正'), ('醫院和報警', '醫院|警察'), ('診所', '')],
   'shop': [('商場', '購物中心|Gänsbühl 商場$'), ('藥妝', '藥妝|dm'), ('衣鞋', 'H&M|C&A|鞋|運動用品|Intersport'), ('超市食品', '')],
