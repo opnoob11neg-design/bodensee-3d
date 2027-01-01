@@ -53,7 +53,10 @@ try {
     await touch('touchStart', t.x, t.b - 40); for (let i = 1; i <= 6; i++) { await touch('touchMove', t.x, t.b - 40 - (t.b - t.t - 40) * i / 6); await wait(40); } await touch('touchEnd'); await wait(300);
     check('滑桿拉到最斜 60 度', Math.abs((await st()).p - 60) < 1.5, (await st()).p); await shot('1_tilt');
     await touch('touchStart', t.x, (t.t + t.b) / 2); await touch('touchEnd'); await wait(300); check('滑桿調到 30 度', Math.abs((await st()).p - 30) < 1.5, (await st()).p); await tap('#tiltBtn');
-    const z0 = (await st()).z; await touch('touchStart', 180, 400); await wait(30); await touch('touchEnd'); await wait(80); await touch('touchStart', 180, 400); for (let i = 1; i <= 8; i++) { await touch('touchMove', 180, 400 + i * 14); await wait(30); } await touch('touchEnd'); await wait(700);
+    const z0 = (await st()).z; { // 時間自己指定，電腦忙的時候兩下才不會隔太久
+      let ms = Date.now() - 600; const at = (type, y, gap) => cdp('Input.dispatchTouchEvent', { type, timestamp: (ms += gap) / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: 180, y }] });
+      await at('touchStart', 400, 0); await at('touchEnd', 0, 30); await at('touchStart', 400, 80); for (let i = 1; i <= 8; i++) { await at('touchMove', 400 + i * 14, 30); await wait(30); } await at('touchEnd', 0, 30); await wait(700);
+    }
     check('單指點兩下不放、下滑會放大', (await st()).z > z0 + .4, `${z0.toFixed(2)} → ${(await st()).z.toFixed(2)}`);
     await cdp('Page.reload'); await wait(500); await until('window.__map?.loaded()', 40); check('重開記得角度', Math.abs((await st()).p - 30) < 1.5, (await st()).p); await js(`localStorage.removeItem('tilt')`);
     await js(`document.querySelector('#grip').click()`); await wait(500); check('面板拉開時收起按鈕', await js(`return getComputedStyle(document.querySelector('#ctl')).visibility==='hidden'`)); await js(`document.querySelector('#grip').click()`);
