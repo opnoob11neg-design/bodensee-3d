@@ -281,9 +281,9 @@ ABROAD = '出國前先看（證件、上網、錢）'
 T = json.loads((here / 'trips.json').read_text(encoding='utf-8'))
 for zh, de, lat, lon, note, how, tick, web in T['cities']:
     far = '（' in zh; zh = '去' + zh
-    add('move', zh, de, lat, lon, note, ok={'bus': 'FlixBus 官網和', 'fmm': '梅明根機場官網和'}.get(web, '') + '公開時刻表', off=1, s='鄰國' if far else '德國大城市', web=T['web'][web], see=[ABROAD] if far else [],
-        sec=[['怎麼去', how + ['車程是' + T['how'] + '，假日和施工時會不一樣。出發前到官網查班次和票價']], ['車票', tick]])
-add('move', ABROAD, 'Reisen ins Ausland', 47.78495, 9.60672, '去瑞士、法國、奧地利、捷克、波蘭之前看一次。', ok='柏林移民局、瑞士移民署、歐盟和 FlixBus 官網', off=1, s='鄰國', web=T['web']['bus'], sec=[
+    add('move', zh, de, lat, lon, note, ok={'bus': 'FlixBus 官網和', 'fmm': '梅明根機場官網和'}.get(web, '') + '公開時刻表', d='2027-01-01', off=1, s='鄰國' if far else '德國大城市', web=T['web'][web], see=[ABROAD] if far else [],
+        sec=[['怎麼去', how + ['車程是 ' + T['how'] + '，假日和施工時會不一樣。出發前到官網查班次和票價']], ['車票', tick]])
+add('move', ABROAD, 'Reisen ins Ausland', 47.78495, 9.60672, '去瑞士、法國、奧地利、捷克、波蘭之前看一次。', ok='柏林移民局、瑞士移民署、歐盟和 FlixBus 官網', d='2027-01-01', off=1, s='鄰國', web=T['web']['bus'], sec=[
  ['證件', ['帶護照正本和德國的長期簽證或居留卡正本，兩樣都要在有效期內。照片或影本不能代替', '拿德國長期簽證或居留卡，可以去其他申根國家，每 180 天最多 90 天。瑞士、法國、奧地利、捷克、波蘭都是申根國家', '申根國家之間有時也會查證件，火車和巴士上都可能遇到']],
  ['上網', ['法國、奧地利、捷克、波蘭：德國門號通常可以照國內方案上網，出發前看一下自己方案的漫遊流量', '瑞士不在歐盟的漫遊規定裡，流量可能很貴。先查自己的方案，沒有包含就關掉數據漫遊', '腓特烈港、康士坦茲這些靠湖的地方，手機可能會自己連到瑞士的訊號']],
  ['錢', ['用歐元：法國、奧地利', '不用歐元：瑞士（瑞士法郎）、捷克（克朗）、波蘭（茲羅提）', '刷卡時如果問要用歐元還是當地貨幣，選當地貨幣']],
