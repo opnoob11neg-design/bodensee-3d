@@ -262,7 +262,7 @@ add('see', '啤酒花博物館（泰特南）', 'Hopfengut No20', 47.69001, 9.61
 add('see', '屈恩巴赫農村博物館', 'Museumsdorf Kürnbach', 47.9922, 9.6765, '保存老農舍的戶外博物館，冬天不開。', 'Am Museumsdorf 1, 88427 Bad Schussenried', '2027 年 3 月 21 日到 11 月 7 日 每天 10:00–18:00', '+497351526790')
 add('see', '比伯拉赫博物館', 'Museum Biberach', 48.09805, 9.79025, '比伯拉赫老城的博物館，有藝術、歷史和自然展區。拉芬斯堡搭火車約 30 分鐘。', 'Museumstraße 6, 88400 Biberach', '週二、週三、週五到週日 11:00–18:00\n週四 11:00–20:00', '+49735151331')
 add('see', '烏爾姆大教堂', 'Ulmer Münster', 48.39850, 9.99250, '有世界數一數二高的教堂尖塔。目前可以爬 560 階到 102 公尺高的平台，結冰時關閉。學生可以問優惠票。拉芬斯堡搭火車約 55 分鐘。', 'Münsterplatz, 89073 Ulm', '教堂 10 月中到 3 月 10:00–17:00\n登塔 10 月中到 3 月 10:00–16:00', off=1)
-# 校區 800 公尺內學生用得到的店（2026-12-26 從 OpenStreetMap 挑，官網對過的有 ok 和 url）；要改就改 shops.json
+# 校區 800 公尺內學生用得到的店（2026-12-26 從 OpenStreetMap 挑，官網對過的有 ok 和 url）；要改就改 shops.json。La Strada 登記的 pizza-lastrada.de 會轉到別的網站，不要放
 for q in json.loads((here / 'shops.json').read_text(encoding='utf-8')):
     q = dict(q); s, _ = q.pop('s'), q.pop('url'); own(**q); P[-1].update(ok=q['ok'], s=s, near=1, d='2026-12-26')
 DBT = '德鐵官方車站時刻表'
