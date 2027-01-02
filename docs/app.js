@@ -660,6 +660,9 @@ const draw = r => map.getSource('route').setData({ type: 'FeatureCollection', fe
   ...r.parts.map(p => ({ type: 'Feature', properties: { k: p.push ? 'push' : 'go' }, geometry: { type: 'LineString', coordinates: p.line } })),
   ...[[r.a, r.from, r.gap[0]], [r.to, r.b, r.gap[1]]].filter(g => g[2] > 8).map(g => ({ type: 'Feature', properties: { k: 'gap' }, geometry: { type: 'LineString', coordinates: g.slice(0, 2) } })),
   ...[['from', r.a], ['to', r.b]].map(([k, c]) => ({ type: 'Feature', properties: { k }, geometry: { type: 'Point', coordinates: c } }))] });
+// 右側按鈕碰到路線說明就先收起來，說明收起或關掉再出現
+const clear = () => { const b = box.hidden ? null : box.getBoundingClientRect(); for (const e of $('#ctl').children) { const c = e.getBoundingClientRect(); e.classList.toggle('under', !!b && c.height > 0 && c.top < b.bottom + 4 && c.left < b.right); } };
+{ const o = new ResizeObserver(clear); o.observe(box); o.observe($('#ctl')); addEventListener('resize', clear); }
 const panel = (h, cls = '') => { box.innerHTML = h; box.className = cls; box.hidden = !h; document.body.classList.toggle('routing', !!h); };
 const X = '<button class="x" type="button" data-r="end" aria-label="結束路線">×</button>';
 // 路線說明收成一行，只留目的地和距離；走偏時警告和重新算路線仍會出現
